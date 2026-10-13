@@ -1,0 +1,693 @@
+<!--
+title: Tables
+description: Opt-in table styles — variants, stripes, borders, sizing, alignment and responsive wrappers — on cream-300 rules.
+section: Content
+order: 4
+-->
+<x-toc></x-toc>
+
+<h2 id="overview">Overview</h2>
+<p>
+  Due to the widespread use of <code>&lt;table&gt;</code> elements across third-party widgets like calendars
+  and date pickers, tables are <strong>opt-in</strong>. Add the base class <code>.table</code> to any
+  <code>&lt;table&gt;</code>, then extend with the modifier classes or custom styles. All table styles are
+  not inherited, meaning any nested tables can be styled independently of the parent.
+</p>
+<p>What the theme sets:</p>
+<ul>
+  <li>Cell text is the emphasis colour (black in light, cream-50 in dark); the background is the body background.</li>
+  <li>Row rules are 1px in <code>--bs-border-color</code>: <strong>cream-300</strong> in light, <strong>navy-500</strong> in dark.</li>
+  <li>Cell padding is .5rem, vertical alignment is <code>top</code>.</li>
+  <li>Stripes, hover and active states are alpha tints of the emphasis colour — 5%, 7.5% and 10% — so they work on any variant.</li>
+</ul>
+<p>Using the most basic table markup, here is how <code>.table</code>-based tables look in this theme.</p>
+<x-example>
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col">Wrestler</th>
+        <th scope="col">Billed from</th>
+        <th scope="col">Finisher</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">1</th>
+        <td>Mark</td>
+        <td>Parts Unknown</td>
+        <td>@mdo</td>
+      </tr>
+      <tr>
+        <th scope="row">2</th>
+        <td>Jacob</td>
+        <td>Thornton</td>
+        <td>@fat</td>
+      </tr>
+      <tr>
+        <th scope="row">3</th>
+        <td colspan="2">Larry the Bird</td>
+        <td>@twitter</td>
+      </tr>
+    </tbody>
+  </table>
+</x-example>
+
+<h2 id="variants">Variants</h2>
+<p>Use contextual classes to colour tables, table rows or individual cells.</p>
+<x-example>
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">Class</th>
+        <th scope="col">Heading</th>
+        <th scope="col">Heading</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Default</th>
+        <td>Cell</td>
+        <td>Cell</td>
+      </tr>
+      <tr class="table-primary">
+        <th scope="row">Primary</th>
+        <td>Cell</td>
+        <td>Cell</td>
+      </tr>
+      <tr class="table-secondary">
+        <th scope="row">Secondary</th>
+        <td>Cell</td>
+        <td>Cell</td>
+      </tr>
+      <tr class="table-success">
+        <th scope="row">Success</th>
+        <td>Cell</td>
+        <td>Cell</td>
+      </tr>
+      <tr class="table-danger">
+        <th scope="row">Danger</th>
+        <td>Cell</td>
+        <td>Cell</td>
+      </tr>
+      <tr class="table-warning">
+        <th scope="row">Warning</th>
+        <td>Cell</td>
+        <td>Cell</td>
+      </tr>
+      <tr class="table-info">
+        <th scope="row">Info</th>
+        <td>Cell</td>
+        <td>Cell</td>
+      </tr>
+      <tr class="table-light">
+        <th scope="row">Light</th>
+        <td>Cell</td>
+        <td>Cell</td>
+      </tr>
+      <tr class="table-dark">
+        <th scope="row">Dark</th>
+        <td>Cell</td>
+        <td>Cell</td>
+      </tr>
+    </tbody>
+  </table>
+</x-example>
+<x-code lang="html">
+<!-- On tables -->
+<table class="table-primary">...</table>
+<table class="table-secondary">...</table>
+<table class="table-success">...</table>
+<table class="table-danger">...</table>
+<table class="table-warning">...</table>
+<table class="table-info">...</table>
+<table class="table-light">...</table>
+<table class="table-dark">...</table>
+
+<!-- On rows -->
+<tr class="table-primary">...</tr>
+
+<!-- On cells (`td` or `th`) -->
+<tr>
+  <td class="table-primary">...</td>
+</tr>
+</x-code>
+<p>
+  The variants are the eight Bootstrap theme colours tinted 80% towards white — primary is pale gold,
+  secondary and info are pale navy, warning is pale gold-300. <code>.table-light</code> is cream-50 and
+  <code>.table-dark</code> is navy-900 with cream text.
+</p>
+<x-callout type="warning">
+  The three extra theme colours do <strong>not</strong> have table variants: there is no
+  <code>.table-gold</code>, <code>.table-navy</code> or <code>.table-cream</code> in the compiled CSS.
+  Bootstrap builds <code>$table-variants</code> before the theme extends <code>$theme-colors</code>. For a
+  gold row use <code>.table-primary</code> (or <code>.table-warning</code> for the lighter gold-300); for
+  navy use <code>.table-info</code>; for cream use <code>.table-light</code>. Or set
+  <code>--bs-table-bg</code> on the row.
+</x-callout>
+<x-callout type="info">
+  <strong>Accessibility tip:</strong> Using colour to add meaning only provides a visual indication, which
+  will not be conveyed to users of assistive technologies like screen readers. Please ensure the meaning is
+  obvious from the content itself (e.g. the visible text with a sufficient colour contrast) or is included
+  through alternative means, such as additional text hidden with the <code>.visually-hidden</code> class.
+</x-callout>
+
+<h2 id="accented-tables">Accented tables</h2>
+
+<h3 id="striped-rows">Striped rows</h3>
+<p>Use <code>.table-striped</code> to add zebra-striping to any table row within the <code>&lt;tbody&gt;</code>.</p>
+<x-example>
+  <table class="table table-striped">
+    <thead>
+      <tr><th scope="col">#</th><th scope="col">Match</th><th scope="col">Stipulation</th><th scope="col">Time</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">1</th><td>Opening contest</td><td>Singles</td><td>8:12</td></tr>
+      <tr><th scope="row">2</th><td>Tag team titles</td><td>Tornado tag</td><td>11:40</td></tr>
+      <tr><th scope="row">3</th><td>Main event</td><td>Steel cage</td><td>19:55</td></tr>
+    </tbody>
+  </table>
+</x-example>
+
+<h3 id="striped-columns">Striped columns</h3>
+<p>Use <code>.table-striped-columns</code> to add zebra-striping to any table column.</p>
+<x-example>
+  <table class="table table-striped-columns">
+    <thead>
+      <tr><th scope="col">#</th><th scope="col">Match</th><th scope="col">Stipulation</th><th scope="col">Time</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">1</th><td>Opening contest</td><td>Singles</td><td>8:12</td></tr>
+      <tr><th scope="row">2</th><td>Tag team titles</td><td>Tornado tag</td><td>11:40</td></tr>
+      <tr><th scope="row">3</th><td>Main event</td><td>Steel cage</td><td>19:55</td></tr>
+    </tbody>
+  </table>
+</x-example>
+<p>These classes can also be added to table variants:</p>
+<x-example>
+  <table class="table table-dark table-striped">
+    <thead>
+      <tr><th scope="col">#</th><th scope="col">Match</th><th scope="col">Stipulation</th><th scope="col">Time</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">1</th><td>Opening contest</td><td>Singles</td><td>8:12</td></tr>
+      <tr><th scope="row">2</th><td>Tag team titles</td><td>Tornado tag</td><td>11:40</td></tr>
+      <tr><th scope="row">3</th><td>Main event</td><td>Steel cage</td><td>19:55</td></tr>
+    </tbody>
+  </table>
+</x-example>
+<x-example>
+  <table class="table table-success table-striped">
+    <thead>
+      <tr><th scope="col">#</th><th scope="col">Match</th><th scope="col">Stipulation</th><th scope="col">Time</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">1</th><td>Opening contest</td><td>Singles</td><td>8:12</td></tr>
+      <tr><th scope="row">2</th><td>Tag team titles</td><td>Tornado tag</td><td>11:40</td></tr>
+      <tr><th scope="row">3</th><td>Main event</td><td>Steel cage</td><td>19:55</td></tr>
+    </tbody>
+  </table>
+</x-example>
+
+<h3 id="hoverable-rows">Hoverable rows</h3>
+<p>Add <code>.table-hover</code> to enable a hover state on table rows within a <code>&lt;tbody&gt;</code>.</p>
+<x-example>
+  <table class="table table-hover">
+    <thead>
+      <tr><th scope="col">#</th><th scope="col">Match</th><th scope="col">Stipulation</th><th scope="col">Time</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">1</th><td>Opening contest</td><td>Singles</td><td>8:12</td></tr>
+      <tr><th scope="row">2</th><td>Tag team titles</td><td>Tornado tag</td><td>11:40</td></tr>
+      <tr><th scope="row">3</th><td>Main event</td><td>Steel cage</td><td>19:55</td></tr>
+    </tbody>
+  </table>
+</x-example>
+<p>These hoverable rows can also be combined with the striped rows variant:</p>
+<x-example>
+  <table class="table table-striped table-hover">
+    <thead>
+      <tr><th scope="col">#</th><th scope="col">Match</th><th scope="col">Stipulation</th><th scope="col">Time</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">1</th><td>Opening contest</td><td>Singles</td><td>8:12</td></tr>
+      <tr><th scope="row">2</th><td>Tag team titles</td><td>Tornado tag</td><td>11:40</td></tr>
+      <tr><th scope="row">3</th><td>Main event</td><td>Steel cage</td><td>19:55</td></tr>
+    </tbody>
+  </table>
+</x-example>
+
+<h3 id="active-tables">Active tables</h3>
+<p>Highlight a table row or cell by adding a <code>.table-active</code> class.</p>
+<x-example>
+  <table class="table">
+    <thead>
+      <tr><th scope="col">#</th><th scope="col">Match</th><th scope="col">Stipulation</th><th scope="col">Time</th></tr>
+    </thead>
+    <tbody>
+      <tr class="table-active"><th scope="row">1</th><td>Opening contest</td><td>Singles</td><td>8:12</td></tr>
+      <tr><th scope="row">2</th><td>Tag team titles</td><td>Tornado tag</td><td>11:40</td></tr>
+      <tr><th scope="row">3</th><td colspan="2">Main event</td><td class="table-active">19:55</td></tr>
+    </tbody>
+  </table>
+</x-example>
+
+<h2 id="how-do-the-variants-and-accented-tables-work">How do the variants and accented tables work?</h2>
+<p>
+  For the accented tables (<a href="#striped-rows">striped rows</a>, <a href="#striped-columns">striped columns</a>,
+  <a href="#hoverable-rows">hoverable rows</a> and <a href="#active-tables">active tables</a>), Bootstrap
+  uses a few techniques to make these effects work for all table variants:
+</p>
+<ul>
+  <li>The table cells are styled with a <code>--bs-table-accent-bg</code> background, <code>transparent</code> by default, under the real <code>--bs-table-bg</code>.</li>
+  <li>Each variant sets its own <code>--bs-table-striped-bg</code>, <code>--bs-table-active-bg</code> and <code>--bs-table-hover-bg</code>, pre-mixed against the variant colour.</li>
+  <li>Striped, active and hover each write <code>--bs-table-color-type</code> / <code>--bs-table-bg-type</code> or <code>--bs-table-color-state</code> / <code>--bs-table-bg-state</code>; the cell reads them in order of priority with a chain of <code>var()</code> fallbacks.</li>
+</ul>
+<p>Because the base states are tints of <code>--bs-emphasis-color</code>, they automatically flip when the page goes dark.</p>
+
+<h2 id="table-borders">Table borders</h2>
+
+<h3 id="bordered-tables">Bordered tables</h3>
+<p>
+  Add <code>.table-bordered</code> for borders on all sides of the table and cells. Combine with the
+  <a href="../utilities/borders.html">border colour utilities</a> to change the rule — here the navy
+  "bracket board" look.
+</p>
+<x-example>
+  <table class="table table-bordered">
+    <thead>
+      <tr><th scope="col">#</th><th scope="col">Match</th><th scope="col">Stipulation</th><th scope="col">Time</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">1</th><td>Opening contest</td><td>Singles</td><td>8:12</td></tr>
+      <tr><th scope="row">2</th><td>Tag team titles</td><td>Tornado tag</td><td>11:40</td></tr>
+      <tr><th scope="row">3</th><td colspan="2">Main event</td><td>19:55</td></tr>
+    </tbody>
+  </table>
+</x-example>
+<x-example>
+  <table class="table table-bordered border-navy">
+    <thead>
+      <tr><th scope="col">#</th><th scope="col">Match</th><th scope="col">Stipulation</th><th scope="col">Time</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">1</th><td>Opening contest</td><td>Singles</td><td>8:12</td></tr>
+      <tr><th scope="row">2</th><td>Tag team titles</td><td>Tornado tag</td><td>11:40</td></tr>
+      <tr><th scope="row">3</th><td colspan="2">Main event</td><td>19:55</td></tr>
+    </tbody>
+  </table>
+</x-example>
+
+<h3 id="tables-without-borders">Tables without borders</h3>
+<p>Add <code>.table-borderless</code> for a table without borders.</p>
+<x-example>
+  <table class="table table-borderless">
+    <thead>
+      <tr><th scope="col">#</th><th scope="col">Match</th><th scope="col">Stipulation</th><th scope="col">Time</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">1</th><td>Opening contest</td><td>Singles</td><td>8:12</td></tr>
+      <tr><th scope="row">2</th><td>Tag team titles</td><td>Tornado tag</td><td>11:40</td></tr>
+      <tr><th scope="row">3</th><td colspan="2">Main event</td><td>19:55</td></tr>
+    </tbody>
+  </table>
+</x-example>
+<x-example>
+  <table class="table table-dark table-borderless">
+    <thead>
+      <tr><th scope="col">#</th><th scope="col">Match</th><th scope="col">Stipulation</th><th scope="col">Time</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">1</th><td>Opening contest</td><td>Singles</td><td>8:12</td></tr>
+      <tr><th scope="row">2</th><td>Tag team titles</td><td>Tornado tag</td><td>11:40</td></tr>
+      <tr><th scope="row">3</th><td colspan="2">Main event</td><td>19:55</td></tr>
+    </tbody>
+  </table>
+</x-example>
+
+<h2 id="small-tables">Small tables</h2>
+<p>Add <code>.table-sm</code> to make any <code>.table</code> more compact by cutting all cell <code>padding</code> in half, to .25rem.</p>
+<x-example>
+  <table class="table table-sm">
+    <thead>
+      <tr><th scope="col">#</th><th scope="col">Match</th><th scope="col">Stipulation</th><th scope="col">Time</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">1</th><td>Opening contest</td><td>Singles</td><td>8:12</td></tr>
+      <tr><th scope="row">2</th><td>Tag team titles</td><td>Tornado tag</td><td>11:40</td></tr>
+      <tr><th scope="row">3</th><td colspan="2">Main event</td><td>19:55</td></tr>
+    </tbody>
+  </table>
+</x-example>
+<x-example>
+  <table class="table table-dark table-sm">
+    <thead>
+      <tr><th scope="col">#</th><th scope="col">Match</th><th scope="col">Stipulation</th><th scope="col">Time</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">1</th><td>Opening contest</td><td>Singles</td><td>8:12</td></tr>
+      <tr><th scope="row">2</th><td>Tag team titles</td><td>Tornado tag</td><td>11:40</td></tr>
+      <tr><th scope="row">3</th><td colspan="2">Main event</td><td>19:55</td></tr>
+    </tbody>
+  </table>
+</x-example>
+
+<h2 id="table-group-dividers">Table group dividers</h2>
+<p>
+  Add a thicker border, two times <code>--bs-border-width</code> in <code>currentcolor</code>, between table
+  groups — <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code> and <code>&lt;tfoot&gt;</code> — with
+  <code>.table-group-divider</code>. Customise the colour by changing the <code>border-top-color</code>.
+</p>
+<x-example>
+  <table class="table">
+    <thead>
+      <tr><th scope="col">#</th><th scope="col">Match</th><th scope="col">Stipulation</th><th scope="col">Time</th></tr>
+    </thead>
+    <tbody class="table-group-divider">
+      <tr><th scope="row">1</th><td>Opening contest</td><td>Singles</td><td>8:12</td></tr>
+      <tr><th scope="row">2</th><td>Tag team titles</td><td>Tornado tag</td><td>11:40</td></tr>
+      <tr><th scope="row">3</th><td colspan="2">Main event</td><td>19:55</td></tr>
+    </tbody>
+  </table>
+</x-example>
+
+<h2 id="vertical-alignment">Vertical alignment</h2>
+<p>
+  Table cells of <code>&lt;thead&gt;</code> are always vertical aligned to the bottom. Table cells in
+  <code>&lt;tbody&gt;</code> inherit their alignment from <code>&lt;table&gt;</code> and are aligned to the
+  top by default. Use the <a href="../utilities/vertical-align.html">vertical align</a> classes to re-align
+  where needed.
+</p>
+<x-example>
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead>
+        <tr>
+          <th scope="col" class="w-25">Heading 1</th>
+          <th scope="col" class="w-25">Heading 2</th>
+          <th scope="col" class="w-25">Heading 3</th>
+          <th scope="col" class="w-25">Heading 4</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>This cell inherits <code>vertical-align: middle;</code> from the table</td>
+          <td>This cell inherits <code>vertical-align: middle;</code> from the table</td>
+          <td>This cell inherits <code>vertical-align: middle;</code> from the table</td>
+          <td>This here is some placeholder text, intended to take up quite a bit of vertical space, to demonstrate how the vertical alignment works in the preceding cells.</td>
+        </tr>
+        <tr class="align-bottom">
+          <td>This cell inherits <code>vertical-align: bottom;</code> from the table row</td>
+          <td>This cell inherits <code>vertical-align: bottom;</code> from the table row</td>
+          <td>This cell inherits <code>vertical-align: bottom;</code> from the table row</td>
+          <td>This here is some placeholder text, intended to take up quite a bit of vertical space, to demonstrate how the vertical alignment works in the preceding cells.</td>
+        </tr>
+        <tr>
+          <td>This cell inherits <code>vertical-align: middle;</code> from the table</td>
+          <td>This cell inherits <code>vertical-align: middle;</code> from the table</td>
+          <td class="align-top">This cell is aligned to the top.</td>
+          <td>This here is some placeholder text, intended to take up quite a bit of vertical space, to demonstrate how the vertical alignment works in the preceding cells.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</x-example>
+
+<h2 id="nesting">Nesting</h2>
+<p>Border styles, active styles and table variants are not inherited by nested tables.</p>
+<x-example>
+  <table class="table table-striped table-bordered">
+    <thead>
+      <tr><th scope="col">#</th><th scope="col">Stable</th><th scope="col">Members</th><th scope="col">Formed</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">1</th><td>The Four Horsemen</td><td>4</td><td>1985</td></tr>
+      <tr>
+        <td colspan="4">
+          <table class="table mb-0">
+            <thead>
+              <tr><th scope="col">Member</th><th scope="col">Role</th><th scope="col">Title</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">A</th><td>Leader</td><td>World</td></tr>
+              <tr><th scope="row">B</th><td>Enforcer</td><td>Television</td></tr>
+              <tr><th scope="row">C</th><td>Tag partner</td><td>Tag team</td></tr>
+            </tbody>
+          </table>
+        </td>
+      </tr>
+      <tr><th scope="row">3</th><td>The Heenan Family</td><td>6</td><td>1984</td></tr>
+    </tbody>
+  </table>
+</x-example>
+
+<h2 id="how-nesting-works">How nesting works</h2>
+<p>
+  To prevent <em>any</em> styles from leaking to nested tables, Bootstrap uses the child combinator
+  (<code>&gt;</code>) selector in its CSS. Since it needs to target all the <code>td</code>s and
+  <code>th</code>s in the <code>thead</code>, <code>tbody</code> and <code>tfoot</code>, the selector would
+  look pretty long without it. The <code>.table &gt; :not(caption) &gt; * &gt; *</code> selector targets all
+  cells of direct children only.
+</p>
+
+<h2 id="anatomy">Anatomy</h2>
+
+<h3 id="table-head">Table head</h3>
+<p>
+  Similar to tables and dark tables, use the modifier classes <code>.table-light</code> or
+  <code>.table-dark</code> to make <code>&lt;thead&gt;</code>s appear light or dark. A navy head over cream
+  rows is the "tale of the tape" look.
+</p>
+<x-example>
+  <table class="table">
+    <thead class="table-light">
+      <tr><th scope="col">#</th><th scope="col">Match</th><th scope="col">Stipulation</th><th scope="col">Time</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">1</th><td>Opening contest</td><td>Singles</td><td>8:12</td></tr>
+      <tr><th scope="row">2</th><td>Tag team titles</td><td>Tornado tag</td><td>11:40</td></tr>
+      <tr><th scope="row">3</th><td colspan="2">Main event</td><td>19:55</td></tr>
+    </tbody>
+  </table>
+</x-example>
+<x-example>
+  <table class="table">
+    <thead class="table-dark">
+      <tr><th scope="col">#</th><th scope="col">Match</th><th scope="col">Stipulation</th><th scope="col">Time</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">1</th><td>Opening contest</td><td>Singles</td><td>8:12</td></tr>
+      <tr><th scope="row">2</th><td>Tag team titles</td><td>Tornado tag</td><td>11:40</td></tr>
+      <tr><th scope="row">3</th><td colspan="2">Main event</td><td>19:55</td></tr>
+    </tbody>
+  </table>
+</x-example>
+
+<h3 id="table-foot">Table foot</h3>
+<x-example>
+  <table class="table">
+    <thead>
+      <tr><th scope="col">#</th><th scope="col">Match</th><th scope="col">Stipulation</th><th scope="col">Time</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">1</th><td>Opening contest</td><td>Singles</td><td>8:12</td></tr>
+      <tr><th scope="row">2</th><td>Tag team titles</td><td>Tornado tag</td><td>11:40</td></tr>
+      <tr><th scope="row">3</th><td colspan="2">Main event</td><td>19:55</td></tr>
+    </tbody>
+    <tfoot>
+      <tr><td>Total</td><td colspan="2">3 matches</td><td>39:47</td></tr>
+    </tfoot>
+  </table>
+</x-example>
+
+<h3 id="captions">Captions</h3>
+<p>
+  A <code>&lt;caption&gt;</code> functions like a heading for a table. It helps users with screen readers
+  to find a table and understand what it is about and decide if they want to read it. By default it sits
+  below the table in the secondary text colour.
+</p>
+<x-example>
+  <table class="table">
+    <caption>List of matches</caption>
+    <thead>
+      <tr><th scope="col">#</th><th scope="col">Match</th><th scope="col">Stipulation</th><th scope="col">Time</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">1</th><td>Opening contest</td><td>Singles</td><td>8:12</td></tr>
+      <tr><th scope="row">2</th><td>Tag team titles</td><td>Tornado tag</td><td>11:40</td></tr>
+      <tr><th scope="row">3</th><td colspan="2">Main event</td><td>19:55</td></tr>
+    </tbody>
+  </table>
+</x-example>
+<p>You can also put the <code>&lt;caption&gt;</code> on the top of the table with <code>.caption-top</code>.</p>
+<x-example>
+  <table class="table caption-top">
+    <caption>List of matches</caption>
+    <thead>
+      <tr><th scope="col">#</th><th scope="col">Match</th><th scope="col">Stipulation</th><th scope="col">Time</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">1</th><td>Opening contest</td><td>Singles</td><td>8:12</td></tr>
+      <tr><th scope="row">2</th><td>Tag team titles</td><td>Tornado tag</td><td>11:40</td></tr>
+      <tr><th scope="row">3</th><td colspan="2">Main event</td><td>19:55</td></tr>
+    </tbody>
+  </table>
+</x-example>
+
+<h2 id="responsive-tables">Responsive tables</h2>
+<p>
+  Responsive tables allow tables to be scrolled horizontally with ease. Make any table responsive across all
+  viewports by wrapping a <code>.table</code> with <code>.table-responsive</code>. Or, pick a maximum
+  breakpoint with which to have a responsive table up to by using
+  <code>.table-responsive{-sm|-md|-lg|-xl|-xxl}</code>.
+</p>
+<x-callout type="warning">
+  <strong>Vertical clipping/truncation.</strong> Responsive tables make use of <code>overflow-x: auto</code>,
+  which clips off any content that goes beyond the bottom or top edges of the table. In particular, this
+  can clip <a href="../components/dropdowns.html">dropdown menus</a> built on <code>&lt;details&gt;</code>.
+  Use the <code>popover</code> dropdown variant instead — the top layer is never clipped.
+</x-callout>
+
+<h3 id="always-responsive">Always responsive</h3>
+<p>Across every breakpoint, use <code>.table-responsive</code> for horizontally scrolling tables.</p>
+<x-example>
+  <div class="table-responsive">
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">Heading</th><th scope="col">Heading</th><th scope="col">Heading</th>
+          <th scope="col">Heading</th><th scope="col">Heading</th><th scope="col">Heading</th>
+          <th scope="col">Heading</th><th scope="col">Heading</th><th scope="col">Heading</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">1</th><td>Cell</td><td>Cell</td><td>Cell</td><td>Cell</td><td>Cell</td><td>Cell</td><td>Cell</td><td>Cell</td><td>Cell</td></tr>
+        <tr><th scope="row">2</th><td>Cell</td><td>Cell</td><td>Cell</td><td>Cell</td><td>Cell</td><td>Cell</td><td>Cell</td><td>Cell</td><td>Cell</td></tr>
+        <tr><th scope="row">3</th><td>Cell</td><td>Cell</td><td>Cell</td><td>Cell</td><td>Cell</td><td>Cell</td><td>Cell</td><td>Cell</td><td>Cell</td></tr>
+      </tbody>
+    </table>
+  </div>
+</x-example>
+
+<h3 id="breakpoint-specific">Breakpoint specific</h3>
+<p>
+  Use <code>.table-responsive{-sm|-md|-lg|-xl|-xxl}</code> as needed to create responsive tables up to a
+  particular breakpoint. From that breakpoint and up, the table will behave normally and not scroll
+  horizontally.
+</p>
+<p><strong>These tables may appear broken until their responsive styles apply at specific viewport widths.</strong></p>
+<x-example>
+  <div class="table-responsive-md">
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">Heading</th><th scope="col">Heading</th><th scope="col">Heading</th>
+          <th scope="col">Heading</th><th scope="col">Heading</th><th scope="col">Heading</th>
+          <th scope="col">Heading</th><th scope="col">Heading</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">1</th><td>Cell</td><td>Cell</td><td>Cell</td><td>Cell</td><td>Cell</td><td>Cell</td><td>Cell</td><td>Cell</td></tr>
+        <tr><th scope="row">2</th><td>Cell</td><td>Cell</td><td>Cell</td><td>Cell</td><td>Cell</td><td>Cell</td><td>Cell</td><td>Cell</td></tr>
+        <tr><th scope="row">3</th><td>Cell</td><td>Cell</td><td>Cell</td><td>Cell</td><td>Cell</td><td>Cell</td><td>Cell</td><td>Cell</td></tr>
+      </tbody>
+    </table>
+  </div>
+</x-example>
+<x-code lang="html">
+<div class="table-responsive">
+  <table class="table">...</table>
+</div>
+
+<div class="table-responsive-sm">...</div>
+<div class="table-responsive-md">...</div>
+<div class="table-responsive-lg">...</div>
+<div class="table-responsive-xl">...</div>
+<div class="table-responsive-xxl">...</div>
+</x-code>
+
+<h2 id="css">CSS</h2>
+
+<h3 id="css-variables">Variables</h3>
+<p>
+  Tables use local CSS variables on <code>.table</code> for enhanced real-time customisation. Values are set
+  via Sass, so Sass customisation is still supported too. The variant classes and accent classes override
+  these per table, row or cell.
+</p>
+<x-code lang="css">
+.table {
+  --bs-table-color-type: initial;
+  --bs-table-bg-type: initial;
+  --bs-table-color-state: initial;
+  --bs-table-bg-state: initial;
+  --bs-table-color: var(--bs-emphasis-color);
+  --bs-table-bg: var(--bs-body-bg);
+  --bs-table-border-color: var(--bs-border-color);
+  --bs-table-accent-bg: transparent;
+  --bs-table-striped-color: var(--bs-emphasis-color);
+  --bs-table-striped-bg: rgba(var(--bs-emphasis-color-rgb), 0.05);
+  --bs-table-active-color: var(--bs-emphasis-color);
+  --bs-table-active-bg: rgba(var(--bs-emphasis-color-rgb), 0.1);
+  --bs-table-hover-color: var(--bs-emphasis-color);
+  --bs-table-hover-bg: rgba(var(--bs-emphasis-color-rgb), 0.075);
+}
+</x-code>
+
+<h3 id="sass-variables">Sass variables</h3>
+<p>Bootstrap's table variables, all left at their defaults. They resolve against the theme's tokens at runtime.</p>
+<x-code lang="scss">
+$table-cell-padding-y:        .5rem;
+$table-cell-padding-x:        .5rem;
+$table-cell-padding-y-sm:     .25rem;
+$table-cell-padding-x-sm:     .25rem;
+
+$table-cell-vertical-align:   top;
+
+$table-color:                 var(--bs-emphasis-color);
+$table-bg:                    var(--bs-body-bg);
+$table-accent-bg:             transparent;
+
+$table-th-font-weight:        null;
+
+$table-striped-color:         $table-color;
+$table-striped-bg-factor:     .05;
+$table-striped-bg:            rgba(var(--bs-emphasis-color-rgb), $table-striped-bg-factor);
+
+$table-active-color:          $table-color;
+$table-active-bg-factor:      .1;
+$table-active-bg:             rgba(var(--bs-emphasis-color-rgb), $table-active-bg-factor);
+
+$table-hover-color:           $table-color;
+$table-hover-bg-factor:       .075;
+$table-hover-bg:              rgba(var(--bs-emphasis-color-rgb), $table-hover-bg-factor);
+
+$table-border-factor:         .2;
+$table-border-width:          var(--bs-border-width);
+$table-border-color:          var(--bs-border-color);   // cream-300 light / navy-500 dark
+
+$table-striped-order:         odd;
+$table-striped-columns-order: even;
+
+$table-group-separator-color: currentcolor;
+
+$table-caption-color:         var(--bs-secondary-color);
+
+$table-bg-scale:              -80%;
+</x-code>
+
+<h3 id="sass-loop">Sass loop</h3>
+<p>The variants come from <code>$table-variants</code>. To add the brand colours, merge them into the map before importing the theme:</p>
+<x-code lang="scss">
+$table-variants: (
+  "primary":    shift-color($primary, $table-bg-scale),
+  "secondary":  shift-color($secondary, $table-bg-scale),
+  "success":    shift-color($success, $table-bg-scale),
+  "info":       shift-color($info, $table-bg-scale),
+  "warning":    shift-color($warning, $table-bg-scale),
+  "danger":     shift-color($danger, $table-bg-scale),
+  "light":      $light,
+  "dark":       $dark,
+);
+</x-code>

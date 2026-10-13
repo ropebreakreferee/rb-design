@@ -1,0 +1,184 @@
+// Tooltips — `data-bs-toggle="tooltip" data-bs-title="…"` with pseudo-elements.
+// Shown on hover and keyboard focus. `data-bs-placement="top|bottom|start|end"`.
+// Where CSS anchor positioning exists the bubble escapes `overflow` clipping.
+
+[data-bs-toggle="tooltip"] {
+  --#{$prefix}tooltip-zindex: #{$zindex-tooltip};
+  --#{$prefix}tooltip-max-width: #{$tooltip-max-width};
+  --#{$prefix}tooltip-padding-x: #{$tooltip-padding-x};
+  --#{$prefix}tooltip-padding-y: #{$tooltip-padding-y};
+  @include rfs($tooltip-font-size, --#{$prefix}tooltip-font-size);
+  --#{$prefix}tooltip-color: #{$tooltip-color};
+  --#{$prefix}tooltip-bg: #{$tooltip-bg};
+  --#{$prefix}tooltip-border-radius: #{$tooltip-border-radius};
+  --#{$prefix}tooltip-opacity: #{$tooltip-opacity};
+  --#{$prefix}tooltip-arrow-width: #{$tooltip-arrow-width};
+  --#{$prefix}tooltip-arrow-height: #{$tooltip-arrow-height};
+
+  position: relative;
+
+  &::before,
+  &::after {
+    position: absolute;
+    z-index: var(--#{$prefix}tooltip-zindex);
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    @include transition(opacity $rb-duration-fast linear, visibility $rb-duration-fast);
+  }
+
+  // Bubble
+  &::after {
+    bottom: calc(100% + var(--#{$prefix}tooltip-arrow-height));
+    left: 50%;
+    width: max-content;
+    max-width: var(--#{$prefix}tooltip-max-width);
+    padding: var(--#{$prefix}tooltip-padding-y) var(--#{$prefix}tooltip-padding-x);
+    @include reset-text();
+    @include font-size(var(--#{$prefix}tooltip-font-size));
+    color: var(--#{$prefix}tooltip-color);
+    text-align: center;
+    word-wrap: break-word;
+    content: attr(data-bs-title);
+    background-color: var(--#{$prefix}tooltip-bg);
+    @include border-radius(var(--#{$prefix}tooltip-border-radius));
+    translate: -50% 0;
+  }
+
+  // Arrow
+  &::before {
+    bottom: 100%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    content: "";
+    border: calc(var(--#{$prefix}tooltip-arrow-width) * 0.5) solid transparent;
+    border-top: var(--#{$prefix}tooltip-arrow-height) solid var(--#{$prefix}tooltip-bg);
+    border-bottom: 0;
+    translate: -50% 0;
+  }
+
+  &:hover,
+  &:focus-visible {
+    &::before,
+    &::after {
+      visibility: visible;
+      opacity: var(--#{$prefix}tooltip-opacity);
+    }
+  }
+
+  &[data-bs-placement="bottom"] {
+    &::after {
+      top: calc(100% + var(--#{$prefix}tooltip-arrow-height));
+      bottom: auto;
+    }
+
+    &::before {
+      top: 100%;
+      bottom: auto;
+      border-top: 0;
+      border-bottom: var(--#{$prefix}tooltip-arrow-height) solid var(--#{$prefix}tooltip-bg);
+    }
+  }
+
+  &[data-bs-placement="start"],
+  &[data-bs-placement="left"] {
+    &::after {
+      top: 50%;
+      right: calc(100% + var(--#{$prefix}tooltip-arrow-height));
+      bottom: auto;
+      left: auto;
+      translate: 0 -50%;
+    }
+
+    &::before {
+      top: 50%;
+      right: 100%;
+      bottom: auto;
+      left: auto;
+      border: calc(var(--#{$prefix}tooltip-arrow-width) * 0.5) solid transparent;
+      border-right: 0;
+      border-left: var(--#{$prefix}tooltip-arrow-height) solid var(--#{$prefix}tooltip-bg);
+      translate: 0 -50%;
+    }
+  }
+
+  &[data-bs-placement="end"],
+  &[data-bs-placement="right"] {
+    &::after {
+      top: 50%;
+      bottom: auto;
+      left: calc(100% + var(--#{$prefix}tooltip-arrow-height));
+      translate: 0 -50%;
+    }
+
+    &::before {
+      top: 50%;
+      bottom: auto;
+      left: 100%;
+      border: calc(var(--#{$prefix}tooltip-arrow-width) * 0.5) solid transparent;
+      border-right: var(--#{$prefix}tooltip-arrow-height) solid var(--#{$prefix}tooltip-bg);
+      border-left: 0;
+      translate: 0 -50%;
+    }
+  }
+}
+
+// Escape overflow clipping with anchor positioning (progressive)
+@supports (position-area: top) and (anchor-name: --rb) {
+  [data-bs-toggle="tooltip"] {
+    anchor-name: --rb-tooltip;
+
+    &::before,
+    &::after {
+      position: fixed;
+      inset: auto;
+      position-anchor: --rb-tooltip;
+      position-area: top;
+      position-try-fallbacks: flip-block;
+      translate: none;
+    }
+
+    &::after {
+      margin-bottom: var(--#{$prefix}tooltip-arrow-height);
+    }
+
+    &[data-bs-placement="bottom"]::before,
+    &[data-bs-placement="bottom"]::after {
+      position-area: bottom;
+    }
+
+    &[data-bs-placement="bottom"]::after {
+      margin-bottom: 0;
+      margin-top: var(--#{$prefix}tooltip-arrow-height);
+    }
+
+    &[data-bs-placement="start"],
+    &[data-bs-placement="left"] {
+      &::before,
+      &::after {
+        position-area: left;
+        position-try-fallbacks: flip-inline;
+      }
+
+      &::after {
+        margin-bottom: 0;
+        margin-right: var(--#{$prefix}tooltip-arrow-height);
+      }
+    }
+
+    &[data-bs-placement="end"],
+    &[data-bs-placement="right"] {
+      &::before,
+      &::after {
+        position-area: right;
+        position-try-fallbacks: flip-inline;
+      }
+
+      &::after {
+        margin-bottom: 0;
+        margin-left: var(--#{$prefix}tooltip-arrow-height);
+      }
+    }
+  }
+}

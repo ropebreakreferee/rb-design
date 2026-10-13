@@ -1,0 +1,158 @@
+<!--
+title: Accordion
+description: Vertically collapsing panels built on native exclusive details groups — no script, no .collapsed class.
+section: Components
+order: 10
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  Each panel is a <code>&lt;details class="accordion-item"&gt;</code>. The
+  <code>&lt;summary class="accordion-button"&gt;</code> is the header and the trigger; the
+  <code>.accordion-body</code> follows it. Giving every panel the same <code>name</code> attribute makes the
+  group exclusive — opening one closes the others — because that is how <code>&lt;details name&gt;</code>
+  behaves natively.
+</p>
+<ul>
+  <li><strong>Baseline:</strong> <code>&lt;details&gt;</code> / <code>&lt;summary&gt;</code>; exclusive groups via <code>name</code> (Chrome 120, Safari 17.2, Firefox 130). Older engines ignore <code>name</code> and simply allow several panels open.</li>
+  <li><strong>Enhancement:</strong> the open and close animate through <code>::details-content</code> and <code>interpolate-size</code>. Without them the panel snaps open.</li>
+  <li><strong>Fallback:</strong> none needed. There is no <code>.collapsed</code> class to manage; the chevron and the active background follow the <code>[open]</code> attribute.</li>
+</ul>
+<x-callout type="info">
+  The stock <code>.accordion-header</code> / <code>.accordion-collapse</code> wrappers are not required. If you
+  want a heading in the document outline, put it <em>inside</em> the summary — see
+  <a href="#headings">Headings</a>.
+</x-callout>
+
+<h2 id="example">Example</h2>
+<p>Click a header to expand it. The first panel is open on load through the <code>open</code> attribute.</p>
+<x-example>
+  <div class="accordion">
+    <details class="accordion-item" name="accordion-example" open>
+      <summary class="accordion-button">Accordion item #1</summary>
+      <div class="accordion-body">
+        <strong>This is the first item's accordion body.</strong> It is shown by default because the
+        <code>&lt;details&gt;</code> carries the <code>open</code> attribute. Use any HTML inside; padding comes
+        from <code>.accordion-body</code>. Opening another panel in this group closes this one.
+      </div>
+    </details>
+    <details class="accordion-item" name="accordion-example">
+      <summary class="accordion-button">Accordion item #2</summary>
+      <div class="accordion-body">
+        <strong>This is the second item's accordion body.</strong> Same <code>name</code>, so it swaps with its
+        neighbours. The 1985 Wrestle-Rama card ran four hours and nobody asked for an intermission.
+      </div>
+    </details>
+    <details class="accordion-item" name="accordion-example">
+      <summary class="accordion-button">Accordion item #3</summary>
+      <div class="accordion-body">
+        <strong>This is the third item's accordion body.</strong> Keyboard users press Enter or Space on the
+        header; screen readers announce it as a disclosure button with its expanded state.
+      </div>
+    </details>
+  </div>
+</x-example>
+
+<h2 id="flush">Flush</h2>
+<p>
+  Add <code>.accordion-flush</code> to remove the outer border and rounded corners, so the accordion sits edge to
+  edge inside its parent.
+</p>
+<x-example>
+  <div class="accordion accordion-flush">
+    <details class="accordion-item" name="accordion-flush">
+      <summary class="accordion-button">Accordion item #1</summary>
+      <div class="accordion-body">Placeholder content for this accordion. It is flush against the container, with no border on the left or right.</div>
+    </details>
+    <details class="accordion-item" name="accordion-flush">
+      <summary class="accordion-button">Accordion item #2</summary>
+      <div class="accordion-body">Placeholder content for the second item.</div>
+    </details>
+    <details class="accordion-item" name="accordion-flush">
+      <summary class="accordion-button">Accordion item #3</summary>
+      <div class="accordion-body">Placeholder content for the third item.</div>
+    </details>
+  </div>
+</x-example>
+
+<h2 id="always-open">Always open</h2>
+<p>
+  Leave the <code>name</code> attribute off and the panels become independent — any number can stay open at
+  once. This replaces Bootstrap's <code>data-bs-parent</code> omission.
+</p>
+<x-example>
+  <div class="accordion">
+    <details class="accordion-item" open>
+      <summary class="accordion-button">Accordion item #1</summary>
+      <div class="accordion-body"><strong>This is the first item's accordion body.</strong> No <code>name</code>, so opening #2 leaves this one open.</div>
+    </details>
+    <details class="accordion-item" open>
+      <summary class="accordion-button">Accordion item #2</summary>
+      <div class="accordion-body"><strong>This is the second item's accordion body.</strong> Also open on load.</div>
+    </details>
+    <details class="accordion-item">
+      <summary class="accordion-button">Accordion item #3</summary>
+      <div class="accordion-body"><strong>This is the third item's accordion body.</strong> Closed until you click it.</div>
+    </details>
+  </div>
+</x-example>
+
+<h2 id="headings">Headings</h2>
+<p>
+  To keep a proper outline (an FAQ, a results archive by year), nest a heading inside the summary with
+  <code>.accordion-header</code>. The theme resets its font and margin so it inherits the button styling.
+</p>
+<x-example>
+  <div class="accordion">
+    <details class="accordion-item" name="accordion-headings" open>
+      <summary class="accordion-button"><h2 class="accordion-header">1987 — Clash at the Coliseum</h2></summary>
+      <div class="accordion-body">Main event: a two-out-of-three-falls title match. The third fall went twenty-two minutes.</div>
+    </details>
+    <details class="accordion-item" name="accordion-headings">
+      <summary class="accordion-button"><h2 class="accordion-header">1994 — Steel Cage Summer</h2></summary>
+      <div class="accordion-body">The cage match that cost the champion the belt — and the rematch nobody saw coming.</div>
+    </details>
+    <details class="accordion-item" name="accordion-headings">
+      <summary class="accordion-button"><h2 class="accordion-header">2002 — Last Call</h2></summary>
+      <div class="accordion-body">The final show of the territory era. Doors closed at midnight.</div>
+    </details>
+  </div>
+</x-example>
+
+<h2 id="accessibility">Accessibility</h2>
+<ul>
+  <li>The <code>&lt;summary&gt;</code> is a native disclosure button: focusable, activated by Enter and Space, and announced with <code>aria-expanded</code> semantics without extra attributes.</li>
+  <li>Do not add <code>role="button"</code> or <code>aria-controls</code>; the element already carries them implicitly.</li>
+  <li>Engines that support fragment navigation into a closed <code>&lt;details&gt;</code> open it automatically, so deep links into an accordion keep working.</li>
+  <li>The height animation is disabled under <code>prefers-reduced-motion: reduce</code>.</li>
+</ul>
+
+<h2 id="css">CSS</h2>
+<p>
+  All of Bootstrap's <code>--bs-accordion-*</code> variables apply. The theme sets the active header to the
+  gold subtle background (<code>#f3e8c3</code>) with navy text in light mode, and to the dark subtle gold with
+  <code>gold-300</code> text in dark mode. The chevron is navy in light mode.
+</p>
+<x-code lang="scss">
+.accordion {
+  --bs-accordion-border-radius: var(--bs-border-radius);   // 6px
+  --bs-accordion-btn-padding-x: 1.25rem;
+  --bs-accordion-btn-padding-y: 1rem;
+  --bs-accordion-active-color: #0a1b3d;                    // navy-900
+  --bs-accordion-active-bg: #f3e8c3;                       // primary-bg-subtle
+}
+</x-code>
+<p>State is driven by the attribute, not by a class:</p>
+<x-code lang="scss">
+.accordion-item:not([open]) > .accordion-button   // closed look (what Bootstrap called .collapsed)
+.accordion-item[open] > .accordion-button         // active look, rotated chevron
+.accordion-item::details-content                  // animated height (progressive)
+.accordion-flush > .accordion-item                // square corners
+.accordion-button > .accordion-header             // heading inside the summary
+</x-code>
+<p>
+  The relevant Sass variables are <code>$accordion-button-active-color</code>,
+  <code>$accordion-button-active-bg</code> and <code>$accordion-icon-active-color</code> in
+  <code>scss/_variables.scss</code>. See <a href="../customize/sass.html">Sass</a>.
+</p>

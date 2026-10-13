@@ -1,0 +1,715 @@
+<!--
+title: Navbar
+description: Responsive navigation header with brand, links, forms and dropdowns — the collapse is a checkbox, the offcanvas is a popover.
+section: Components
+order: 23
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  The navbar is stock Bootstrap markup with one swap: the toggler is a <code>&lt;label&gt;</code> for a
+  visually hidden checkbox, and <code>.navbar:has(.navbar-toggler-check:checked)</code> shows
+  <code>.navbar-collapse</code>. Above the <code>.navbar-expand-*</code> breakpoint the checkbox and label are
+  hidden and the menu is always shown, exactly as before.
+</p>
+<ul>
+  <li><strong>Baseline:</strong> checkbox + <code>:has()</code> (Chrome 105, Safari 15.4, Firefox 121). Where <code>:has()</code> is missing the menu stays collapsed on small screens — add <code>.show</code> to <code>.navbar-collapse</code> if you need it open by default there.</li>
+  <li><strong>Enhancement:</strong> none needed for the collapse.</li>
+  <li><strong>Offcanvas variant:</strong> the menu is a <code>popover</code> opened by a <code>&lt;button popovertarget&gt;</code>. See <a href="#offcanvas">below</a>.</li>
+  <li><strong>Fallback:</strong> the static <code>.navbar-collapse.show</code> class still works.</li>
+</ul>
+<x-callout type="info">
+  Each navbar on a page needs its own checkbox <code>id</code>, referenced by the label's <code>for</code>.
+  Dropdowns inside a navbar are <code>&lt;details class="dropdown"&gt;</code>; see
+  <a href="dropdowns.html">Dropdowns</a>.
+</x-callout>
+<p>Other things to know:</p>
+<ul>
+  <li>Navbars need <code>.navbar-expand{-sm|-md|-lg|-xl|-xxl}</code> to expand at a breakpoint; without it the toggler is always shown.</li>
+  <li>Give the navbar a background: <code>.bg-body-tertiary</code> is the usual choice. There is no default.</li>
+  <li>Use <code>&lt;nav&gt;</code>, or <code>&lt;div role="navigation"&gt;</code>, so the landmark is announced.</li>
+  <li>Spacing and colour use the theme: the brand and active link are navy, hover is gold, and <code>data-bs-theme="dark"</code> flips to cream text with gold-300 hover.</li>
+</ul>
+<p>The full example: brand, toggler, links, a dropdown, a disabled link and a search form.</p>
+<x-example>
+  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#!">Navbar</a>
+      <input type="checkbox" class="navbar-toggler-check" id="navbar-main">
+      <label class="navbar-toggler" for="navbar-main" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </label>
+      <div class="navbar-collapse" id="navbar-main-menu">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#!">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#!">Link</a>
+          </li>
+          <details class="dropdown nav-item">
+            <summary class="nav-link dropdown-toggle">Dropdown</summary>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#!">Action</a></li>
+              <li><a class="dropdown-item" href="#!">Another action</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#!">Something else here</a></li>
+            </ul>
+          </details>
+          <li class="nav-item">
+            <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+          </li>
+        </ul>
+        <form class="d-flex" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+          <button class="btn btn-outline-primary" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+</x-example>
+<p>Shrink the window below 992px (or view this page on a phone) to see the toggler.</p>
+
+<h2 id="supported-content">Supported content</h2>
+<p>
+  Navbars come with built-in support for a handful of sub-components. Choose from the following as needed:
+</p>
+<ul>
+  <li><code>.navbar-brand</code> for your company, product or project name.</li>
+  <li><code>.navbar-nav</code> for a full-height and lightweight navigation (including support for dropdowns).</li>
+  <li><code>.navbar-toggler-check</code> + <code>label.navbar-toggler</code> for the collapse toggle.</li>
+  <li>Flex and spacing utilities for any form controls and actions.</li>
+  <li><code>.navbar-text</code> for vertically centred strings of text.</li>
+  <li><code>.navbar-collapse</code> for grouping and hiding navbar contents by a parent breakpoint.</li>
+</ul>
+
+<h3>Brand</h3>
+<p><code>.navbar-brand</code> goes on a link or a heading. Text, an image, or both.</p>
+<x-example>
+  <nav class="navbar bg-body-tertiary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#!">Navbar</a>
+    </div>
+  </nav>
+  <nav class="navbar bg-body-tertiary">
+    <div class="container-fluid">
+      <span class="navbar-brand mb-0 h1">Navbar</span>
+    </div>
+  </nav>
+</x-example>
+<x-example>
+  <nav class="navbar bg-body-tertiary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#!">
+        <img src="../assets/rb-mark-compact.svg" alt="RopeBreak" width="30" height="30">
+      </a>
+    </div>
+  </nav>
+</x-example>
+<x-example>
+  <nav class="navbar bg-body-tertiary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#!">
+        <img src="../assets/rb-mark-compact.svg" alt="" width="30" height="24" class="d-inline-block align-text-top">
+        RopeBreak
+      </a>
+    </div>
+  </nav>
+</x-example>
+
+<h3>Nav</h3>
+<p>
+  <code>.navbar-nav</code> links stack on small screens and line up when expanded. Mark the current page with
+  <code>.active</code> and <code>aria-current="page"</code>.
+</p>
+<x-example>
+  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#!">Navbar</a>
+      <input type="checkbox" class="navbar-toggler-check" id="navbar-nav-1">
+      <label class="navbar-toggler" for="navbar-nav-1" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </label>
+      <div class="navbar-collapse" id="navbar-nav-1-menu">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#!">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#!">Features</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#!">Pricing</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</x-example>
+<p>Without a list, use <code>.nav-link</code> directly inside <code>.navbar-nav</code>.</p>
+<x-example>
+  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#!">Navbar</a>
+      <input type="checkbox" class="navbar-toggler-check" id="navbar-nav-2">
+      <label class="navbar-toggler" for="navbar-nav-2" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </label>
+      <div class="navbar-collapse" id="navbar-nav-2-menu">
+        <div class="navbar-nav">
+          <a class="nav-link active" aria-current="page" href="#!">Home</a>
+          <a class="nav-link" href="#!">Features</a>
+          <a class="nav-link" href="#!">Pricing</a>
+          <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</x-example>
+<p>
+  A dropdown in the navbar is a <code>&lt;details class="dropdown nav-item"&gt;</code> with a
+  <code>&lt;summary class="nav-link dropdown-toggle"&gt;</code>. When the navbar is collapsed the open menu flows
+  with the list; when expanded it floats below the toggle.
+</p>
+<x-example>
+  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#!">Navbar</a>
+      <input type="checkbox" class="navbar-toggler-check" id="navbar-nav-3">
+      <label class="navbar-toggler" for="navbar-nav-3" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </label>
+      <div class="navbar-collapse" id="navbar-nav-3-menu">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#!">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#!">Features</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#!">Pricing</a>
+          </li>
+          <details class="dropdown nav-item">
+            <summary class="nav-link dropdown-toggle">Dropdown link</summary>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#!">Action</a></li>
+              <li><a class="dropdown-item" href="#!">Another action</a></li>
+              <li><a class="dropdown-item" href="#!">Something else here</a></li>
+            </ul>
+          </details>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</x-example>
+
+<h3>Forms</h3>
+<p>Place form controls and components inside the navbar with flex utilities.</p>
+<x-example>
+  <nav class="navbar bg-body-tertiary">
+    <div class="container-fluid">
+      <form class="d-flex" role="search">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+        <button class="btn btn-outline-primary" type="submit">Search</button>
+      </form>
+    </div>
+  </nav>
+</x-example>
+<p>Immediate children of <code>.navbar</code> use flex layout and default to <code>justify-content: space-between</code>. Add a brand and the form moves right.</p>
+<x-example>
+  <nav class="navbar bg-body-tertiary">
+    <div class="container-fluid">
+      <a class="navbar-brand">Navbar</a>
+      <form class="d-flex" role="search">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+        <button class="btn btn-outline-primary" type="submit">Search</button>
+      </form>
+    </div>
+  </nav>
+</x-example>
+<p>Input groups work too. For a lone form, drop the <code>.container-fluid</code> and put the container class on the form.</p>
+<x-example>
+  <nav class="navbar bg-body-tertiary">
+    <form class="container-fluid">
+      <div class="input-group">
+        <span class="input-group-text" id="navbar-form-addon">@</span>
+        <input type="text" class="form-control" placeholder="Username" aria-label="Username" aria-describedby="navbar-form-addon">
+      </div>
+    </form>
+  </nav>
+</x-example>
+<x-example>
+  <nav class="navbar bg-body-tertiary">
+    <form class="container-fluid justify-content-start">
+      <button class="btn btn-outline-primary me-2" type="button">Main button</button>
+      <button class="btn btn-sm btn-outline-secondary" type="button">Smaller button</button>
+    </form>
+  </nav>
+</x-example>
+
+<h3>Text</h3>
+<p><code>.navbar-text</code> vertically centres a string and matches the link colour.</p>
+<x-example>
+  <nav class="navbar bg-body-tertiary">
+    <div class="container-fluid">
+      <span class="navbar-text">
+        Navbar text with an inline element
+      </span>
+    </div>
+  </nav>
+</x-example>
+<x-example>
+  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#!">Navbar w/ text</a>
+      <input type="checkbox" class="navbar-toggler-check" id="navbar-text-1">
+      <label class="navbar-toggler" for="navbar-text-1" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </label>
+      <div class="navbar-collapse" id="navbar-text-1-menu">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#!">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#!">Features</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#!">Pricing</a>
+          </li>
+        </ul>
+        <span class="navbar-text">
+          Navbar text with an inline element
+        </span>
+      </div>
+    </div>
+  </nav>
+</x-example>
+
+<h2 id="color-schemes">Color schemes</h2>
+<p>
+  Put <code>data-bs-theme="dark"</code> on the navbar for light text, then pick a background:
+  <code>.bg-dark</code>, <code>.bg-navy</code>, <code>.bg-primary</code>, or any colour via
+  <code>style</code>. Light backgrounds such as <code>.bg-gold</code> and <code>.bg-cream</code> keep the
+  default navy text. The toggler icon follows the scheme.
+</p>
+<x-example>
+  <nav class="navbar navbar-expand-lg bg-dark mb-4" data-bs-theme="dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#!">Navbar</a>
+      <input type="checkbox" class="navbar-toggler-check" id="navbar-color-1">
+      <label class="navbar-toggler" for="navbar-color-1" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </label>
+      <div class="navbar-collapse" id="navbar-color-1-menu">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="#!">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#!">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="#!">Pricing</a></li>
+          <li class="nav-item"><a class="nav-link" href="#!">About</a></li>
+        </ul>
+        <form class="d-flex" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+          <button class="btn btn-outline-light" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <nav class="navbar navbar-expand-lg bg-navy mb-4" data-bs-theme="dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#!">Navbar</a>
+      <input type="checkbox" class="navbar-toggler-check" id="navbar-color-2">
+      <label class="navbar-toggler" for="navbar-color-2" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </label>
+      <div class="navbar-collapse" id="navbar-color-2-menu">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="#!">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#!">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="#!">Pricing</a></li>
+          <li class="nav-item"><a class="nav-link" href="#!">About</a></li>
+        </ul>
+        <form class="d-flex" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+          <button class="btn btn-outline-light" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <nav class="navbar navbar-expand-lg bg-gold">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#!">Navbar</a>
+      <input type="checkbox" class="navbar-toggler-check" id="navbar-color-3">
+      <label class="navbar-toggler" for="navbar-color-3" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </label>
+      <div class="navbar-collapse" id="navbar-color-3-menu">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="#!">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#!">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="#!">Pricing</a></li>
+          <li class="nav-item"><a class="nav-link" href="#!">About</a></li>
+        </ul>
+        <form class="d-flex" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+          <button class="btn btn-outline-dark" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+</x-example>
+<p>In automatic or forced dark mode the <code>.bg-body-tertiary</code> navbar goes dark on its own, because the colour variables are set per scheme. See <a href="../customize/color-modes.html">Color modes</a>.</p>
+
+<h2 id="containers">Containers</h2>
+<p>Wrap the navbar in a <code>.container</code> to centre it, or use a container inside to centre only its content.</p>
+<x-example>
+  <div class="container">
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#!">Navbar</a>
+      </div>
+    </nav>
+  </div>
+</x-example>
+<x-example>
+  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-md">
+      <a class="navbar-brand" href="#!">Navbar</a>
+    </div>
+  </nav>
+</x-example>
+
+<h2 id="placement">Placement</h2>
+<p>
+  Use <a href="../helpers/position.html">position helpers</a>: <code>.fixed-top</code>,
+  <code>.fixed-bottom</code>, <code>.sticky-top</code> or <code>.sticky-bottom</code>. Fixed navbars leave the
+  flow, so add body padding to compensate. These are not rendered here because they would cover the docs.
+</p>
+<x-code lang="html">
+<nav class="navbar fixed-top bg-body-tertiary">…</nav>
+<nav class="navbar fixed-bottom bg-body-tertiary">…</nav>
+<nav class="navbar sticky-top bg-body-tertiary">…</nav>
+<nav class="navbar sticky-bottom bg-body-tertiary">…</nav>
+</x-code>
+<p>Default placement is static: the navbar scrolls with the page.</p>
+<x-example>
+  <nav class="navbar bg-body-tertiary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#!">Default</a>
+    </div>
+  </nav>
+</x-example>
+
+<h2 id="scrolling">Scrolling</h2>
+<p>
+  <code>.navbar-nav-scroll</code> on <code>.navbar-nav</code> gives the collapsed menu a max height and a
+  scrollbar. Set <code>--bs-scroll-height</code> inline (default 75vh). The example is 100px tall when
+  collapsed; it is ignored when the navbar is expanded.
+</p>
+<x-example>
+  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#!">Navbar scroll</a>
+      <input type="checkbox" class="navbar-toggler-check" id="navbar-scroll">
+      <label class="navbar-toggler" for="navbar-scroll" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </label>
+      <div class="navbar-collapse" id="navbar-scroll-menu">
+        <ul class="navbar-nav me-auto my-2 my-lg-0 navbar-nav-scroll" style="--bs-scroll-height: 100px;">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#!">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#!">Link</a>
+          </li>
+          <details class="dropdown nav-item">
+            <summary class="nav-link dropdown-toggle">Link</summary>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#!">Action</a></li>
+              <li><a class="dropdown-item" href="#!">Another action</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#!">Something else here</a></li>
+            </ul>
+          </details>
+          <li class="nav-item">
+            <a class="nav-link disabled" aria-disabled="true">Link</a>
+          </li>
+        </ul>
+        <form class="d-flex" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+          <button class="btn btn-outline-primary" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+</x-example>
+
+<h2 id="responsive-behaviors">Responsive behaviors</h2>
+<p>
+  Collapsing is driven by <code>.navbar-expand{-sm|-md|-lg|-xl|-xxl}</code>. Below that breakpoint the
+  toggler shows and the <code>.navbar-collapse</code> is hidden until the checkbox is checked. Omit the expand
+  class to keep the navbar collapsed at every width.
+</p>
+
+<h3>Toggler</h3>
+<p>
+  The toggler is a label for the hidden checkbox. Place the checkbox and label anywhere inside the
+  <code>.navbar</code>; the <code>:has()</code> rule finds it. The label is keyboard focusable through the
+  checkbox and shows the gold focus ring. Three arrangements:
+</p>
+<p>No brand, toggler on the left, brand inside the menu:</p>
+<x-example>
+  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+      <input type="checkbox" class="navbar-toggler-check" id="navbar-toggler-1">
+      <label class="navbar-toggler" for="navbar-toggler-1" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </label>
+      <div class="navbar-collapse" id="navbar-toggler-1-menu">
+        <a class="navbar-brand" href="#!">Hidden brand</a>
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#!">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#!">Link</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+          </li>
+        </ul>
+        <form class="d-flex" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+          <button class="btn btn-outline-primary" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+</x-example>
+<p>Brand on the left, toggler on the right:</p>
+<x-example>
+  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#!">Navbar</a>
+      <input type="checkbox" class="navbar-toggler-check" id="navbar-toggler-2">
+      <label class="navbar-toggler" for="navbar-toggler-2" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </label>
+      <div class="navbar-collapse" id="navbar-toggler-2-menu">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#!">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#!">Link</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+          </li>
+        </ul>
+        <form class="d-flex" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+          <button class="btn btn-outline-primary" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+</x-example>
+<p>Toggler on the left, brand on the right:</p>
+<x-example>
+  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+      <input type="checkbox" class="navbar-toggler-check" id="navbar-toggler-3">
+      <label class="navbar-toggler" for="navbar-toggler-3" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </label>
+      <a class="navbar-brand" href="#!">Navbar</a>
+      <div class="navbar-collapse" id="navbar-toggler-3-menu">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#!">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#!">Link</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+          </li>
+        </ul>
+        <form class="d-flex" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+          <button class="btn btn-outline-primary" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+</x-example>
+
+<h3>External content</h3>
+<p>
+  Stock Bootstrap can toggle content that sits <em>outside</em> the navbar via <code>data-bs-target</code>.
+  That needs a script. Here the rule is <code>.navbar:has(.navbar-toggler-check:checked) .navbar-collapse</code>,
+  so the toggler only reaches <code>.navbar-collapse</code> elements <strong>inside the same
+  <code>.navbar</code></strong>. Put the extra content inside the navbar — a second
+  <code>.navbar-collapse</code> anywhere within it will open and close with the first.
+</p>
+<x-example>
+  <nav class="navbar navbar-expand-lg bg-body-tertiary flex-column align-items-stretch">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#!">Navbar</a>
+      <input type="checkbox" class="navbar-toggler-check" id="navbar-external">
+      <label class="navbar-toggler" for="navbar-external" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </label>
+      <div class="navbar-collapse" id="navbar-external-menu">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="#!">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#!">Results</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="navbar-collapse bg-navy text-cream p-4 mt-2" id="navbar-external-extra">
+      <h5>Collapsed content</h5>
+      <span class="text-body-secondary">Toggleable via the navbar toggler, because it is still inside the <code>.navbar</code>. Expanded navbars show it always.</span>
+    </div>
+  </nav>
+</x-example>
+<p>Content that truly lives elsewhere on the page cannot be toggled without JavaScript. Use a <a href="collapse.html">collapse</a> with its own <code>&lt;summary&gt;</code> instead.</p>
+
+<h3 id="offcanvas">Offcanvas</h3>
+<p>
+  Replace <code>.navbar-collapse</code> with an <a href="offcanvas.html">offcanvas</a>: the menu becomes a
+  <code>&lt;div class="offcanvas offcanvas-end" popover id="…"&gt;</code> and the toggler is a real
+  <code>&lt;button class="navbar-toggler" popovertarget="…"&gt;</code>. Above the expand breakpoint the
+  offcanvas renders inline as a normal menu and its header is hidden; below it, the button opens the drawer
+  with a backdrop, light-dismiss and Escape.
+</p>
+<x-example>
+  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#!">Offcanvas navbar</a>
+      <button class="navbar-toggler" type="button" popovertarget="navbar-offcanvas-1" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="offcanvas offcanvas-end" popover id="navbar-offcanvas-1" aria-labelledby="navbar-offcanvas-1-label">
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title" id="navbar-offcanvas-1-label">Offcanvas</h5>
+          <button type="button" class="btn-close" popovertarget="navbar-offcanvas-1" popovertargetaction="hide" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+          <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="#!">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#!">Link</a>
+            </li>
+            <details class="dropdown nav-item">
+              <summary class="nav-link dropdown-toggle">Dropdown</summary>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#!">Action</a></li>
+                <li><a class="dropdown-item" href="#!">Another action</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="#!">Something else here</a></li>
+              </ul>
+            </details>
+          </ul>
+          <form class="d-flex mt-3" role="search">
+            <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+            <button class="btn btn-outline-primary" type="submit">Search</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </nav>
+</x-example>
+<p>Drop the expand class and the drawer is used at every width. Add <code>data-bs-theme="dark"</code> to the offcanvas for a dark drawer.</p>
+<x-example>
+  <nav class="navbar bg-navy" data-bs-theme="dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#!">Always offcanvas</a>
+      <button class="navbar-toggler" type="button" popovertarget="navbar-offcanvas-2" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="offcanvas offcanvas-end" popover id="navbar-offcanvas-2" aria-labelledby="navbar-offcanvas-2-label" data-bs-theme="dark">
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title" id="navbar-offcanvas-2-label">Dark offcanvas</h5>
+          <button type="button" class="btn-close" popovertarget="navbar-offcanvas-2" popovertargetaction="hide" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+          <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="#!">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#!">Link</a>
+            </li>
+          </ul>
+          <form class="d-flex mt-3" role="search">
+            <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+            <button class="btn btn-outline-light" type="submit">Search</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </nav>
+</x-example>
+
+<h2 id="accessibility">Accessibility</h2>
+<ul>
+  <li>The toggler label carries <code>aria-label="Toggle navigation"</code>. The checkbox state is the expanded state; assistive technology reads it as a checkbox, which is honest about what it is.</li>
+  <li>Focus the toggler with the keyboard and press Space to open; the <code>.navbar-toggler-check:focus-visible + .navbar-toggler</code> rule draws the ring.</li>
+  <li>Mark the current page with <code>aria-current="page"</code>, not just <code>.active</code>.</li>
+  <li>A <code>&lt;details&gt;</code> dropdown does not close when focus leaves it. Fine inside a collapsed menu; for an expanded navbar you may prefer the popover dropdown from the <a href="dropdowns.html">Dropdowns</a> page.</li>
+  <li>With <code>:has()</code> unsupported, the collapsed menu cannot open. Browsers older than that are rare, but a <code>.show</code> on <code>.navbar-collapse</code> is a safe default for critical links.</li>
+</ul>
+
+<h2 id="css">CSS</h2>
+<p>All of Bootstrap's <code>--bs-navbar-*</code> variables apply. The theme's light values:</p>
+<x-code lang="css">
+.navbar {
+  --bs-navbar-padding-x: 0;
+  --bs-navbar-padding-y: 0.5rem;
+  --bs-navbar-color: rgba(10, 27, 61, 0.75);
+  --bs-navbar-hover-color: #b8941f;
+  --bs-navbar-disabled-color: rgba(var(--bs-emphasis-color-rgb), 0.3);
+  --bs-navbar-active-color: #0a1b3d;
+  --bs-navbar-brand-padding-y: 0.40625rem;
+  --bs-navbar-brand-margin-end: 1rem;
+  --bs-navbar-brand-font-size: 1.125rem;
+  --bs-navbar-brand-color: #0a1b3d;
+  --bs-navbar-brand-hover-color: #0a1b3d;
+  --bs-navbar-nav-link-padding-x: 0.5rem;
+  --bs-navbar-toggler-padding-y: 0.25rem;
+  --bs-navbar-toggler-padding-x: 0.75rem;
+  --bs-navbar-toggler-font-size: 1.125rem;
+  --bs-navbar-toggler-border-color: rgba(var(--bs-emphasis-color-rgb), 0.15);
+  --bs-navbar-toggler-border-radius: 2px;
+  --bs-navbar-toggler-focus-width: 0.25rem;
+  --bs-navbar-toggler-transition: box-shadow 0.15s ease-in-out;
+}
+
+.navbar[data-bs-theme="dark"] {
+  --bs-navbar-color: rgba(244, 236, 216, 0.75);
+  --bs-navbar-hover-color: #e6c769;
+  --bs-navbar-active-color: #faf3df;
+  --bs-navbar-brand-color: #faf3df;
+}
+</x-code>
+<p>Behavioural selectors added by the theme:</p>
+<x-code lang="scss">
+.navbar-toggler-check                                       // visually hidden checkbox
+label.navbar-toggler                                        // the visible toggle
+.navbar-collapse                                            // display: none
+.navbar-collapse.show,
+.navbar:has(.navbar-toggler-check:checked) .navbar-collapse // display: block
+.navbar-expand-lg .navbar-toggler-check                     // display: none at ≥ lg
+.navbar-nav details.dropdown[open] > .dropdown-menu         // static while collapsed, absolute when expanded
+</x-code>

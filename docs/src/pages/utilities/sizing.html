@@ -1,0 +1,109 @@
+<!--
+title: Sizing
+description: Easily make an element as wide or as tall as you want with our width and height utilities.
+section: Utilities
+order: 15
+-->
+<x-toc></x-toc>
+
+<h2 id="relative-to-the-parent">Relative to the parent</h2>
+<p>
+  Width and height utilities are generated from the utility API in <code>_utilities.scss</code>. Includes
+  support for <code>25%</code>, <code>50%</code>, <code>75%</code>, <code>100%</code>, and <code>auto</code>
+  by default. Modify those values as you need to generate different utilities here.
+</p>
+<x-example>
+  <div class="w-25 p-3 bg-body-tertiary border">Width 25%</div>
+  <div class="w-50 p-3 bg-body-tertiary border">Width 50%</div>
+  <div class="w-75 p-3 bg-body-tertiary border">Width 75%</div>
+  <div class="w-100 p-3 bg-body-tertiary border">Width 100%</div>
+  <div class="w-auto p-3 bg-body-tertiary border">Width auto</div>
+</x-example>
+<x-example>
+  <div style="height: 100px" class="bg-body-tertiary border">
+    <div class="h-25 d-inline-block text-bg-navy" style="width: 120px">Height 25%</div>
+    <div class="h-50 d-inline-block text-bg-navy" style="width: 120px">Height 50%</div>
+    <div class="h-75 d-inline-block text-bg-navy" style="width: 120px">Height 75%</div>
+    <div class="h-100 d-inline-block text-bg-navy" style="width: 120px">Height 100%</div>
+    <div class="h-auto d-inline-block text-bg-navy" style="width: 120px">Height auto</div>
+  </div>
+</x-example>
+<p>You can also use <code>max-width: 100%;</code> and <code>max-height: 100%;</code> utilities as needed.</p>
+<x-example>
+  <svg class="mw-100 border rounded" width="1200" height="100" viewBox="0 0 1200 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: 1200 wide image constrained by .mw-100"><rect width="1200" height="100" fill="var(--bs-navy-500)"/><text x="600" y="56" fill="var(--bs-cream-50)" text-anchor="middle" font-size="18">1200 px wide, but .mw-100 keeps it inside the box</text></svg>
+</x-example>
+<x-example>
+  <div style="height: 100px" class="bg-body-tertiary border">
+    <div class="mh-100 text-bg-navy" style="width: 120px; height: 200px">Max-height 100%</div>
+  </div>
+</x-example>
+<p>The full list:</p>
+<table class="table">
+  <thead><tr><th scope="col">Width</th><th scope="col">Height</th><th scope="col">Value</th></tr></thead>
+  <tbody>
+    <tr><td><code>.w-25</code></td><td><code>.h-25</code></td><td>25%</td></tr>
+    <tr><td><code>.w-50</code></td><td><code>.h-50</code></td><td>50%</td></tr>
+    <tr><td><code>.w-75</code></td><td><code>.h-75</code></td><td>75%</td></tr>
+    <tr><td><code>.w-100</code></td><td><code>.h-100</code></td><td>100%</td></tr>
+    <tr><td><code>.w-auto</code></td><td><code>.h-auto</code></td><td>auto</td></tr>
+    <tr><td><code>.mw-100</code></td><td><code>.mh-100</code></td><td>max 100%</td></tr>
+  </tbody>
+</table>
+<x-callout type="info">
+  Height percentages only resolve when the parent has an explicit height. In a flex column, use
+  <code>.flex-fill</code> or <code>.flex-grow-1</code> instead — see <a href="flex.html">Flex</a>.
+</x-callout>
+
+<h2 id="relative-to-the-viewport">Relative to the viewport</h2>
+<p>You can also use utilities to set the width and height relative to the viewport.</p>
+<x-code lang="html">
+<div class="min-vw-100">Min-width 100vw</div>
+<div class="min-vh-100">Min-height 100vh</div>
+<div class="vw-100">Width 100vw</div>
+<div class="vh-100">Height 100vh</div>
+</x-code>
+<table class="table">
+  <thead><tr><th scope="col">Class</th><th scope="col">Rule</th></tr></thead>
+  <tbody>
+    <tr><td><code>.vw-100</code></td><td><code>width: 100vw</code></td></tr>
+    <tr><td><code>.vh-100</code></td><td><code>height: 100vh</code></td></tr>
+    <tr><td><code>.min-vw-100</code></td><td><code>min-width: 100vw</code></td></tr>
+    <tr><td><code>.min-vh-100</code></td><td><code>min-height: 100vh</code></td></tr>
+  </tbody>
+</table>
+<p>
+  The docs layout itself uses <code>min-height: 100vh</code> on the body so the footer never floats mid-screen
+  on a short page. <code>.vw-100</code> includes the vertical scrollbar's width on desktop, so it can cause a
+  horizontal scrollbar; prefer <code>.w-100</code> on a full-width parent.
+</p>
+
+<h2 id="fixed-widths">Fixed widths</h2>
+<p>
+  There are no fixed-pixel width utilities. For a sidebar or an avatar, set the width in your own CSS or use
+  the <a href="../layout/grid.html">grid</a> columns. For spacing-sized boxes the
+  <a href="spacing.html">spacing scale</a> values (<code>--space-1</code> … <code>--space-8</code>) are the
+  right vocabulary:
+</p>
+<x-code lang="css">
+.avatar { width: var(--space-8); height: var(--space-8); } /* 4rem */
+</x-code>
+
+<h2 id="css">CSS</h2>
+<x-code lang="scss">
+"width": (
+  property: width,
+  class: w,
+  values: (25: 25%, 50: 50%, 75: 75%, 100: 100%, auto: auto)
+),
+"max-width": (property: max-width, class: mw, values: (100: 100%)),
+"viewport-width": (property: width, class: vw, values: (100: 100vw)),
+"min-viewport-width": (property: min-width, class: min-vw, values: (100: 100vw)),
+"height": (
+  property: height,
+  class: h,
+  values: (25: 25%, 50: 50%, 75: 75%, 100: 100%, auto: auto)
+),
+"max-height": (property: max-height, class: mh, values: (100: 100%)),
+"viewport-height": (property: height, class: vh, values: (100: 100vh)),
+"min-viewport-height": (property: min-height, class: min-vh, values: (100: 100vh)),
+</x-code>

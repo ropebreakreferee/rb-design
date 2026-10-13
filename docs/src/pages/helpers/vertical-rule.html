@@ -1,0 +1,77 @@
+<!--
+title: Vertical rule
+description: A one-pixel vertical divider that stretches to the height of its flex row.
+section: Helpers
+order: 11
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  <code>.vr</code> is the vertical cousin of <code>&lt;hr&gt;</code>. It is an inline-block,
+  <code>--bs-border-width</code> (1px) wide, painted in <code>currentcolor</code> at 25 % opacity, with
+  <code>min-height: 1em</code>. Inside a flex container it uses <code>align-self: stretch</code> to fill the
+  row.
+</p>
+<x-example>
+  <div class="vr"></div>
+</x-example>
+<p>Give it an explicit height when it is not in a flex row.</p>
+<x-example>
+  <div class="vr" style="height: 100px"></div>
+</x-example>
+
+<h2 id="with-stacks">With stacks</h2>
+<p>The natural home for <code>.vr</code> is an <a href="stacks.html">.hstack</a>, where it becomes a full-height divider.</p>
+<x-example>
+  <div class="hstack gap-3">
+    <div class="p-2 bg-body-secondary border rounded-1">First item</div>
+    <div class="p-2 ms-auto bg-body-secondary border rounded-1">Second item</div>
+    <div class="vr"></div>
+    <div class="p-2 bg-body-secondary border rounded-1">Third item</div>
+  </div>
+</x-example>
+<p>A "tale of the tape" strip: stats separated by rules, in the theme's mono <code>.stat</code> treatment.</p>
+<x-example>
+  <div class="hstack gap-4 text-bg-navy p-3 rounded-1 stat">
+    <div><small class="d-block opacity-75">Height</small>6'4"</div>
+    <div class="vr"></div>
+    <div><small class="d-block opacity-75">Weight</small>275 lb</div>
+    <div class="vr"></div>
+    <div><small class="d-block opacity-75">From</small>Parts Unknown</div>
+    <div class="vr"></div>
+    <div><small class="d-block opacity-75">Record</small>31–4</div>
+  </div>
+</x-example>
+
+<h2 id="color-and-opacity">Color and opacity</h2>
+<p>
+  Because the rule is <code>currentcolor</code>, a <a href="../utilities/colors.html">text colour
+  utility</a> recolours it; use <a href="../utilities/opacity.html">.opacity-*</a> to override the default
+  25 %.
+</p>
+<x-example>
+  <div class="hstack gap-3" style="height: 3rem">
+    <div class="vr"></div>
+    <div class="vr text-primary opacity-100"></div>
+    <div class="vr text-danger opacity-75"></div>
+    <div class="vr text-navy opacity-50"></div>
+    <div class="vr" style="width: 3px"></div>
+  </div>
+</x-example>
+
+<h2 id="css">CSS</h2>
+<x-code lang="css">
+.vr {
+  display: inline-block;
+  align-self: stretch;
+  width: var(--bs-border-width);
+  min-height: 1em;
+  background-color: currentcolor;
+  opacity: 0.25;
+}
+</x-code>
+<p>
+  <code>$hr-opacity: .25</code> and <code>$border-width: 1px</code> are the two Sass variables involved.
+  The theme keeps both at Bootstrap's defaults.
+</p>

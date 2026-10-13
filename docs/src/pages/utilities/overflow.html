@@ -1,0 +1,141 @@
+<!--
+title: Overflow
+description: Use these shorthand utilities for quickly configuring how content overflows an element.
+section: Utilities
+order: 12
+-->
+<x-toc></x-toc>
+
+<h2 id="overview">Overview</h2>
+<p>
+  Adjust the <code>overflow</code> property on the fly with four default values and classes. These classes
+  are not responsive by default.
+</p>
+<x-example class="d-flex flex-wrap gap-3">
+  <div class="overflow-auto p-3 bg-body-tertiary border" style="max-width: 260px; max-height: 100px;">
+    This is an example of using <code>.overflow-auto</code> on an element with set width and height dimensions. By design, this content will vertically scroll.
+  </div>
+  <div class="overflow-hidden p-3 bg-body-tertiary border" style="max-width: 260px; max-height: 100px;">
+    This is an example of using <code>.overflow-hidden</code> on an element with set width and height dimensions.
+  </div>
+  <div class="overflow-visible p-3 bg-body-tertiary border" style="max-width: 260px; max-height: 100px;">
+    This is an example of using <code>.overflow-visible</code> on an element with set width and height dimensions.
+  </div>
+  <div class="overflow-scroll p-3 bg-body-tertiary border" style="max-width: 260px; max-height: 100px;">
+    This is an example of using <code>.overflow-scroll</code> on an element with set width and height dimensions.
+  </div>
+</x-example>
+<ul>
+  <li><code>.overflow-auto</code></li>
+  <li><code>.overflow-hidden</code></li>
+  <li><code>.overflow-visible</code></li>
+  <li><code>.overflow-scroll</code></li>
+</ul>
+
+<h2 id="overflow-x">overflow-x</h2>
+<p>Adjust the <code>overflow-x</code> property to affect the overflow of content horizontally.</p>
+<x-example class="d-flex flex-wrap gap-3">
+  <div class="overflow-x-auto p-3 bg-body-tertiary border" style="max-width: 200px; max-height: 100px; white-space: nowrap;">
+    <div><code>.overflow-x-auto</code> example on an element</div>
+    <div>with set width and height dimensions.</div>
+  </div>
+  <div class="overflow-x-hidden p-3 bg-body-tertiary border" style="max-width: 200px; max-height: 100px; white-space: nowrap;">
+    <div><code>.overflow-x-hidden</code> example</div>
+    <div>on an element with set width and height dimensions.</div>
+  </div>
+  <div class="overflow-x-visible p-3 bg-body-tertiary border" style="max-width: 200px; max-height: 100px; white-space: nowrap;">
+    <div><code>.overflow-x-visible</code> example </div>
+    <div>on an element with set width and height dimensions.</div>
+  </div>
+  <div class="overflow-x-scroll p-3 bg-body-tertiary border" style="max-width: 200px; max-height: 100px; white-space: nowrap;">
+    <div><code>.overflow-x-scroll</code> example on an element</div>
+    <div>with set width and height dimensions.</div>
+  </div>
+</x-example>
+<ul>
+  <li><code>.overflow-x-auto</code></li>
+  <li><code>.overflow-x-hidden</code></li>
+  <li><code>.overflow-x-visible</code></li>
+  <li><code>.overflow-x-scroll</code></li>
+</ul>
+
+<h2 id="overflow-y">overflow-y</h2>
+<p>Adjust the <code>overflow-y</code> property to affect the overflow of content vertically.</p>
+<x-example class="d-flex flex-wrap gap-3">
+  <div class="overflow-y-auto p-3 bg-body-tertiary border" style="max-width: 200px; max-height: 100px;">
+    <code>.overflow-y-auto</code> example on an element with set width and height dimensions.
+  </div>
+  <div class="overflow-y-hidden p-3 bg-body-tertiary border" style="max-width: 200px; max-height: 100px;">
+    <code>.overflow-y-hidden</code> example on an element with set width and height dimensions.
+  </div>
+  <div class="overflow-y-visible p-3 bg-body-tertiary border" style="max-width: 200px; max-height: 100px;">
+    <code>.overflow-y-visible</code> example on an element with set width and height dimensions.
+  </div>
+  <div class="overflow-y-scroll p-3 bg-body-tertiary border" style="max-width: 200px; max-height: 100px;">
+    <code>.overflow-y-scroll</code> example on an element with set width and height dimensions.
+  </div>
+</x-example>
+<ul>
+  <li><code>.overflow-y-auto</code></li>
+  <li><code>.overflow-y-hidden</code></li>
+  <li><code>.overflow-y-visible</code></li>
+  <li><code>.overflow-y-scroll</code></li>
+</ul>
+
+<h2 id="scroll-snap">Scroll snap</h2>
+<p>
+  This theme adds <code>scroll-snap-type</code> utilities because the no-JS
+  <a href="../components/carousel.html">carousel</a> is built on scroll snapping. Put one on the scrolling
+  container and <code>scroll-snap-align</code> on the children (inline, or via your own CSS).
+</p>
+<table class="table">
+  <thead><tr><th scope="col">Class</th><th scope="col"><code>scroll-snap-type</code></th></tr></thead>
+  <tbody>
+    <tr><td><code>.snap-x</code></td><td>x mandatory</td></tr>
+    <tr><td><code>.snap-y</code></td><td>y mandatory</td></tr>
+    <tr><td><code>.snap-both</code></td><td>both mandatory</td></tr>
+    <tr><td><code>.snap-none</code></td><td>none</td></tr>
+  </tbody>
+</table>
+<x-example>
+  <div class="d-flex overflow-x-auto snap-x gap-3 pb-2">
+    <div class="flex-shrink-0 p-4 text-bg-navy rounded text-center" style="width: 60%; scroll-snap-align: start;">Match 1 — Opener</div>
+    <div class="flex-shrink-0 p-4 text-bg-navy rounded text-center" style="width: 60%; scroll-snap-align: start;">Match 2 — Tag team</div>
+    <div class="flex-shrink-0 p-4 text-bg-navy rounded text-center" style="width: 60%; scroll-snap-align: start;">Match 3 — Title bout</div>
+    <div class="flex-shrink-0 p-4 text-bg-navy rounded text-center" style="width: 60%; scroll-snap-align: start;">Match 4 — Cage</div>
+  </div>
+</x-example>
+<x-callout type="info">
+  Scroll the strip sideways. Each card snaps to the left edge. The container needs
+  <code>.overflow-x-auto</code> (or <code>-scroll</code>) for the snap to have anything to snap.
+</x-callout>
+
+<h2 id="accessibility">Accessibility</h2>
+<p>
+  A box with <code>overflow: auto</code> or <code>scroll</code> is only keyboard-scrollable when it can take
+  focus. Add <code>tabindex="0"</code> and an accessible name (<code>aria-label</code> or a heading via
+  <code>aria-labelledby</code>) so keyboard users can reach the content. The docs' own code blocks do exactly
+  that.
+</p>
+
+<h2 id="css">CSS</h2>
+<x-code lang="scss">
+"overflow": (
+  property: overflow,
+  values: auto hidden visible scroll,
+),
+"overflow-x": (
+  property: overflow-x,
+  values: auto hidden visible scroll,
+),
+"overflow-y": (
+  property: overflow-y,
+  values: auto hidden visible scroll,
+),
+// rb-bootstrap addition (scss/_utilities.scss)
+"scroll-snap": (
+  property: scroll-snap-type,
+  class: snap,
+  values: (x: x mandatory, y: y mandatory, both: both mandatory, none: none),
+),
+</x-code>

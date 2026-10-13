@@ -1,0 +1,176 @@
+// Carousel — a scroll-snap track. Swipe, scroll, or follow indicator links.
+//
+//   <div class="carousel">
+//     <div class="carousel-inner">
+//       <div class="carousel-item" id="s1">…</div>
+//     </div>
+//     <div class="carousel-indicators"><a href="#s1"></a>…</div>
+//   </div>
+//
+// Engines with CSS scroll buttons/markers generate prev/next controls and
+// indicator pips automatically and hide the hand-written ones.
+
+.carousel-inner {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  &::after {
+    display: none;
+  }
+}
+
+.carousel-item {
+  position: relative;
+  display: block;
+  flex: 0 0 100%;
+  float: none;
+  width: 100%;
+  margin-right: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  transition: none;
+}
+
+// Indicator links
+.carousel-indicators > a,
+.carousel-indicators > [data-bs-target] {
+  box-sizing: content-box;
+  flex: 0 1 auto;
+  width: $carousel-indicator-width;
+  height: $carousel-indicator-height;
+  padding: 0;
+  margin-right: $carousel-indicator-spacer;
+  margin-left: $carousel-indicator-spacer;
+  text-indent: -999px;
+  cursor: pointer;
+  background-color: var(--#{$prefix}carousel-indicator-active-bg);
+  background-clip: padding-box;
+  border: 0;
+  border-top: $carousel-indicator-hit-area-height solid transparent;
+  border-bottom: $carousel-indicator-hit-area-height solid transparent;
+  opacity: $carousel-indicator-opacity;
+  @include transition($carousel-indicator-transition);
+}
+
+// Fade variant: opacity follows scroll position (progressive)
+@supports (animation-timeline: view()) {
+  .carousel-fade .carousel-item {
+    animation: rb-carousel-fade linear both;
+    animation-timeline: view(inline);
+  }
+
+  @keyframes rb-carousel-fade {
+    0%,
+    100% {
+      opacity: 0;
+    }
+
+    50% {
+      opacity: 1;
+    }
+  }
+}
+
+// Native scroll buttons and markers (progressive)
+@supports (scroll-marker-group: after) {
+  .carousel {
+    --#{$prefix}carousel-control-icon-filter: #{$carousel-control-icon-filter};
+  }
+
+  .carousel-inner {
+    scroll-marker-group: after;
+
+    &::scroll-button(*) {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: $carousel-control-width;
+      padding: 0;
+      color: $carousel-control-color;
+      text-align: center;
+      cursor: pointer;
+      background: none;
+      filter: var(--#{$prefix}carousel-control-icon-filter);
+      border: 0;
+      opacity: $carousel-control-opacity;
+      @include transition($carousel-control-transition);
+    }
+
+    &::scroll-button(*):hover,
+    &::scroll-button(*):focus-visible {
+      opacity: $carousel-control-hover-opacity;
+    }
+
+    &::scroll-button(*):disabled {
+      opacity: 0.25;
+    }
+
+    &::scroll-button(left) {
+      left: 0;
+      content: "" / "Previous";
+      background: escape-svg($carousel-control-prev-icon-bg) center / $carousel-control-icon-width
+        no-repeat;
+    }
+
+    &::scroll-button(right) {
+      right: 0;
+      content: "" / "Next";
+      background: escape-svg($carousel-control-next-icon-bg) center / $carousel-control-icon-width
+        no-repeat;
+    }
+
+    &::scroll-marker-group {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      padding: 0;
+      margin-right: $carousel-control-width;
+      margin-bottom: 1rem;
+      margin-left: $carousel-control-width;
+    }
+  }
+
+  .carousel-item::scroll-marker {
+    box-sizing: content-box;
+    width: $carousel-indicator-width;
+    height: $carousel-indicator-height;
+    margin-right: $carousel-indicator-spacer;
+    margin-left: $carousel-indicator-spacer;
+    content: "";
+    cursor: pointer;
+    background-color: var(--#{$prefix}carousel-indicator-active-bg);
+    background-clip: padding-box;
+    border-top: $carousel-indicator-hit-area-height solid transparent;
+    border-bottom: $carousel-indicator-hit-area-height solid transparent;
+    opacity: $carousel-indicator-opacity;
+    @include transition($carousel-indicator-transition);
+  }
+
+  .carousel-item::scroll-marker:target-current {
+    opacity: $carousel-indicator-active-opacity;
+  }
+
+  // The hand-written fallbacks are redundant now
+  .carousel-indicators,
+  .carousel-control-prev,
+  .carousel-control-next {
+    display: none;
+  }
+}

@@ -1,0 +1,99 @@
+<!--
+title: Visually hidden
+description: Hide content from sighted users while keeping it for assistive technology, optionally showing it on focus.
+section: Helpers
+order: 12
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  <code>.visually-hidden</code> shrinks an element to 1×1 px, clips it and takes it out of flow. The text
+  remains in the accessibility tree, so screen readers announce it. Use it for labels, headings that only
+  make sense aloud, and status text that a sighted user already gets from colour or an icon.
+</p>
+<p>
+  Do not use it on something a keyboard user must reach. For that, see
+  <a href="#focusable">.visually-hidden-focusable</a>.
+</p>
+<x-example>
+  <h2 class="visually-hidden" id="visually-hidden-heading">Title for screen readers</h2>
+  <p class="mb-0">The heading above this sentence is announced but not drawn.</p>
+</x-example>
+<p>A badge whose meaning is carried by colour gets a spoken suffix:</p>
+<x-example>
+  <button type="button" class="btn btn-primary position-relative">
+    Inbox
+    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-danger">
+      3<span class="visually-hidden"> unread messages</span>
+    </span>
+  </button>
+</x-example>
+<p>An icon-only button needs a text name:</p>
+<x-example>
+  <button type="button" class="btn btn-outline-secondary">
+    <svg width="1em" height="1em" viewBox="0 0 16 16" fill="currentcolor" aria-hidden="true"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/></svg>
+    <span class="visually-hidden">Match rules</span>
+  </button>
+</x-example>
+
+<h2 id="focusable">Visually hidden, focusable</h2>
+<p>
+  <code>.visually-hidden-focusable</code> hides the element until it, or anything inside it, receives focus.
+  It is the right class for skip links. This docs site uses one — press Tab once on any page.
+</p>
+<x-example>
+  <a class="visually-hidden-focusable" href="#visually-hidden-target">Skip to the next section</a>
+  <p class="mb-0" id="visually-hidden-target">Tab into this example and the skip link appears above this paragraph.</p>
+</x-example>
+<p>
+  Because the rule uses <code>:focus-within</code>, a hidden container with a focusable child also appears
+  when the child is focused.
+</p>
+<x-example>
+  <div class="visually-hidden-focusable">
+    <a href="#visually-hidden-content">Skip to main content</a>
+    <a href="#visually-hidden-nav">Skip to navigation</a>
+  </div>
+  <p class="mb-0"><span id="visually-hidden-content">Main content placeholder</span> · <span id="visually-hidden-nav">Navigation placeholder</span></p>
+</x-example>
+
+<h2 id="captions">Table captions</h2>
+<p>
+  A <code>&lt;caption&gt;</code> cannot be absolutely positioned without breaking table layout in some
+  engines, so the rule excludes it: <code>.visually-hidden:not(caption)</code> gets
+  <code>position: absolute</code>; a caption is clipped in place.
+</p>
+<x-example>
+  <table class="table table-sm mb-0">
+    <caption class="visually-hidden">Championship lineage, 1985–2002</caption>
+    <thead><tr><th scope="col">Year</th><th scope="col">Champion</th></tr></thead>
+    <tbody>
+      <tr><td>1985</td><td>The Inaugural One</td></tr>
+      <tr><td>1994</td><td>Tournament Winner</td></tr>
+    </tbody>
+  </table>
+</x-example>
+
+<h2 id="css">CSS</h2>
+<x-code lang="css">
+.visually-hidden,
+.visually-hidden-focusable:not(:focus):not(:focus-within) {
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+.visually-hidden:not(caption),
+.visually-hidden-focusable:not(:focus):not(:focus-within):not(caption) {
+  position: absolute !important;
+}
+</x-code>
+<p>
+  Sass: <code>@include visually-hidden;</code> and <code>@include visually-hidden-focusable;</code>. More
+  on when to hide and when not to in <a href="../getting-started/accessibility.html">Accessibility</a>.
+</p>

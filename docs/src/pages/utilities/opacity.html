@@ -1,0 +1,72 @@
+<!--
+title: Opacity
+description: Control the opacity of elements.
+section: Utilities
+order: 11
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  The <code>opacity</code> property sets the opacity level for an element. The opacity level describes the
+  transparency level, where <code>1</code> is not transparent at all, <code>.5</code> is 50% visible, and
+  <code>0</code> is completely transparent.
+</p>
+<p>Set the <code>opacity</code> of an element using <code>.opacity-{value}</code> utilities.</p>
+<x-example class="d-flex flex-wrap gap-3">
+  <div class="opacity-100 p-3 text-bg-primary fw-bold rounded">100%</div>
+  <div class="opacity-75 p-3 text-bg-primary fw-bold rounded">75%</div>
+  <div class="opacity-50 p-3 text-bg-primary fw-bold rounded">50%</div>
+  <div class="opacity-25 p-3 text-bg-primary fw-bold rounded">25%</div>
+  <div class="opacity-0 p-3 text-bg-primary fw-bold rounded">0%</div>
+</x-example>
+<table class="table">
+  <thead><tr><th scope="col">Class</th><th scope="col"><code>opacity</code></th></tr></thead>
+  <tbody>
+    <tr><td><code>.opacity-0</code></td><td>0</td></tr>
+    <tr><td><code>.opacity-25</code></td><td>0.25</td></tr>
+    <tr><td><code>.opacity-50</code></td><td>0.5</td></tr>
+    <tr><td><code>.opacity-75</code></td><td>0.75</td></tr>
+    <tr><td><code>.opacity-100</code></td><td>1</td></tr>
+  </tbody>
+</table>
+
+<h2 id="whole-element-vs-color">Whole element vs. color only</h2>
+<p>
+  These classes fade <em>everything</em> inside the element — text, border and children alike. If you only
+  want a lighter background or lighter text, keep the element opaque and use the color-channel utilities
+  instead:
+</p>
+<ul>
+  <li><code>.bg-opacity-*</code> on a <code>.bg-{color}</code> — see <a href="background.html">Background</a>.</li>
+  <li><code>.text-opacity-*</code> on a <code>.text-{color}</code> — see <a href="colors.html">Colors</a>.</li>
+  <li><code>.border-opacity-*</code> on a <code>.border-{color}</code> — see <a href="borders.html">Borders</a>.</li>
+  <li><code>.link-opacity-*</code> on a link — see <a href="link.html">Link</a>.</li>
+</ul>
+<x-example class="d-flex flex-wrap gap-3">
+  <div class="opacity-50 p-3 text-bg-navy rounded">opacity-50 — text fades too</div>
+  <div class="bg-navy bg-opacity-50 p-3 rounded">bg-opacity-50 — text stays solid</div>
+</x-example>
+
+<h2 id="accessibility">Accessibility</h2>
+<p>
+  An element at <code>.opacity-0</code> is still in the page: it keeps its space, it can be focused, and
+  screen readers announce it. Use <code>.opacity-0</code> only for things that are about to animate in. For a
+  hidden element use <a href="display.html">.d-none</a>; for a reserved blank space use
+  <a href="visibility.html">.invisible</a>. Text under <code>.opacity-50</code> rarely passes 4.5:1 contrast
+  on the cream background — check it before you ship.
+</p>
+
+<h2 id="css">CSS</h2>
+<x-code lang="scss">
+"opacity": (
+  property: opacity,
+  values: (
+    0: 0,
+    25: .25,
+    50: .5,
+    75: .75,
+    100: 1,
+  )
+),
+</x-code>

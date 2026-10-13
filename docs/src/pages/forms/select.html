@@ -1,0 +1,137 @@
+<!--
+title: Select
+description: Native selects with a custom navy chevron that turns cream in dark mode.
+section: Forms
+order: 3
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works in this theme</h2>
+<p>
+  <code>.form-select</code> hides the browser's native arrow (<code>appearance: none</code>) and draws its own
+  as a background image stored in <code>--bs-form-select-bg-img</code>. The theme gives it:
+</p>
+<ul>
+  <li>The same field colours as <a href="form-control.html">form controls</a>: <code>cream-50</code> background, <code>cream-300</code> border, 2 px radius, gold focus ring.</li>
+  <li>A <code>navy-700</code> (<code>#122553</code>) chevron in light mode, <code>cream-100</code> (<code>#f4ecd8</code>) in dark mode.</li>
+  <li>Disabled: <code>--bs-secondary-bg</code> background.</li>
+</ul>
+<p>
+  The open menu is still the browser's own. There is no custom dropdown and nothing to script. For a
+  button-triggered menu see <a href="../components/dropdowns.html">Dropdowns</a>.
+</p>
+
+<h2 id="default">Default</h2>
+<x-example>
+  <label for="select-default" class="form-label">Match type</label>
+  <select class="form-select" id="select-default" aria-label="Default select example">
+    <option selected>Open this select menu</option>
+    <option value="1">Singles</option>
+    <option value="2">Tag team</option>
+    <option value="3">Steel cage</option>
+  </select>
+</x-example>
+
+<h2 id="sizing">Sizing</h2>
+<p>You may also choose from small and large custom selects to match the similarly sized text inputs.</p>
+<x-example>
+  <label for="select-lg" class="visually-hidden">Large select</label>
+  <select class="form-select form-select-lg mb-4" id="select-lg" aria-label="Large select example">
+    <option selected>Open this select menu</option>
+    <option value="1">Singles</option>
+    <option value="2">Tag team</option>
+    <option value="3">Steel cage</option>
+  </select>
+  <label for="select-sm" class="visually-hidden">Small select</label>
+  <select class="form-select form-select-sm" id="select-sm" aria-label="Small select example">
+    <option selected>Open this select menu</option>
+    <option value="1">Singles</option>
+    <option value="2">Tag team</option>
+    <option value="3">Steel cage</option>
+  </select>
+</x-example>
+<p>The <code>multiple</code> attribute is also supported. The chevron is removed and the right padding resets.</p>
+<x-example>
+  <label for="select-multiple" class="form-label">Stipulations</label>
+  <select class="form-select" id="select-multiple" multiple aria-label="Multiple select example">
+    <option selected>No disqualification</option>
+    <option value="1">No count-out</option>
+    <option value="2">Falls count anywhere</option>
+    <option value="3">Loser leaves town</option>
+  </select>
+</x-example>
+<p>As is the <code>size</code> attribute, which shows that many rows without scrolling.</p>
+<x-example>
+  <label for="select-size" class="form-label">Championship</label>
+  <select class="form-select" id="select-size" size="3" aria-label="Size 3 select example">
+    <option selected>Open this select menu</option>
+    <option value="1">World Heavyweight</option>
+    <option value="2">Intercontinental</option>
+    <option value="3">Tag Team</option>
+  </select>
+</x-example>
+
+<h2 id="disabled">Disabled</h2>
+<p>Add the <code>disabled</code> boolean attribute on a select to give it a greyed-out appearance and remove pointer events.</p>
+<x-example>
+  <label for="select-disabled" class="visually-hidden">Disabled select</label>
+  <select class="form-select" id="select-disabled" aria-label="Disabled select example" disabled>
+    <option selected>Open this select menu</option>
+    <option value="1">Singles</option>
+    <option value="2">Tag team</option>
+    <option value="3">Steel cage</option>
+  </select>
+</x-example>
+
+<h2 id="chevron">The chevron in dark mode</h2>
+<p>
+  Bootstrap stores the arrow in the <code>--bs-form-select-bg-img</code> custom property on
+  <code>.form-select</code>. The theme redefines that property under both dark-mode selectors — the explicit
+  <code>[data-bs-theme="dark"]</code> and the automatic <code>prefers-color-scheme: dark</code> media query —
+  so the arrow stays visible against a dark page.
+</p>
+<x-code lang="css">
+.form-select {
+  --bs-form-select-bg-img: url("…stroke='%23122553'…");   /* navy-700 */
+}
+[data-bs-theme=dark] .form-select {
+  --bs-form-select-bg-img: url("…stroke='%23f4ecd8'…");   /* cream-100 */
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-bs-theme=light]) .form-select {
+    --bs-form-select-bg-img: url("…stroke='%23f4ecd8'…");
+  }
+}
+</x-code>
+<p>
+  To swap the icon yourself, set <code>--bs-form-select-bg-img</code> on <code>.form-select</code> or on any
+  ancestor. Validation adds a second image through <code>--bs-form-select-bg-icon</code>; the two are layered,
+  so both show at once.
+</p>
+<x-example>
+  <div data-bs-theme="dark" class="p-4 bg-body text-body rounded">
+    <label for="select-dark" class="form-label">Dark region</label>
+    <select class="form-select" id="select-dark" aria-label="Dark mode select example">
+      <option selected>Cream chevron on the right</option>
+      <option value="1">Singles</option>
+      <option value="2">Tag team</option>
+    </select>
+  </div>
+</x-example>
+
+<h2 id="sass-variables">Sass variables</h2>
+<p>
+  <code>$form-select-*</code> variables inherit from <code>$input-*</code>. The theme sets one directly; the
+  chevron colour comes from <code>$form-select-indicator-color</code>, which Bootstrap defaults to
+  <code>$gray-800</code> — mapped to <code>navy-700</code> in this theme.
+</p>
+<x-code lang="scss">
+$form-select-border-radius: $border-radius-sm;   // 2px
+
+// Inherited through Bootstrap defaults
+$form-select-bg: $input-bg;                       // cream-50
+$form-select-border-color: $input-border-color;   // cream-300
+$form-select-indicator-color: $gray-800;          // navy-700 (#122553)
+$form-select-indicator-color-dark: $body-color-dark; // cream-100 (#f4ecd8)
+$form-select-disabled-bg: $input-disabled-bg;     // var(--bs-secondary-bg)
+</x-code>

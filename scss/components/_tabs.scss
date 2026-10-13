@@ -1,0 +1,84 @@
+// Tabs & pills — radio inputs drive the active tab, panes pair by index.
+//
+//   <div class="tabs">
+//     <ul class="nav nav-tabs" role="tablist">
+//       <li class="nav-item">
+//         <input type="radio" class="nav-check" name="demo" id="demo-home" checked>
+//         <label class="nav-link" for="demo-home">Home</label>
+//       </li>
+//     </ul>
+//     <div class="tab-content">
+//       <div class="tab-pane">…</div>
+//     </div>
+//   </div>
+//
+// Arrow keys move between radios, matching the WAI-ARIA tabs pattern.
+// Also supported: `<a href="#pane-id">` links with `.tab-pane:target`.
+
+$rb-tabs-max: 12 !default;
+
+.nav-check {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+
+  &:focus-visible + .nav-link {
+    outline: 0;
+    box-shadow: var(--#{$prefix}nav-link-focus-box-shadow);
+  }
+}
+
+label.nav-link {
+  margin-bottom: 0;
+  cursor: pointer;
+}
+
+// Active link styles mirror Bootstrap's `.nav-link.active` per nav variant
+.nav-tabs .nav-check:checked + .nav-link {
+  color: var(--#{$prefix}nav-tabs-link-active-color);
+  background-color: var(--#{$prefix}nav-tabs-link-active-bg);
+  border-color: var(--#{$prefix}nav-tabs-link-active-border-color);
+}
+
+.nav-pills .nav-check:checked + .nav-link {
+  color: var(--#{$prefix}nav-pills-link-active-color);
+  @include gradient-bg(var(--#{$prefix}nav-pills-link-active-bg));
+}
+
+.nav-underline .nav-check:checked + .nav-link {
+  font-weight: $font-weight-bold;
+  color: var(--#{$prefix}nav-underline-link-active-color);
+  border-bottom-color: currentcolor;
+}
+
+.nav:not(.nav-tabs):not(.nav-pills):not(.nav-underline) .nav-check:checked + .nav-link {
+  color: var(--#{$prefix}nav-link-active-color, var(--#{$prefix}emphasis-color));
+}
+
+// Pane pairing by index: nth tab shows nth pane
+.tabs:has(> .nav > .nav-item > .nav-check:checked) > .tab-content > .tab-pane {
+  display: none;
+}
+
+@for $i from 1 through $rb-tabs-max {
+  .tabs:has(> .nav > .nav-item:nth-child(#{$i}) > .nav-check:checked)
+    > .tab-content
+    > .tab-pane:nth-child(#{$i}) {
+    display: block;
+  }
+}
+
+// `:target` panes (link-driven tabs)
+.tab-content > .tab-pane:target {
+  display: block;
+}
+
+.tab-content:has(> .tab-pane:target) > .tab-pane.active:not(:target) {
+  display: none;
+}

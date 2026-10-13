@@ -1,0 +1,201 @@
+<!--
+title: Color
+description: Eleven theme colors, their emphasis and subtle variants, the raw palette, and how the theme keeps text readable on gold.
+section: Customize
+order: 3
+-->
+<x-toc></x-toc>
+
+<h2 id="theme-colors">Theme colors</h2>
+<p>
+  Bootstrap's eight theme colors are remapped to the RopeBreak palette, and three raw brand colors join them
+  as first-class theme colors. All eleven get the full set of classes: <code>.btn-*</code>,
+  <code>.btn-outline-*</code>, <code>.bg-*</code>, <code>.text-*</code>, <code>.text-bg-*</code>,
+  <code>.border-*</code>, <code>.link-*</code>, <code>.alert-*</code>, <code>.list-group-item-*</code>,
+  <code>.focus-ring-*</code>, and <code>--bs-*</code> / <code>--bs-*-rgb</code> variables.
+</p>
+<div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-2 mb-3">
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--bs-primary)"></div><div><strong>primary</strong><br /><code>gold-700 #b8941f</code> · dark: gold-500</div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--bs-secondary)"></div><div><strong>secondary</strong><br /><code>navy-300 #5a73a8</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--bs-success)"></div><div><strong>success</strong><br /><code>green-600 #2e7d32</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--bs-info)"></div><div><strong>info</strong><br /><code>navy-500 #1e3a6e</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--bs-warning)"></div><div><strong>warning</strong><br /><code>gold-300 #e6c769</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--bs-danger)"></div><div><strong>danger</strong><br /><code>red-600 #b3261e</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--bs-light)"></div><div><strong>light</strong><br /><code>cream-50 #faf3df</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--bs-dark)"></div><div><strong>dark</strong><br /><code>navy-900 #0a1b3d</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--bs-gold)"></div><div><strong>gold</strong><br /><code>gold-500 #d4af37</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--bs-navy)"></div><div><strong>navy</strong><br /><code>navy-700 #122553</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--bs-cream)"></div><div><strong>cream</strong><br /><code>cream-100 #f4ecd8</code></div></div></div>
+</div>
+<p>What each one means in the ring:</p>
+<ul>
+  <li><strong>primary</strong> — title-belt gold. The championship. One per screen is plenty.</li>
+  <li><strong>secondary</strong> — "tale of the tape" stat blue. Supporting actions.</li>
+  <li><strong>success</strong> — three-count green. Quiet; confirmations only.</li>
+  <li><strong>info</strong> — bracket-board navy.</li>
+  <li><strong>warning</strong> — the top of the gold ramp.</li>
+  <li><strong>danger</strong> — red corner, DQ.</li>
+  <li><strong>light / cream</strong> — program paper. <strong>dark / navy</strong> — arena black-out.</li>
+  <li><strong>gold</strong> — the mid gold, for when you want the belt color regardless of mode.</li>
+</ul>
+<x-example class="d-flex flex-wrap gap-2">
+  <button type="button" class="btn btn-primary">Primary</button>
+  <button type="button" class="btn btn-secondary">Secondary</button>
+  <button type="button" class="btn btn-success">Success</button>
+  <button type="button" class="btn btn-info">Info</button>
+  <button type="button" class="btn btn-warning">Warning</button>
+  <button type="button" class="btn btn-danger">Danger</button>
+  <button type="button" class="btn btn-light">Light</button>
+  <button type="button" class="btn btn-dark">Dark</button>
+  <button type="button" class="btn btn-gold">Gold</button>
+  <button type="button" class="btn btn-navy">Navy</button>
+  <button type="button" class="btn btn-cream">Cream</button>
+</x-example>
+
+<h2 id="emphasis-subtle">Emphasis, subtle background, subtle border</h2>
+<p>
+  Each theme color has a triplet for text-on-tint layouts: a darker (or, in dark mode, paler) text color,
+  a pale background and a pale border. Alerts and list-group variants are built from them.
+</p>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Color</th><th scope="col"><code>-text-emphasis</code></th><th scope="col"><code>-bg-subtle</code></th><th scope="col"><code>-border-subtle</code></th></tr>
+  </thead>
+  <tbody>
+    <tr><td>primary</td><td><code>#6b5410</code> / gold-300</td><td><code>#f3e8c3</code> / <code>#3a2f0a</code></td><td>gold-300 / gold-700</td></tr>
+    <tr><td>secondary</td><td>navy-700 / navy-100</td><td>navy-50 / navy-700</td><td>navy-100 / navy-500</td></tr>
+    <tr><td>success</td><td><code>#1b4d1e</code> / <code>#8fd092</code></td><td><code>#dcecdc</code> / <code>#10290f</code></td><td><code>#a9d1ab</code> / <code>#1b4d1e</code></td></tr>
+    <tr><td>info</td><td>navy-900 / navy-100</td><td>navy-50 / navy-700</td><td>navy-100 / navy-500</td></tr>
+    <tr><td>warning</td><td><code>#6b5410</code> / gold-300</td><td><code>#faf1d2</code> / <code>#3a2f0a</code></td><td>gold-300 / gold-700</td></tr>
+    <tr><td>danger</td><td><code>#6b1712</code> / <code>#f0a19a</code></td><td><code>#f3d7d5</code> / <code>#3d0d0a</code></td><td><code>#e2a19c</code> / <code>#6b1712</code></td></tr>
+    <tr><td>light</td><td>navy-700 / cream-50</td><td>cream-50 / navy-700</td><td>cream-300 / navy-500</td></tr>
+    <tr><td>dark</td><td>navy-900 / cream-100</td><td>navy-100 / <code>#06122a</code></td><td>navy-300 / navy-700</td></tr>
+    <tr><td>gold</td><td><code>#6b5410</code> / gold-300</td><td><code>#f3e8c3</code> / <code>#3a2f0a</code></td><td>gold-300 / gold-700</td></tr>
+    <tr><td>navy</td><td>navy-900 / navy-100</td><td>navy-50 / navy-700</td><td>navy-100 / navy-500</td></tr>
+    <tr><td>cream</td><td>navy-700 / cream-50</td><td>cream-50 / <code>#2b2614</code></td><td>cream-300 / <code>#5c5230</code></td></tr>
+  </tbody>
+</table>
+<p>Values are light / dark. The utilities are <code>.text-{color}-emphasis</code>, <code>.bg-{color}-subtle</code> and <code>.border-{color}-subtle</code>.</p>
+<x-example class="d-grid gap-2">
+  <div class="p-3 text-primary-emphasis bg-primary-subtle border border-primary-subtle rounded">.text-primary-emphasis .bg-primary-subtle .border-primary-subtle</div>
+  <div class="p-3 text-danger-emphasis bg-danger-subtle border border-danger-subtle rounded">.text-danger-emphasis .bg-danger-subtle .border-danger-subtle</div>
+  <div class="p-3 text-success-emphasis bg-success-subtle border border-success-subtle rounded">.text-success-emphasis .bg-success-subtle .border-success-subtle</div>
+  <div class="p-3 rounded" style="color: var(--bs-navy-text-emphasis); background: var(--bs-navy-bg-subtle); border: 1px solid var(--bs-navy-border-subtle)">var(--bs-navy-text-emphasis) / -bg-subtle / -border-subtle</div>
+</x-example>
+<x-callout type="warning">
+  The <code>-emphasis</code> and <code>-subtle</code> <em>utility classes</em> exist for the eight Bootstrap
+  colors only. For <code>gold</code>, <code>navy</code> and <code>cream</code> the variables are defined
+  (<code>--bs-gold-text-emphasis</code>, <code>--bs-cream-bg-subtle</code>, <code>--bs-navy-border-subtle</code>,
+  …) but there is no <code>.text-gold-emphasis</code> class yet. Use the variable, or <code>.alert-gold</code> /
+  <code>.list-group-item-navy</code>, which are built from the same values.
+</x-callout>
+
+<h2 id="raw-palette">Raw palette</h2>
+<p>
+  The fourteen palette colors are also in Bootstrap's <code>$colors</code> map, so <code>--bs-navy-500</code>,
+  <code>--bs-gold-300</code>, <code>--bs-cream-50</code> and friends exist on the root alongside
+  <code>--bs-blue</code> and <code>--bs-yellow</code>. There are no utility classes for them. Prefer the
+  semantic variables; reach for the raw ones when you need a specific step of a ramp.
+</p>
+<x-example class="d-flex flex-wrap gap-2">
+  <span class="badge" style="background: var(--bs-navy-900); color: var(--bs-cream-50)">--bs-navy-900</span>
+  <span class="badge" style="background: var(--bs-navy-500); color: var(--bs-cream-50)">--bs-navy-500</span>
+  <span class="badge" style="background: var(--bs-navy-100); color: var(--bs-navy-900)">--bs-navy-100</span>
+  <span class="badge" style="background: var(--bs-gold-300); color: var(--bs-navy-900)">--bs-gold-300</span>
+  <span class="badge" style="background: var(--bs-gold-500); color: var(--bs-navy-900)">--bs-gold-500</span>
+  <span class="badge" style="background: var(--bs-gold-700); color: var(--bs-navy-900)">--bs-gold-700</span>
+  <span class="badge" style="background: var(--bs-cream-300); color: var(--bs-navy-900)">--bs-cream-300</span>
+</x-example>
+<p>Full list with hex values on <a href="tokens.html">Tokens</a>.</p>
+
+<h2 id="text-bg">Text on a background</h2>
+<p><code>.text-bg-{color}</code> sets the background and picks a readable text color for it in one class. It is the right class for badges and small blocks.</p>
+<x-example class="d-flex flex-wrap gap-2">
+  <span class="badge text-bg-primary">primary</span>
+  <span class="badge text-bg-secondary">secondary</span>
+  <span class="badge text-bg-success">success</span>
+  <span class="badge text-bg-info">info</span>
+  <span class="badge text-bg-warning">warning</span>
+  <span class="badge text-bg-danger">danger</span>
+  <span class="badge text-bg-light">light</span>
+  <span class="badge text-bg-dark">dark</span>
+  <span class="badge text-bg-gold">gold</span>
+  <span class="badge text-bg-navy">navy</span>
+  <span class="badge text-bg-cream">cream</span>
+</x-example>
+<x-example>
+  <div class="p-4 text-bg-navy rounded mb-2">
+    <p class="h3 mb-1">.text-bg-navy</p>
+    <p class="mb-0">cream-50 text on navy-700. Links inside: <a href="#color-tbg-link" id="color-tbg-link" class="link-light">use .link-light</a>.</p>
+  </div>
+  <div class="p-4 text-bg-gold rounded">
+    <p class="h3 mb-1">.text-bg-gold</p>
+    <p class="mb-0">navy-900 text on gold-500. The belt plate.</p>
+  </div>
+</x-example>
+
+<h2 id="contrast">Contrast</h2>
+<p>
+  Bootstrap's <code>color-contrast()</code> function chooses the text color for every <code>.btn-*</code>,
+  <code>.text-bg-*</code> and badge at compile time. The theme feeds it three settings from
+  <code>scss/_variables.scss</code>:
+</p>
+<x-code lang="scss">
+$min-contrast-ratio: 4.5;             // WCAG AA for normal text
+$color-contrast-dark: $rb-navy-900;   // tried first on light backgrounds
+$color-contrast-light: $rb-cream-50;  // tried first on dark backgrounds
+</x-code>
+<p>
+  For each background it tests cream-50, navy-900, then white and black, and takes the first that reaches 4.5:1.
+  If none does, it takes the highest. That is how the decisions below fall out:
+</p>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Background</th><th scope="col">Chosen text</th><th scope="col">Ratio</th><th scope="col">Why</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>primary (gold-700)</td><td>navy-900</td><td>≈ 5.9:1</td><td>cream-50 only reaches ≈ 2.6:1</td></tr>
+    <tr><td>gold (gold-500)</td><td>navy-900</td><td>≈ 8.1:1</td><td></td></tr>
+    <tr><td>warning (gold-300)</td><td>navy-900</td><td>≈ 10:1</td><td></td></tr>
+    <tr><td>navy (navy-700), info, dark</td><td>cream-50</td><td>≈ 13:1 and up</td><td></td></tr>
+    <tr><td>success, danger</td><td>cream-50</td><td>&gt; 4.5:1</td><td></td></tr>
+    <tr><td>light, cream</td><td>navy-900</td><td>≈ 15:1</td><td></td></tr>
+    <tr><td>secondary (navy-300)</td><td>white</td><td>≈ 4.7:1</td><td>cream-50 (≈ 4.3) and navy-900 (≈ 3.6) both miss, so white is the first to pass</td></tr>
+  </tbody>
+</table>
+<p>Guidance when you pick colors by hand:</p>
+<ul>
+  <li><strong>Gold text on cream fails.</strong> <code>.text-primary</code> on the page background is about 2.5:1. Use <code>.text-primary-emphasis</code> (≈ 6:1) for anything that must be read. Gold on navy is fine (gold-700 ≈ 5.9:1, gold-500 ≈ 8:1, gold-300 ≈ 10:1).</li>
+  <li><strong>Gold backgrounds take navy text.</strong> Never white. <code>.text-bg-gold</code> and <code>.btn-gold</code> already do this.</li>
+  <li><strong>Secondary is a mid tone.</strong> Do not put cream or navy body text on <code>.bg-secondary</code>; use the <code>.text-bg-secondary</code> pairing (white) or a subtle variant.</li>
+  <li><strong>Links keep the underline.</strong> The hover color is gold-700, which on cream is decorative, so the underline does the work.</li>
+  <li><strong>Dark mode shifts the emphasis colors up</strong>, not just the backgrounds. A <code>.text-*-emphasis</code> that passed in light passes in dark too.</li>
+</ul>
+<x-example>
+  <p class="text-primary mb-1">.text-primary — decorative gold</p>
+  <p class="text-primary-emphasis mb-1">.text-primary-emphasis — readable gold</p>
+  <p class="text-secondary mb-1">.text-secondary — navy-300, fine for muted labels at this size</p>
+  <p class="text-body-secondary mb-0">.text-body-secondary — the same tone through the body variable</p>
+</x-example>
+<p>More on reading order, focus and motion on <a href="../getting-started/accessibility.html">Accessibility</a>.</p>
+
+<h2 id="sass">Sass</h2>
+<p>Theme colors are assigned in <code>scss/_variables.scss</code>; the three extras are merged in <code>scss/_maps.scss</code>.</p>
+<x-code lang="scss">
+$primary: $rb-gold-700;
+$secondary: $rb-navy-300;
+$success: $rb-green-600;
+$info: $rb-navy-500;
+$warning: $rb-gold-300;
+$danger: $rb-red-600;
+$light: $rb-cream-50;
+$dark: $rb-navy-900;
+
+$rb-theme-colors: (
+  "gold": $rb-gold-500,
+  "navy": $rb-navy-700,
+  "cream": $rb-cream-100,
+);
+$theme-colors: map-merge($theme-colors, $rb-theme-colors);
+</x-code>
+<p>To change a theme color, override the palette variable it comes from rather than the Bootstrap variable, so the <code>--rb-*</code> and <code>--color-*</code> layers stay in step. Adding a fourth extra color is covered on <a href="components.html">Components</a>.</p>

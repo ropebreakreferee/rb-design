@@ -1,0 +1,57 @@
+// RopeBreak palette — the private `--rb-*` layer from the design package,
+// expressed as Sass variables so Bootstrap's theme maps can be built from them.
+// Components must not reference these directly; use Bootstrap's semantic
+// variables (`--bs-primary`, `--bs-body-bg`, …) or the `--color-*` tokens.
+
+$rb-navy-50: #e8edf6 !default;
+$rb-navy-100: #c8d2e6 !default;
+$rb-navy-300: #5a73a8 !default;
+$rb-navy-500: #1e3a6e !default;
+$rb-navy-700: #122553 !default;
+$rb-navy-900: #0a1b3d !default;
+
+$rb-gold-300: #e6c769 !default;
+$rb-gold-500: #d4af37 !default;
+$rb-gold-700: #b8941f !default;
+
+$rb-cream-50: #faf3df !default;
+$rb-cream-100: #f4ecd8 !default;
+$rb-cream-300: #d9cdb0 !default;
+
+$rb-red-600: #b3261e !default;
+$rb-green-600: #2e7d32 !default;
+
+// Typography tokens
+$rb-font-sans:
+  ui-sans-serif,
+  system-ui,
+  -apple-system,
+  BlinkMacSystemFont,
+  "Segoe UI",
+  Roboto,
+  "Helvetica Neue",
+  Arial,
+  sans-serif,
+  "Apple Color Emoji",
+  "Segoe UI Emoji",
+  "Segoe UI Symbol",
+  "Noto Color Emoji" !default;
+$rb-font-display: join(("Big Shoulders Display"), $rb-font-sans, comma) !default;
+$rb-font-mono:
+  ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !default;
+
+// Motion tokens
+$rb-duration-fast: 120ms !default;
+$rb-duration-base: 200ms !default;
+$rb-duration-slow: 320ms !default;
+$rb-ease-standard: cubic-bezier(0.2, 0, 0, 1) !default;
+$rb-ease-emphasized: cubic-bezier(0.3, 0, 0, 1) !default;
+
+// Shadow tokens
+$rb-shadow-sm: 0 1px 2px rgba(10, 27, 61, 0.08) !default;
+$rb-shadow-md: 0 4px 12px rgba(10, 27, 61, 0.16) !default;
+$rb-shadow-sm-dark: 0 1px 2px rgba(0, 0, 0, 0.4) !default;
+$rb-shadow-md-dark: 0 4px 12px rgba(0, 0, 0, 0.5) !default;
+
+// Theme options
+$rb-enable-google-fonts: true !default;

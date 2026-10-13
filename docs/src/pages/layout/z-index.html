@@ -1,0 +1,161 @@
+<!--
+title: Z-index
+description: The stacking scale — ten component layers from 100 to 300, the --z-* tokens, and why the top layer makes most of it moot.
+section: Layout
+order: 7
+-->
+<x-toc></x-toc>
+
+<h2 id="the-scale">The scale</h2>
+<p>
+  Several Bootstrap components use <code>z-index</code> to layer navigation, tooltips, popovers and modals
+  over the page. Stock Bootstrap counts from 1000 to 1090. rb-bootstrap re-maps the whole set onto the
+  RopeBreak token scale — dropdown 100, modal 200, toast 300 — and slots Bootstrap's intermediate layers
+  between those anchors.
+</p>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Sass variable</th><th scope="col">Value</th><th scope="col">Stock Bootstrap</th><th scope="col">Runtime variable</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>$zindex-dropdown</code></td><td>100</td><td>1000</td><td><code>--bs-dropdown-zindex</code></td></tr>
+    <tr><td><code>$zindex-sticky</code></td><td>110</td><td>1020</td><td>—</td></tr>
+    <tr><td><code>$zindex-fixed</code></td><td>120</td><td>1030</td><td>—</td></tr>
+    <tr><td><code>$zindex-offcanvas-backdrop</code></td><td>190</td><td>1040</td><td>—</td></tr>
+    <tr><td><code>$zindex-offcanvas</code></td><td>195</td><td>1045</td><td><code>--bs-offcanvas-zindex</code></td></tr>
+    <tr><td><code>$zindex-modal-backdrop</code></td><td>200</td><td>1050</td><td><code>--bs-backdrop-zindex</code></td></tr>
+    <tr><td><code>$zindex-modal</code></td><td>205</td><td>1055</td><td><code>--bs-modal-zindex</code></td></tr>
+    <tr><td><code>$zindex-popover</code></td><td>210</td><td>1070</td><td><code>--bs-popover-zindex</code></td></tr>
+    <tr><td><code>$zindex-tooltip</code></td><td>220</td><td>1080</td><td><code>--bs-tooltip-zindex</code></td></tr>
+    <tr><td><code>$zindex-toast</code></td><td>300</td><td>1090</td><td><code>--bs-toast-zindex</code></td></tr>
+  </tbody>
+</table>
+<p>
+  The order is the one that matters, not the numbers. Each layer is meant to be above the one before it:
+  a dropdown inside a sticky header must beat the header, a modal must beat an offcanvas, a tooltip must
+  show over a modal, and a toast must be visible over everything.
+</p>
+<x-callout type="warning">
+  Do not customise these values individually. Change one and you likely need to change them all.
+  Keep your own layers off the reserved numbers: anything from 1 to 99 is "in the page", anything you set
+  at 100 or above is competing with a component.
+</x-callout>
+
+<h2 id="design-tokens">Design tokens</h2>
+<p>
+  The <code>@ropebreak/design</code> package defines four stacking tokens. The theme's
+  <a href="../customize/tokens.html">compatibility layer</a> re-emits them on <code>:root</code>, aliased
+  onto the Sass scale above, so markup written against <code>tokens.css</code> keeps working.
+</p>
+<table class="table table-sm">
+  <thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Source</th></tr></thead>
+  <tbody>
+    <tr><td><code>--z-base</code></td><td>0</td><td>literal</td></tr>
+    <tr><td><code>--z-dropdown</code></td><td>100</td><td><code>$zindex-dropdown</code></td></tr>
+    <tr><td><code>--z-modal</code></td><td>205</td><td><code>$zindex-modal</code></td></tr>
+    <tr><td><code>--z-toast</code></td><td>300</td><td><code>$zindex-toast</code></td></tr>
+  </tbody>
+</table>
+<p>
+  Use the tokens in your own CSS when a custom element needs to sit on a component layer — a sticky
+  "tale of the tape" strip, say — rather than inventing a number.
+</p>
+<x-code lang="css">
+.tape-strip {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-dropdown); /* above content, below any menu */
+}
+</x-code>
+<x-callout type="info">
+  Note the small mismatch: <code>--z-modal</code> resolves to <strong>205</strong> (the modal box), while the
+  <code>.z-modal</code> utility below is <strong>200</strong> (the modal backdrop layer, which is the
+  token's documented value). Both put you above an offcanvas and below a popover, so in practice they stack
+  the same.
+</x-callout>
+
+<h2 id="top-layer">The top layer</h2>
+<p>
+  Here is the twist. Because this theme has <a href="../getting-started/no-javascript.html">no JavaScript</a>,
+  most overlay components open through the Popover API or <code>&lt;dialog&gt;</code>. Elements shown that
+  way render in the browser's <strong>top layer</strong>, a special stacking context that sits above
+  <em>every</em> <code>z-index</code> in the document. Inside the top layer, order is simply the order in
+  which things were opened — last one on top.
+</p>
+<p>So the scale above only decides stacking for the parts that are still in normal flow:</p>
+<table class="table table-sm">
+  <thead><tr><th scope="col">Component</th><th scope="col">Uses z-index when…</th><th scope="col">Ignores it when…</th></tr></thead>
+  <tbody>
+    <tr><td><a href="../components/dropdowns.html">Dropdown</a></td><td>Built on <code>&lt;details&gt;</code>, or a static <code>.show</code> menu</td><td>The menu has the <code>popover</code> attribute</td></tr>
+    <tr><td><a href="../components/modal.html">Modal</a></td><td>Opened by the <code>:target</code> fallback</td><td>Opened by <code>popovertarget</code> or <code>command="show-modal"</code></td></tr>
+    <tr><td><a href="../components/offcanvas.html">Offcanvas</a></td><td>Opened by <code>:target</code>; the responsive <code>.offcanvas-lg</code> variant once it is in-flow</td><td>Opened by <code>popovertarget</code></td></tr>
+    <tr><td><a href="../components/popovers.html">Popover</a></td><td>Never — always a <code>popover</code> element</td><td>Always</td></tr>
+    <tr><td><a href="../components/toasts.html">Toast</a></td><td>A static <code>.toast.show</code> stack</td><td>Live toasts with <code>popover="manual"</code></td></tr>
+    <tr><td><a href="../components/tooltips.html">Tooltip</a></td><td>Always — rendered with pseudo-elements on the trigger</td><td>—</td></tr>
+    <tr><td><a href="../helpers/position.html">Sticky / fixed</a></td><td>Always</td><td>—</td></tr>
+  </tbody>
+</table>
+<p>Two practical consequences:</p>
+<ul>
+  <li>A tooltip (220) <em>cannot</em> show over a popover-driven modal, because the modal is in the top layer and the tooltip is not. Put tooltips inside the modal's markup if you need them there — the pseudo-elements then belong to the top-layer subtree.</li>
+  <li>Open a toast, then a modal, and the modal covers the toast — top-layer order is chronological, not the 300 &gt; 205 you might expect. Open the modal first and the toast lands on top.</li>
+</ul>
+
+<h2 id="utilities">Utilities</h2>
+<p>
+  The <a href="../utilities/z-index.html">z-index utilities</a> expose a few document-level steps plus the
+  three token anchors. They are <code>!important</code>, like every utility.
+</p>
+<table class="table table-sm">
+  <thead><tr><th scope="col">Class</th><th scope="col">Value</th></tr></thead>
+  <tbody>
+    <tr><td><code>.z-n1</code></td><td>-1</td></tr>
+    <tr><td><code>.z-0</code></td><td>0</td></tr>
+    <tr><td><code>.z-1</code></td><td>1</td></tr>
+    <tr><td><code>.z-2</code></td><td>2</td></tr>
+    <tr><td><code>.z-3</code></td><td>3</td></tr>
+    <tr><td><code>.z-dropdown</code></td><td>100</td></tr>
+    <tr><td><code>.z-modal</code></td><td>200</td></tr>
+    <tr><td><code>.z-toast</code></td><td>300</td></tr>
+  </tbody>
+</table>
+<p>
+  <code>.z-*</code> only has an effect on positioned elements. Here three overlapping boxes are reordered
+  with the small steps:
+</p>
+<x-example>
+  <div class="position-relative" style="height: 9rem">
+    <div class="position-absolute top-0 start-0 z-3 border bg-body-tertiary p-3" style="width: 9rem">.z-3</div>
+    <div class="position-absolute z-2 border bg-body-tertiary p-3" style="top: 1.5rem; left: 2.5rem; width: 9rem">.z-2</div>
+    <div class="position-absolute z-1 border bg-body-tertiary p-3" style="top: 3rem; left: 5rem; width: 9rem">.z-1</div>
+    <div class="position-absolute z-0 border bg-body-tertiary p-3" style="top: 4.5rem; left: 7.5rem; width: 9rem">.z-0</div>
+    <div class="position-absolute z-n1 border bg-body-tertiary p-3" style="top: 6rem; left: 10rem; width: 9rem">.z-n1</div>
+  </div>
+</x-example>
+
+<h2 id="sass">Sass</h2>
+<p>The scale lives in <code>scss/_variables.scss</code>, so a fork can shift it wholesale:</p>
+<x-code lang="scss">
+$zindex-dropdown: 100;
+$zindex-sticky: 110;
+$zindex-fixed: 120;
+$zindex-offcanvas-backdrop: 190;
+$zindex-offcanvas: 195;
+$zindex-modal-backdrop: 200;
+$zindex-modal: 205;
+$zindex-popover: 210;
+$zindex-tooltip: 220;
+$zindex-toast: 300;
+
+// Utility values (.z-*)
+$zindex-levels: (
+  n1: -1,
+  0: 0,
+  1: 1,
+  2: 2,
+  3: 3,
+  dropdown: 100,
+  modal: 200,
+  toast: 300,
+);
+</x-code>

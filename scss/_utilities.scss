@@ -1,0 +1,56 @@
+// Utility API extensions. Loaded after Bootstrap's `_utilities.scss`.
+
+$utilities: map-merge(
+  $utilities,
+  (
+    // `.font-display` joins `.font-monospace`
+    "font-family": map-merge(
+        map-get($utilities, "font-family"),
+        (
+          values: (
+            monospace: var(--#{$prefix}font-monospace),
+            display: var(--#{$prefix}font-display),
+          ),
+        )
+      ),
+    "font-weight": map-merge(
+        map-get($utilities, "font-weight"),
+        (
+          values: map-merge(
+              map-get(map-get($utilities, "font-weight"), "values"),
+              (
+                "black": 800,
+              )
+            ),
+        )
+      ),
+    "letter-spacing": (
+      property: letter-spacing,
+      class: ls,
+      values: (
+        tight: 0,
+        display: 0.01em,
+        wide: 0.08em,
+      ),
+    ),
+    "transition": (
+      property: transition,
+      class: transition,
+      values: (
+        base: var(--#{$prefix}transition-base),
+        fade: var(--#{$prefix}transition-fade),
+        none: none,
+      ),
+    ),
+    "scroll-snap": (
+      property: scroll-snap-type,
+      class: snap,
+      values: (
+        x: x mandatory,
+        y: y mandatory,
+        both: both mandatory,
+        none: none,
+      ),
+    )
+  )
+);

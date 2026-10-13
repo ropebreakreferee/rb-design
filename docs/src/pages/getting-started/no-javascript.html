@@ -1,0 +1,104 @@
+<!--
+title: No JavaScript
+description: How every Bootstrap plugin is replaced by native HTML and progressively enhanced CSS.
+section: Getting started
+order: 2
+-->
+<x-toc></x-toc>
+
+<h2 id="the-rule">The rule</h2>
+<p>
+  Every interactive component has a <strong>baseline</strong> that works with nothing but HTML and
+  widely-supported CSS, and one or more <strong>enhancements</strong> that newer engines pick up through
+  <code>@supports</code>. Nothing requires a script, and nothing breaks when an enhancement is missing — it
+  just looks a little plainer.
+</p>
+<p>Four native mechanisms do almost all of the work:</p>
+<ul>
+  <li><code>&lt;details&gt;</code> / <code>&lt;summary&gt;</code> — toggling (collapse, accordion, dropdown).</li>
+  <li>The <strong>Popover API</strong> — top-layer overlays with light-dismiss and Escape (modal, offcanvas, popover, toast, dropdown).</li>
+  <li><code>&lt;dialog&gt;</code> + <code>&lt;form method="dialog"&gt;</code> — dismissal (alerts, modal close buttons).</li>
+  <li><code>:has()</code>, radios and <code>:target</code> — state without a class toggle (tabs, navbar collapse, fallbacks).</li>
+</ul>
+
+<h2 id="matrix">Component matrix</h2>
+<table class="table table-sm align-middle">
+  <thead>
+    <tr>
+      <th scope="col">Bootstrap plugin</th>
+      <th scope="col">Baseline mechanism</th>
+      <th scope="col">Enhancement</th>
+      <th scope="col">Page</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Collapse</td><td><code>&lt;details class="collapse"&gt;</code></td><td>Animated height via <code>::details-content</code> + <code>interpolate-size</code></td><td><a href="../components/collapse.html">Collapse</a></td></tr>
+    <tr><td>Accordion</td><td><code>&lt;details name="…"&gt;</code> (exclusive groups are native)</td><td>Same height animation</td><td><a href="../components/accordion.html">Accordion</a></td></tr>
+    <tr><td>Dropdown</td><td><code>&lt;details class="dropdown"&gt;</code></td><td><code>popover</code> menu + anchor positioning (light-dismiss)</td><td><a href="../components/dropdowns.html">Dropdowns</a></td></tr>
+    <tr><td>Navbar collapse</td><td>Checkbox + <code>:has()</code></td><td>—</td><td><a href="../components/navbar.html">Navbar</a></td></tr>
+    <tr><td>Tabs / pills</td><td>Radio inputs, panes paired by index</td><td>—</td><td><a href="../components/navs-tabs.html">Navs &amp; tabs</a></td></tr>
+    <tr><td>Modal</td><td><code>&lt;dialog popover&gt;</code> + <code>popovertarget</code>; <code>:target</code> fallback</td><td><code>command="show-modal"</code> for true modality; <code>@starting-style</code> fade</td><td><a href="../components/modal.html">Modal</a></td></tr>
+    <tr><td>Offcanvas</td><td><code>popover</code> + <code>popovertarget</code>; <code>:target</code> fallback</td><td>Slide transition via <code>@starting-style</code></td><td><a href="../components/offcanvas.html">Offcanvas</a></td></tr>
+    <tr><td>Alert dismiss</td><td><code>&lt;dialog open&gt;</code> + <code>&lt;form method="dialog"&gt;</code></td><td>—</td><td><a href="../components/alerts.html">Alerts</a></td></tr>
+    <tr><td>Toast</td><td><code>popover="manual"</code> + <code>popovertargetaction="show"</code></td><td>Fade in, CSS auto-hide</td><td><a href="../components/toasts.html">Toasts</a></td></tr>
+    <tr><td>Tooltip</td><td><code>data-bs-title</code> rendered by <code>attr()</code> on hover/focus</td><td>Anchor positioning escapes <code>overflow</code> clipping</td><td><a href="../components/tooltips.html">Tooltips</a></td></tr>
+    <tr><td>Popover</td><td><code>popover</code> element, invoker is the implicit anchor</td><td>Anchor positioning with flip fallbacks; centered otherwise</td><td><a href="../components/popovers.html">Popovers</a></td></tr>
+    <tr><td>Carousel</td><td>Scroll-snap track + anchor-link indicators</td><td><code>::scroll-button()</code> / <code>::scroll-marker</code>; view-timeline fade</td><td><a href="../components/carousel.html">Carousel</a></td></tr>
+    <tr><td>Scrollspy</td><td>Plain anchor nav</td><td>Scroll-driven animation with <code>timeline-scope</code></td><td><a href="../components/scrollspy.html">Scrollspy</a></td></tr>
+    <tr><td>Button toggle</td><td><code>.btn-check</code> (already CSS in Bootstrap)</td><td>—</td><td><a href="../components/buttons.html">Buttons</a></td></tr>
+    <tr><td>Form validation</td><td><code>:user-invalid</code> / <code>:user-valid</code></td><td>—</td><td><a href="../forms/validation.html">Validation</a></td></tr>
+  </tbody>
+</table>
+
+<h2 id="popover-api">The Popover API in one minute</h2>
+<p>
+  Any element with a <code>popover</code> attribute is hidden until shown, then rendered in the browser's
+  <em>top layer</em> above everything else. A <code>&lt;button popovertarget="id"&gt;</code> toggles it;
+  <code>popovertargetaction="show"</code> or <code>"hide"</code> makes the button one-way.
+</p>
+<ul>
+  <li><code>popover</code> (auto) — clicking outside or pressing Escape closes it. Modals, offcanvas, dropdowns, popovers.</li>
+  <li><code>popover="manual"</code> — stays until a button hides it. Toasts.</li>
+  <li><code>::backdrop</code> styles the dimmer behind it.</li>
+  <li><code>autofocus</code> on an element inside moves keyboard focus when it opens.</li>
+</ul>
+<x-example>
+  <button class="btn btn-primary" popovertarget="pop-demo">Toggle</button>
+  <div class="popover" popover id="pop-demo" data-bs-placement="bottom">
+    <div class="popover-arrow"></div>
+    <div class="popover-header">Top layer</div>
+    <div class="popover-body">Click outside or press Escape to close.</div>
+  </div>
+</x-example>
+
+<h2 id="progressive-enhancement">Enhancement features used</h2>
+<table class="table table-sm">
+  <thead><tr><th scope="col">Feature</th><th scope="col">Used by</th><th scope="col">Without it</th></tr></thead>
+  <tbody>
+    <tr><td>CSS anchor positioning (<code>position-area</code>)</td><td>Dropdown popovers, popovers, tooltips</td><td>Dropdown becomes a bottom sheet; popover centers in the viewport; tooltips stay absolutely positioned</td></tr>
+    <tr><td><code>@starting-style</code> + <code>transition-behavior: allow-discrete</code></td><td>Modal, offcanvas, toast, popover fades</td><td>Instant show/hide</td></tr>
+    <tr><td><code>::details-content</code> + <code>interpolate-size</code></td><td>Collapse, accordion</td><td>Instant open/close</td></tr>
+    <tr><td><code>::scroll-button()</code>, <code>::scroll-marker</code></td><td>Carousel</td><td>Hand-written indicator links; swipe or scroll</td></tr>
+    <tr><td>Scroll-driven animations (<code>view()</code>, <code>timeline-scope</code>)</td><td>Carousel fade, scrollspy</td><td>No crossfade; nav link is not highlighted</td></tr>
+    <tr><td>Invoker commands (<code>command="show-modal"</code>)</td><td>Modal</td><td>Popover modal (no inert background)</td></tr>
+  </tbody>
+</table>
+
+<h2 id="what-you-lose">What you lose without a script</h2>
+<p>Be honest about the trade. These are the behaviours that have no CSS equivalent:</p>
+<ul>
+  <li>A toast that <em>appears on its own</em> after an event. Toasts open from a button.</li>
+  <li>A carousel that auto-advances. Ours waits for the user.</li>
+  <li>Closing a <code>&lt;details&gt;</code> dropdown by clicking elsewhere. Use the <code>popover</code> variant for light-dismiss.</li>
+  <li>Scrollspy in engines without scroll-driven animations.</li>
+  <li>Opening a modal, offcanvas or toast from anything other than a button or link.</li>
+</ul>
+<p>Everything else — keyboard access, focus rings, Escape to close, reduced-motion — is handled natively.</p>
+
+<h2 id="legacy-markup">Legacy Bootstrap markup</h2>
+<p>
+  Static classes still work: <code>.collapse.show</code>, <code>.tab-pane.active</code>,
+  <code>.toast.show</code>, <code>.navbar-collapse.show</code>, <code>.dropdown-menu.show</code> all render as
+  before. <code>data-bs-toggle</code> attributes are inert except <code>data-bs-toggle="tooltip"</code>, which
+  the CSS reads. <code>.fade</code> no longer hides an element; it only opts into the fade transition.
+</p>

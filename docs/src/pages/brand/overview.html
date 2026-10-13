@@ -1,0 +1,641 @@
+<!--
+title: Overview
+description: The era, the pillars, the voice and the rules — and which Bootstrap classes carry each one.
+section: Brand
+order: 1
+-->
+<x-toc></x-toc>
+
+<p>
+  The
+  <a href="../customize/tokens.html">tokens</a>
+  say
+  <em>what</em>
+  the values are. This page says
+  <em>why</em>
+  . Read it before you reach for a class. Then read
+  <a href="motifs.html">Motifs</a>
+  for the moves,
+  <a href="logos.html">Logos</a>
+  for the marks, and
+  <a href="showcase.html">Showcase</a>
+  for a whole page that puts them together.
+</p>
+
+<h2 id="the-era">The era</h2>
+<p>
+  RopeBreak lives in pro wrestling's loudest stretch: roughly
+  <strong>1985 to 2002</strong>
+  . Saturday Night's Main Event. Hulkamania, Macho Madness, the Mega Powers exploding. Flair strutting through the NWA.
+  The Monday Night War. nWo spray paint. Stone Cold flipping off a boss in front of 20,000 people. In Your House on VHS.
+</p>
+<p>
+  That era is loud, heroic, melodramatic and self-aware. It takes itself seriously enough to sell a feud and not so
+  seriously that it cannot laugh. So does this theme.
+</p>
+
+<h2 id="pillars">The five pillars</h2>
+<ol>
+  <li>
+    <strong>Loud over polite.</strong>
+    A sports database can be quiet. A wrestling database is a hot mic. Use weight, scale and contrast like a pyro cue.
+    In the theme:
+    <code>.display-*</code>
+    is uppercase 800 Big Shoulders, and
+    <code>.text-marquee</code>
+    gives any element the same voice.
+  </li>
+  <li>
+    <strong>Heritage with bite.</strong>
+    NWA shield gold and tournament-bracket navy are the spine. Neon and fire are the spotlight. Never skin the site in
+    SaaS gradients. In the theme:
+    <code>$enable-gradients</code>
+    and
+    <code>$enable-shadows</code>
+    are both off; the only gradient is the
+    <a href="motifs.html#gold-ramp">gold ramp</a>
+    .
+  </li>
+  <li>
+    <strong>Champion, not corporate.</strong>
+    Pages should feel designed by someone who owns the title belt, not someone who sells tickets to the arena. In the
+    theme: buttons, inputs, badges and tabs have a 2 px bracket radius, not a pill.
+  </li>
+  <li>
+    <strong>Knowing wink.</strong>
+    This is fan media. Quote a finisher. Name a card "In Your House". Trust the reader. Do not over-explain the joke.
+  </li>
+  <li>
+    <strong>Facts stay quiet.</strong>
+    The hot voice is for chrome and headlines. Results, dates and rosters render plain. In the theme:
+    <code>h4</code>
+    –
+    <code>h6</code>
+    , tables, forms and body copy stay in the system sans; numbers go in
+    <code>.stat</code>
+    .
+  </li>
+</ol>
+
+<h2 id="voice">Voice</h2>
+<p>
+  Headlines, empty states, hero copy and error toasts are written by a ringside announcer with a budget for fog
+  machines. Everything else is written by the person keeping the results sheet.
+</p>
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card h-100 border-success">
+      <div class="card-header text-bg-success">Lean in</div>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item">
+          Imperative verbs.
+          <em>Pin it.</em>
+          <em>Run the card.</em>
+          <em>Cut a promo.</em>
+        </li>
+        <li class="list-group-item">
+          Wrestling-native nouns where they fit:
+          <em>card, draw, heel, face, run-in, rope break.</em>
+        </li>
+        <li class="list-group-item">
+          Blunt numbers and dates. "WrestleMania III · 1987 · Pontiac Silverdome · 93,173" beats "an iconic late-80s
+          event".
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card h-100 border-danger">
+      <div class="card-header text-bg-danger">Don't</div>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item">
+          Catchphrase cosplay. One wink per page, max. The UI is not carpeted in "OH HELL YEAH".
+        </li>
+        <li class="list-group-item">Kayfabe as fact. A billed height is a billed height. Label it.</li>
+        <li class="list-group-item">
+          Sneering at the era. Neon, spandex, steel cages: loved on their own terms. No ironic distance.
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<h2 id="visual-references">Visual references</h2>
+<p>
+  When in doubt, ask which of these the screen wants to feel like. Reference, not pastiche: the chrome stays one brand.
+</p>
+<table class="table align-middle">
+  <thead>
+    <tr>
+      <th scope="col">Reference</th>
+      <th scope="col">What we take</th>
+      <th scope="col">Where it shows up in the theme</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>NWA shield logo</strong></td>
+      <td>Navy + gold + red heraldry, bevelled gold lettering.</td>
+      <td>
+        The palette itself;
+        <code>.text-gold-ramp</code>
+        ; the logos.
+      </td>
+    </tr>
+    <tr>
+      <td><strong>NWA Powerrr title cards</strong></td>
+      <td>Black field, heavy gold gradient type, single accent ramp.</td>
+      <td>
+        <code>.bg-navy</code>
+        regions pinned
+        <code>data-bs-theme="dark"</code>
+        with one ramp.
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <strong>WCW Saturday Night</strong>
+        (80s/90s)
+      </td>
+      <td>Neon outline type, CRT scanlines.</td>
+      <td>
+        <code>.fx-scanlines</code>
+        , opt-in only.
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <strong>WCW Nitro</strong>
+        game cover
+      </td>
+      <td>Molten orange on near-black, extruded display type.</td>
+      <td>Display classes at size. (Nitro orange is a future spotlight accent, not a theme colour.)</td>
+    </tr>
+    <tr>
+      <td>
+        <strong>WWF In Your House</strong>
+        posters
+      </td>
+      <td>Energetic layouts, bright blocking.</td>
+      <td>Big type, hard rules, tight spacing scale.</td>
+    </tr>
+    <tr>
+      <td>
+        <strong>Saturday Night's Main Event</strong>
+        title plate
+      </td>
+      <td>Red/white/blue blocking, condensed sans.</td>
+      <td>
+        <code>.text-marquee</code>
+        ;
+        <code>.bg-danger</code>
+        used as a corner, never as chrome.
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="color">Colour</h2>
+<p>
+  The heritage core is navy, gold, cream and red: NWA shield, championship-belt gold, program-paper cream. The original
+  semantic tokens still resolve and are aliased onto Bootstrap's variables, so both layers always agree, including
+  inside a pinned
+  <code>data-bs-theme</code>
+  region.
+</p>
+<table class="table align-middle">
+  <thead>
+    <tr>
+      <th scope="col">Token</th>
+      <th scope="col">Wrestling read</th>
+      <th scope="col">Bootstrap variable</th>
+      <th scope="col">Light / dark</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>--color-bg</code></td>
+      <td>Program paper / arena black-out</td>
+      <td><code>--bs-body-bg</code></td>
+      <td>cream-100 / navy-900</td>
+    </tr>
+    <tr>
+      <td><code>--color-fg</code></td>
+      <td>Bracket-board navy / cream broadsheet</td>
+      <td><code>--bs-body-color</code></td>
+      <td>navy-900 / cream-100</td>
+    </tr>
+    <tr>
+      <td><code>--color-accent</code></td>
+      <td>Title-belt gold — the championship</td>
+      <td><code>--bs-primary</code></td>
+      <td>gold-700 / gold-500</td>
+    </tr>
+    <tr>
+      <td><code>--color-link</code></td>
+      <td>"Tale of the tape" stat blue</td>
+      <td><code>--bs-link-color</code></td>
+      <td>navy-700 / gold-300</td>
+    </tr>
+    <tr>
+      <td><code>--color-danger</code></td>
+      <td>Red corner / DQ</td>
+      <td><code>--bs-danger</code></td>
+      <td>red-600</td>
+    </tr>
+    <tr>
+      <td><code>--color-success</code></td>
+      <td>Three-count green — quiet, confirmations only</td>
+      <td><code>--bs-success</code></td>
+      <td>green-600</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="theme-colors">Theme colours</h3>
+<p>
+  Bootstrap's eight theme colours plus three raw brand colours. Every one gets the usual
+  <code>.btn-*</code>
+  ,
+  <code>.bg-*</code>
+  ,
+  <code>.text-bg-*</code>
+  ,
+  <code>.border-*</code>
+  and
+  <code>.alert-*</code>
+  classes.
+</p>
+<div class="row g-2 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="p-3 text-bg-primary frame-bracket">
+      <strong>primary</strong>
+      <br />
+      <span class="stat small">gold-700 → 500</span>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="p-3 text-bg-secondary frame-bracket">
+      <strong>secondary</strong>
+      <br />
+      <span class="stat small">navy-300</span>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="p-3 text-bg-success frame-bracket">
+      <strong>success</strong>
+      <br />
+      <span class="stat small">green-600</span>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="p-3 text-bg-info frame-bracket">
+      <strong>info</strong>
+      <br />
+      <span class="stat small">navy-500</span>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="p-3 text-bg-warning frame-bracket">
+      <strong>warning</strong>
+      <br />
+      <span class="stat small">gold-300</span>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="p-3 text-bg-danger frame-bracket">
+      <strong>danger</strong>
+      <br />
+      <span class="stat small">red-600</span>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="p-3 text-bg-light frame-bracket">
+      <strong>light</strong>
+      <br />
+      <span class="stat small">cream-50</span>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="p-3 text-bg-dark frame-bracket">
+      <strong>dark</strong>
+      <br />
+      <span class="stat small">navy-900</span>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="p-3 text-bg-gold frame-bracket">
+      <strong>gold</strong>
+      <br />
+      <span class="stat small">gold-500</span>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="p-3 text-bg-navy frame-bracket">
+      <strong>navy</strong>
+      <br />
+      <span class="stat small">navy-700</span>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="p-3 text-bg-cream frame-bracket">
+      <strong>cream</strong>
+      <br />
+      <span class="stat small">cream-100</span>
+    </div>
+  </div>
+</div>
+<p>
+  The raw palette is exposed as
+  <code>--bs-navy-50 … 900</code>
+  ,
+  <code>--bs-gold-300 / 500 / 700</code>
+  ,
+  <code>--bs-cream-50 / 100 / 300</code>
+  ,
+  <code>--bs-red-600</code>
+  and
+  <code>--bs-green-600</code>
+  for custom CSS. Prefer the semantic classes in markup. Full swatches:
+  <a href="../customize/color.html">Color</a>
+  .
+</p>
+
+<h3 id="spotlight-accents">Spotlight accents</h3>
+<p>
+  Hot Nitro orange, electric Saturday Night cyan, DX neon green, nWo black-and-white. None of these are theme colours,
+  and none should become one. When a moment needs one — a marquee PPV banner, a feud header — scope it to that component
+  with a custom property. Never add it to
+  <code>$theme-colors</code>
+  .
+</p>
+
+<h3 id="light-and-dark">Light and dark</h3>
+<p>
+  Light mode is
+  <em>Sunday afternoon program</em>
+  : cream paper, navy ink, gold trim. Dark mode is
+  <em>arena lights down, spotlight up</em>
+  : deep navy, gold cuts through. Both follow
+  <code>prefers-color-scheme</code>
+  automatically and can be pinned with
+  <code>data-bs-theme</code>
+  . Gold brightens from 700 to 500 when the lights go down so it still clears contrast on navy. See
+  <a href="../customize/color-modes.html">Color modes</a>
+  .
+</p>
+
+<h2 id="typography">Typography</h2>
+<p>
+  <strong>Big Shoulders Display</strong>
+  is the marquee voice: condensed, slab-shouldered, 700 and 800. It is the closest open-source analogue to the
+  title-card lettering on WCW Saturday Night and the In Your House posters.
+</p>
+<table class="table align-middle">
+  <thead>
+    <tr>
+      <th scope="col">Use</th>
+      <th scope="col">Family</th>
+      <th scope="col">Weight</th>
+      <th scope="col">Theme classes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Headlines, hero, marquee</td>
+      <td><code>--bs-font-display</code></td>
+      <td>700–800</td>
+      <td>
+        <code>.display-1 … 6</code>
+        (uppercase, 800),
+        <code>h1</code>
+        –
+        <code>h3</code>
+        (700),
+        <code>.text-marquee</code>
+        ,
+        <code>.font-display</code>
+        ,
+        <code>.fw-black</code>
+      </td>
+    </tr>
+    <tr>
+      <td>Body, prose, tables, forms</td>
+      <td><code>--bs-font-sans-serif</code></td>
+      <td>400 / 500</td>
+      <td>
+        default;
+        <code>h4</code>
+        –
+        <code>h6</code>
+        ,
+        <code>.fw-medium</code>
+      </td>
+    </tr>
+    <tr>
+      <td>Stat blocks, IDs, timing data</td>
+      <td><code>--bs-font-monospace</code></td>
+      <td>400</td>
+      <td>
+        <code>.stat</code>
+        (adds tabular numerals),
+        <code>.font-monospace</code>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<ul>
+  <li>
+    <strong>Display type wants size.</strong>
+    Never ship Big Shoulders under 20 px. That is why only
+    <code>h1</code>
+    –
+    <code>h3</code>
+    get it;
+    <code>h4</code>
+    is 18 px and stays system sans.
+  </li>
+  <li>
+    <strong>Letter-spacing stays tight.</strong>
+    <code>0.01em</code>
+    or less (
+    <code>.ls-display</code>
+    ,
+    <code>.ls-tight</code>
+    ). Do not use
+    <code>.ls-wide</code>
+    on condensed display type. It kills the punch.
+  </li>
+  <li>
+    <strong>Caps for marquee, sentence case for everything else.</strong>
+    The display classes are uppercase for you. Section headings under a marquee stay sentence case.
+  </li>
+  <li>
+    <strong>Body stays system.</strong>
+    Do not display-fy data. The vintage-program look comes from the contrast between hot headlines and quiet stats.
+  </li>
+</ul>
+<x-example title="The contrast is the point">
+  <p class="display-4 mb-2">Survivor Series</p>
+  <h3 class="h4 mb-1">Richfield Coliseum · 26 Nov 1987</h3>
+  <p class="mb-0 text-body-secondary">Five-on-five elimination. Team André defeats Team Hogan.</p>
+</x-example>
+
+<h2 id="volume">Volume</h2>
+<p>
+  The default component — a table row, a paragraph, a form field — stays quiet. The brand volume goes up at specific
+  surfaces. A page has
+  <strong>one Loudest</strong>
+  moment. That is the title shot. Everything else supports it.
+</p>
+<table class="table align-middle">
+  <thead>
+    <tr>
+      <th scope="col">Surface</th>
+      <th scope="col">Volume</th>
+      <th scope="col">In the theme</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Match list rows</td>
+      <td><span class="badge text-bg-secondary">Quiet</span></td>
+      <td>
+        <code>.table</code>
+        ,
+        <code>.list-group</code>
+        ,
+        <code>.stat</code>
+        for numbers
+      </td>
+    </tr>
+    <tr>
+      <td>Wrestler / event detail body</td>
+      <td><span class="badge text-bg-secondary">Quiet</span></td>
+      <td>
+        Body copy,
+        <code>h4</code>
+        –
+        <code>h6</code>
+        ,
+        <code>.card</code>
+      </td>
+    </tr>
+    <tr>
+      <td>Page title / event marquee</td>
+      <td><span class="badge text-bg-primary">Loud</span></td>
+      <td>
+        <code>.display-*</code>
+        +
+        <code>.rule-hard</code>
+      </td>
+    </tr>
+    <tr>
+      <td>Champion banner / title change</td>
+      <td><span class="badge text-bg-gold">Loudest</span></td>
+      <td>
+        <code>.text-gold-ramp</code>
+        or
+        <code>.bg-gold-ramp</code>
+        — once per page
+      </td>
+    </tr>
+    <tr>
+      <td>Card-of-matches header</td>
+      <td><span class="badge text-bg-primary">Loud</span></td>
+      <td>
+        <code>.frame-bracket</code>
+        card with a
+        <code>.text-marquee</code>
+        header
+      </td>
+    </tr>
+    <tr>
+      <td>Form, admin, settings</td>
+      <td><span class="badge text-bg-secondary">Quiet</span></td>
+      <td>Stock form classes. No motifs.</td>
+    </tr>
+    <tr>
+      <td>404 / error / empty states</td>
+      <td><span class="badge text-bg-primary">Loud, with humour</span></td>
+      <td>
+        <code>.display-*</code>
+        and the page's one wink
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="donts">Don'ts</h2>
+<ul>
+  <li>
+    <strong>Round, soft, "friendly SaaS" buttons.</strong>
+    Every button, input and badge has a 2 px radius. Do not add
+    <code>.rounded-pill</code>
+    to them.
+  </li>
+  <li>
+    <strong>Pastel backgrounds.</strong>
+    The brand is high contrast. The
+    <code>*-bg-subtle</code>
+    colours exist for alerts, not for page sections.
+  </li>
+  <li>
+    <strong>Drop shadows on chrome.</strong>
+    <code>$enable-shadows</code>
+    is off. Keep
+    <code>.shadow</code>
+    for things that float: dropdowns, popovers, toasts.
+  </li>
+  <li>
+    <strong>Animated GIF backgrounds, sparkle cursors, marquee tags.</strong>
+    The site is a love letter to the era, not a GeoCities re-enactment.
+  </li>
+  <li>
+    <strong>Stretched or squished display type.</strong>
+    Big Shoulders is already condensed. No
+    <code>transform: scaleX()</code>
+    .
+  </li>
+  <li>
+    <strong>Kayfabe as data.</strong>
+    Personality goes in chrome and copy, not in the records.
+  </li>
+  <li>
+    <strong>A new core colour "because the moment needs it".</strong>
+    Scope it. See
+    <a href="#spotlight-accents">spotlight accents</a>
+    .
+  </li>
+</ul>
+
+<h2 id="next">Next</h2>
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card h-100 frame-bracket">
+      <div class="card-body">
+        <h3 class="card-title h4">Motifs</h3>
+        <p class="card-text">Gold ramp, hard rule, bracket frame, marquee, stat blocks, scanlines — each one live.</p>
+        <a class="card-link" href="motifs.html">Motifs →</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100 frame-bracket">
+      <div class="card-body">
+        <h3 class="card-title h4">Logos</h3>
+        <p class="card-text">Four marks, the sizes they work at, and the crop rule.</p>
+        <a class="card-link" href="logos.html">Logos →</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100 frame-bracket">
+      <div class="card-body">
+        <h3 class="card-title h4">Showcase</h3>
+        <p class="card-text">A whole event page built on the theme. No script. One Loudest moment.</p>
+        <a class="card-link" href="showcase.html">Showcase →</a>
+      </div>
+    </div>
+  </div>
+</div>

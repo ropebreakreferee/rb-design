@@ -1,0 +1,204 @@
+<!--
+title: Pagination
+description: Page links for long lists and results — active page in gold, no script.
+section: Components
+order: 26
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  Pagination is plain HTML: a <code>&lt;ul class="pagination"&gt;</code> of <code>.page-item</code> entries
+  wrapped in a <code>&lt;nav&gt;</code>. Nothing is scripted. The theme sets the active page to
+  <strong>gold with navy text</strong>, uses the 2px radius on each link and the gold focus ring.
+</p>
+<ul>
+  <li><strong>Baseline:</strong> links. Works everywhere.</li>
+  <li><strong>Enhancement:</strong> none needed.</li>
+  <li><strong>Fallback:</strong> none needed.</li>
+</ul>
+
+<h2 id="overview">Overview</h2>
+<p>
+  Wrap the list in a <code>&lt;nav&gt;</code> with an <code>aria-label</code> that describes what is paged.
+  Large blocks of links are easier to scan when the block has a clear role.
+</p>
+<x-example>
+  <nav aria-label="Results pages">
+    <ul class="pagination">
+      <li class="page-item"><a class="page-link" href="#!">Previous</a></li>
+      <li class="page-item"><a class="page-link" href="#!">1</a></li>
+      <li class="page-item"><a class="page-link" href="#!">2</a></li>
+      <li class="page-item"><a class="page-link" href="#!">3</a></li>
+      <li class="page-item"><a class="page-link" href="#!">Next</a></li>
+    </ul>
+  </nav>
+</x-example>
+
+<h2 id="working-with-icons">Working with icons</h2>
+<p>
+  Use an icon or symbol instead of text. Keep an <code>aria-label</code> on the link so the meaning survives
+  for assistive technology.
+</p>
+<x-example>
+  <nav aria-label="Results pages">
+    <ul class="pagination">
+      <li class="page-item">
+        <a class="page-link" href="#!" aria-label="Previous">
+          <span aria-hidden="true">&laquo;</span>
+        </a>
+      </li>
+      <li class="page-item"><a class="page-link" href="#!">1</a></li>
+      <li class="page-item"><a class="page-link" href="#!">2</a></li>
+      <li class="page-item"><a class="page-link" href="#!">3</a></li>
+      <li class="page-item">
+        <a class="page-link" href="#!" aria-label="Next">
+          <span aria-hidden="true">&raquo;</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</x-example>
+
+<h2 id="disabled-and-active-states">Disabled and active states</h2>
+<p>
+  <code>.disabled</code> on a <code>.page-item</code> greys the link and sets <code>pointer-events: none</code>.
+  Add <code>tabindex="-1"</code> and <code>aria-disabled="true"</code> so keyboard users skip it, or use a
+  <code>&lt;span&gt;</code> instead of a link. <code>.active</code> marks the current page in gold; add
+  <code>aria-current="page"</code>.
+</p>
+<x-example>
+  <nav aria-label="Results pages">
+    <ul class="pagination">
+      <li class="page-item disabled">
+        <a class="page-link" aria-disabled="true" tabindex="-1">Previous</a>
+      </li>
+      <li class="page-item"><a class="page-link" href="#!">1</a></li>
+      <li class="page-item active" aria-current="page">
+        <a class="page-link" href="#!">2</a>
+      </li>
+      <li class="page-item"><a class="page-link" href="#!">3</a></li>
+      <li class="page-item">
+        <a class="page-link" href="#!">Next</a>
+      </li>
+    </ul>
+  </nav>
+</x-example>
+<p>You can also swap active or disabled anchors for <code>&lt;span&gt;</code>, which removes the click entirely.</p>
+<x-example>
+  <nav aria-label="Results pages">
+    <ul class="pagination">
+      <li class="page-item disabled">
+        <span class="page-link">Previous</span>
+      </li>
+      <li class="page-item"><a class="page-link" href="#!">1</a></li>
+      <li class="page-item active" aria-current="page">
+        <span class="page-link">2</span>
+      </li>
+      <li class="page-item"><a class="page-link" href="#!">3</a></li>
+      <li class="page-item">
+        <a class="page-link" href="#!">Next</a>
+      </li>
+    </ul>
+  </nav>
+</x-example>
+
+<h2 id="sizing">Sizing</h2>
+<p><code>.pagination-lg</code> and <code>.pagination-sm</code> change padding and font size.</p>
+<x-example>
+  <nav aria-label="Large pagination">
+    <ul class="pagination pagination-lg">
+      <li class="page-item active" aria-current="page">
+        <span class="page-link">1</span>
+      </li>
+      <li class="page-item"><a class="page-link" href="#!">2</a></li>
+      <li class="page-item"><a class="page-link" href="#!">3</a></li>
+    </ul>
+  </nav>
+</x-example>
+<x-example>
+  <nav aria-label="Small pagination">
+    <ul class="pagination pagination-sm">
+      <li class="page-item active" aria-current="page">
+        <span class="page-link">1</span>
+      </li>
+      <li class="page-item"><a class="page-link" href="#!">2</a></li>
+      <li class="page-item"><a class="page-link" href="#!">3</a></li>
+    </ul>
+  </nav>
+</x-example>
+
+<h2 id="alignment">Alignment</h2>
+<p><code>.pagination</code> is a flex container, so <a href="../utilities/flex.html">flex utilities</a> move it.</p>
+<x-example>
+  <nav aria-label="Centered pagination">
+    <ul class="pagination justify-content-center">
+      <li class="page-item disabled">
+        <a class="page-link" aria-disabled="true">Previous</a>
+      </li>
+      <li class="page-item"><a class="page-link" href="#!">1</a></li>
+      <li class="page-item"><a class="page-link" href="#!">2</a></li>
+      <li class="page-item"><a class="page-link" href="#!">3</a></li>
+      <li class="page-item">
+        <a class="page-link" href="#!">Next</a>
+      </li>
+    </ul>
+  </nav>
+</x-example>
+<x-example>
+  <nav aria-label="Right-aligned pagination">
+    <ul class="pagination justify-content-end">
+      <li class="page-item disabled">
+        <a class="page-link" aria-disabled="true">Previous</a>
+      </li>
+      <li class="page-item"><a class="page-link" href="#!">1</a></li>
+      <li class="page-item"><a class="page-link" href="#!">2</a></li>
+      <li class="page-item"><a class="page-link" href="#!">3</a></li>
+      <li class="page-item">
+        <a class="page-link" href="#!">Next</a>
+      </li>
+    </ul>
+  </nav>
+</x-example>
+
+<h2 id="css">CSS</h2>
+<p>Local variables on <code>.pagination</code>. The active colour is gold-700 in light mode and gold-500 in dark mode.</p>
+<x-code lang="css">
+.pagination {
+  --bs-pagination-padding-x: 0.75rem;
+  --bs-pagination-padding-y: 0.375rem;
+  --bs-pagination-font-size: 1rem;
+  --bs-pagination-color: var(--bs-link-color);
+  --bs-pagination-bg: var(--bs-body-bg);
+  --bs-pagination-border-width: var(--bs-border-width);
+  --bs-pagination-border-color: var(--bs-border-color);
+  --bs-pagination-border-radius: 2px;
+  --bs-pagination-hover-color: var(--bs-link-hover-color);
+  --bs-pagination-hover-bg: var(--bs-tertiary-bg);
+  --bs-pagination-hover-border-color: var(--bs-border-color);
+  --bs-pagination-focus-color: var(--bs-link-hover-color);
+  --bs-pagination-focus-bg: var(--bs-secondary-bg);
+  --bs-pagination-focus-box-shadow: 0 0 0 0.25rem rgba(184, 148, 31, 0.4);
+  --bs-pagination-active-color: #0a1b3d;
+  --bs-pagination-active-bg: #b8941f;
+  --bs-pagination-active-border-color: #b8941f;
+  --bs-pagination-disabled-color: var(--bs-secondary-color);
+  --bs-pagination-disabled-bg: var(--bs-secondary-bg);
+  --bs-pagination-disabled-border-color: var(--bs-border-color);
+}
+
+[data-bs-theme="dark"] .pagination {
+  --bs-pagination-active-bg: var(--bs-gold-500);
+  --bs-pagination-active-border-color: var(--bs-gold-500);
+}
+</x-code>
+<p>Override on one instance with an inline style:</p>
+<x-example>
+  <nav aria-label="Navy pagination">
+    <ul class="pagination" style="--bs-pagination-active-bg: var(--bs-navy); --bs-pagination-active-border-color: var(--bs-navy); --bs-pagination-active-color: var(--bs-cream);">
+      <li class="page-item"><a class="page-link" href="#!">1</a></li>
+      <li class="page-item active" aria-current="page"><span class="page-link">2</span></li>
+      <li class="page-item"><a class="page-link" href="#!">3</a></li>
+    </ul>
+  </nav>
+</x-example>

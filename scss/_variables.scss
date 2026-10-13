@@ -1,0 +1,247 @@
+// Bootstrap variable overrides — light mode.
+// Every value here is derived from the RopeBreak palette in `_palette.scss`.
+// Loaded before Bootstrap's own `_variables.scss`, so `!default` there yields.
+
+// Options
+$prefix: bs-;
+$enable-dark-mode: true;
+$enable-cssgrid: true;
+$enable-negative-margins: true;
+$enable-shadows: false;
+$enable-gradients: false;
+$min-contrast-ratio: 4.5;
+$color-contrast-dark: $rb-navy-900;
+$color-contrast-light: $rb-cream-50;
+
+// Grays — cream ramp on the light end, navy ramp on the dark end
+$white: #fff;
+$gray-100: $rb-cream-50;
+$gray-200: $rb-cream-100;
+$gray-300: $rb-cream-300;
+$gray-400: #b7b1a0;
+$gray-500: #8a8f9f;
+$gray-600: $rb-navy-300;
+$gray-700: $rb-navy-500;
+$gray-800: $rb-navy-700;
+$gray-900: $rb-navy-900;
+$black: #000;
+
+// Base colors used by Bootstrap's `$colors` map (kept for `--bs-blue` etc.)
+$blue: $rb-navy-500;
+$indigo: $rb-navy-700;
+$purple: #5a3d8a;
+$pink: #b3266a;
+$red: $rb-red-600;
+$orange: #c0641b;
+$yellow: $rb-gold-500;
+$green: $rb-green-600;
+$teal: #2a7f7a;
+$cyan: $rb-navy-300;
+
+// Theme colors
+$primary: $rb-gold-700; // title-belt gold — swapped to gold-500 in dark mode
+$secondary: $rb-navy-300; // "tale of the tape" stat blue
+$success: $rb-green-600; // three-count green
+$info: $rb-navy-500; // bracket-board navy
+$warning: $rb-gold-300; // top of the gold ramp
+$danger: $rb-red-600; // red corner / DQ
+$light: $rb-cream-50; // program paper
+$dark: $rb-navy-900; // arena black-out
+
+// Emphasis / subtle variants (light)
+$primary-text-emphasis: #6b5410;
+$secondary-text-emphasis: $rb-navy-700;
+$success-text-emphasis: #1b4d1e;
+$info-text-emphasis: $rb-navy-900;
+$warning-text-emphasis: #6b5410;
+$danger-text-emphasis: #6b1712;
+$light-text-emphasis: $rb-navy-700;
+$dark-text-emphasis: $rb-navy-900;
+
+$primary-bg-subtle: #f3e8c3;
+$secondary-bg-subtle: $rb-navy-50;
+$success-bg-subtle: #dcecdc;
+$info-bg-subtle: $rb-navy-50;
+$warning-bg-subtle: #faf1d2;
+$danger-bg-subtle: #f3d7d5;
+$light-bg-subtle: $rb-cream-50;
+$dark-bg-subtle: $rb-navy-100;
+
+$primary-border-subtle: $rb-gold-300;
+$secondary-border-subtle: $rb-navy-100;
+$success-border-subtle: #a9d1ab;
+$info-border-subtle: $rb-navy-100;
+$warning-border-subtle: $rb-gold-300;
+$danger-border-subtle: #e2a19c;
+$light-border-subtle: $rb-cream-300;
+$dark-border-subtle: $rb-navy-300;
+
+// Body
+$body-bg: $rb-cream-100;
+$body-color: $rb-navy-900;
+$body-emphasis-color: $black;
+$body-secondary-color: $rb-navy-300;
+$body-secondary-bg: $rb-cream-300;
+$body-tertiary-color: rgba($rb-navy-900, 0.5);
+$body-tertiary-bg: $rb-cream-50;
+
+// Links
+$link-color: $rb-navy-700;
+$link-hover-color: $rb-gold-700;
+$link-decoration: underline;
+
+// Borders
+$border-color: $rb-cream-300;
+$border-color-translucent: rgba($rb-navy-900, 0.175);
+$border-radius: 6px;
+$border-radius-sm: 2px;
+$border-radius-lg: 12px;
+$border-radius-xl: 12px;
+$border-radius-xxl: 12px;
+$border-radius-pill: 999px;
+
+// Shadows
+$box-shadow: $rb-shadow-md;
+$box-shadow-sm: $rb-shadow-sm;
+$box-shadow-lg: $rb-shadow-md;
+
+// Focus
+$focus-ring-opacity: 0.4;
+$focus-ring-color: rgba($primary, $focus-ring-opacity);
+
+// Motion
+$transition-base: all $rb-duration-base $rb-ease-standard;
+$transition-fade: opacity $rb-duration-fast linear;
+$transition-collapse: height $rb-duration-slow $rb-ease-standard;
+$transition-collapse-width: width $rb-duration-slow $rb-ease-standard;
+
+// Spacing — 4px base, nine steps, mirrors `--space-0 … --space-8`
+$spacer: 1rem;
+$spacers: (
+  0: 0,
+  1: 0.25rem,
+  2: 0.5rem,
+  3: 0.75rem,
+  4: 1rem,
+  5: 1.5rem,
+  6: 2rem,
+  7: 3rem,
+  8: 4rem,
+);
+
+// Typography
+$font-family-sans-serif: $rb-font-sans;
+$font-family-monospace: $rb-font-mono;
+$font-size-base: 1rem;
+$font-size-sm: 0.875rem;
+$font-size-lg: 1.125rem;
+$font-weight-medium: 500;
+$font-weight-bold: 700;
+$font-weight-bolder: 800;
+$line-height-base: 1.5;
+$line-height-sm: 1.15;
+$line-height-lg: 1.75;
+
+$h1-font-size: 3rem;
+$h2-font-size: 2rem;
+$h3-font-size: 1.5rem;
+$h4-font-size: 1.125rem;
+$h5-font-size: 1rem;
+$h6-font-size: 0.875rem;
+
+// Headings keep the body family here; `_brand.scss` puts Big Shoulders on
+// h1–h3 only (display type should never ship under 20px).
+$headings-font-family: null;
+$headings-font-weight: 700;
+$headings-line-height: 1.15;
+$headings-margin-bottom: $spacer;
+
+$display-font-family: $rb-font-display;
+$display-font-weight: 800;
+$display-line-height: 1;
+
+$lead-font-size: 1.125rem;
+$lead-font-weight: 400;
+
+$mark-bg: $rb-gold-300;
+$mark-color: $rb-navy-900;
+$code-color: #8a1f5a;
+
+// Buttons & forms
+$btn-border-radius: $border-radius-sm;
+$btn-border-radius-sm: $border-radius-sm;
+$btn-border-radius-lg: $border-radius-sm;
+$btn-font-weight: 500;
+$input-bg: var(--#{$prefix}tertiary-bg); // cream-50 light / navy-700 dark
+$input-border-color: var(--#{$prefix}border-color);
+$input-border-radius: $border-radius-sm;
+$input-border-radius-sm: $border-radius-sm;
+$input-border-radius-lg: $border-radius-sm;
+$form-select-border-radius: $border-radius-sm;
+$form-check-input-border-radius: $border-radius-sm;
+$form-check-input-border: 1px solid var(--#{$prefix}secondary-color);
+$form-check-input-checked-bg-color: $primary;
+$form-check-input-checked-color: $rb-navy-900;
+$form-check-input-indeterminate-color: $rb-navy-900;
+$form-switch-color: $rb-navy-300;
+$form-range-thumb-bg: $primary;
+$form-range-track-bg: var(--#{$prefix}secondary-bg);
+$input-group-addon-bg: var(--#{$prefix}secondary-bg);
+
+// Navs
+$nav-tabs-border-radius: $border-radius-sm;
+$nav-tabs-link-active-color: var(--#{$prefix}emphasis-color);
+$nav-pills-border-radius: $border-radius-sm;
+$nav-pills-link-active-color: $rb-navy-900;
+$navbar-light-color: rgba(var(--#{$prefix}emphasis-color-rgb), 0.75);
+$navbar-light-hover-color: var(--#{$prefix}primary);
+$navbar-light-active-color: var(--#{$prefix}emphasis-color);
+$navbar-dark-color: rgba($rb-cream-100, 0.75);
+$navbar-dark-hover-color: $rb-gold-300;
+$navbar-dark-active-color: $rb-cream-50;
+
+// Components
+$dropdown-border-radius: $border-radius-sm;
+$dropdown-link-active-color: $rb-navy-900;
+$card-border-radius: $border-radius;
+$card-cap-bg: rgba($rb-navy-900, 0.04);
+$accordion-button-active-color: $rb-navy-900;
+$accordion-button-active-bg: $primary-bg-subtle;
+$accordion-icon-active-color: $rb-navy-900;
+$pagination-active-color: $rb-navy-900;
+$pagination-border-radius: $border-radius-sm;
+$list-group-active-color: $rb-navy-900;
+$progress-bar-color: $rb-navy-900;
+$progress-border-radius: $border-radius-sm;
+$badge-border-radius: $border-radius-sm;
+$badge-font-weight: 700;
+$alert-border-radius: $border-radius-sm;
+$toast-border-radius: $border-radius-sm;
+$modal-content-border-radius: $border-radius;
+$popover-border-radius: $border-radius;
+$tooltip-border-radius: $border-radius-sm;
+$breadcrumb-divider: quote(›);
+$tooltip-opacity: 1;
+
+// Z-index — the token scale (dropdown 100 / modal 200 / toast 300) with
+// Bootstrap's intermediate layers slotted between.
+$zindex-dropdown: 100;
+$zindex-sticky: 110;
+$zindex-fixed: 120;
+$zindex-offcanvas-backdrop: 190;
+$zindex-offcanvas: 195;
+$zindex-modal-backdrop: 200;
+$zindex-modal: 205;
+$zindex-popover: 210;
+$zindex-tooltip: 220;
+$zindex-toast: 300;
+$zindex-levels: (
+  n1: -1,
+  0: 0,
+  1: 1,
+  2: 2,
+  3: 3,
+  dropdown: 100,
+  modal: 200,
+  toast: 300,
+);

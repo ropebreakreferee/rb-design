@@ -1,0 +1,98 @@
+// Toasts — static stacks use `.show`; live toasts are `popover="manual"`
+// elements shown by `<button popovertarget="t1" popovertargetaction="show">`.
+
+.toast[popover],
+.toast-container[popover] {
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  color: var(--#{$prefix}toast-color, inherit);
+
+  &::backdrop {
+    display: none;
+  }
+}
+
+.toast[popover]:popover-open,
+.toast-container[popover]:popover-open {
+  position: fixed;
+  display: block;
+}
+
+.toast-container[popover] {
+  width: max-content;
+  background: transparent;
+  border: 0;
+}
+
+// Placement for a stand-alone popover toast (defaults to bottom end)
+.toast[popover] {
+  --#{$prefix}toast-offset: #{$spacer};
+
+  inset: auto var(--#{$prefix}toast-offset) var(--#{$prefix}toast-offset) auto;
+
+  &.toast-top-start {
+    inset: var(--#{$prefix}toast-offset) auto auto var(--#{$prefix}toast-offset);
+  }
+
+  &.toast-top-center {
+    inset: var(--#{$prefix}toast-offset) auto auto 50%;
+    transform: translateX(-50%);
+  }
+
+  &.toast-top-end {
+    inset: var(--#{$prefix}toast-offset) var(--#{$prefix}toast-offset) auto auto;
+  }
+
+  &.toast-middle-center {
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  &.toast-bottom-start {
+    inset: auto auto var(--#{$prefix}toast-offset) var(--#{$prefix}toast-offset);
+  }
+
+  &.toast-bottom-center {
+    inset: auto auto var(--#{$prefix}toast-offset) 50%;
+    transform: translateX(-50%);
+  }
+}
+
+// Fade in (progressive)
+.toast.fade:popover-open {
+  opacity: 1;
+}
+
+@starting-style {
+  .toast.fade:popover-open {
+    opacity: 0;
+  }
+}
+
+// Auto-hide: fades out after `--bs-toast-delay` (visual only — the popover
+// stays "open" until its close button or another toggle hides it).
+.toast-autohide:popover-open {
+  animation: rb-toast-autohide var(--#{$prefix}toast-delay, 5s) linear forwards;
+}
+
+@keyframes rb-toast-autohide {
+  0%,
+  85% {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast-autohide:popover-open {
+    animation-duration: 0.01ms;
+    animation-delay: var(--#{$prefix}toast-delay, 5s);
+  }
+}

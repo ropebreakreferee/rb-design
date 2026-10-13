@@ -1,0 +1,167 @@
+// Modal — three ways to open, one stylesheet.
+//
+//   Baseline (Popover API, Baseline 2024):
+//     <button popovertarget="m1">Open</button>
+//     <dialog class="modal fade" popover id="m1"> … </dialog>
+//     Light-dismiss, Escape, top layer, ::backdrop.
+//
+//   Enhancement (Invoker Commands):
+//     <button commandfor="m1" command="show-modal" popovertarget="m1">
+//     Engines that know `command` run a true modal dialog (inert page, focus
+//     trap) and ignore `popovertarget`; everyone else gets the popover.
+//
+//   Fallback (`:target`):
+//     <a href="#m1">Open</a> <div class="modal" id="m1"> … </div>
+//     Close with <a href="#!" class="btn-close">.
+//
+// `.modal` is the box (not a full-screen overlay), so a click outside it lands
+// on the backdrop and light-dismisses the popover.
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--#{$prefix}modal-zindex);
+  display: none;
+  width: 100%;
+  max-width: calc(var(--#{$prefix}modal-width) + 2 * var(--#{$prefix}modal-margin));
+  height: fit-content;
+  max-height: 100%;
+  margin: 0 auto;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  outline: 0;
+
+  &:popover-open {
+    display: block;
+  }
+
+  &[open] {
+    display: block;
+  }
+
+  // :target has no ::backdrop: dim the box and spread the same colour outward
+  &:target {
+    display: block;
+    background-color: rgba($modal-backdrop-bg, $modal-backdrop-opacity);
+    box-shadow: 0 0 0 100vmax rgba($modal-backdrop-bg, $modal-backdrop-opacity);
+  }
+
+  &::backdrop {
+    background-color: rgba($modal-backdrop-bg, $modal-backdrop-opacity);
+  }
+
+  // Size modifiers live on .modal-dialog; lift them to the box
+  &:has(> .modal-dialog-centered) {
+    margin: auto;
+  }
+
+  &:has(> .modal-dialog-scrollable) {
+    height: 100%;
+  }
+
+  &:has(> .modal-fullscreen) {
+    max-width: none;
+    height: 100%;
+  }
+
+  @include media-breakpoint-up(sm) {
+    &:has(> .modal-sm) {
+      --#{$prefix}modal-width: #{$modal-sm};
+    }
+  }
+
+  @include media-breakpoint-up(lg) {
+    &:has(> .modal-lg),
+    &:has(> .modal-xl) {
+      --#{$prefix}modal-width: #{$modal-lg};
+    }
+  }
+
+  @include media-breakpoint-up(xl) {
+    &:has(> .modal-xl) {
+      --#{$prefix}modal-width: #{$modal-xl};
+    }
+  }
+
+  @each $breakpoint in map-keys($grid-breakpoints) {
+    $infix: breakpoint-infix($breakpoint, $grid-breakpoints);
+    $postfix: if($infix != "", $infix + "-down", "");
+
+    @include media-breakpoint-down($breakpoint) {
+      &:has(> .modal-fullscreen#{$postfix}) {
+        max-width: none;
+        height: 100%;
+      }
+    }
+  }
+}
+
+.modal-dialog {
+  pointer-events: auto;
+}
+
+// Body scroll lock
+body:has(.modal:popover-open) {
+  overflow: hidden;
+}
+
+body:has(.modal[open]) {
+  overflow: hidden;
+}
+
+body:has(.modal:target) {
+  overflow: hidden;
+}
+
+// Fade — entry via @starting-style, exit via allow-discrete (progressive)
+.modal.fade {
+  opacity: 0;
+  @include transition(
+    opacity $rb-duration-base linear,
+    display $rb-duration-base allow-discrete,
+    overlay $rb-duration-base allow-discrete
+  );
+
+  .modal-dialog {
+    transform: $modal-fade-transform;
+    @include transition($modal-transition);
+  }
+
+  &:popover-open,
+  &[open],
+  &:target {
+    opacity: 1;
+
+    .modal-dialog {
+      transform: $modal-show-transform;
+    }
+  }
+
+  &::backdrop {
+    @include transition(
+      background-color $rb-duration-base linear,
+      display $rb-duration-base allow-discrete,
+      overlay $rb-duration-base allow-discrete
+    );
+  }
+}
+
+@starting-style {
+  .modal.fade:popover-open,
+  .modal.fade[open] {
+    opacity: 0;
+
+    .modal-dialog {
+      transform: $modal-fade-transform;
+    }
+  }
+
+  .modal.fade:popover-open::backdrop,
+  .modal.fade[open]::backdrop {
+    background-color: transparent;
+  }
+}

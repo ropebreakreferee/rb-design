@@ -1,0 +1,273 @@
+<!--
+title: CSS grid
+description: Bootstrap's opt-in CSS Grid system is switched on in this theme — .grid, .g-col-* and .g-start-*.
+section: Layout
+order: 6
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  Bootstrap 5.1 added a separate grid built on CSS Grid, behind <code>$enable-cssgrid</code>. Stock
+  Bootstrap ships it off. rb-bootstrap compiles with it <strong>on</strong>, alongside the regular
+  <a href="grid.html">flexbox grid</a>. Use whichever suits the layout; they do not interfere with each
+  other.
+</p>
+<ul>
+  <li><strong>The parent is <code>.grid</code>, not <code>.row</code>.</strong> It sets <code>display: grid</code> with twelve equal template columns and a gap.</li>
+  <li><strong>Children are <code>.g-col-*</code>, not <code>.col-*</code>.</strong> <code>.g-col-4</code> spans four template columns. Responsive infixes work as usual: <code>.g-col-md-6</code>.</li>
+  <li><strong>Placement uses <code>.g-start-*</code>.</strong> Instead of offsets, set the start line (1–11).</li>
+  <li><strong>Everything else is a CSS variable.</strong> <code>--bs-columns</code>, <code>--bs-rows</code> and <code>--bs-gap</code> on <code>.grid</code> change the template without a recompile.</li>
+</ul>
+<x-code lang="css">
+.grid {
+  display: grid;
+  grid-template-rows: repeat(var(--bs-rows, 1), 1fr);
+  grid-template-columns: repeat(var(--bs-columns, 12), 1fr);
+  gap: var(--bs-gap, 1.5rem);
+}
+</x-code>
+
+<h2 id="key-differences">Key differences</h2>
+<p>Compared to the default grid system:</p>
+<ul>
+  <li>Flex utilities do not affect the CSS Grid columns in the same way.</li>
+  <li>Gaps replace gutters. The <code>gap</code> property replaces the horizontal <code>padding</code> and functions more like <code>margin</code>. <code>.g-*</code>, <code>.gx-*</code> and <code>.gy-*</code> classes do <em>not</em> apply here; set <code>--bs-gap</code> instead.</li>
+  <li>As such, unlike <code>.row</code>s, <code>.grid</code>s have no negative margins and margin utilities cannot be used to change the grid gutters. Grid gaps are applied horizontally and vertically by default.</li>
+  <li>Inline and custom styles should be viewed as replacements for modifier classes (e.g. <code>style="--bs-columns: 3;"</code> vs <code>class="row-cols-3"</code>).</li>
+  <li>Nesting works similarly, but may require you to reset your column counts on each instance of a nested <code>.grid</code>.</li>
+</ul>
+<x-callout type="info">
+  The <a href="../content/typography.html#description-list-alignment">description list</a> example on the
+  typography page uses the flex grid. Either works; CSS grid wins when you need rows <em>and</em> columns,
+  or when items must line up across rows.
+</x-callout>
+
+<h2 id="examples">Examples</h2>
+
+<h3 id="three-columns">Three columns</h3>
+<p>
+  Three equal-width columns across all viewports and devices can be created by using the
+  <code>.g-col-4</code> classes. Add <a href="breakpoints.html">responsive infixes</a> to change the layout by
+  viewport size.
+</p>
+<x-example>
+  <div class="grid text-center">
+    <div class="g-col-4 border bg-body-tertiary p-3">.g-col-4</div>
+    <div class="g-col-4 border bg-body-tertiary p-3">.g-col-4</div>
+    <div class="g-col-4 border bg-body-tertiary p-3">.g-col-4</div>
+  </div>
+</x-example>
+
+<h3 id="responsive">Responsive</h3>
+<p>Use responsive classes to adjust your layout across viewports. Here we start with two columns on the narrowest viewports, and then grow to three columns on medium viewports and above.</p>
+<x-example>
+  <div class="grid text-center">
+    <div class="g-col-6 g-col-md-4 border bg-body-tertiary p-3">.g-col-6 .g-col-md-4</div>
+    <div class="g-col-6 g-col-md-4 border bg-body-tertiary p-3">.g-col-6 .g-col-md-4</div>
+    <div class="g-col-6 g-col-md-4 border bg-body-tertiary p-3">.g-col-6 .g-col-md-4</div>
+  </div>
+</x-example>
+<p>Compare that to this two-column layout at all viewports.</p>
+<x-example>
+  <div class="grid text-center">
+    <div class="g-col-6 border bg-body-tertiary p-3">.g-col-6</div>
+    <div class="g-col-6 border bg-body-tertiary p-3">.g-col-6</div>
+  </div>
+</x-example>
+
+<h2 id="wrapping">Wrapping</h2>
+<p>Grid items automatically wrap to the next line when there is no more room horizontally. Note that the <code>gap</code> applies to horizontal and vertical gaps between grid items.</p>
+<x-example>
+  <div class="grid text-center">
+    <div class="g-col-6 border bg-body-tertiary p-3">.g-col-6</div>
+    <div class="g-col-6 border bg-body-tertiary p-3">.g-col-6</div>
+    <div class="g-col-6 border bg-body-tertiary p-3">.g-col-6</div>
+    <div class="g-col-6 border bg-body-tertiary p-3">.g-col-6</div>
+  </div>
+</x-example>
+
+<h2 id="starts">Starts</h2>
+<p>
+  Start classes aim to replace our default grid's offset classes, but they are not entirely the same. CSS
+  Grid creates a grid template through styles that tell browsers to "start at this column" and "end at this
+  column." Those properties are <code>grid-column-start</code> and <code>grid-column-end</code>. Start classes
+  are shorthand for the former. Pair them with the column classes to size and align your columns however you
+  need. Start classes begin at <code>1</code> as <code>0</code> is an invalid value for these properties.
+</p>
+<x-example>
+  <div class="grid text-center">
+    <div class="g-col-3 g-start-2 border bg-body-tertiary p-3">.g-col-3 .g-start-2</div>
+    <div class="g-col-4 g-start-6 border bg-body-tertiary p-3">.g-col-4 .g-start-6</div>
+  </div>
+</x-example>
+
+<h2 id="auto-columns">Auto columns</h2>
+<p>
+  When there are no classes on the grid items (the immediate children of a <code>.grid</code>), each grid
+  item will automatically be sized to one column.
+</p>
+<x-example>
+  <div class="grid text-center">
+    <div class="border bg-body-tertiary p-3">1</div>
+    <div class="border bg-body-tertiary p-3">1</div>
+    <div class="border bg-body-tertiary p-3">1</div>
+    <div class="border bg-body-tertiary p-3">1</div>
+    <div class="border bg-body-tertiary p-3">1</div>
+    <div class="border bg-body-tertiary p-3">1</div>
+    <div class="border bg-body-tertiary p-3">1</div>
+    <div class="border bg-body-tertiary p-3">1</div>
+    <div class="border bg-body-tertiary p-3">1</div>
+    <div class="border bg-body-tertiary p-3">1</div>
+    <div class="border bg-body-tertiary p-3">1</div>
+    <div class="border bg-body-tertiary p-3">1</div>
+  </div>
+</x-example>
+<p>This behaviour can be mixed with grid column classes.</p>
+<x-example>
+  <div class="grid text-center">
+    <div class="g-col-6 border bg-body-tertiary p-3">.g-col-6</div>
+    <div class="border bg-body-tertiary p-3">1</div>
+    <div class="border bg-body-tertiary p-3">1</div>
+    <div class="border bg-body-tertiary p-3">1</div>
+    <div class="border bg-body-tertiary p-3">1</div>
+    <div class="border bg-body-tertiary p-3">1</div>
+    <div class="border bg-body-tertiary p-3">1</div>
+  </div>
+</x-example>
+
+<h2 id="nesting">Nesting</h2>
+<p>
+  Similar to our default grid system, our CSS Grid allows for easy nesting of <code>.grid</code>s. However,
+  unlike the default, this grid inherits changes in the rows, columns and gaps. Consider the example below:
+</p>
+<ul>
+  <li>We override the default number of columns with a local CSS variable: <code>--bs-columns: 3</code>.</li>
+  <li>In the first auto column, the column count is inherited and each column is one-third of the available width.</li>
+  <li>In the second auto column, we have reset the column count on the nested <code>.grid</code> to 12 (our default).</li>
+  <li>The third auto column has no nested content.</li>
+</ul>
+<p>In practice this allows for more complex and custom layouts when compared to the default grid system.</p>
+<x-example>
+  <div class="grid text-center" style="--bs-columns: 3;">
+    <div class="border bg-body-tertiary p-3">
+      First auto-column
+      <div class="grid mt-2">
+        <div class="border bg-body-secondary p-2">Auto-column</div>
+        <div class="border bg-body-secondary p-2">Auto-column</div>
+      </div>
+    </div>
+    <div class="border bg-body-tertiary p-3">
+      Second auto-column
+      <div class="grid mt-2" style="--bs-columns: 12;">
+        <div class="g-col-6 border bg-body-secondary p-2">6 of 12</div>
+        <div class="g-col-4 border bg-body-secondary p-2">4 of 12</div>
+        <div class="g-col-2 border bg-body-secondary p-2">2 of 12</div>
+      </div>
+    </div>
+    <div class="border bg-body-tertiary p-3">Third auto-column</div>
+  </div>
+</x-example>
+
+<h2 id="customizing">Customizing</h2>
+<p>
+  Customise the number of columns, the number of rows and the width of the gaps with local CSS variables.
+  This is the main advantage over the flex grid: one inline style, no recompile.
+</p>
+<table class="table table-sm">
+  <thead><tr><th scope="col">Variable</th><th scope="col">Fallback value</th><th scope="col">Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>--bs-rows</code></td><td><code>1</code></td><td>The number of rows in your grid template</td></tr>
+    <tr><td><code>--bs-columns</code></td><td><code>12</code></td><td>The number of columns in your grid template</td></tr>
+    <tr><td><code>--bs-gap</code></td><td><code>1.5rem</code></td><td>The size of the gap between columns (vertical and horizontal)</td></tr>
+  </tbody>
+</table>
+<p>These CSS variables have no default value; instead, they apply fallback values that are used <em>until</em> a local instance is provided.</p>
+
+<h3 id="no-grid-classes">No grid classes</h3>
+<p>
+  Immediate children elements of <code>.grid</code> are grid items, so they are sized without explicitly
+  adding a <code>.g-col</code> class. Set <code>--bs-columns: 3</code> and you have a three-wide board.
+</p>
+<x-example>
+  <div class="grid text-center" style="--bs-columns: 3;">
+    <div class="border bg-body-tertiary p-3">Auto-column</div>
+    <div class="border bg-body-tertiary p-3">Auto-column</div>
+    <div class="border bg-body-tertiary p-3">Auto-column</div>
+  </div>
+</x-example>
+
+<h3 id="columns-and-rows">Columns and rows</h3>
+<p>
+  Adjust the number of columns and rows together. A tournament bracket is a natural fit: four rows, three
+  columns, square corners from <code>.frame-bracket</code> on each cell.
+</p>
+<x-example>
+  <div class="grid text-center" style="--bs-columns: 3; --bs-rows: 4;">
+    <div class="border bg-body-tertiary p-3 frame-bracket">Auto-column</div>
+    <div class="border bg-body-tertiary p-3 frame-bracket">Auto-column</div>
+    <div class="border bg-body-tertiary p-3 frame-bracket">Auto-column</div>
+    <div class="border bg-body-tertiary p-3 frame-bracket">Auto-column</div>
+    <div class="border bg-body-tertiary p-3 frame-bracket">Auto-column</div>
+    <div class="border bg-body-tertiary p-3 frame-bracket">Auto-column</div>
+    <div class="border bg-body-tertiary p-3 frame-bracket">Auto-column</div>
+    <div class="border bg-body-tertiary p-3 frame-bracket">Auto-column</div>
+    <div class="border bg-body-tertiary p-3 frame-bracket">Auto-column</div>
+    <div class="border bg-body-tertiary p-3 frame-bracket">Auto-column</div>
+    <div class="border bg-body-tertiary p-3 frame-bracket">Auto-column</div>
+    <div class="border bg-body-tertiary p-3 frame-bracket">Auto-column</div>
+  </div>
+</x-example>
+
+<h3 id="gaps">Gaps</h3>
+<p>
+  Change the gap with <code>--bs-gap</code>. Use the token custom properties
+  (<code>--space-0</code> … <code>--space-8</code>) so the value stays on the scale.
+</p>
+<x-example>
+  <div class="grid text-center" style="--bs-gap: var(--space-2);">
+    <div class="g-col-6 border bg-body-tertiary p-3">.g-col-6</div>
+    <div class="g-col-6 border bg-body-tertiary p-3">.g-col-6</div>
+    <div class="g-col-6 border bg-body-tertiary p-3">.g-col-6</div>
+    <div class="g-col-6 border bg-body-tertiary p-3">.g-col-6</div>
+  </div>
+</x-example>
+<p>
+  Because <code>gap</code> takes two values, you can set the vertical and horizontal gaps separately:
+  <code>row-gap column-gap</code>.
+</p>
+<x-example>
+  <div class="grid text-center" style="--bs-gap: 0 var(--space-4);">
+    <div class="g-col-6 border bg-body-tertiary p-3">.g-col-6</div>
+    <div class="g-col-6 border bg-body-tertiary p-3">.g-col-6</div>
+    <div class="g-col-6 border bg-body-tertiary p-3">.g-col-6</div>
+    <div class="g-col-6 border bg-body-tertiary p-3">.g-col-6</div>
+  </div>
+</x-example>
+
+<h2 id="sass">Sass</h2>
+<p>
+  One limitation of the CSS Grid is that the default classes are still generated by two Sass variables,
+  <code>$grid-columns</code> and <code>$grid-gutter-width</code>. This effectively predetermines the number of
+  classes generated in your compiled CSS. You have two options here:
+</p>
+<ul>
+  <li>Modify those default Sass variables and recompile your CSS.</li>
+  <li>Use inline or custom styles to augment the provided classes.</li>
+</ul>
+<p>The theme sets the switch for you; the rest is at Bootstrap's defaults:</p>
+<x-code lang="scss">
+$enable-cssgrid: true;   // scss/_variables.scss
+$grid-columns: 12;
+$grid-gutter-width: 1.5rem;
+</x-code>
+<p>
+  For example, you can increase the column count and change the gap size, and then size your grid items
+  with a mix of inline styles and predefined CSS Grid column classes (e.g. <code>.g-col-4</code>).
+</p>
+<x-example>
+  <div class="grid text-center" style="--bs-columns: 18; --bs-gap: .5rem;">
+    <div class="border bg-body-tertiary p-3" style="grid-column: span 14;">14 columns</div>
+    <div class="g-col-4 border bg-body-tertiary p-3">.g-col-4</div>
+  </div>
+</x-example>

@@ -1,0 +1,327 @@
+<!--
+title: Toasts
+description: Lightweight notifications shown from a button with the Popover API — placed, stacked and faded by CSS.
+section: Components
+order: 32
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  A live toast is a <code>&lt;div class="toast" popover="manual"&gt;</code>. A button with
+  <code>popovertarget</code> and <code>popovertargetaction="show"</code> opens it in the top layer; its close
+  button uses <code>popovertargetaction="hide"</code>. <code>popover="manual"</code> means a click elsewhere
+  does not dismiss it, which is what a notification wants.
+</p>
+<ul>
+  <li><strong>Baseline:</strong> Popover API (Chrome 114, Safari 17, Firefox 125). Static toasts with <code>.show</code> work everywhere.</li>
+  <li><strong>Enhancement:</strong> <code>.fade</code> animates the opacity in with <code>@starting-style</code>.</li>
+  <li><strong>Enhancement:</strong> <code>.toast-autohide</code> fades the toast out after <code>--bs-toast-delay</code> — a CSS animation, see <a href="#auto-hide">Auto-hide</a> for the catch.</li>
+  <li><strong>Fallback:</strong> a static <code>.toast.show</code> placed in markup by the server.</li>
+</ul>
+<x-callout type="warning">
+  There is no way to show a toast <em>on its own</em> after an event without a script. Every live toast on this
+  page opens from a button. If a page load should announce something, render a static <code>.toast.show</code>
+  with a close button that is a plain link.
+</x-callout>
+
+<h2 id="basic">Basic</h2>
+<p>
+  The anatomy: <code>.toast-header</code> with a title, timestamp and close button, then
+  <code>.toast-body</code>. Static toasts carry <code>.show</code>; without it, <code>.toast</code> is
+  <code>display: none</code>.
+</p>
+<x-example>
+  <div class="toast show" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast-header">
+      <svg class="rounded me-2" width="20" height="20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="#b8941f"></rect></svg>
+      <strong class="me-auto">Bootstrap</strong>
+      <small>11 mins ago</small>
+      <button type="button" class="btn-close" aria-label="Close"></button>
+    </div>
+    <div class="toast-body">
+      Hello, world! This is a toast message.
+    </div>
+  </div>
+</x-example>
+
+<h2 id="live-example">Live example</h2>
+<p>
+  Press the button. The toast appears bottom-right (the default placement for a popover toast) and stays until
+  closed.
+</p>
+<x-example>
+  <button type="button" class="btn btn-primary" popovertarget="toasts-live" popovertargetaction="show">Show live toast</button>
+
+  <div class="toast fade" popover="manual" id="toasts-live" role="status" aria-live="polite" aria-atomic="true">
+    <div class="toast-header">
+      <svg class="rounded me-2" width="20" height="20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="#b8941f"></rect></svg>
+      <strong class="me-auto">Bootstrap</strong>
+      <small>11 mins ago</small>
+      <button type="button" class="btn-close" popovertarget="toasts-live" popovertargetaction="hide" aria-label="Close"></button>
+    </div>
+    <div class="toast-body">
+      Hello, world! This is a toast message.
+    </div>
+  </div>
+</x-example>
+<p>
+  Because the toast is a popover, it can sit anywhere in the DOM — put it next to the button or at the end of
+  <code>&lt;body&gt;</code>. Pressing "show" on a toast that is already open does nothing; closing it first
+  resets it.
+</p>
+
+<h2 id="translucent">Translucent</h2>
+<p>
+  Toasts are slightly translucent (<code>--bs-toast-bg</code> is the body background at 85 % opacity), so
+  they blend over whatever is beneath. On a dark region, wrap the toast in <code>data-bs-theme="dark"</code>.
+</p>
+<x-example class="bg-navy p-4" title="On a navy background">
+  <div class="toast show" role="alert" aria-live="assertive" aria-atomic="true" data-bs-theme="dark">
+    <div class="toast-header">
+      <svg class="rounded me-2" width="20" height="20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="#e6c769"></rect></svg>
+      <strong class="me-auto">Bootstrap</strong>
+      <small class="text-body-secondary">11 mins ago</small>
+      <button type="button" class="btn-close" aria-label="Close"></button>
+    </div>
+    <div class="toast-body">
+      Hello, world! This is a toast message.
+    </div>
+  </div>
+</x-example>
+
+<h2 id="stacking">Stacking</h2>
+<p>
+  Static toasts stack when wrapped in <code>.toast-container</code>; it spaces them with
+  <code>--bs-toast-spacing</code>.
+</p>
+<x-example>
+  <div class="toast-container position-static">
+    <div class="toast show" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="toast-header">
+        <svg class="rounded me-2" width="20" height="20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="#b8941f"></rect></svg>
+        <strong class="me-auto">Bootstrap</strong>
+        <small class="text-body-secondary">just now</small>
+        <button type="button" class="btn-close" aria-label="Close"></button>
+      </div>
+      <div class="toast-body">
+        See? Just like this.
+      </div>
+    </div>
+
+    <div class="toast show" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="toast-header">
+        <svg class="rounded me-2" width="20" height="20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="#b8941f"></rect></svg>
+        <strong class="me-auto">Bootstrap</strong>
+        <small class="text-body-secondary">2 seconds ago</small>
+        <button type="button" class="btn-close" aria-label="Close"></button>
+      </div>
+      <div class="toast-body">
+        Heads up, toasts will stack automatically
+      </div>
+    </div>
+  </div>
+</x-example>
+<p>
+  A <em>live</em> stack is a <code>.toast-container</code> that is itself the popover. The toasts inside use
+  <code>.show</code>, and position utilities place the container. Any close button hides the whole stack —
+  individual toasts cannot be dismissed on their own this way.
+</p>
+<x-example>
+  <button type="button" class="btn btn-primary" popovertarget="toasts-stack" popovertargetaction="show">Show a stack</button>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-4" popover="manual" id="toasts-stack">
+    <div class="toast show" role="status" aria-live="polite" aria-atomic="true">
+      <div class="toast-header">
+        <strong class="me-auto">Ring crew</strong>
+        <small class="text-body-secondary">just now</small>
+        <button type="button" class="btn-close" popovertarget="toasts-stack" popovertargetaction="hide" aria-label="Close"></button>
+      </div>
+      <div class="toast-body">Turnbuckle pads replaced.</div>
+    </div>
+    <div class="toast show" role="status" aria-live="polite" aria-atomic="true">
+      <div class="toast-header">
+        <strong class="me-auto">Production</strong>
+        <small class="text-body-secondary">2 seconds ago</small>
+        <button type="button" class="btn-close" popovertarget="toasts-stack" popovertargetaction="hide" aria-label="Close"></button>
+      </div>
+      <div class="toast-body">Pyro test at 6:45.</div>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="custom-content">Custom content</h2>
+<p>Drop the header and use flex utilities for a compact toast.</p>
+<x-example>
+  <div class="toast show align-items-center" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="d-flex">
+      <div class="toast-body">
+        Hello, world! This is a toast message.
+      </div>
+      <button type="button" class="btn-close me-2 m-auto" aria-label="Close"></button>
+    </div>
+  </div>
+</x-example>
+<p>Or add controls in the body.</p>
+<x-example>
+  <div class="toast show" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast-body">
+      Hello, world! This is a toast message.
+      <div class="mt-2 pt-2 border-top">
+        <button type="button" class="btn btn-primary btn-sm">Take action</button>
+        <button type="button" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="color-schemes">Color schemes</h2>
+<p>
+  <code>.text-bg-*</code> and <code>.border-0</code> colour a toast. The primary variant is gold with navy
+  text; <code>.text-bg-navy</code> is cream on navy. On a dark fill add <code>.btn-close-white</code>.
+</p>
+<x-example>
+  <div class="toast show align-items-center text-bg-primary border-0 mb-4" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="d-flex">
+      <div class="toast-body">
+        Hello, world! This is a toast message.
+      </div>
+      <button type="button" class="btn-close me-2 m-auto" aria-label="Close"></button>
+    </div>
+  </div>
+  <div class="toast show align-items-center text-bg-navy border-0" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="d-flex">
+      <div class="toast-body">
+        Bell time moved to 7:30.
+      </div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" aria-label="Close"></button>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="placement">Placement</h2>
+<p>
+  A popover toast defaults to the bottom-end corner, inset by <code>--bs-toast-offset</code> (1rem). Six
+  classes move it: <code>.toast-top-start</code>, <code>.toast-top-center</code>, <code>.toast-top-end</code>,
+  <code>.toast-middle-center</code>, <code>.toast-bottom-start</code> and <code>.toast-bottom-center</code>.
+</p>
+<x-example class="d-flex flex-wrap gap-2">
+  <button type="button" class="btn btn-outline-primary" popovertarget="toasts-ts" popovertargetaction="show">Top start</button>
+  <button type="button" class="btn btn-outline-primary" popovertarget="toasts-tc" popovertargetaction="show">Top center</button>
+  <button type="button" class="btn btn-outline-primary" popovertarget="toasts-te" popovertargetaction="show">Top end</button>
+  <button type="button" class="btn btn-outline-primary" popovertarget="toasts-mc" popovertargetaction="show">Middle center</button>
+  <button type="button" class="btn btn-outline-primary" popovertarget="toasts-bs" popovertargetaction="show">Bottom start</button>
+  <button type="button" class="btn btn-outline-primary" popovertarget="toasts-bc" popovertargetaction="show">Bottom center</button>
+  <button type="button" class="btn btn-outline-primary" popovertarget="toasts-be" popovertargetaction="show">Bottom end (default)</button>
+
+  <div class="toast fade toast-top-start" popover="manual" id="toasts-ts" role="status" aria-live="polite" aria-atomic="true">
+    <div class="d-flex"><div class="toast-body">Top start</div><button type="button" class="btn-close me-2 m-auto" popovertarget="toasts-ts" popovertargetaction="hide" aria-label="Close"></button></div>
+  </div>
+  <div class="toast fade toast-top-center" popover="manual" id="toasts-tc" role="status" aria-live="polite" aria-atomic="true">
+    <div class="d-flex"><div class="toast-body">Top center</div><button type="button" class="btn-close me-2 m-auto" popovertarget="toasts-tc" popovertargetaction="hide" aria-label="Close"></button></div>
+  </div>
+  <div class="toast fade toast-top-end" popover="manual" id="toasts-te" role="status" aria-live="polite" aria-atomic="true">
+    <div class="d-flex"><div class="toast-body">Top end</div><button type="button" class="btn-close me-2 m-auto" popovertarget="toasts-te" popovertargetaction="hide" aria-label="Close"></button></div>
+  </div>
+  <div class="toast fade toast-middle-center" popover="manual" id="toasts-mc" role="status" aria-live="polite" aria-atomic="true">
+    <div class="d-flex"><div class="toast-body">Middle center</div><button type="button" class="btn-close me-2 m-auto" popovertarget="toasts-mc" popovertargetaction="hide" aria-label="Close"></button></div>
+  </div>
+  <div class="toast fade toast-bottom-start" popover="manual" id="toasts-bs" role="status" aria-live="polite" aria-atomic="true">
+    <div class="d-flex"><div class="toast-body">Bottom start</div><button type="button" class="btn-close me-2 m-auto" popovertarget="toasts-bs" popovertargetaction="hide" aria-label="Close"></button></div>
+  </div>
+  <div class="toast fade toast-bottom-center" popover="manual" id="toasts-bc" role="status" aria-live="polite" aria-atomic="true">
+    <div class="d-flex"><div class="toast-body">Bottom center</div><button type="button" class="btn-close me-2 m-auto" popovertarget="toasts-bc" popovertargetaction="hide" aria-label="Close"></button></div>
+  </div>
+  <div class="toast fade" popover="manual" id="toasts-be" role="status" aria-live="polite" aria-atomic="true">
+    <div class="d-flex"><div class="toast-body">Bottom end</div><button type="button" class="btn-close me-2 m-auto" popovertarget="toasts-be" popovertargetaction="hide" aria-label="Close"></button></div>
+  </div>
+</x-example>
+<p>
+  For static toasts, place a <code>.toast-container</code> with <a href="../utilities/position.html">position utilities</a>
+  inside a positioned parent, exactly as in stock Bootstrap.
+</p>
+<x-example>
+  <div class="position-relative bg-body-secondary rounded" style="min-height: 240px;" aria-live="polite" aria-atomic="true">
+    <div class="toast-container position-absolute top-0 end-0 p-4">
+      <div class="toast show" role="alert" aria-atomic="true">
+        <div class="toast-header">
+          <strong class="me-auto">Bootstrap</strong>
+          <small>11 mins ago</small>
+          <button type="button" class="btn-close" aria-label="Close"></button>
+        </div>
+        <div class="toast-body">
+          Hello, world! This is a toast message.
+        </div>
+      </div>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="auto-hide">Auto-hide</h2>
+<p>
+  <code>.toast-autohide</code> fades the toast out after <code>--bs-toast-delay</code> (default 5s). This is a
+  CSS animation on <code>:popover-open</code>, so it is <strong>visual only</strong>: the popover is still open
+  after it fades. A button with <code>popovertargetaction="show"</code> would then do nothing, so use the
+  default <em>toggle</em> action — the next press silently closes the invisible toast and the press after that
+  shows it again. Keep a close button too.
+</p>
+<x-example>
+  <button type="button" class="btn btn-primary" popovertarget="toasts-autohide">Show auto-hiding toast</button>
+
+  <div class="toast fade toast-autohide" popover="manual" id="toasts-autohide" role="status" aria-live="polite" aria-atomic="true" style="--bs-toast-delay: 4s">
+    <div class="toast-header">
+      <strong class="me-auto">Countdown</strong>
+      <small>4 seconds</small>
+      <button type="button" class="btn-close" popovertarget="toasts-autohide" popovertargetaction="hide" aria-label="Close"></button>
+    </div>
+    <div class="toast-body">Fades out on its own. Under reduced motion it disappears at the delay instead of fading.</div>
+  </div>
+</x-example>
+
+<h2 id="accessibility">Accessibility</h2>
+<ul>
+  <li>Use <code>role="status"</code> + <code>aria-live="polite"</code> for information and <code>role="alert"</code> + <code>aria-live="assertive"</code> for things that need attention. Add <code>aria-atomic="true"</code> so the whole toast is read.</li>
+  <li>Because a popover toast is <code>display: none</code> until shown, some screen readers announce it only when its content changes. Put the live-region attributes on a permanent wrapper (as in the static placement example) if announcements matter.</li>
+  <li>The close button must be a real button with <code>popovertargetaction="hide"</code>.</li>
+  <li>Toasts with a close button that the user cannot find in time are a failure. Do not auto-hide anything the user must act on.</li>
+  <li>Dark mode: the background and header use <code>--bs-body-bg</code>, so toasts follow <code>data-bs-theme</code> and the system scheme.</li>
+</ul>
+
+<h2 id="css">CSS</h2>
+<p>All of Bootstrap's <code>--bs-toast-*</code> variables apply, plus two of the theme's:</p>
+<x-code lang="css">
+.toast {
+  --bs-toast-zindex: 300;
+  --bs-toast-padding-x: 0.75rem;
+  --bs-toast-padding-y: 0.5rem;
+  --bs-toast-spacing: 1.5rem;
+  --bs-toast-max-width: 350px;
+  --bs-toast-font-size: 0.875rem;
+  --bs-toast-color: ;
+  --bs-toast-bg: rgba(var(--bs-body-bg-rgb), 0.85);
+  --bs-toast-border-width: var(--bs-border-width);
+  --bs-toast-border-color: var(--bs-border-color-translucent);
+  --bs-toast-border-radius: 2px;
+  --bs-toast-box-shadow: var(--bs-box-shadow);
+  --bs-toast-header-color: var(--bs-secondary-color);
+  --bs-toast-header-bg: rgba(var(--bs-body-bg-rgb), 0.85);
+  --bs-toast-header-border-color: var(--bs-border-color-translucent);
+}
+
+.toast[popover] {
+  --bs-toast-offset: 1rem;   /* distance from the viewport edge */
+}
+
+.toast-autohide:popover-open {
+  --bs-toast-delay: 5s;      /* set inline per toast */
+}
+</x-code>
+<p>Behavioural selectors:</p>
+<x-code lang="scss">
+.toast:not(.show)                        // static toasts hidden until .show
+.toast[popover]:popover-open             // live toast: position fixed, display block
+.toast-container[popover]:popover-open   // live stack
+.toast-top-start … .toast-bottom-center  // placement of a popover toast
+.toast.fade:popover-open                 // fade in via @starting-style
+.toast-autohide:popover-open             // rb-toast-autohide keyframes, 85 % hold then fade
+</x-code>

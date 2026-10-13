@@ -1,0 +1,226 @@
+<!--
+title: Spinners
+description: Loading indicators drawn with borders and CSS animation — no images, no script.
+section: Components
+order: 31
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  A spinner is a single element. <code>.spinner-border</code> draws a ring with one transparent side and
+  rotates it; <code>.spinner-grow</code> scales a dot up while fading it in. Both are CSS
+  <code>@keyframes</code> and both use <code>currentcolor</code>, so a text colour utility is all it takes to
+  recolour one. Showing and hiding a spinner is markup — render it when something is loading.
+</p>
+<ul>
+  <li><strong>Baseline:</strong> CSS animation. Works everywhere.</li>
+  <li><strong>Enhancement:</strong> none needed.</li>
+  <li><strong>Fallback:</strong> under <code>prefers-reduced-motion</code> the animation slows to a 1.5s cycle instead of stopping, so it still reads as "busy".</li>
+</ul>
+<p>
+  Always add <code>role="status"</code> and a <code>.visually-hidden</code> label. A spinning ring says nothing
+  to a screen reader on its own.
+</p>
+
+<h2 id="border-spinner">Border spinner</h2>
+<x-example>
+  <div class="spinner-border" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+</x-example>
+
+<h2 id="colors">Colors</h2>
+<p>The ring is <code>currentcolor</code>. Use <a href="../utilities/colors.html">text colour utilities</a>, including the brand <code>.text-gold</code>, <code>.text-navy</code> and <code>.text-cream</code>.</p>
+<x-example>
+  <div class="spinner-border text-primary" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+  <div class="spinner-border text-secondary" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+  <div class="spinner-border text-success" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+  <div class="spinner-border text-danger" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+  <div class="spinner-border text-warning" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+  <div class="spinner-border text-info" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+  <div class="spinner-border text-light" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+  <div class="spinner-border text-dark" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+  <div class="spinner-border text-gold" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+  <div class="spinner-border text-navy" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+</x-example>
+
+<h2 id="growing-spinner">Growing spinner</h2>
+<p><code>.spinner-grow</code> pulses instead of rotating.</p>
+<x-example>
+  <div class="spinner-grow" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+</x-example>
+<x-example>
+  <div class="spinner-grow text-primary" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+  <div class="spinner-grow text-secondary" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+  <div class="spinner-grow text-success" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+  <div class="spinner-grow text-danger" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+  <div class="spinner-grow text-warning" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+  <div class="spinner-grow text-info" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+  <div class="spinner-grow text-light" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+  <div class="spinner-grow text-dark" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+  <div class="spinner-grow text-gold" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+  <div class="spinner-grow text-navy" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+</x-example>
+
+<h2 id="alignment">Alignment</h2>
+<p>Spinners are <code>display: inline-block</code> with <code>vertical-align: -0.125em</code>, so the usual utilities place them.</p>
+<h3>Margin</h3>
+<x-example>
+  <div class="spinner-border m-5" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+</x-example>
+<h3>Flex</h3>
+<x-example>
+  <div class="d-flex justify-content-center">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+</x-example>
+<x-example>
+  <div class="d-flex align-items-center">
+    <strong role="status">Loading the card...</strong>
+    <div class="spinner-border ms-auto" aria-hidden="true"></div>
+  </div>
+</x-example>
+<h3>Floats</h3>
+<x-example>
+  <div class="clearfix">
+    <div class="spinner-border float-end" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+</x-example>
+<h3>Text align</h3>
+<x-example>
+  <div class="text-center">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="size">Size</h2>
+<p><code>.spinner-border-sm</code> and <code>.spinner-grow-sm</code> give a 1rem spinner for inline use.</p>
+<x-example>
+  <div class="spinner-border spinner-border-sm" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+  <div class="spinner-grow spinner-grow-sm" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+</x-example>
+<p>Any other size: set the <code>--bs-spinner-width</code> and <code>--bs-spinner-height</code> variables, or override <code>width</code> and <code>height</code>.</p>
+<x-example>
+  <div class="spinner-border" style="width: 3rem; height: 3rem;" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+  <div class="spinner-grow" style="width: 3rem; height: 3rem;" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+</x-example>
+
+<h2 id="buttons">Buttons</h2>
+<p>Drop a small spinner into a button, with or without text. The label on the button carries the meaning.</p>
+<x-example>
+  <button class="btn btn-primary" type="button" disabled>
+    <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+    <span class="visually-hidden" role="status">Loading...</span>
+  </button>
+  <button class="btn btn-primary" type="button" disabled>
+    <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+    <span role="status">Loading...</span>
+  </button>
+</x-example>
+<x-example>
+  <button class="btn btn-primary" type="button" disabled>
+    <span class="spinner-grow spinner-grow-sm" aria-hidden="true"></span>
+    <span class="visually-hidden" role="status">Loading...</span>
+  </button>
+  <button class="btn btn-primary" type="button" disabled>
+    <span class="spinner-grow spinner-grow-sm" aria-hidden="true"></span>
+    <span role="status">Loading...</span>
+  </button>
+</x-example>
+
+<h2 id="css">CSS</h2>
+<p>Local variables on each spinner class:</p>
+<x-code lang="css">
+.spinner-border {
+  --bs-spinner-width: 2rem;
+  --bs-spinner-height: 2rem;
+  --bs-spinner-vertical-align: -0.125em;
+  --bs-spinner-border-width: 0.25em;
+  --bs-spinner-animation-speed: 0.75s;
+  --bs-spinner-animation-name: spinner-border;
+}
+
+.spinner-border-sm {
+  --bs-spinner-width: 1rem;
+  --bs-spinner-height: 1rem;
+  --bs-spinner-border-width: 0.2em;
+}
+
+.spinner-grow {
+  --bs-spinner-width: 2rem;
+  --bs-spinner-height: 2rem;
+  --bs-spinner-vertical-align: -0.125em;
+  --bs-spinner-animation-speed: 0.75s;
+  --bs-spinner-animation-name: spinner-grow;
+}
+
+.spinner-grow-sm {
+  --bs-spinner-width: 1rem;
+  --bs-spinner-height: 1rem;
+}
+</x-code>
+<p>Slow one down or thicken the ring inline:</p>
+<x-example>
+  <div class="spinner-border text-gold" style="--bs-spinner-animation-speed: 1.5s; --bs-spinner-border-width: 0.5em;" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+</x-example>

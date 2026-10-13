@@ -1,0 +1,128 @@
+<!--
+title: Display
+description: Toggle the display value of an element, responsively and for print, with a single class.
+section: Utilities
+order: 5
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  The display utilities set <code>display</code> and nothing else. They are generated from the Utility API, so
+  every value exists at every breakpoint and for print. This theme keeps Bootstrap's full set; nothing is added
+  or removed here. The <code>display-1</code>…<code>display-6</code> <em>typography</em> classes are a different
+  thing — see <a href="../content/typography.html">Typography</a>.
+</p>
+
+<h2 id="notation">Notation</h2>
+<p>
+  Classes are <code>.d-{value}</code> for <code>xs</code> (no breakpoint infix) and
+  <code>.d-{breakpoint}-{value}</code> for <code>sm</code>, <code>md</code>, <code>lg</code>, <code>xl</code> and
+  <code>xxl</code>. Breakpoint classes apply from that width <strong>upwards</strong> — mobile first, exactly like
+  the <a href="../layout/grid.html">grid</a>.
+</p>
+<p>Where <code>value</code> is one of:</p>
+<ul>
+  <li><code>none</code></li>
+  <li><code>inline</code></li>
+  <li><code>inline-block</code></li>
+  <li><code>block</code></li>
+  <li><code>grid</code></li>
+  <li><code>inline-grid</code></li>
+  <li><code>table</code></li>
+  <li><code>table-cell</code></li>
+  <li><code>table-row</code></li>
+  <li><code>flex</code></li>
+  <li><code>inline-flex</code></li>
+</ul>
+<p>
+  So <code>.d-none</code> hides on every viewport, <code>.d-md-block</code> shows as a block from
+  <code>md</code> (768 px) up, and <code>.d-xxl-inline-grid</code> only kicks in at 1400 px and wider. The
+  breakpoint values are listed on <a href="../layout/breakpoints.html">Breakpoints</a>.
+</p>
+
+<h2 id="examples">Examples</h2>
+<x-example>
+  <div class="d-inline p-2 text-bg-navy">d-inline</div>
+  <div class="d-inline p-2 text-bg-dark">d-inline</div>
+</x-example>
+<x-example>
+  <span class="d-block p-2 text-bg-navy">d-block</span>
+  <span class="d-block p-2 text-bg-dark">d-block</span>
+</x-example>
+
+<h2 id="hiding-elements">Hiding elements</h2>
+<p>
+  To hide something on one range of screens, combine a <code>.d-*-none</code> class with a
+  <code>.d-*-{value}</code> class. There is no "hidden only on md" class — you build it from two.
+</p>
+<table class="table">
+  <thead>
+    <tr><th scope="col">Screen size</th><th scope="col">Class</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Hidden on all</td><td><code>.d-none</code></td></tr>
+    <tr><td>Hidden only on xs</td><td><code>.d-none .d-sm-block</code></td></tr>
+    <tr><td>Hidden only on sm</td><td><code>.d-sm-none .d-md-block</code></td></tr>
+    <tr><td>Hidden only on md</td><td><code>.d-md-none .d-lg-block</code></td></tr>
+    <tr><td>Hidden only on lg</td><td><code>.d-lg-none .d-xl-block</code></td></tr>
+    <tr><td>Hidden only on xl</td><td><code>.d-xl-none .d-xxl-block</code></td></tr>
+    <tr><td>Hidden only on xxl</td><td><code>.d-xxl-none</code></td></tr>
+    <tr><td>Visible on all</td><td><code>.d-block</code></td></tr>
+    <tr><td>Visible only on xs</td><td><code>.d-block .d-sm-none</code></td></tr>
+    <tr><td>Visible only on sm</td><td><code>.d-none .d-sm-block .d-md-none</code></td></tr>
+    <tr><td>Visible only on md</td><td><code>.d-none .d-md-block .d-lg-none</code></td></tr>
+    <tr><td>Visible only on lg</td><td><code>.d-none .d-lg-block .d-xl-none</code></td></tr>
+    <tr><td>Visible only on xl</td><td><code>.d-none .d-xl-block .d-xxl-none</code></td></tr>
+    <tr><td>Visible only on xxl</td><td><code>.d-none .d-xxl-block</code></td></tr>
+  </tbody>
+</table>
+<x-example>
+  <div class="d-lg-none">Hide on lg and wider screens — the undercard.</div>
+  <div class="d-none d-lg-block">Hide on screens smaller than lg — the main event.</div>
+</x-example>
+<x-callout type="info">
+  <code>.d-none</code> removes the element from the accessibility tree too. If it should stay readable to a
+  screen reader, use <a href="../helpers/visually-hidden.html">.visually-hidden</a> instead. If it should keep
+  its space on the page, use <a href="visibility.html">.invisible</a>.
+</x-callout>
+
+<h2 id="display-in-print">Display in print</h2>
+<p>
+  The same values exist with a <code>print</code> infix. They apply inside <code>@media print</code> only, so
+  pair them with a screen class when you want different behaviour on paper.
+</p>
+<ul>
+  <li><code>.d-print-none</code></li>
+  <li><code>.d-print-inline</code></li>
+  <li><code>.d-print-inline-block</code></li>
+  <li><code>.d-print-block</code></li>
+  <li><code>.d-print-grid</code></li>
+  <li><code>.d-print-inline-grid</code></li>
+  <li><code>.d-print-table</code></li>
+  <li><code>.d-print-table-row</code></li>
+  <li><code>.d-print-table-cell</code></li>
+  <li><code>.d-print-flex</code></li>
+  <li><code>.d-print-inline-flex</code></li>
+</ul>
+<x-example>
+  <div class="d-print-none">Screen only (hide on print) — the ticket-booking buttons.</div>
+  <div class="d-none d-print-block">Print only (hide on screen) — the venue address.</div>
+  <div class="d-none d-lg-block d-print-block">Hide up to large on screen, but always show on print.</div>
+</x-example>
+
+<h2 id="css">CSS</h2>
+<p>
+  The classes are generated from the <code>"display"</code> entry of the utilities map with
+  <code>responsive: true</code> and <code>print: true</code>. Override or extend them through the
+  <a href="api.html">Utility API</a>.
+</p>
+<x-code lang="scss">
+"display": (
+  responsive: true,
+  print: true,
+  property: display,
+  class: d,
+  values: inline inline-block block grid inline-grid table table-row table-cell flex inline-flex none
+),
+</x-code>

@@ -1,0 +1,112 @@
+<!--
+title: Shadows
+description: Add or remove shadows to elements with box-shadow utilities — two depths, both from the design tokens.
+section: Utilities
+order: 14
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  Bootstrap ships three shadow sizes. This theme maps them onto the two RopeBreak shadow tokens, so
+  <code>.shadow</code> and <code>.shadow-lg</code> are the same value. The tint is navy-900, not black, so
+  the shadow reads as part of the palette rather than a grey smudge. Both deepen automatically in dark mode
+  (see <a href="../customize/color-modes.html">Color modes</a>).
+</p>
+<table class="table">
+  <thead>
+    <tr><th scope="col">Class</th><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>.shadow-sm</code></td><td><code>--shadow-sm</code></td><td><code>0 1px 2px rgba(10, 27, 61, .08)</code></td><td><code>0 1px 2px rgba(0, 0, 0, .4)</code></td></tr>
+    <tr><td><code>.shadow</code></td><td><code>--shadow-md</code></td><td><code>0 4px 12px rgba(10, 27, 61, .16)</code></td><td><code>0 4px 12px rgba(0, 0, 0, .5)</code></td></tr>
+    <tr><td><code>.shadow-lg</code></td><td><code>--shadow-md</code></td><td><code>0 4px 12px rgba(10, 27, 61, .16)</code></td><td><code>0 4px 12px rgba(0, 0, 0, .5)</code></td></tr>
+    <tr><td><code>.shadow-none</code></td><td>—</td><td><code>none</code></td><td><code>none</code></td></tr>
+  </tbody>
+</table>
+<x-callout type="warning">
+  <strong>Brand rule: no drop shadows on chrome.</strong> Headers, navbars, cards, tables and buttons sit flat
+  on the page and use a border or a 2 px hard rule for separation. Shadows are reserved for things that
+  <em>float</em> — dropdown menus, popovers, toasts, modals and offcanvas panels — which is why
+  <code>$enable-shadows</code> is off and no component carries a shadow by default. See
+  <a href="../brand/overview.html">Brand overview</a>.
+</x-callout>
+
+<h2 id="examples">Examples</h2>
+<p>
+  While shadows on components are disabled by default in this theme and can be enabled via
+  <code>$enable-shadows</code>, you can also quickly add or remove a shadow with our <code>box-shadow</code>
+  utility classes.
+</p>
+<x-example>
+  <div class="shadow-none p-3 mb-5 bg-body-tertiary rounded">No shadow</div>
+  <div class="shadow-sm p-3 mb-5 bg-body-tertiary rounded">Small shadow</div>
+  <div class="shadow p-3 mb-5 bg-body-tertiary rounded">Regular shadow</div>
+  <div class="shadow-lg p-3 mb-5 bg-body-tertiary rounded">Larger shadow (same value as regular in this theme)</div>
+</x-example>
+<p>
+  The utilities read the <code>--bs-box-shadow-*</code> variables, so the dark-mode swap happens with no extra
+  class. Here is the same set inside a forced-dark region:
+</p>
+<x-example>
+  <div data-bs-theme="dark" class="p-4 bg-body rounded">
+    <div class="shadow-sm p-3 mb-4 bg-body-tertiary rounded">Small shadow, dark</div>
+    <div class="shadow p-3 bg-body-tertiary rounded">Regular shadow, dark</div>
+  </div>
+</x-example>
+
+<h2 id="when-to-use">When to use which</h2>
+<ul>
+  <li><code>.shadow-sm</code> — a lifted control that is still part of the page surface: a floating action, a dragged list item.</li>
+  <li><code>.shadow</code> — anything in the top layer: <a href="../components/dropdowns.html">dropdown</a> menus, <a href="../components/popovers.html">popovers</a>, <a href="../components/toasts.html">toasts</a>, the <a href="../components/modal.html">modal</a> box.</li>
+  <li><code>.shadow-lg</code> — kept for markup compatibility with stock Bootstrap. Prefer <code>.shadow</code>.</li>
+  <li><code>.shadow-none</code> — strip a shadow that a third-party snippet or an <code>$enable-shadows</code> build added.</li>
+</ul>
+
+<h2 id="css">CSS</h2>
+<h3 id="variables">Variables</h3>
+<p>
+  The utilities point at root-level custom properties, which in turn are aliased by the token layer
+  (<code>--shadow-sm</code>, <code>--shadow-md</code>). Override the variables on any ancestor to retune every
+  shadow inside it.
+</p>
+<x-code lang="css">
+:root, [data-bs-theme="light"] {
+  --bs-box-shadow: 0 4px 12px rgba(10, 27, 61, 0.16);
+  --bs-box-shadow-sm: 0 1px 2px rgba(10, 27, 61, 0.08);
+  --bs-box-shadow-lg: 0 4px 12px rgba(10, 27, 61, 0.16);
+  --shadow-sm: var(--bs-box-shadow-sm);
+  --shadow-md: var(--bs-box-shadow);
+}
+[data-bs-theme="dark"] {
+  --bs-box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --bs-box-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --bs-box-shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+</x-code>
+<h3 id="sass-variables">Sass variables</h3>
+<x-code lang="scss">
+// scss/_palette.scss
+$rb-shadow-sm: 0 1px 2px rgba(10, 27, 61, 0.08) !default;
+$rb-shadow-md: 0 4px 12px rgba(10, 27, 61, 0.16) !default;
+$rb-shadow-sm-dark: 0 1px 2px rgba(0, 0, 0, 0.4) !default;
+$rb-shadow-md-dark: 0 4px 12px rgba(0, 0, 0, 0.5) !default;
+
+// scss/_variables.scss
+$box-shadow: $rb-shadow-md;
+$box-shadow-sm: $rb-shadow-sm;
+$box-shadow-lg: $rb-shadow-md;
+</x-code>
+<h3 id="utilities-api">Utilities API</h3>
+<x-code lang="scss">
+"shadow": (
+  property: box-shadow,
+  class: shadow,
+  values: (
+    null: var(--bs-box-shadow),
+    sm: var(--bs-box-shadow-sm),
+    lg: var(--bs-box-shadow-lg),
+    none: none,
+  )
+),
+</x-code>

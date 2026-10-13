@@ -1,0 +1,126 @@
+<!--
+title: CSS variables
+description: The custom properties the theme adds on the root, the component variables it leaves alone, and how to override either.
+section: Customize
+order: 6
+-->
+<x-toc></x-toc>
+
+<h2 id="root-variables">Root variables</h2>
+<p>
+  Bootstrap 5.3 publishes its globals as <code>--bs-*</code> custom properties on <code>:root</code>. The theme
+  keeps every one of them (with RopeBreak values) and adds the following. All of them are declared on
+  <code>:root, [data-bs-theme="light"]</code>, and the ones that change in dark mode are redeclared under
+  <code>[data-bs-theme="dark"]</code> and the automatic <code>prefers-color-scheme</code> rule.
+</p>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Added</th><th scope="col">Values</th><th scope="col">Source</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>--bs-gold</code>, <code>--bs-navy</code>, <code>--bs-cream</code> (+ <code>-rgb</code>, <code>-text-emphasis</code>, <code>-bg-subtle</code>, <code>-border-subtle</code>)</td><td>Extra theme colors</td><td><code>scss/_maps.scss</code></td></tr>
+    <tr><td><code>--bs-navy-50</code> … <code>--bs-navy-900</code>, <code>--bs-gold-300/500/700</code>, <code>--bs-cream-50/100/300</code>, <code>--bs-red-600</code>, <code>--bs-green-600</code></td><td>Raw palette via <code>$colors</code></td><td><code>scss/_maps.scss</code></td></tr>
+    <tr><td><code>--bs-font-display</code></td><td>Big Shoulders Display, then the sans stack</td><td><code>scss/_tokens.scss</code></td></tr>
+    <tr><td><code>--bs-transition-base</code>, <code>--bs-transition-fade</code>, <code>--bs-transition-collapse</code></td><td><code>all 200ms …</code>, <code>opacity 120ms linear</code>, <code>height 320ms …</code>; all <code>none</code> under reduced motion</td><td><code>scss/_tokens.scss</code>, <code>scss/_brand.scss</code></td></tr>
+    <tr><td><code>--rb-*</code></td><td>Raw palette, private</td><td><code>scss/_tokens.scss</code></td></tr>
+    <tr><td><code>--color-*</code></td><td>Aliases of <code>--bs-body-bg</code>, <code>--bs-primary</code>, <code>--bs-link-color</code> …</td><td><code>scss/_tokens.scss</code></td></tr>
+    <tr><td><code>--font-*</code>, <code>--line-height-*</code></td><td>Family aliases, weights 400/500/700, sizes xs–3xl, line heights</td><td><code>scss/_tokens.scss</code></td></tr>
+    <tr><td><code>--space-0</code> … <code>--space-8</code></td><td>Same map as <code>$spacers</code></td><td><code>scss/_tokens.scss</code></td></tr>
+    <tr><td><code>--radius-*</code>, <code>--shadow-*</code></td><td>Aliases of <code>--bs-border-radius*</code>, <code>--bs-box-shadow*</code></td><td><code>scss/_tokens.scss</code></td></tr>
+    <tr><td><code>--duration-*</code>, <code>--ease-*</code></td><td>120 / 200 / 320 ms, two curves</td><td><code>scss/_tokens.scss</code></td></tr>
+    <tr><td><code>--z-base</code>, <code>--z-dropdown</code>, <code>--z-modal</code>, <code>--z-toast</code></td><td>0 / 100 / 205 / 300</td><td><code>scss/_tokens.scss</code></td></tr>
+  </tbody>
+</table>
+<p>The full mapping with values is on <a href="tokens.html">Tokens</a>.</p>
+
+<h2 id="dark-mode-overrides">Dark-mode overrides</h2>
+<p>Besides the usual Bootstrap dark set (body, emphasis, secondary, tertiary, link, border, code, highlight, form-valid/invalid), the theme redeclares these in dark mode because Bootstrap normally leaves them fixed:</p>
+<x-code lang="css">
+[data-bs-theme="dark"] {
+  --bs-primary: #d4af37;
+  --bs-primary-rgb: 212, 175, 55;
+  --bs-focus-ring-color: rgba(212, 175, 55, 0.4);
+  --bs-box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --bs-box-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --bs-box-shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --color-accent-fg: #0a1b3d;
+}
+</x-code>
+<p>Anything that reads <code>var(--bs-primary)</code> or <code>rgba(var(--bs-primary-rgb), …)</code> — <code>.bg-primary</code>, <code>.text-primary</code>, <code>.border-primary</code>, <code>.rule-hard</code>, your own CSS — follows automatically. See <a href="color-modes.html">Color modes</a>.</p>
+
+<h2 id="component-variables">Component variables</h2>
+<p>
+  Every Bootstrap component declares its own <code>--bs-{component}-*</code> set on its base class
+  (<code>.btn</code>, <code>.card</code>, <code>.modal</code>, <code>.nav</code> …). The theme does not rename or
+  remove any of them. It changes their <em>values</em> through Sass, so <code>--bs-btn-border-radius</code> is
+  <code>2px</code>, <code>--bs-card-border-radius</code> is <code>6px</code>, and so on. Bootstrap's own
+  component pages remain the reference for the names.
+</p>
+<p>Variables the no-JS component layer adds:</p>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Variable</th><th scope="col">On</th><th scope="col">Default</th><th scope="col">Purpose</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>--bs-scrollspy-offset</code></td><td><code>.scrollspy</code></td><td><code>0px</code></td><td>Top inset for the section view timelines (match a sticky header). <a href="../components/scrollspy.html">Scrollspy</a></td></tr>
+    <tr><td><code>--bs-toast-offset</code></td><td><code>.toast[popover]</code></td><td><code>1rem</code></td><td>Distance from the viewport edge for a popover toast. <a href="../components/toasts.html">Toasts</a></td></tr>
+    <tr><td><code>--bs-toast-delay</code></td><td><code>.toast-autohide</code></td><td><code>5s</code></td><td>How long before the auto-hide fade. <a href="../components/toasts.html">Toasts</a></td></tr>
+    <tr><td><code>--bs-tooltip-*</code></td><td><code>[data-bs-toggle="tooltip"]</code></td><td>Bootstrap's values</td><td>Declared on the host element instead of a generated <code>.tooltip</code>. <a href="../components/tooltips.html">Tooltips</a></td></tr>
+  </tbody>
+</table>
+
+<h2 id="overriding">Overriding per component</h2>
+<p>Set the variable on the element or any ancestor. No Sass, no recompile. This is the right tool for one-off variants.</p>
+<x-example class="d-flex flex-wrap gap-2 align-items-center">
+  <button type="button" class="btn btn-primary">Default primary</button>
+  <button type="button" class="btn btn-primary" style="--bs-btn-bg: var(--bs-navy-700); --bs-btn-border-color: var(--bs-navy-700); --bs-btn-color: var(--bs-gold-300); --bs-btn-hover-bg: var(--bs-navy-900); --bs-btn-hover-border-color: var(--bs-navy-900); --bs-btn-hover-color: var(--bs-gold-500);">Navy with gold type</button>
+  <button type="button" class="btn btn-primary" style="--bs-btn-border-radius: var(--bs-border-radius-pill); --bs-btn-padding-x: var(--space-5);">Pill primary</button>
+</x-example>
+<x-code lang="html">
+<button class="btn btn-primary"
+        style="--bs-btn-bg: var(--bs-navy-700); --bs-btn-color: var(--bs-gold-300);">
+  Navy with gold type
+</button>
+</x-code>
+<p>A whole region can retint. Override <code>--bs-primary-rgb</code> on a wrapper and every opacity-aware utility inside (<code>.bg-primary</code>, <code>.text-primary</code>, <code>.border-primary</code>) reads the new value.</p>
+<x-example>
+  <div class="d-flex gap-3 flex-wrap">
+    <div class="p-3 text-bg-primary rounded">Theme gold</div>
+    <div class="p-3 rounded" style="--bs-primary-rgb: 30, 58, 110; background: rgba(var(--bs-primary-rgb), 1); color: var(--bs-cream-50);">--bs-primary-rgb overridden to navy-500</div>
+    <div class="p-3 rounded" style="--bs-primary-rgb: 30, 58, 110; --bs-bg-opacity: 0.15; background: rgba(var(--bs-primary-rgb), var(--bs-bg-opacity));">Same, 15 % opacity</div>
+  </div>
+</x-example>
+<x-callout type="warning">
+  Components whose gold is compiled from <code>$primary</code> (<code>.btn-primary</code>, checked checks, active
+  pills …) carry literal hex values in their own variables. Overriding <code>--bs-primary</code> on a region will
+  not retint them; override their component variable (<code>--bs-btn-bg</code>,
+  <code>--bs-nav-pills-link-active-bg</code> …) or recompile with a new <code>$rb-gold-700</code>.
+</x-callout>
+
+<h2 id="card-example">A card with its own look</h2>
+<x-example>
+  <div class="card" style="--bs-card-bg: var(--bs-navy-900); --bs-card-color: var(--bs-cream-100); --bs-card-border-color: var(--bs-gold-700); --bs-card-cap-bg: rgba(212, 175, 55, 0.12); --bs-card-border-radius: var(--bs-border-radius-sm); max-width: 24rem;">
+    <div class="card-header text-gold">Main event</div>
+    <div class="card-body">
+      <h3 class="card-title h5">Hogan vs. Andre</h3>
+      <p class="card-text mb-0" style="color: var(--bs-secondary-color)">WrestleMania III · 1987 · Pontiac Silverdome</p>
+    </div>
+  </div>
+</x-example>
+<p>Six variables, no new class. If the same override recurs, promote it to a class in your own stylesheet, or to a Sass variable if it should be the default everywhere.</p>
+
+<h2 id="reading-variables">Reading variables in your CSS</h2>
+<p>Prefer the Bootstrap name for new code and the compat name for old code. Both resolve to the same value, in both modes.</p>
+<x-code lang="css">
+.ticket {
+  padding: var(--space-4);                    /* compat token, same value as .p-4 */
+  color: var(--bs-body-color);
+  background: var(--bs-tertiary-bg);
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius-sm);
+  box-shadow: var(--bs-box-shadow-sm);
+  font-family: var(--bs-font-display);
+  transition: var(--bs-transition-base);
+}
+</x-code>
+<p>Every variable above is present on the root in both color modes.</p>

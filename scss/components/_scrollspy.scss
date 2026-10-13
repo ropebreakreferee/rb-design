@@ -1,0 +1,70 @@
+// Scrollspy — scroll-driven animations light up the nav link whose section is
+// at the top of the scrollport. Progressive: without `timeline-scope` support
+// the nav is a plain anchor list.
+//
+//   <div class="scrollspy" style="--bs-scrollspy-offset: 56px">
+//     <ul class="nav nav-pills"><li class="nav-item"><a class="nav-link" href="#a">A</a></li>…</ul>
+//     <div class="scrollspy-content"><section id="a">…</section>…</div>
+//   </div>
+//
+// Sections pair with links by index. Also works with `.list-group`.
+
+$rb-scrollspy-max: 12 !default;
+
+@supports (timeline-scope: --rb) and (animation-timeline: --rb) {
+  $scope: ();
+  @for $i from 1 through $rb-scrollspy-max {
+    $scope: append($scope, --rb-spy-#{$i}, comma);
+  }
+
+  .scrollspy {
+    timeline-scope: $scope;
+  }
+
+  .scrollspy-content > * {
+    view-timeline-axis: block;
+    view-timeline-inset: var(--#{$prefix}scrollspy-offset, 0px) 0;
+  }
+
+  @for $i from 1 through $rb-scrollspy-max {
+    .scrollspy-content > :nth-child(#{$i}) {
+      view-timeline-name: --rb-spy-#{$i};
+    }
+
+    .scrollspy .nav > :nth-child(#{$i}) > .nav-link,
+    .scrollspy .nav > .nav-link:nth-child(#{$i}),
+    .scrollspy .list-group > :nth-child(#{$i}) {
+      animation-timeline: --rb-spy-#{$i};
+    }
+  }
+
+  .scrollspy .nav .nav-link {
+    animation: rb-spy-nav linear;
+    animation-fill-mode: none;
+    animation-range: exit -1px exit 100%; // -1px: active at the exact rest position too
+  }
+
+  .scrollspy .list-group > .list-group-item {
+    animation: rb-spy-list linear;
+    animation-fill-mode: none;
+    animation-range: exit -1px exit 100%; // -1px: active at the exact rest position too
+  }
+
+  @keyframes rb-spy-nav {
+    from,
+    to {
+      color: var(--#{$prefix}nav-pills-link-active-color, var(--#{$prefix}emphasis-color));
+      background-color: var(--#{$prefix}nav-pills-link-active-bg, transparent);
+      border-bottom-color: currentcolor;
+    }
+  }
+
+  @keyframes rb-spy-list {
+    from,
+    to {
+      color: var(--#{$prefix}list-group-active-color);
+      background-color: var(--#{$prefix}list-group-active-bg);
+      border-color: var(--#{$prefix}list-group-active-border-color);
+    }
+  }
+}

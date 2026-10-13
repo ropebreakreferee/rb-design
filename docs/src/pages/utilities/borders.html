@@ -1,0 +1,182 @@
+<!--
+title: Borders
+description: Add or remove borders, colour them with any theme colour, set width and opacity, and round corners with the theme's 2/6/12px scale.
+section: Utilities
+order: 3
+-->
+<x-toc></x-toc>
+
+<h2 id="border">Border</h2>
+<p>
+  <code>.border</code> adds a 1px solid border in <code>--bs-border-color</code> — cream-300 in light mode,
+  navy-500 in dark. Side classes add one edge. The boxes below are <code>.p-3.mb-2</code> so you can see
+  each edge against the dots.
+</p>
+<h3>Additive</h3>
+<x-example>
+  <div class="border p-3 mb-2">.border</div>
+  <div class="border-top p-3 mb-2">.border-top</div>
+  <div class="border-end p-3 mb-2">.border-end</div>
+  <div class="border-bottom p-3 mb-2">.border-bottom</div>
+  <div class="border-start p-3">.border-start</div>
+</x-example>
+<h3>Subtractive</h3>
+<p>Start from <code>.border</code> and remove edges.</p>
+<x-example>
+  <div class="border border-0 p-3 mb-2">.border.border-0</div>
+  <div class="border border-top-0 p-3 mb-2">.border.border-top-0</div>
+  <div class="border border-end-0 p-3 mb-2">.border.border-end-0</div>
+  <div class="border border-bottom-0 p-3 mb-2">.border.border-bottom-0</div>
+  <div class="border border-start-0 p-3">.border.border-start-0</div>
+</x-example>
+
+<h2 id="color">Color</h2>
+<p>
+  <code>.border-*</code> sets only the colour, so combine it with <code>.border</code> or a side class.
+  All eleven theme colours plus black and white are generated.
+</p>
+<x-example>
+  <div class="border border-primary p-3 mb-2">.border-primary — gold-700 / gold-500</div>
+  <div class="border border-secondary p-3 mb-2">.border-secondary — navy-300</div>
+  <div class="border border-success p-3 mb-2">.border-success — green-600</div>
+  <div class="border border-info p-3 mb-2">.border-info — navy-500</div>
+  <div class="border border-warning p-3 mb-2">.border-warning — gold-300</div>
+  <div class="border border-danger p-3 mb-2">.border-danger — red-600</div>
+  <div class="border border-light p-3 mb-2">.border-light — cream-50</div>
+  <div class="border border-dark p-3 mb-2">.border-dark — navy-900</div>
+  <div class="border border-gold p-3 mb-2">.border-gold — gold-500</div>
+  <div class="border border-navy p-3 mb-2">.border-navy — navy-700</div>
+  <div class="border border-cream p-3 mb-2">.border-cream — cream-100</div>
+  <div class="border border-black p-3 mb-2">.border-black</div>
+  <div class="border border-white p-3">.border-white</div>
+</x-example>
+<p>
+  Like text colours, these are fixed: <code>.border-dark</code> and <code>.border-navy</code> disappear on the
+  dark-mode page, <code>.border-light</code> and <code>.border-cream</code> on the light one. Plain
+  <code>.border</code> and the subtle variants follow the mode.
+</p>
+<p>Subtle borders are the muted companions of <code>.bg-*-subtle</code>; they swap for darker values in dark mode.</p>
+<x-example>
+  <div class="border border-primary-subtle p-3 mb-2">.border-primary-subtle</div>
+  <div class="border border-secondary-subtle p-3 mb-2">.border-secondary-subtle</div>
+  <div class="border border-success-subtle p-3 mb-2">.border-success-subtle</div>
+  <div class="border border-info-subtle p-3 mb-2">.border-info-subtle</div>
+  <div class="border border-warning-subtle p-3 mb-2">.border-warning-subtle</div>
+  <div class="border border-danger-subtle p-3 mb-2">.border-danger-subtle</div>
+  <div class="border border-light-subtle p-3 mb-2">.border-light-subtle</div>
+  <div class="border border-dark-subtle p-3">.border-dark-subtle</div>
+</x-example>
+<x-callout type="warning">
+  As with backgrounds, there is no <code>.border-gold-subtle</code>, <code>.border-navy-subtle</code> or
+  <code>.border-cream-subtle</code> class. The variables <code>--bs-gold-border-subtle</code>,
+  <code>--bs-navy-border-subtle</code> and <code>--bs-cream-border-subtle</code> are defined; apply them
+  with an inline style or your own rule.
+</x-callout>
+<p>Border colour works on text too, where it is handy for a cheap underline: a <code>.border-bottom.border-primary</code> is the <a href="../brand/motifs.html">hard rule</a> motif at 1px.</p>
+<x-example>
+  <span class="border-bottom border-primary border-2 pb-1">Underlined with a gold border</span>
+</x-example>
+
+<h2 id="opacity">Opacity</h2>
+<p>
+  Colour utilities set <code>--bs-border-opacity: 1</code> and paint with
+  <code>rgba(var(--bs-*-rgb), var(--bs-border-opacity))</code>. Change the variable with
+  <code>.border-opacity-*</code> or inline.
+</p>
+<x-example>
+  <div class="border border-navy p-3 mb-2">This is default navy border</div>
+  <div class="border border-navy p-3 mb-2 border-opacity-75">This is 75% opacity navy border</div>
+  <div class="border border-navy p-3 mb-2 border-opacity-50">This is 50% opacity navy border</div>
+  <div class="border border-navy p-3 mb-2 border-opacity-25">This is 25% opacity navy border</div>
+  <div class="border border-navy p-3 border-opacity-10">This is 10% opacity navy border</div>
+</x-example>
+<x-code lang="html">
+<div class="border border-gold p-3" style="--bs-border-opacity: .6">Gold border at 60%</div>
+</x-code>
+
+<h2 id="width">Width</h2>
+<p><code>.border-1</code> to <code>.border-5</code> set the width in pixels. The default is 1px.</p>
+<x-example>
+  <div class="border border-1 p-3 mb-2">.border-1 — 1px</div>
+  <div class="border border-2 p-3 mb-2">.border-2 — 2px</div>
+  <div class="border border-3 p-3 mb-2">.border-3 — 3px</div>
+  <div class="border border-4 p-3 mb-2">.border-4 — 4px</div>
+  <div class="border border-5 p-3">.border-5 — 5px</div>
+</x-example>
+
+<h2 id="radius">Radius</h2>
+<p>
+  The theme has three real radii — <strong>2px, 6px and 12px</strong> — so the five numbered classes
+  overlap. Bootstrap's <code>xl</code> and <code>xxl</code> sizes alias the large value; the brand does not
+  do big soft corners.
+</p>
+<table class="table table-sm">
+  <thead><tr><th scope="col">Class</th><th scope="col">Variable</th><th scope="col">Value</th><th scope="col">Used by</th></tr></thead>
+  <tbody>
+    <tr><td><code>.rounded-0</code></td><td>—</td><td>0</td><td>Tables, <code>.frame-bracket</code> content</td></tr>
+    <tr><td><code>.rounded-1</code></td><td><code>--bs-border-radius-sm</code></td><td>2px</td><td>Buttons, inputs, badges, alerts, tabs, pills, pagination, toasts, tooltips, dropdowns</td></tr>
+    <tr><td><code>.rounded</code>, <code>.rounded-2</code></td><td><code>--bs-border-radius</code></td><td>6px</td><td>Cards, modals, popovers, list groups</td></tr>
+    <tr><td><code>.rounded-3</code></td><td><code>--bs-border-radius-lg</code></td><td>12px</td><td>Large surfaces</td></tr>
+    <tr><td><code>.rounded-4</code></td><td><code>--bs-border-radius-xl</code></td><td>12px (alias)</td><td>—</td></tr>
+    <tr><td><code>.rounded-5</code></td><td><code>--bs-border-radius-xxl</code></td><td>12px (alias)</td><td>—</td></tr>
+    <tr><td><code>.rounded-circle</code></td><td>—</td><td>50%</td><td>Avatars</td></tr>
+    <tr><td><code>.rounded-pill</code></td><td><code>--bs-border-radius-pill</code></td><td>999px</td><td>Pill badges, pill buttons</td></tr>
+  </tbody>
+</table>
+<x-example class="d-flex flex-wrap gap-3 align-items-end">
+  <div class="rounded-0 text-bg-navy d-flex align-items-center justify-content-center" style="width: 5rem; height: 5rem">0</div>
+  <div class="rounded-1 text-bg-navy d-flex align-items-center justify-content-center" style="width: 5rem; height: 5rem">2px</div>
+  <div class="rounded text-bg-navy d-flex align-items-center justify-content-center" style="width: 5rem; height: 5rem">6px</div>
+  <div class="rounded-3 text-bg-navy d-flex align-items-center justify-content-center" style="width: 5rem; height: 5rem">12px</div>
+  <div class="rounded-5 text-bg-navy d-flex align-items-center justify-content-center" style="width: 5rem; height: 5rem">12px</div>
+  <div class="rounded-circle text-bg-gold d-flex align-items-center justify-content-center" style="width: 5rem; height: 5rem">50%</div>
+  <div class="rounded-pill text-bg-gold d-flex align-items-center justify-content-center" style="width: 8rem; height: 5rem">pill</div>
+</x-example>
+<h3>Sides</h3>
+<p><code>.rounded-{top|end|bottom|start}</code> round two corners. Each takes the same size suffix, including <code>-circle</code> and <code>-pill</code>.</p>
+<x-example class="d-flex flex-wrap gap-3 align-items-end">
+  <div class="rounded-top text-bg-navy d-flex align-items-center justify-content-center" style="width: 5rem; height: 5rem">top</div>
+  <div class="rounded-end text-bg-navy d-flex align-items-center justify-content-center" style="width: 5rem; height: 5rem">end</div>
+  <div class="rounded-bottom text-bg-navy d-flex align-items-center justify-content-center" style="width: 5rem; height: 5rem">bottom</div>
+  <div class="rounded-start text-bg-navy d-flex align-items-center justify-content-center" style="width: 5rem; height: 5rem">start</div>
+  <div class="rounded-top-3 text-bg-gold d-flex align-items-center justify-content-center" style="width: 5rem; height: 5rem">top-3</div>
+  <div class="rounded-end-pill text-bg-gold d-flex align-items-center justify-content-center" style="width: 6rem; height: 5rem">end-pill</div>
+  <div class="rounded-bottom-circle text-bg-gold d-flex align-items-center justify-content-center" style="width: 5rem; height: 5rem">bot-circle</div>
+  <div class="rounded-start-0 rounded-3 text-bg-gold d-flex align-items-center justify-content-center" style="width: 5rem; height: 5rem">mix</div>
+</x-example>
+<p>Generated side classes: <code>.rounded-{top|end|bottom|start}</code>, <code>-0</code> … <code>-5</code>, <code>-circle</code>, <code>-pill</code>.</p>
+
+<h2 id="css">CSS</h2>
+<x-code lang="css">
+:root {
+  --bs-border-width: 1px;
+  --bs-border-style: solid;
+  --bs-border-color: #d9cdb0;                              /* dark: #1e3a6e */
+  --bs-border-color-translucent: rgba(10, 27, 61, 0.175);  /* dark: rgba(244, 236, 216, 0.15) */
+  --bs-border-radius: 6px;
+  --bs-border-radius-sm: 2px;
+  --bs-border-radius-lg: 12px;
+  --bs-border-radius-xl: 12px;
+  --bs-border-radius-xxl: 12px;
+  --bs-border-radius-pill: 999px;
+}
+.border { border: var(--bs-border-width) var(--bs-border-style) var(--bs-border-color) !important; }
+.border-gold {
+  --bs-border-opacity: 1;
+  border-color: rgba(var(--bs-gold-rgb), var(--bs-border-opacity)) !important;
+}
+</x-code>
+
+<h2 id="sass">Sass</h2>
+<x-code lang="scss">
+// scss/_variables.scss
+$border-color: $rb-cream-300;
+$border-color-translucent: rgba($rb-navy-900, 0.175);
+$border-radius: 6px;
+$border-radius-sm: 2px;
+$border-radius-lg: 12px;
+$border-radius-xl: 12px;
+$border-radius-xxl: 12px;
+$border-radius-pill: 999px;
+</x-code>
+<p>Widths come from Bootstrap's <code>$border-widths</code> map (1–5), colours from <code>$utilities-border-colors</code>, and the radius sizes from the <code>"border-radius"</code> entry in <code>$utilities</code>. See the <a href="api.html">utility API</a>.</p>

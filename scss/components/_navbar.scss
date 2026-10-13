@@ -1,0 +1,59 @@
+// Navbar collapse — a visually hidden checkbox drives `.navbar-collapse`.
+//
+//   <input type="checkbox" class="navbar-toggler-check" id="nav-main">
+//   <label class="navbar-toggler" for="nav-main" aria-label="Toggle navigation">
+//     <span class="navbar-toggler-icon"></span>
+//   </label>
+//   <div class="navbar-collapse">…</div>
+
+.navbar-toggler-check {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+
+  &:focus-visible + .navbar-toggler {
+    box-shadow: 0 0 0 var(--#{$prefix}navbar-toggler-focus-width);
+  }
+}
+
+label.navbar-toggler {
+  margin-bottom: 0;
+  cursor: pointer;
+}
+
+.navbar-collapse {
+  display: none;
+}
+
+.navbar-collapse.show,
+.navbar:has(.navbar-toggler-check:checked) .navbar-collapse {
+  display: block;
+}
+
+// Nested dropdowns inside a collapsed navbar flow with the list
+.navbar-nav details.dropdown[open] > .dropdown-menu {
+  position: static;
+}
+
+@each $breakpoint in map-keys($grid-breakpoints) {
+  $next: breakpoint-next($breakpoint, $grid-breakpoints);
+  $infix: breakpoint-infix($next, $grid-breakpoints);
+
+  .navbar-expand#{$infix} {
+    @include media-breakpoint-up($next) {
+      .navbar-nav details.dropdown[open] > .dropdown-menu {
+        position: absolute;
+      }
+
+      .navbar-toggler-check {
+        display: none;
+      }
+    }
+  }
+}

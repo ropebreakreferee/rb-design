@@ -1,0 +1,23 @@
+// Dismissible alert — `<dialog open class="alert alert-dismissible">` closed by
+// `<form method="dialog"><button class="btn-close"></button></form>`.
+// No JS: `method="dialog"` is native.
+
+dialog.alert {
+  position: relative;
+  inset: auto;
+  display: block;
+  width: auto;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  margin: 0 0 var(--#{$prefix}alert-margin-bottom);
+  overflow: visible;
+
+  &:not([open]) {
+    display: none;
+  }
+}
+
+.alert-dismissible > form {
+  display: contents;
+}

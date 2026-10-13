@@ -1,0 +1,81 @@
+<!--
+title: Colored links
+description: Theme-coloured links with hover and focus states, in eleven colours plus body emphasis.
+section: Helpers
+order: 3
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  By default a link in this theme is navy-700 (<code>#122553</code>) and turns gold-700 on hover; in dark mode
+  it is gold-300 and turns gold-500. <code>.link-*</code> swaps that for any theme colour. Hover and focus shift
+  the colour 20 % — darker for light colours, lighter for dark ones — the same way <code>.btn-*</code> does.
+</p>
+<x-callout type="warning">
+  Some of these are decorative. Gold-500, gold-300 and cream on the cream page background are well under
+  4.5:1. Reserve <code>.link-gold</code>, <code>.link-warning</code>, <code>.link-light</code> and
+  <code>.link-cream</code> for dark surfaces such as a <code>.text-bg-navy</code> card, or add
+  <code>.link-underline-opacity-100</code> so the underline carries the affordance.
+</x-callout>
+<x-example>
+  <p><a href="#!" class="link-primary">Primary link</a> — gold-700, gold-500 in dark mode</p>
+  <p><a href="#!" class="link-secondary">Secondary link</a> — navy-300</p>
+  <p><a href="#!" class="link-success">Success link</a> — green-600</p>
+  <p><a href="#!" class="link-info">Info link</a> — navy-500</p>
+  <p><a href="#!" class="link-warning">Warning link</a> — gold-300</p>
+  <p><a href="#!" class="link-danger">Danger link</a> — red-600</p>
+  <p><a href="#!" class="link-light">Light link</a> — cream-50</p>
+  <p><a href="#!" class="link-dark">Dark link</a> — navy-900</p>
+  <p><a href="#!" class="link-gold">Gold link</a> — gold-500</p>
+  <p><a href="#!" class="link-navy">Navy link</a> — navy-700</p>
+  <p><a href="#!" class="link-cream">Cream link</a> — cream-100</p>
+  <p class="mb-0"><a href="#!" class="link-body-emphasis">Body emphasis link</a> — black, cream-50 in dark mode</p>
+</x-example>
+
+<h2 id="on-dark-surfaces">On dark surfaces</h2>
+<p>The light colours earn their keep on a navy block.</p>
+<x-example>
+  <div class="text-bg-navy p-3 rounded-1">
+    <p>The card is set. Read the <a href="#!" class="link-gold">tale of the tape</a>, check the
+    <a href="#!" class="link-cream">venue map</a>, or buy a <a href="#!" class="link-warning">ringside seat</a>.</p>
+    <p class="mb-0"><a href="#!" class="link-light link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">Light link with faded underline that fills on hover</a></p>
+  </div>
+</x-example>
+
+<h2 id="link-utilities">Link utilities</h2>
+<p>
+  <code>.link-*</code> colours read two variables, <code>--bs-link-opacity</code> and
+  <code>--bs-link-underline-opacity</code>, so the <a href="../utilities/link.html">link utilities</a>
+  stack on top without any extra CSS.
+</p>
+<x-example>
+  <p><a href="#!" class="link-primary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">Primary, underline 25 % until hover</a></p>
+  <p><a href="#!" class="link-navy link-opacity-50 link-opacity-100-hover">Navy, half-opacity until hover</a></p>
+  <p><a href="#!" class="link-danger link-underline-gold link-offset-3">Danger text, gold underline, offset 3</a></p>
+  <p class="mb-0"><a href="#!" class="link-dark link-underline-opacity-0 link-underline-opacity-75-hover">Dark, no underline until hover</a></p>
+</x-example>
+<p>Every generated class, from <code>dist/rb-bootstrap.css</code>:</p>
+<ul>
+  <li><strong>Colour:</strong> <code>.link-{primary|secondary|success|info|warning|danger|light|dark|gold|navy|cream|body-emphasis}</code></li>
+  <li><strong>Opacity:</strong> <code>.link-opacity-{10|25|50|75|100}</code> and <code>-hover</code> variants</li>
+  <li><strong>Underline colour:</strong> <code>.link-underline</code>, <code>.link-underline-{primary|…|cream}</code></li>
+  <li><strong>Underline opacity:</strong> <code>.link-underline-opacity-{0|10|25|50|75|100}</code> and <code>-hover</code> variants</li>
+  <li><strong>Underline offset:</strong> <code>.link-offset-{1|2|3}</code> and <code>-hover</code> variants</li>
+</ul>
+
+<h2 id="css">CSS</h2>
+<x-code lang="css">
+.link-gold {
+  color: RGBA(var(--bs-gold-rgb), var(--bs-link-opacity, 1)) !important;
+  text-decoration-color: RGBA(var(--bs-gold-rgb), var(--bs-link-underline-opacity, 1)) !important;
+}
+.link-gold:hover, .link-gold:focus {
+  color: RGBA(221, 191, 95, var(--bs-link-opacity, 1)) !important; /* gold-500 tinted 20% */
+  text-decoration-color: RGBA(221, 191, 95, var(--bs-link-underline-opacity, 1)) !important;
+}
+</x-code>
+<p>
+  The hover colour is a fixed hex computed at build time. It does not follow the dark-mode swap of
+  <code>--bs-primary</code>; <code>.link-primary:hover</code> is always <code>#c6a94c</code>.
+</p>

@@ -1,0 +1,308 @@
+<!--
+title: Checks &amp; radios
+description: Gold checkboxes, radios, switches and toggle buttons — with a navy check mark and no script.
+section: Forms
+order: 4
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works in this theme</h2>
+<p>
+  Bootstrap's <code>.form-check</code> replaces the browser's checkbox and radio with a 1 em box drawn in CSS.
+  The theme sets:
+</p>
+<ul>
+  <li>Unchecked: <code>cream-50</code> box, 1 px <code>navy-300</code> (<code>#5a73a8</code>) border, 2 px radius for checkboxes, round for radios.</li>
+  <li>Checked: <code>primary</code> gold fill and border — <code>gold-700</code> in light mode, <code>gold-500</code> in dark mode — with a <code>navy-900</code> check mark or dot.</li>
+  <li>Focus: the same gold ring as every other control.</li>
+  <li>Switches: a 2 em pill with a <code>navy-300</code> knob; checked, the knob turns white on gold.</li>
+  <li>Toggle buttons: <code>.btn-check</code> + <code>label.btn</code>. The theme removes the label's bottom margin so toggles sit level with ordinary buttons.</li>
+</ul>
+<p>All of it is CSS on native inputs. There is nothing to initialise.</p>
+
+<h2 id="approach">Approach</h2>
+<p>
+  Browser default checkboxes and radios are replaced with the help of <code>.form-check</code>, a series of
+  classes for both input types that improves the layout and behaviour of their HTML elements. Checkboxes are
+  for selecting one or several options in a list, while radios are for selecting one option from many.
+</p>
+<p>
+  Structurally, the <code>&lt;input&gt;</code> and <code>&lt;label&gt;</code> are siblings, as opposed to an
+  <code>&lt;input&gt;</code> within a <code>&lt;label&gt;</code>. This is slightly more verbose, but the
+  sibling selector is what lets CSS style the label from the input's state (<code>:checked</code>,
+  <code>:disabled</code>, <code>:user-invalid</code>).
+</p>
+
+<h2 id="checks">Checks</h2>
+<x-example>
+  <div class="form-check">
+    <input class="form-check-input" type="checkbox" value="" id="checks-default" />
+    <label class="form-check-label" for="checks-default">Default checkbox</label>
+  </div>
+  <div class="form-check">
+    <input class="form-check-input" type="checkbox" value="" id="checks-checked" checked />
+    <label class="form-check-label" for="checks-checked">Checked checkbox</label>
+  </div>
+</x-example>
+
+<h2 id="indeterminate">Indeterminate</h2>
+<p>
+  Checkboxes can use the <code>:indeterminate</code> pseudo-class. The theme styles it: a gold box with a
+  horizontal dash. But <strong>there is no HTML attribute for it</strong> — <code>indeterminate</code> is a
+  DOM property that only a script can set. Without JavaScript, a checkbox is never indeterminate, so this
+  page cannot show one live. The CSS is still emitted for applications that do run a script.
+</p>
+<x-code lang="css">
+.form-check-input[type=checkbox]:indeterminate {
+  background-color: #b8941f;   /* gold-700; gold-500 in dark mode */
+  border-color: #b8941f;
+  --bs-form-check-bg-image: url("…stroke='%23fff'…d='M6 10h8'…");
+}
+</x-code>
+
+<h2 id="disabled">Disabled</h2>
+<p>
+  Add the <code>disabled</code> attribute and the associated <code>&lt;label&gt;</code>s are automatically
+  styled to match with a lighter colour (<code>opacity: .5</code>) to help indicate the input's state.
+</p>
+<x-example>
+  <div class="form-check">
+    <input class="form-check-input" type="checkbox" value="" id="checks-disabled" disabled />
+    <label class="form-check-label" for="checks-disabled">Disabled checkbox</label>
+  </div>
+  <div class="form-check">
+    <input class="form-check-input" type="checkbox" value="" id="checks-disabled-checked" checked disabled />
+    <label class="form-check-label" for="checks-disabled-checked">Disabled checked checkbox</label>
+  </div>
+</x-example>
+
+<h2 id="radios">Radios</h2>
+<x-example>
+  <div class="form-check">
+    <input class="form-check-input" type="radio" name="checks-radio-default" id="checks-radio-1" />
+    <label class="form-check-label" for="checks-radio-1">Default radio</label>
+  </div>
+  <div class="form-check">
+    <input class="form-check-input" type="radio" name="checks-radio-default" id="checks-radio-2" checked />
+    <label class="form-check-label" for="checks-radio-2">Default checked radio</label>
+  </div>
+</x-example>
+<h3>Disabled</h3>
+<x-example>
+  <div class="form-check">
+    <input class="form-check-input" type="radio" name="checks-radio-disabled" id="checks-radio-disabled" disabled />
+    <label class="form-check-label" for="checks-radio-disabled">Disabled radio</label>
+  </div>
+  <div class="form-check">
+    <input class="form-check-input" type="radio" name="checks-radio-disabled" id="checks-radio-disabled-checked" checked disabled />
+    <label class="form-check-label" for="checks-radio-disabled-checked">Disabled checked radio</label>
+  </div>
+</x-example>
+
+<h2 id="switches">Switches</h2>
+<p>
+  A switch has the markup of a custom checkbox but uses the <code>.form-switch</code> class to render a toggle
+  switch. Switches also support the <code>disabled</code> attribute. Add <code>role="switch"</code> so
+  assistive technologies announce it as a switch.
+</p>
+<x-example>
+  <div class="form-check form-switch">
+    <input class="form-check-input" type="checkbox" role="switch" id="checks-switch-default" />
+    <label class="form-check-label" for="checks-switch-default">Default switch checkbox input</label>
+  </div>
+  <div class="form-check form-switch">
+    <input class="form-check-input" type="checkbox" role="switch" id="checks-switch-checked" checked />
+    <label class="form-check-label" for="checks-switch-checked">Checked switch checkbox input</label>
+  </div>
+  <div class="form-check form-switch">
+    <input class="form-check-input" type="checkbox" role="switch" id="checks-switch-disabled" disabled />
+    <label class="form-check-label" for="checks-switch-disabled">Disabled switch checkbox input</label>
+  </div>
+  <div class="form-check form-switch">
+    <input class="form-check-input" type="checkbox" role="switch" id="checks-switch-disabled-checked" checked disabled />
+    <label class="form-check-label" for="checks-switch-disabled-checked">Disabled checked switch checkbox input</label>
+  </div>
+</x-example>
+<p>
+  Safari supports a native <code>&lt;input type="checkbox" switch&gt;</code> attribute that renders the
+  platform toggle. The theme sets <code>appearance: none</code> on
+  <code>.form-switch .form-check-input[switch]</code>, so you can add the attribute for its semantics and still
+  get the Bootstrap look everywhere.
+</p>
+<x-example>
+  <div class="form-check form-switch">
+    <input class="form-check-input" type="checkbox" switch role="switch" id="checks-switch-native" checked />
+    <label class="form-check-label" for="checks-switch-native">Native <code>switch</code> attribute, Bootstrap look</label>
+  </div>
+</x-example>
+<p>
+  In dark mode the unchecked knob changes to <code>rgba(255, 255, 255, .25)</code> so it shows against the
+  dark track; checked switches are already white-on-gold.
+</p>
+
+<h2 id="default-stacked">Default (stacked)</h2>
+<p>By default, any number of checkboxes and radios that are immediate siblings will be vertically stacked and appropriately spaced with <code>.form-check</code>.</p>
+<x-example>
+  <div class="form-check">
+    <input class="form-check-input" type="checkbox" value="" id="checks-stacked-1" />
+    <label class="form-check-label" for="checks-stacked-1">Default checkbox</label>
+  </div>
+  <div class="form-check">
+    <input class="form-check-input" type="checkbox" value="" id="checks-stacked-2" disabled />
+    <label class="form-check-label" for="checks-stacked-2">Disabled checkbox</label>
+  </div>
+</x-example>
+<x-example>
+  <div class="form-check">
+    <input class="form-check-input" type="radio" name="checks-stacked-radio" id="checks-stacked-radio-1" />
+    <label class="form-check-label" for="checks-stacked-radio-1">Default radio</label>
+  </div>
+  <div class="form-check">
+    <input class="form-check-input" type="radio" name="checks-stacked-radio" id="checks-stacked-radio-2" checked />
+    <label class="form-check-label" for="checks-stacked-radio-2">Second default radio</label>
+  </div>
+  <div class="form-check">
+    <input class="form-check-input" type="radio" name="checks-stacked-radio" id="checks-stacked-radio-3" disabled />
+    <label class="form-check-label" for="checks-stacked-radio-3">Disabled radio</label>
+  </div>
+</x-example>
+
+<h2 id="inline">Inline</h2>
+<p>Group checkboxes or radios on the same horizontal row by adding <code>.form-check-inline</code> to any <code>.form-check</code>. Each inline item gets 1 rem of right margin.</p>
+<x-example>
+  <div class="form-check form-check-inline">
+    <input class="form-check-input" type="checkbox" id="checks-inline-1" value="option1" />
+    <label class="form-check-label" for="checks-inline-1">1</label>
+  </div>
+  <div class="form-check form-check-inline">
+    <input class="form-check-input" type="checkbox" id="checks-inline-2" value="option2" />
+    <label class="form-check-label" for="checks-inline-2">2</label>
+  </div>
+  <div class="form-check form-check-inline">
+    <input class="form-check-input" type="checkbox" id="checks-inline-3" value="option3" disabled />
+    <label class="form-check-label" for="checks-inline-3">3 (disabled)</label>
+  </div>
+</x-example>
+<x-example>
+  <div class="form-check form-check-inline">
+    <input class="form-check-input" type="radio" name="checks-inline-radio" id="checks-inline-radio-1" value="option1" />
+    <label class="form-check-label" for="checks-inline-radio-1">Face</label>
+  </div>
+  <div class="form-check form-check-inline">
+    <input class="form-check-input" type="radio" name="checks-inline-radio" id="checks-inline-radio-2" value="option2" />
+    <label class="form-check-label" for="checks-inline-radio-2">Heel</label>
+  </div>
+  <div class="form-check form-check-inline">
+    <input class="form-check-input" type="radio" name="checks-inline-radio" id="checks-inline-radio-3" value="option3" disabled />
+    <label class="form-check-label" for="checks-inline-radio-3">Tweener (disabled)</label>
+  </div>
+</x-example>
+
+<h2 id="reverse">Reverse</h2>
+<p>Put your checkboxes, radios, and switches on the opposite side with the <code>.form-check-reverse</code> modifier class.</p>
+<x-example>
+  <div class="form-check form-check-reverse">
+    <input class="form-check-input" type="checkbox" value="" id="checks-reverse-1" />
+    <label class="form-check-label" for="checks-reverse-1">Reverse checkbox</label>
+  </div>
+  <div class="form-check form-check-reverse">
+    <input class="form-check-input" type="checkbox" value="" id="checks-reverse-2" disabled />
+    <label class="form-check-label" for="checks-reverse-2">Disabled reverse checkbox</label>
+  </div>
+  <div class="form-check form-switch form-check-reverse">
+    <input class="form-check-input" type="checkbox" role="switch" id="checks-reverse-switch" />
+    <label class="form-check-label" for="checks-reverse-switch">Reverse switch checkbox input</label>
+  </div>
+</x-example>
+
+<h2 id="without-labels">Without labels</h2>
+<p>
+  Omit the wrapping <code>.form-check</code> for checkboxes and radios that have no label text. Remember to
+  still provide some form of accessible name for assistive technologies (for instance, using
+  <code>aria-label</code>).
+</p>
+<x-example>
+  <div>
+    <input class="form-check-input" type="checkbox" id="checks-no-label-1" value="" aria-label="Checkbox without a visible label" />
+  </div>
+  <div>
+    <input class="form-check-input" type="radio" name="checks-no-label-radio" id="checks-no-label-2" value="" aria-label="Radio without a visible label" />
+  </div>
+</x-example>
+
+<h2 id="toggle-buttons">Toggle buttons</h2>
+<p>
+  Create button-like checkboxes and radio buttons by using <code>.btn</code> styles rather than
+  <code>.form-check-label</code> on the <code>&lt;label&gt;</code> elements. The input is hidden with
+  <code>.btn-check</code>; the checked state is styled by the <code>.btn-check:checked + .btn</code> rule,
+  so this is pure CSS. See <a href="../components/buttons.html">Buttons</a> for the button styles.
+</p>
+<h3>Checkbox toggle buttons</h3>
+<x-example>
+  <input type="checkbox" class="btn-check" id="checks-btn-check" autocomplete="off" />
+  <label class="btn btn-primary" for="checks-btn-check">Single toggle</label>
+</x-example>
+<x-example>
+  <input type="checkbox" class="btn-check" id="checks-btn-check-2" checked autocomplete="off" />
+  <label class="btn btn-primary" for="checks-btn-check-2">Checked</label>
+</x-example>
+<x-example>
+  <input type="checkbox" class="btn-check" id="checks-btn-check-3" autocomplete="off" disabled />
+  <label class="btn btn-primary" for="checks-btn-check-3">Disabled</label>
+</x-example>
+<x-callout type="info">
+  Visually, these checkbox toggle buttons are identical to the button-group toggles in
+  <a href="../components/button-group.html">Button group</a>. They are announced as checkboxes by assistive
+  technologies, not as buttons.
+</x-callout>
+<h3>Radio toggle buttons</h3>
+<x-example>
+  <input type="radio" class="btn-check" name="checks-btn-radio" id="checks-btn-radio-1" autocomplete="off" checked />
+  <label class="btn btn-secondary" for="checks-btn-radio-1">Face</label>
+
+  <input type="radio" class="btn-check" name="checks-btn-radio" id="checks-btn-radio-2" autocomplete="off" />
+  <label class="btn btn-secondary" for="checks-btn-radio-2">Heel</label>
+
+  <input type="radio" class="btn-check" name="checks-btn-radio" id="checks-btn-radio-3" autocomplete="off" />
+  <label class="btn btn-secondary" for="checks-btn-radio-3">Tweener</label>
+</x-example>
+
+<h2 id="outlined-styles">Outlined styles</h2>
+<p>
+  Different variants of <code>.btn</code>, such as the various outlined styles, are supported. In dark mode
+  the checked <code>.btn-outline-primary</code> fills with <code>gold-500</code>.
+</p>
+<x-example>
+  <input type="checkbox" class="btn-check" id="checks-btn-outline-check" autocomplete="off" />
+  <label class="btn btn-outline-primary" for="checks-btn-outline-check">Single toggle</label><br />
+
+  <input type="checkbox" class="btn-check" id="checks-btn-outline-check-2" checked autocomplete="off" />
+  <label class="btn btn-outline-secondary" for="checks-btn-outline-check-2">Checked</label><br />
+
+  <input type="radio" class="btn-check" name="checks-btn-outline-radio" id="checks-btn-outline-radio-1" autocomplete="off" checked />
+  <label class="btn btn-outline-success" for="checks-btn-outline-radio-1">Clean finish</label>
+
+  <input type="radio" class="btn-check" name="checks-btn-outline-radio" id="checks-btn-outline-radio-2" autocomplete="off" />
+  <label class="btn btn-outline-danger" for="checks-btn-outline-radio-2">DQ</label>
+</x-example>
+
+<h2 id="sass-variables">Sass variables</h2>
+<p>From <code>scss/_variables.scss</code>:</p>
+<x-code lang="scss">
+$form-check-input-border-radius: $border-radius-sm;   // 2px (checkboxes only)
+$form-check-input-border: 1px solid $rb-navy-300;
+$form-check-input-checked-bg-color: $primary;         // gold-700
+$form-check-input-checked-color: $rb-navy-900;        // check mark / dot
+$form-switch-color: $rb-navy-300;                     // unchecked knob
+</x-code>
+<p>
+  <code>$form-check-input-bg</code> inherits <code>$input-bg</code> (<code>cream-50</code>).
+  <code>$form-switch-checked-color</code> stays Bootstrap's white. The dark-mode <code>gold-500</code> fill for
+  <code>:checked</code>, <code>:indeterminate</code> and <code>.btn-check:checked + .btn-outline-primary</code>
+  is emitted from <code>scss/_tokens.scss</code>.
+</p>
+<p>The two theme-level rules in <code>scss/components/_forms.scss</code>:</p>
+<x-code lang="scss">
+label.btn { margin-bottom: 0; }
+.form-switch .form-check-input[switch] { appearance: none; }
+</x-code>

@@ -1,0 +1,117 @@
+// Popovers — `<div class="popover" popover id="p1">` + `<button popovertarget="p1">`.
+// The invoking button is the implicit anchor; `data-bs-placement` picks a side
+// (top by default) and the engine flips it when there is no room. Engines
+// without anchor positioning center the popover in the viewport.
+
+.popover[popover] {
+  inset: auto;
+  width: max-content;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  color: var(--#{$prefix}popover-body-color);
+
+  &:popover-open {
+    display: block;
+  }
+
+  &::backdrop {
+    background: transparent;
+  }
+}
+
+// Arrow placement per declared side (Bootstrap's own arrow geometry)
+.popover:not([data-bs-placement]),
+.popover[data-bs-placement="top"] {
+  @extend .bs-popover-top;
+
+  > .popover-arrow {
+    left: 50%;
+    translate: -50% 0;
+  }
+}
+
+.popover[data-bs-placement="bottom"] {
+  @extend .bs-popover-bottom;
+
+  > .popover-arrow {
+    left: 50%;
+    translate: -50% 0;
+  }
+}
+
+.popover[data-bs-placement="start"],
+.popover[data-bs-placement="left"] {
+  @extend .bs-popover-start;
+
+  > .popover-arrow {
+    top: 50%;
+    translate: 0 -50%;
+  }
+}
+
+.popover[data-bs-placement="end"],
+.popover[data-bs-placement="right"] {
+  @extend .bs-popover-end;
+
+  > .popover-arrow {
+    top: 50%;
+    translate: 0 -50%;
+  }
+}
+
+@supports (position-area: top) and (anchor-name: --rb) {
+  .popover[popover]:popover-open {
+    position: fixed;
+    position-area: top;
+    position-try-fallbacks: flip-block, flip-inline;
+    margin-bottom: var(--#{$prefix}popover-arrow-height);
+  }
+
+  .popover[data-bs-placement="bottom"]:popover-open {
+    position-area: bottom;
+    margin-top: var(--#{$prefix}popover-arrow-height);
+    margin-bottom: 0;
+  }
+
+  .popover[data-bs-placement="start"]:popover-open,
+  .popover[data-bs-placement="left"]:popover-open {
+    position-area: left;
+    position-try-fallbacks: flip-inline, flip-block;
+    margin-right: var(--#{$prefix}popover-arrow-height);
+    margin-bottom: 0;
+  }
+
+  .popover[data-bs-placement="end"]:popover-open,
+  .popover[data-bs-placement="right"]:popover-open {
+    position-area: right;
+    position-try-fallbacks: flip-inline, flip-block;
+    margin-bottom: 0;
+    margin-left: var(--#{$prefix}popover-arrow-height);
+  }
+}
+
+@supports not ((position-area: top) and (anchor-name: --rb)) {
+  .popover[popover]:popover-open {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    height: fit-content;
+
+    > .popover-arrow {
+      display: none;
+    }
+  }
+}
+
+// Fade (progressive)
+.popover.fade:popover-open {
+  opacity: 1;
+}
+
+@starting-style {
+  .popover.fade:popover-open {
+    opacity: 0;
+  }
+}

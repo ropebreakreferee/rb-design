@@ -1,0 +1,157 @@
+<!--
+title: Background
+description: Background colour utilities for all eleven theme colours, the body surfaces, subtle tints and opacity.
+section: Utilities
+order: 2
+-->
+<x-toc></x-toc>
+
+<h2 id="background-color">Background color</h2>
+<p>
+  <code>.bg-*</code> sets <code>background-color</code> only. It does not pick a text colour for you — if the
+  background is dark, add a <a href="colors.html">text utility</a>, or use the
+  <a href="../helpers/color-background.html">.text-bg-*</a> helper which does both. The swatches below use
+  <code>.p-3.mb-2</code> so the dotted preview shows where each box ends.
+</p>
+<x-example>
+  <div class="p-3 mb-2 bg-primary text-dark rounded-1">.bg-primary — gold-700, gold-500 in dark mode</div>
+  <div class="p-3 mb-2 bg-secondary text-white rounded-1">.bg-secondary — navy-300</div>
+  <div class="p-3 mb-2 bg-success text-light rounded-1">.bg-success — green-600</div>
+  <div class="p-3 mb-2 bg-info text-light rounded-1">.bg-info — navy-500</div>
+  <div class="p-3 mb-2 bg-warning text-dark rounded-1">.bg-warning — gold-300</div>
+  <div class="p-3 mb-2 bg-danger text-light rounded-1">.bg-danger — red-600</div>
+  <div class="p-3 mb-2 bg-light text-dark rounded-1">.bg-light — cream-50</div>
+  <div class="p-3 mb-2 bg-dark text-light rounded-1">.bg-dark — navy-900</div>
+  <div class="p-3 mb-2 bg-gold text-dark rounded-1">.bg-gold — gold-500</div>
+  <div class="p-3 mb-2 bg-navy text-light rounded-1">.bg-navy — navy-700</div>
+  <div class="p-3 mb-2 bg-cream text-dark rounded-1">.bg-cream — cream-100</div>
+  <div class="p-3 mb-2 bg-black text-white rounded-1">.bg-black</div>
+  <div class="p-3 mb-2 bg-white text-dark rounded-1">.bg-white</div>
+  <div class="p-3 bg-transparent text-body rounded-1">.bg-transparent</div>
+</x-example>
+<x-callout type="info">
+  Only <code>.bg-primary</code> changes between modes. <code>.bg-gold</code> is always gold-500 and
+  <code>.bg-navy</code> always navy-700; use them when a surface must not flip with the colour scheme.
+</x-callout>
+
+<h2 id="body-surfaces">Body surfaces</h2>
+<p>
+  Three utilities follow the page's own surface variables and therefore adapt to
+  <a href="../customize/color-modes.html">colour mode</a>. They are the right choice for panels, wells and
+  sidebars.
+</p>
+<x-example>
+  <div class="p-3 mb-2 bg-body text-body rounded-1 border">.bg-body — cream-100 / navy-900</div>
+  <div class="p-3 mb-2 bg-body-secondary text-body rounded-1 border">.bg-body-secondary — cream-300 / #0e2048</div>
+  <div class="p-3 bg-body-tertiary text-body rounded-1 border">.bg-body-tertiary — cream-50 / navy-700</div>
+</x-example>
+
+<h2 id="subtle">Subtle backgrounds</h2>
+<p>
+  <code>.bg-*-subtle</code> is a tint of the colour that stays light in light mode and dark in dark mode.
+  Pair it with the matching <code>.text-*-emphasis</code> and <code>.border-*-subtle</code>, exactly as
+  <a href="../components/alerts.html">alerts</a> do.
+</p>
+<x-example>
+  <div class="p-3 mb-2 bg-primary-subtle text-primary-emphasis border border-primary-subtle rounded-1">.bg-primary-subtle</div>
+  <div class="p-3 mb-2 bg-secondary-subtle text-secondary-emphasis border border-secondary-subtle rounded-1">.bg-secondary-subtle</div>
+  <div class="p-3 mb-2 bg-success-subtle text-success-emphasis border border-success-subtle rounded-1">.bg-success-subtle</div>
+  <div class="p-3 mb-2 bg-info-subtle text-info-emphasis border border-info-subtle rounded-1">.bg-info-subtle</div>
+  <div class="p-3 mb-2 bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-1">.bg-warning-subtle</div>
+  <div class="p-3 mb-2 bg-danger-subtle text-danger-emphasis border border-danger-subtle rounded-1">.bg-danger-subtle</div>
+  <div class="p-3 mb-2 bg-light-subtle text-light-emphasis border border-light-subtle rounded-1">.bg-light-subtle</div>
+  <div class="p-3 bg-dark-subtle text-dark-emphasis border border-dark-subtle rounded-1">.bg-dark-subtle</div>
+</x-example>
+<x-callout type="warning">
+  The subtle <em>classes</em> cover Bootstrap's eight colours only. For gold, navy and cream the CSS
+  variables exist (<code>--bs-gold-bg-subtle</code>, <code>--bs-navy-bg-subtle</code>,
+  <code>--bs-cream-bg-subtle</code>, and their <code>-border-subtle</code> / <code>-text-emphasis</code>
+  partners) but no <code>.bg-gold-subtle</code> class is generated. Use the variable directly.
+</x-callout>
+<x-example>
+  <div class="p-3 rounded-1 border" style="background-color: var(--bs-gold-bg-subtle); color: var(--bs-gold-text-emphasis); border-color: var(--bs-gold-border-subtle) !important">Gold subtle, via custom properties</div>
+</x-example>
+
+<h2 id="opacity">Opacity</h2>
+<p>
+  Each <code>.bg-*</code> rule sets <code>--bs-bg-opacity: 1</code> and reads it back through
+  <code>rgba(var(--bs-*-rgb), var(--bs-bg-opacity))</code>. Override the variable with
+  <code>.bg-opacity-*</code> or inline.
+</p>
+<x-example>
+  <div class="bg-navy p-3 mb-2 text-light rounded-1">This is default navy background</div>
+  <div class="bg-navy p-3 mb-2 text-light rounded-1 bg-opacity-75">This is 75% opacity navy background</div>
+  <div class="bg-navy p-3 mb-2 text-dark rounded-1 bg-opacity-50">This is 50% opacity navy background</div>
+  <div class="bg-navy p-3 mb-2 text-dark rounded-1 bg-opacity-25">This is 25% opacity navy background</div>
+  <div class="bg-navy p-3 text-dark rounded-1 bg-opacity-10">This is 10% opacity navy background</div>
+</x-example>
+<x-code lang="html">
+<div class="bg-gold p-3" style="--bs-bg-opacity: .6">Gold at 60%</div>
+</x-code>
+<p>The body surfaces and <code>.bg-black</code>/<code>.bg-white</code> take the same opacity utilities. Subtle backgrounds do not; they are plain hex values.</p>
+
+<h2 id="gradient">Background gradient</h2>
+<p>
+  The theme sets <code>$enable-gradients: false</code>, so buttons, progress bars and navbars are flat. The
+  <code>.bg-gradient</code> utility still compiles: it layers <code>--bs-gradient</code>, a white
+  15 % → 0 % top-to-bottom wash, over whatever background colour is set. Use it sparingly; the brand's
+  preferred shine is <a href="../brand/motifs.html">.bg-gold-ramp</a>.
+</p>
+<x-example>
+  <div class="p-3 mb-2 bg-navy bg-gradient text-light rounded-1">.bg-navy.bg-gradient</div>
+  <div class="p-3 bg-gold-ramp rounded-1">.bg-gold-ramp — gold-300 → gold-500 → gold-700, navy text</div>
+</x-example>
+<x-code lang="css">
+:root { --bs-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0)); }
+.bg-gradient { background-image: var(--bs-gradient) !important; }
+</x-code>
+
+<h2 id="css">CSS</h2>
+<p>Each rule is two lines: a local opacity variable and the colour.</p>
+<x-code lang="css">
+.bg-gold {
+  --bs-bg-opacity: 1;
+  background-color: rgba(var(--bs-gold-rgb), var(--bs-bg-opacity)) !important;
+}
+.bg-body-tertiary {
+  --bs-bg-opacity: 1;
+  background-color: rgba(var(--bs-tertiary-bg-rgb), var(--bs-bg-opacity)) !important;
+}
+</x-code>
+<p>The <code>-rgb</code> variables are listed in <a href="../customize/css-variables.html">CSS variables</a>.</p>
+
+<h2 id="sass">Sass</h2>
+<p>The values come from <code>$utilities-bg-colors</code>, built in Bootstrap's <code>_maps.scss</code> from <code>$theme-colors-rgb</code> plus the body surfaces. The theme feeds it through <code>$theme-colors</code>:</p>
+<x-code lang="scss">
+// scss/_maps.scss
+$rb-theme-colors: (
+  "gold": $rb-gold-500,
+  "navy": $rb-navy-700,
+  "cream": $rb-cream-100,
+);
+$theme-colors: map-merge($theme-colors, $rb-theme-colors);
+</x-code>
+<p>And the generator entry, from Bootstrap's <code>_utilities.scss</code>:</p>
+<x-code lang="scss">
+"background-color": (
+  property: background-color,
+  class: bg,
+  local-vars: (
+    "bg-opacity": 1
+  ),
+  values: map-merge(
+    $utilities-bg-colors,
+    (
+      "transparent": transparent,
+      "body-secondary": rgba(var(--#{$prefix}secondary-bg-rgb), var(--#{$prefix}bg-opacity)),
+      "body-tertiary": rgba(var(--#{$prefix}tertiary-bg-rgb), var(--#{$prefix}bg-opacity)),
+    )
+  )
+),
+"subtle-background-color": (
+  property: background-color,
+  class: bg,
+  values: $utilities-bg-subtle
+),
+</x-code>
+<p>See the <a href="api.html">utility API</a> for how to add, change or remove values.</p>

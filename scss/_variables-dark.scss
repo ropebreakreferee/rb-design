@@ -1,0 +1,54 @@
+// Bootstrap variable overrides — dark mode ("arena lights down, spotlight up").
+// Loaded before Bootstrap's `_variables-dark.scss`.
+
+$primary-text-emphasis-dark: $rb-gold-300;
+$secondary-text-emphasis-dark: $rb-navy-100;
+$success-text-emphasis-dark: #8fd092;
+$info-text-emphasis-dark: $rb-navy-100;
+$warning-text-emphasis-dark: $rb-gold-300;
+$danger-text-emphasis-dark: #f0a19a;
+$light-text-emphasis-dark: $rb-cream-50;
+$dark-text-emphasis-dark: $rb-cream-100;
+
+$primary-bg-subtle-dark: #3a2f0a;
+$secondary-bg-subtle-dark: $rb-navy-700;
+$success-bg-subtle-dark: #10290f;
+$info-bg-subtle-dark: $rb-navy-700;
+$warning-bg-subtle-dark: #3a2f0a;
+$danger-bg-subtle-dark: #3d0d0a;
+$light-bg-subtle-dark: $rb-navy-700;
+$dark-bg-subtle-dark: #06122a;
+
+$primary-border-subtle-dark: $rb-gold-700;
+$secondary-border-subtle-dark: $rb-navy-500;
+$success-border-subtle-dark: #1b4d1e;
+$info-border-subtle-dark: $rb-navy-500;
+$warning-border-subtle-dark: $rb-gold-700;
+$danger-border-subtle-dark: #6b1712;
+$light-border-subtle-dark: $rb-navy-500;
+$dark-border-subtle-dark: $rb-navy-700;
+
+$body-color-dark: $rb-cream-100;
+$body-bg-dark: $rb-navy-900;
+$body-emphasis-color-dark: $rb-cream-50;
+$body-secondary-color-dark: $rb-navy-100;
+$body-secondary-bg-dark: #0e2048;
+$body-tertiary-color-dark: rgba($rb-cream-100, 0.5);
+$body-tertiary-bg-dark: $rb-navy-700;
+
+$border-color-dark: $rb-navy-500;
+$border-color-translucent-dark: rgba($rb-cream-100, 0.15);
+
+$link-color-dark: $rb-gold-300;
+$link-hover-color-dark: $rb-gold-500;
+$code-color-dark: #e58ab8;
+$mark-color-dark: $rb-navy-900;
+$mark-bg-dark: $rb-gold-500;
+
+$form-valid-color-dark: #8fd092;
+$form-valid-border-color-dark: #8fd092;
+$form-invalid-color-dark: #f0a19a;
+$form-invalid-border-color-dark: #f0a19a;
+
+$accordion-icon-color-dark: $rb-cream-100;
+$accordion-icon-active-color-dark: $rb-gold-300;

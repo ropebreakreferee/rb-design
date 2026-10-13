@@ -1,0 +1,288 @@
+<!--
+title: API
+description: How the $utilities map generates every utility class, and the five entries this theme adds to it.
+section: Utilities
+order: 1
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  Every utility class — <code>.mt-4</code>, <code>.text-gold</code>, <code>.d-md-flex</code> — is generated
+  from one Sass map, <code>$utilities</code>. Each key describes a property, the class prefix and a map of
+  values; a loop in <code>utilities/_api.scss</code> turns that into CSS, with responsive and print
+  variants where asked for.
+</p>
+<p>
+  rb-bootstrap loads Bootstrap's map, then <code>scss/_utilities.scss</code> merges five entries into it,
+  then the API runs <em>last</em> in <code>scss/rb-bootstrap.scss</code> so utilities win over components.
+  That is also where you plug in your own.
+</p>
+<x-code lang="scss">
+@import "../node_modules/bootstrap/scss/utilities";   // Bootstrap's $utilities
+@import "utilities";                                  // theme additions (map-merge)
+// … layout, components, brand …
+@import "../node_modules/bootstrap/scss/utilities/api"; // generate, last
+</x-code>
+
+<h2 id="anatomy">Anatomy of an entry</h2>
+<p>The key is a label only. The options inside it do the work:</p>
+<table class="table table-sm">
+  <thead><tr><th scope="col">Option</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>property</code></td><td>Required</td><td>—</td><td>CSS property name, or a list of them (e.g. <code>margin-right margin-left</code>).</td></tr>
+    <tr><td><code>values</code></td><td>Required</td><td>—</td><td>List or map. A map gives <code>key: value</code> pairs; a list uses the value as its own suffix.</td></tr>
+    <tr><td><code>class</code></td><td>Optional</td><td>property name</td><td>Class prefix. <code>null</code> means no prefix (used by <code>.shadow</code>).</td></tr>
+    <tr><td><code>css-var</code></td><td>Optional</td><td><code>false</code></td><td>Emit a CSS variable instead of a declaration.</td></tr>
+    <tr><td><code>css-variable-name</code></td><td>Optional</td><td><code>class</code></td><td>Name for that variable.</td></tr>
+    <tr><td><code>local-vars</code></td><td>Optional</td><td><code>null</code></td><td>Extra variables set on the rule (how <code>.bg-*</code> gets <code>--bs-bg-opacity</code>).</td></tr>
+    <tr><td><code>state</code></td><td>Optional</td><td><code>null</code></td><td>Pseudo-classes to generate variants for, e.g. <code>hover focus</code>.</td></tr>
+    <tr><td><code>responsive</code></td><td>Optional</td><td><code>false</code></td><td>Also emit <code>-sm</code>, <code>-md</code>, <code>-lg</code>, <code>-xl</code>, <code>-xxl</code> infixes.</td></tr>
+    <tr><td><code>rfs</code></td><td>Optional</td><td><code>false</code></td><td>Run values through RFS fluid rescaling.</td></tr>
+    <tr><td><code>print</code></td><td>Optional</td><td><code>false</code></td><td>Also emit a <code>-print</code> variant inside <code>@media print</code>.</td></tr>
+    <tr><td><code>rtl</code></td><td>Optional</td><td><code>true</code></td><td>Keep the utility in RTL builds.</td></tr>
+  </tbody>
+</table>
+<p>A minimal example, and what it produces:</p>
+<x-code lang="scss">
+$utilities: (
+  "opacity": (
+    property: opacity,
+    values: (
+      0: 0,
+      25: .25,
+      50: .5,
+      75: .75,
+      100: 1,
+    )
+  )
+);
+</x-code>
+<x-code lang="css">
+.opacity-0 { opacity: 0 !important; }
+.opacity-25 { opacity: 0.25 !important; }
+.opacity-50 { opacity: 0.5 !important; }
+.opacity-75 { opacity: 0.75 !important; }
+.opacity-100 { opacity: 1 !important; }
+</x-code>
+
+<h2 id="theme-additions">What this theme adds</h2>
+<p>
+  <code>scss/_utilities.scss</code> is one <code>map-merge</code>. Two entries extend Bootstrap's own
+  (<code>font-family</code>, <code>font-weight</code>) by merging into the existing values; three are new.
+  Every class below is in <code>dist/rb-bootstrap.css</code>.
+</p>
+
+<h3>Display font — <code>.font-display</code></h3>
+<p>Joins <code>.font-monospace</code>. Puts Big Shoulders Display on anything; see <a href="../content/typography.html">Typography</a> for why h4–h6 do not get it by default.</p>
+<x-code lang="scss">
+"font-family": map-merge(
+  map-get($utilities, "font-family"),
+  (
+    values: (
+      monospace: var(--#{$prefix}font-monospace),
+      display: var(--#{$prefix}font-display),
+    ),
+  )
+),
+</x-code>
+<x-example>
+  <p class="font-display fs-2 text-uppercase mb-0">Tonight: the main event</p>
+</x-example>
+
+<h3>Weight — <code>.fw-black</code></h3>
+<p>
+  Adds <code>black: 800</code> to the <code>fw</code> values. Note the theme also sets
+  <code>$font-weight-bolder: 800</code>, so <code>.fw-bolder</code> and <code>.fw-black</code> currently
+  compile to the same weight; <code>.fw-black</code> is the explicit one for marquee type.
+</p>
+<x-code lang="scss">
+"font-weight": map-merge(
+  map-get($utilities, "font-weight"),
+  (
+    values: map-merge(
+      map-get(map-get($utilities, "font-weight"), "values"),
+      ("black": 800)
+    ),
+  )
+),
+</x-code>
+<x-example>
+  <p class="font-display fw-black fs-1 text-uppercase mb-0">Sold out</p>
+</x-example>
+
+<h3>Letter spacing — <code>.ls-*</code></h3>
+<p>Three stops. <code>display</code> is the tracking the brand layer puts on h1–h3; <code>wide</code> is for small caps labels.</p>
+<x-code lang="scss">
+"letter-spacing": (
+  property: letter-spacing,
+  class: ls,
+  values: (
+    tight: 0,
+    display: 0.01em,
+    wide: 0.08em,
+  ),
+),
+</x-code>
+<x-example>
+  <p class="ls-tight">Tight — letter-spacing: 0</p>
+  <p class="ls-display font-display fs-3 text-uppercase">Display — 0.01em</p>
+  <p class="ls-wide text-uppercase small fw-bold mb-0">Wide — 0.08em, for eyebrow labels</p>
+</x-example>
+
+<h3>Transition — <code>.transition-*</code></h3>
+<p>
+  Applies the motion tokens: <code>base</code> is <code>all 200ms cubic-bezier(.2, 0, 0, 1)</code>,
+  <code>fade</code> is <code>opacity 120ms linear</code>. Both variables become <code>none</code> under
+  <code>prefers-reduced-motion</code>, so the utilities respect it for free.
+</p>
+<x-code lang="scss">
+"transition": (
+  property: transition,
+  class: transition,
+  values: (
+    base: var(--#{$prefix}transition-base),
+    fade: var(--#{$prefix}transition-fade),
+    none: none,
+  ),
+),
+</x-code>
+<x-example>
+  <a href="#!" class="btn btn-outline-primary transition-base">Hover me — base</a>
+  <a href="#!" class="btn btn-outline-primary transition-none">Hover me — none</a>
+</x-example>
+
+<h3>Scroll snap — <code>.snap-*</code></h3>
+<p>
+  <code>scroll-snap-type</code> on a scroll container. The <a href="../components/carousel.html">carousel</a>
+  is built on this; the utility lets you make any overflow box snap.
+</p>
+<x-code lang="scss">
+"scroll-snap": (
+  property: scroll-snap-type,
+  class: snap,
+  values: (
+    x: x mandatory,
+    y: y mandatory,
+    both: both mandatory,
+    none: none,
+  ),
+),
+</x-code>
+<x-example>
+  <div class="d-flex overflow-auto snap-x gap-3 pb-2">
+    <div class="flex-shrink-0 w-75 ratio ratio-21x9 text-bg-navy" style="scroll-snap-align: start"><div class="d-flex align-items-center justify-content-center">Slide 1</div></div>
+    <div class="flex-shrink-0 w-75 ratio ratio-21x9 text-bg-gold" style="scroll-snap-align: start"><div class="d-flex align-items-center justify-content-center">Slide 2</div></div>
+    <div class="flex-shrink-0 w-75 ratio ratio-21x9 text-bg-cream" style="scroll-snap-align: start"><div class="d-flex align-items-center justify-content-center">Slide 3</div></div>
+  </div>
+</x-example>
+<p>Children still need <code>scroll-snap-align</code>; there is no utility for it.</p>
+
+<h2 id="adding-utilities">Adding utilities</h2>
+<p>
+  Put your own <code>map-merge</code> after the theme's utilities import and before the API. New keys are
+  appended; a key that already exists is replaced wholesale, so extend rather than overwrite when you only
+  want to add values.
+</p>
+<x-code lang="scss">
+@import "@ropebreak/bootstrap/scss/palette";
+// … functions, variables, maps, mixins, utilities as in scss/rb-bootstrap.scss …
+@import "@ropebreak/bootstrap/scss/utilities";
+
+$utilities: map-merge(
+  $utilities,
+  (
+    "cursor": (
+      property: cursor,
+      class: cursor,
+      responsive: true,
+      values: auto pointer grab,
+    )
+  )
+);
+
+@import "bootstrap/scss/utilities/api";
+</x-code>
+
+<h2 id="modifying-utilities">Modifying utilities</h2>
+<p>Use <code>map-get</code> to pull an entry out, change one option, and merge it back. Here <code>.w-*</code> gains a responsive variant and a <code>10</code> step:</p>
+<x-code lang="scss">
+$utilities: map-merge(
+  $utilities,
+  (
+    "width": map-merge(
+      map-get($utilities, "width"),
+      (
+        responsive: true,
+        values: map-merge(
+          map-get(map-get($utilities, "width"), "values"),
+          (10: 10%)
+        ),
+      )
+    ),
+  )
+);
+</x-code>
+
+<h2 id="removing-utilities">Removing utilities</h2>
+<p>Set the key to <code>null</code> or use <code>map-remove</code>. Both skip generation entirely.</p>
+<x-code lang="scss">
+// Drop float and user-select
+$utilities: map-remove($utilities, "float", "user-select");
+
+// Same thing, inline
+$utilities: map-merge(
+  $utilities,
+  ("float": null)
+);
+</x-code>
+<p>
+  To remove just one value, merge a values map that omits it, or set that value's key to
+  <code>null</code>.
+</p>
+
+<h2 id="responsive-utilities">Responsive, state and print</h2>
+<p><code>responsive: true</code> emits the class once per breakpoint infix. For the theme that is <code>sm md lg xl xxl</code>:</p>
+<x-code lang="css">
+.ls-wide { letter-spacing: 0.08em !important; }
+/* with responsive: true you would also get */
+@media (min-width: 768px) { .ls-md-wide { letter-spacing: 0.08em !important; } }
+</x-code>
+<p><code>state</code> appends a pseudo-class suffix. This is how <code>.link-opacity-50-hover</code> exists:</p>
+<x-code lang="scss">
+"link-opacity": (
+  css-var: true,
+  class: link-opacity,
+  state: hover,
+  values: (10: .1, 25: .25, 50: .5, 75: .75, 100: 1)
+),
+</x-code>
+<p><code>print: true</code> adds a <code>-print</code> variant inside <code>@media print</code>, as the display utility does (<code>.d-print-none</code>).</p>
+
+<h2 id="importance">Importance</h2>
+<p>
+  Every utility ends in <code>!important</code> because <code>$enable-important-utilities</code> is
+  <code>true</code>. Set it to <code>false</code> before importing to drop it — then source order decides,
+  and a component rule later in the sheet can override a utility.
+</p>
+<x-code lang="scss">
+$enable-important-utilities: false;
+</x-code>
+<p>
+  Other options that shape the output live in <a href="../customize/options.html">Options</a>:
+  <code>$enable-negative-margins</code> (on here, giving <code>.mt-n1</code> … <code>.mt-n8</code>) and
+  <code>$enable-cssgrid</code> (on, see <a href="../layout/css-grid.html">CSS grid</a>).
+</p>
+
+<h2 id="using-the-api">Using the API</h2>
+<p>
+  The generator is also callable directly. <code>generate-utility($utility, $infix)</code> emits one entry;
+  wrap it in your own media query to build a variant Bootstrap does not offer, such as a
+  <code>prefers-reduced-motion</code> infix.
+</p>
+<x-code lang="scss">
+@media (prefers-reduced-motion: reduce) {
+  @include generate-utility(map-get($utilities, "transition"), "-reduced");
+}
+// → .transition-reduced-none, .transition-reduced-base, …
+</x-code>

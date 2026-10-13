@@ -1,0 +1,247 @@
+<!--
+title: Button group
+description: Group a series of buttons on a single line, with .btn-check for checkbox and radio groups and a details element for nested dropdowns.
+section: Components
+order: 15
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  Button groups are pure CSS in Bootstrap and are unchanged. Two things differ in practice: toggle groups use
+  <code>.btn-check</code> inputs (as in stock Bootstrap — no plugin), and a dropdown inside a group is a
+  <code>&lt;details class="dropdown btn-group"&gt;</code> rather than a button plus a script.
+</p>
+<ul>
+  <li><strong>Baseline:</strong> flexbox, <code>.btn-check</code>, <code>&lt;details&gt;</code>.</li>
+  <li><strong>Enhancement:</strong> none needed.</li>
+  <li><strong>Fallback:</strong> none needed.</li>
+</ul>
+
+<h2 id="basic-example">Basic example</h2>
+<p>Wrap buttons in <code>.btn-group</code>. Add <code>role="group"</code> and a label.</p>
+<x-example>
+  <div class="btn-group" role="group" aria-label="Basic example">
+    <button type="button" class="btn btn-primary">Left</button>
+    <button type="button" class="btn btn-primary">Middle</button>
+    <button type="button" class="btn btn-primary">Right</button>
+  </div>
+</x-example>
+<p>Links work too; give the group <code>role="group"</code> and the links <code>role="button"</code> if they act as buttons.</p>
+<x-example>
+  <div class="btn-group">
+    <a href="#!" class="btn btn-primary active" aria-current="page">Active link</a>
+    <a href="#!" class="btn btn-primary">Link</a>
+    <a href="#!" class="btn btn-primary">Link</a>
+  </div>
+</x-example>
+
+<h2 id="mixed-styles">Mixed styles</h2>
+<x-example>
+  <div class="btn-group" role="group" aria-label="Basic mixed styles example">
+    <button type="button" class="btn btn-danger">Left</button>
+    <button type="button" class="btn btn-warning">Middle</button>
+    <button type="button" class="btn btn-success">Right</button>
+  </div>
+</x-example>
+
+<h2 id="outlined-styles">Outlined styles</h2>
+<x-example>
+  <div class="btn-group" role="group" aria-label="Basic outlined example">
+    <button type="button" class="btn btn-outline-primary">Left</button>
+    <button type="button" class="btn btn-outline-primary">Middle</button>
+    <button type="button" class="btn btn-outline-primary">Right</button>
+  </div>
+</x-example>
+<x-example>
+  <div class="btn-group" role="group" aria-label="Brand outlined example">
+    <button type="button" class="btn btn-outline-gold">Red corner</button>
+    <button type="button" class="btn btn-outline-gold">Blue corner</button>
+    <button type="button" class="btn btn-outline-gold">Draw</button>
+  </div>
+</x-example>
+
+<h2 id="checkbox-and-radio-button-groups">Checkbox and radio button groups</h2>
+<p>
+  Put <code>.btn-check</code> inputs and their labels directly inside <code>.btn-group</code>. No script and
+  no <code>data-bs-toggle="buttons"</code>; the checked state is the input's own.
+</p>
+<x-example>
+  <div class="btn-group" role="group" aria-label="Basic checkbox toggle button group">
+    <input type="checkbox" class="btn-check" id="btngroup-check-1" autocomplete="off">
+    <label class="btn btn-outline-primary" for="btngroup-check-1">Checkbox 1</label>
+
+    <input type="checkbox" class="btn-check" id="btngroup-check-2" autocomplete="off">
+    <label class="btn btn-outline-primary" for="btngroup-check-2">Checkbox 2</label>
+
+    <input type="checkbox" class="btn-check" id="btngroup-check-3" autocomplete="off">
+    <label class="btn btn-outline-primary" for="btngroup-check-3">Checkbox 3</label>
+  </div>
+</x-example>
+<x-example>
+  <div class="btn-group" role="group" aria-label="Basic radio toggle button group">
+    <input type="radio" class="btn-check" name="btngroup-radio" id="btngroup-radio-1" autocomplete="off" checked>
+    <label class="btn btn-outline-primary" for="btngroup-radio-1">Radio 1</label>
+
+    <input type="radio" class="btn-check" name="btngroup-radio" id="btngroup-radio-2" autocomplete="off">
+    <label class="btn btn-outline-primary" for="btngroup-radio-2">Radio 2</label>
+
+    <input type="radio" class="btn-check" name="btngroup-radio" id="btngroup-radio-3" autocomplete="off">
+    <label class="btn btn-outline-primary" for="btngroup-radio-3">Radio 3</label>
+  </div>
+</x-example>
+<p>A segmented control for the tale of the tape:</p>
+<x-example>
+  <div class="btn-group" role="group" aria-label="Weight class">
+    <input type="radio" class="btn-check" name="btngroup-weight" id="btngroup-weight-1" autocomplete="off" checked>
+    <label class="btn btn-outline-gold" for="btngroup-weight-1">Cruiserweight</label>
+    <input type="radio" class="btn-check" name="btngroup-weight" id="btngroup-weight-2" autocomplete="off">
+    <label class="btn btn-outline-gold" for="btngroup-weight-2">Heavyweight</label>
+    <input type="radio" class="btn-check" name="btngroup-weight" id="btngroup-weight-3" autocomplete="off">
+    <label class="btn btn-outline-gold" for="btngroup-weight-3">Super heavyweight</label>
+  </div>
+</x-example>
+
+<h2 id="button-toolbar">Button toolbar</h2>
+<p>Combine groups in a <code>.btn-toolbar</code>. Space them with margin utilities.</p>
+<x-example>
+  <div class="btn-toolbar" role="toolbar" aria-label="Toolbar with button groups">
+    <div class="btn-group me-2" role="group" aria-label="First group">
+      <button type="button" class="btn btn-primary">1</button>
+      <button type="button" class="btn btn-primary">2</button>
+      <button type="button" class="btn btn-primary">3</button>
+      <button type="button" class="btn btn-primary">4</button>
+    </div>
+    <div class="btn-group me-2" role="group" aria-label="Second group">
+      <button type="button" class="btn btn-secondary">5</button>
+      <button type="button" class="btn btn-secondary">6</button>
+      <button type="button" class="btn btn-secondary">7</button>
+    </div>
+    <div class="btn-group" role="group" aria-label="Third group">
+      <button type="button" class="btn btn-navy">8</button>
+    </div>
+  </div>
+</x-example>
+<p>Mix in an <a href="../forms/input-group.html">input group</a>; it shrinks to fit inside a toolbar.</p>
+<x-example>
+  <div class="btn-toolbar mb-3" role="toolbar" aria-label="Toolbar with button groups">
+    <div class="btn-group me-2" role="group" aria-label="First group">
+      <button type="button" class="btn btn-outline-secondary">1</button>
+      <button type="button" class="btn btn-outline-secondary">2</button>
+      <button type="button" class="btn btn-outline-secondary">3</button>
+      <button type="button" class="btn btn-outline-secondary">4</button>
+    </div>
+    <div class="input-group">
+      <div class="input-group-text" id="btngroup-addon-1">@</div>
+      <input type="text" class="form-control" placeholder="Input group example" aria-label="Input group example" aria-describedby="btngroup-addon-1">
+    </div>
+  </div>
+  <div class="btn-toolbar justify-content-between" role="toolbar" aria-label="Toolbar with button groups">
+    <div class="btn-group" role="group" aria-label="First group">
+      <button type="button" class="btn btn-outline-secondary">1</button>
+      <button type="button" class="btn btn-outline-secondary">2</button>
+      <button type="button" class="btn btn-outline-secondary">3</button>
+      <button type="button" class="btn btn-outline-secondary">4</button>
+    </div>
+    <div class="input-group">
+      <div class="input-group-text" id="btngroup-addon-2">@</div>
+      <input type="text" class="form-control" placeholder="Input group example" aria-label="Input group example" aria-describedby="btngroup-addon-2">
+    </div>
+  </div>
+</x-example>
+
+<h2 id="sizing">Sizing</h2>
+<p>Size the whole group with <code>.btn-group-lg</code> or <code>.btn-group-sm</code> instead of each button.</p>
+<x-example>
+  <div class="btn-group btn-group-lg" role="group" aria-label="Large button group">
+    <button type="button" class="btn btn-outline-primary">Left</button>
+    <button type="button" class="btn btn-outline-primary">Middle</button>
+    <button type="button" class="btn btn-outline-primary">Right</button>
+  </div>
+  <br>
+  <div class="btn-group mt-2" role="group" aria-label="Default button group">
+    <button type="button" class="btn btn-outline-primary">Left</button>
+    <button type="button" class="btn btn-outline-primary">Middle</button>
+    <button type="button" class="btn btn-outline-primary">Right</button>
+  </div>
+  <br>
+  <div class="btn-group btn-group-sm mt-2" role="group" aria-label="Small button group">
+    <button type="button" class="btn btn-outline-primary">Left</button>
+    <button type="button" class="btn btn-outline-primary">Middle</button>
+    <button type="button" class="btn btn-outline-primary">Right</button>
+  </div>
+</x-example>
+
+<h2 id="nesting">Nesting</h2>
+<p>
+  To put a dropdown in a group, nest a <code>&lt;details class="dropdown btn-group"&gt;</code>. The
+  <code>&lt;summary class="btn dropdown-toggle"&gt;</code> is the trigger and the menu follows it. The
+  <code>.btn-group</code> class on the details is what joins the borders. See
+  <a href="dropdowns.html">Dropdowns</a> for the menu options.
+</p>
+<x-example>
+  <div class="btn-group" role="group" aria-label="Button group with nested dropdown">
+    <button type="button" class="btn btn-primary">1</button>
+    <button type="button" class="btn btn-primary">2</button>
+    <details class="dropdown btn-group">
+      <summary class="btn btn-primary dropdown-toggle">Dropdown</summary>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#!">Dropdown link</a></li>
+        <li><a class="dropdown-item" href="#!">Dropdown link</a></li>
+      </ul>
+    </details>
+  </div>
+</x-example>
+<x-callout type="info">
+  A <code>&lt;details&gt;</code> menu stays open until the summary is clicked again. For click-outside
+  dismissal use the <code>popover</code> dropdown variant from the
+  <a href="dropdowns.html#popover-dropdowns">Dropdowns</a> page; it does not need the group to be its parent.
+</x-callout>
+
+<h2 id="vertical-variation">Vertical variation</h2>
+<p>Stack buttons with <code>.btn-group-vertical</code>. Split-button dropdowns are not supported here, but a nested details dropdown is.</p>
+<x-example>
+  <div class="btn-group-vertical" role="group" aria-label="Vertical button group">
+    <button type="button" class="btn btn-navy">Button</button>
+    <button type="button" class="btn btn-navy">Button</button>
+    <button type="button" class="btn btn-navy">Button</button>
+    <button type="button" class="btn btn-navy">Button</button>
+  </div>
+</x-example>
+<x-example>
+  <div class="btn-group-vertical" role="group" aria-label="Vertical button group with dropdown">
+    <button type="button" class="btn btn-outline-gold">Button</button>
+    <button type="button" class="btn btn-outline-gold">Button</button>
+    <details class="dropdown btn-group">
+      <summary class="btn btn-outline-gold dropdown-toggle">Dropdown</summary>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#!">Dropdown link</a></li>
+        <li><a class="dropdown-item" href="#!">Dropdown link</a></li>
+      </ul>
+    </details>
+  </div>
+</x-example>
+<x-example>
+  <div class="btn-group-vertical" role="group" aria-label="Vertical radio toggle button group">
+    <input type="radio" class="btn-check" name="btngroup-vradio" id="btngroup-vradio-1" autocomplete="off" checked>
+    <label class="btn btn-outline-danger" for="btngroup-vradio-1">Radio 1</label>
+    <input type="radio" class="btn-check" name="btngroup-vradio" id="btngroup-vradio-2" autocomplete="off">
+    <label class="btn btn-outline-danger" for="btngroup-vradio-2">Radio 2</label>
+    <input type="radio" class="btn-check" name="btngroup-vradio" id="btngroup-vradio-3" autocomplete="off">
+    <label class="btn btn-outline-danger" for="btngroup-vradio-3">Radio 3</label>
+  </div>
+</x-example>
+
+<h2 id="accessibility">Accessibility</h2>
+<ul>
+  <li>Groups need <code>role="group"</code> (or <code>role="toolbar"</code> for a toolbar) and an <code>aria-label</code> or <code>aria-labelledby</code>; assistive technology does not infer grouping from the border.</li>
+  <li>Each <code>.btn-check</code> input needs a unique <code>id</code> matched by its label's <code>for</code>. Radios need a shared <code>name</code>.</li>
+  <li>The nested <code>&lt;summary&gt;</code> is a native disclosure button; no <code>aria-expanded</code> is needed.</li>
+</ul>
+
+<h2 id="css">CSS</h2>
+<p>No component-level variables. The group radius follows <code>$btn-border-radius</code> (2 px).</p>
+<x-code lang="scss">
+.btn-group { border-radius: 2px; }
+.btn-group > details.dropdown { display: inline-flex; }   // scss/components/_dropdown.scss
+</x-code>

@@ -1,0 +1,123 @@
+<!--
+title: rb-bootstrap
+description: The RopeBreak theme for Bootstrap 5.3. Design tokens in, zero JavaScript out.
+-->
+<section class="docs-hero mb-7">
+  <p class="docs-eyebrow">Bootstrap 5.3 · RopeBreak design tokens · No JavaScript</p>
+  <h1 class="display-2 text-gold-ramp mb-3">Run the card.<br />Skip the script.</h1>
+  <p class="lead" style="max-width: 40rem">
+    rb-bootstrap is a complete Bootstrap theme built from the
+    <code>@ropebreak/design</code> tokens — heritage navy, title-belt gold, program-paper cream — with every
+    JavaScript plugin replaced by native HTML and progressively enhanced CSS.
+  </p>
+  <div class="d-flex flex-wrap gap-2 mt-4">
+    <a class="btn btn-primary btn-lg" href="getting-started/introduction.html">Get started</a>
+    <a class="btn btn-outline-primary btn-lg" href="getting-started/no-javascript.html">How the no-JS components work</a>
+  </div>
+</section>
+
+<div class="row g-4 mb-7">
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h3 class="card-title h4">Token-first</h3>
+        <p class="card-text">
+          Every Bootstrap variable maps to a RopeBreak token. The original <code>--color-*</code>,
+          <code>--space-*</code> and <code>--radius-*</code> names still resolve, aliased onto
+          <code>--bs-*</code>.
+        </p>
+        <a class="card-link" href="customize/tokens.html">Tokens →</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h3 class="card-title h4">Light + dark</h3>
+        <p class="card-text">
+          Follows <code>prefers-color-scheme</code> automatically, or pin a page or region with
+          <code>data-bs-theme</code>. Gold brightens from 700 to 500 when the lights go down.
+        </p>
+        <a class="card-link" href="customize/color-modes.html">Color modes →</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h3 class="card-title h4">Zero JavaScript</h3>
+        <p class="card-text">
+          Modals, dropdowns, tabs, accordions, offcanvas, toasts, tooltips, popovers, carousels and
+          scrollspy run on <code>&lt;details&gt;</code>, <code>&lt;dialog&gt;</code>, the Popover
+          API, scroll-snap and scroll-driven animations.
+        </p>
+        <a class="card-link" href="getting-started/no-javascript.html">No JavaScript →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h2 id="quick-start" class="rule-hard">Quick start</h2>
+<p>Link the compiled stylesheet. There is no script tag to add.</p>
+<x-code lang="html">
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="stylesheet" href="node_modules/@ropebreak/bootstrap/dist/rb-bootstrap.min.css" />
+  </head>
+  <body>
+    <h1 class="display-4">WrestleMania III</h1>
+    <button class="btn btn-primary" popovertarget="hello">Pin it</button>
+    <dialog class="modal fade" popover id="hello">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-body">1 · 2 · 3.</div>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
+</x-code>
+
+<h2 id="a-taste" class="rule-hard">A taste</h2>
+<x-example title="Live — no script on this page">
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
+    <button class="btn btn-primary" popovertarget="home-modal">Open modal</button>
+    <details class="dropdown">
+      <summary class="btn btn-outline-primary dropdown-toggle">Dropdown</summary>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#!">Action</a></li>
+        <li><a class="dropdown-item" href="#!">Another action</a></li>
+      </ul>
+    </details>
+    <button class="btn btn-secondary" data-bs-toggle="tooltip" data-bs-title="Pure CSS tooltip">Hover me</button>
+    <span class="badge text-bg-gold">Champion</span>
+  </div>
+  <div class="accordion" style="max-width: 32rem">
+    <details class="accordion-item" name="home-acc" open>
+      <summary class="accordion-button">Main event</summary>
+      <div class="accordion-body">Hulk Hogan vs. André the Giant · Pontiac Silverdome · 93,173.</div>
+    </details>
+    <details class="accordion-item" name="home-acc">
+      <summary class="accordion-button">Intercontinental Championship</summary>
+      <div class="accordion-body">Ricky Steamboat defeats Randy Savage.</div>
+    </details>
+  </div>
+  <dialog class="modal fade" popover id="home-modal">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5">No JavaScript was harmed</h2>
+          <button type="button" class="btn-close" popovertarget="home-modal" popovertargetaction="hide" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">This modal is a <code>&lt;dialog popover&gt;</code> opened by a <code>popovertarget</code> button.</div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" popovertarget="home-modal" popovertargetaction="hide">Close</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</x-example>

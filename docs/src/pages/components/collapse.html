@@ -1,0 +1,138 @@
+<!--
+title: Collapse
+description: Show and hide content with a native details element; the height animates where the engine allows it.
+section: Components
+order: 19
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  A collapse is a <code>&lt;details class="collapse"&gt;</code>. The <code>&lt;summary&gt;</code> is the
+  trigger — style it as a button, a nav link or a list-group item — and whatever follows it is the panel.
+  The <code>open</code> attribute is the state. No <code>data-bs-toggle</code>, no <code>data-bs-target</code>,
+  no <code>.show</code>.
+</p>
+<ul>
+  <li><strong>Baseline:</strong> <code>&lt;details&gt;</code> / <code>&lt;summary&gt;</code>. Every engine.</li>
+  <li><strong>Enhancement:</strong> the panel's height (or width, for the horizontal variant) animates via <code>::details-content</code> with <code>interpolate-size: allow-keywords</code>. Without it, the panel snaps open and closed.</li>
+  <li><strong>Fallback:</strong> the legacy static classes still render: a <code>&lt;div class="collapse"&gt;</code> is hidden and <code>.collapse.show</code> is visible. They just cannot be toggled.</li>
+</ul>
+<x-callout type="warning">
+  One trigger per panel. A <code>&lt;details&gt;</code> is toggled by its own <code>&lt;summary&gt;</code> and
+  nothing else, so Bootstrap's "multiple targets" pattern (one button opening several panels, or several
+  buttons for one panel) has no equivalent. See <a href="#multiple-targets">Multiple targets</a>.
+</x-callout>
+
+<h2 id="example">Example</h2>
+<p>Click the button. The summary carries the button classes; the panel is a <code>.card.card-body</code> for padding and a border.</p>
+<x-example>
+  <details class="collapse">
+    <summary class="btn btn-primary">Toggle content</summary>
+    <div class="card card-body mt-3">
+      Some placeholder content for the collapse component. This panel is hidden by default but revealed when the
+      user activates the summary. The card above it stays where it is.
+    </div>
+  </details>
+</x-example>
+<p>Open on load with the <code>open</code> attribute.</p>
+<x-example>
+  <details class="collapse" open>
+    <summary class="btn btn-outline-primary">Toggle content (open)</summary>
+    <div class="card card-body mt-3">
+      This one starts expanded. Remove the open attribute to start it closed.
+    </div>
+  </details>
+</x-example>
+<p>Any trigger style works: a link, a nav link, a plain summary.</p>
+<x-example>
+  <details class="collapse">
+    <summary class="btn btn-link px-0">Show the full card</summary>
+    <ol class="mt-2 mb-0">
+      <li>Opening contest — ten-minute time limit</li>
+      <li>Tag team titles</li>
+      <li>Steel cage — main event</li>
+    </ol>
+  </details>
+</x-example>
+
+<h2 id="horizontal">Horizontal</h2>
+<p>
+  Add <code>.collapse-horizontal</code> and the width animates instead of the height. Give the inner element
+  an explicit width, as Bootstrap's version requires. Without <code>::details-content</code> support the panel
+  appears instantly, full width.
+</p>
+<x-example>
+  <details class="collapse collapse-horizontal">
+    <summary class="btn btn-primary">Toggle width collapse</summary>
+    <div class="card card-body mt-3" style="width: 300px;">
+      This is some placeholder content for a horizontal collapse. It is hidden by default and shown when
+      triggered.
+    </div>
+  </details>
+</x-example>
+
+<h2 id="multiple-targets">Multiple targets</h2>
+<p>
+  Bootstrap lets one button open two panels, or two buttons share one panel. Neither exists here, because a
+  <code>&lt;details&gt;</code> has exactly one summary. Two workable alternatives:
+</p>
+<ul>
+  <li>Put all the content that should open together in <em>one</em> panel.</li>
+  <li>Use the <a href="accordion.html">accordion</a> markup with a shared <code>name</code> if you want "open this one, close the others".</li>
+</ul>
+<p>Two independent collapses side by side, each with its own trigger, is the honest version of the Bootstrap demo:</p>
+<x-example>
+  <p>Each button opens only its own panel.</p>
+  <div class="row">
+    <div class="col">
+      <details class="collapse">
+        <summary class="btn btn-navy">Toggle first element</summary>
+        <div class="card card-body mt-3">Some placeholder content for the first collapse component of this example.</div>
+      </details>
+    </div>
+    <div class="col">
+      <details class="collapse">
+        <summary class="btn btn-navy">Toggle second element</summary>
+        <div class="card card-body mt-3">Some placeholder content for the second collapse component of this example.</div>
+      </details>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="legacy-markup">Legacy static markup</h2>
+<p>
+  Server-rendered state still works. A <code>&lt;div class="collapse"&gt;</code> without <code>.show</code>
+  is hidden; with <code>.show</code> it is visible. There is no toggle.
+</p>
+<x-example>
+  <div class="collapse show">
+    <div class="card card-body">Visible: a div with the classes collapse and show.</div>
+  </div>
+  <div class="collapse">
+    <div class="card card-body">Hidden: a div with only the collapse class (you cannot see this one).</div>
+  </div>
+</x-example>
+
+<h2 id="accessibility">Accessibility</h2>
+<ul>
+  <li>The <code>&lt;summary&gt;</code> is a native disclosure button. Do not add <code>aria-expanded</code> or <code>aria-controls</code>; engines expose them from the element's state.</li>
+  <li>Keyboard: Tab to the summary, Enter or Space to toggle.</li>
+  <li>Engines that support fragment navigation into a closed <code>&lt;details&gt;</code> open it automatically, so a link to an <code>id</code> inside the panel still lands on its target.</li>
+  <li>The animation is removed under <code>prefers-reduced-motion: reduce</code>.</li>
+</ul>
+
+<h2 id="css">CSS</h2>
+<p>Collapse has no component variables. The transition timing comes from the motion tokens.</p>
+<x-code lang="scss">
+$transition-collapse: height 320ms cubic-bezier(0.2, 0, 0, 1);         // $rb-duration-slow, $rb-ease-standard
+$transition-collapse-width: width 320ms cubic-bezier(0.2, 0, 0, 1);
+</x-code>
+<p>The rules from <code>scss/components/_transitions.scss</code>:</p>
+<x-code lang="scss">
+details.collapse                              // display: block
+summary.btn, summary.nav-link, …              // marker removed, pointer cursor
+details.collapse::details-content             // height: 0 → auto, animated (progressive)
+details.collapse-horizontal::details-content  // width: 0 → auto, animated
+.collapse:not(details):not(.show)             // legacy static div stays hidden
+</x-code>

@@ -1,0 +1,101 @@
+<!--
+title: Introduction
+description: What rb-bootstrap is, what it changes, and how to install it.
+section: Getting started
+order: 1
+-->
+<x-toc></x-toc>
+
+<h2 id="what-it-is">What it is</h2>
+<p>
+  rb-bootstrap is a Sass theme for <strong>Bootstrap 5.3</strong> (the current long-term line; Bootstrap 6
+  is still alpha). It does three things:
+</p>
+<ol>
+  <li>
+    <strong>Maps every Bootstrap variable to a RopeBreak design token.</strong> Palette, type, spacing, radius,
+    shadow, motion and z-index all come from <code>@ropebreak/design</code>. See
+    <a href="../customize/tokens.html">Tokens</a>.
+  </li>
+  <li>
+    <strong>Removes Bootstrap's JavaScript.</strong> Every plugin — collapse, dropdown, modal, offcanvas, tabs,
+    toast, tooltip, popover, carousel, scrollspy, alert dismiss, form validation — is re-implemented on native
+    HTML elements and progressively enhanced CSS. See <a href="no-javascript.html">No JavaScript</a>.
+  </li>
+  <li>
+    <strong>Documents everything.</strong> Every component, helper and utility has a page here, written against
+    the theme's own markup. The docs site itself ships no script.
+  </li>
+</ol>
+
+<h2 id="install">Install</h2>
+<x-code lang="bash">
+npm install @ropebreak/bootstrap
+</x-code>
+<p>Then link the compiled CSS. Both files include the Big Shoulders Display web font import.</p>
+<x-code lang="html">
+<link rel="stylesheet" href="node_modules/@ropebreak/bootstrap/dist/rb-bootstrap.min.css" />
+</x-code>
+<p>
+  Add <code>&lt;meta name="color-scheme" content="light dark"&gt;</code> so form controls and scrollbars follow
+  the page's color mode.
+</p>
+
+<h2 id="sass">Use the Sass source</h2>
+<p>
+  To customise, import the Sass entry instead of the CSS and override variables before it. All palette
+  variables are <code>!default</code>.
+</p>
+<x-code lang="scss">
+// your-theme.scss
+$rb-gold-500: #e0b83c; // tweak the ramp
+$rb-enable-google-fonts: false; // self-host the display font
+
+@import "@ropebreak/bootstrap/scss/rb-bootstrap";
+</x-code>
+<p>Or pick parts, exactly as with stock Bootstrap. The import order is documented in <code>scss/rb-bootstrap.scss</code>.</p>
+
+<h2 id="whats-different">What is different from stock Bootstrap</h2>
+<table class="table">
+  <thead>
+    <tr><th scope="col">Area</th><th scope="col">Stock Bootstrap</th><th scope="col">rb-bootstrap</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Spacing scale</td><td><code>0–5</code> (1 rem at step 3)</td><td><code>0–8</code>, 4 px base (1 rem at step 4). <a href="../utilities/spacing.html">Spacing</a></td></tr>
+    <tr><td>Primary</td><td>Blue</td><td>Title-belt gold (<code>gold-700</code> light, <code>gold-500</code> dark)</td></tr>
+    <tr><td>Extra theme colors</td><td>—</td><td><code>gold</code>, <code>navy</code>, <code>cream</code></td></tr>
+    <tr><td>Headings</td><td>Inherit body font</td><td>h1–h3 in Big Shoulders Display; h4–h6 stay system sans</td></tr>
+    <tr><td>Display classes</td><td>Sentence case</td><td>Uppercase, weight 800</td></tr>
+    <tr><td>Buttons</td><td>6 px radius</td><td>2 px "bracket" radius</td></tr>
+    <tr><td>Color modes</td><td><code>data-bs-theme</code> only</td><td><code>data-bs-theme</code> <em>and</em> automatic <code>prefers-color-scheme</code></td></tr>
+    <tr><td>Form validation</td><td><code>.was-validated</code> via JS</td><td><code>:user-invalid</code> / <code>:user-valid</code>, no class needed</td></tr>
+    <tr><td>Interactive components</td><td>JavaScript plugins</td><td><code>&lt;details&gt;</code>, <code>&lt;dialog&gt;</code>, Popover API, scroll-snap, scroll-driven animations</td></tr>
+    <tr><td>CSS grid</td><td>Off</td><td>On (<code>.grid</code> and <code>.g-col-*</code>)</td></tr>
+    <tr><td>Negative margins</td><td>Off</td><td>On (<code>.mt-n2</code> …)</td></tr>
+  </tbody>
+</table>
+
+<h2 id="browser-support">Browser support</h2>
+<p>
+  The baseline is any engine that supports <code>:has()</code> and the Popover API — Chrome 114, Safari 17,
+  Firefox 125 and later. Each component page lists the enhancement features it uses (anchor positioning,
+  <code>@starting-style</code>, <code>::details-content</code>, CSS scroll buttons, scroll-driven
+  animations) and what the fallback looks like without them.
+</p>
+
+<h2 id="package-layout">Package layout</h2>
+<x-code lang="bash">
+rb-bootstrap/
+  dist/rb-bootstrap.css        compiled, expanded
+  dist/rb-bootstrap.min.css    compiled, minified
+  scss/rb-bootstrap.scss       entry — import order
+  scss/_palette.scss           $rb-* raw palette + type + motion tokens
+  scss/_variables.scss         Bootstrap overrides (light)
+  scss/_variables-dark.scss    Bootstrap overrides (dark)
+  scss/_maps.scss              extra theme colors
+  scss/_mixins.scss            color-mode + validation mixin overrides
+  scss/_tokens.scss            --rb-* / --color-* compat layer
+  scss/_brand.scss             gold ramp, hard rule, bracket frame, marquee
+  scss/components/*.scss       the no-JS component layer
+  docs/src/                    these pages
+</x-code>

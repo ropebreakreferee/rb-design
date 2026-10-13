@@ -1,0 +1,164 @@
+<!--
+title: Colors
+description: Text colour utilities for all eleven theme colours, the emphasis and body variants, and which gold is actually readable.
+section: Utilities
+order: 4
+-->
+<x-toc></x-toc>
+
+<h2 id="colors">Colors</h2>
+<p>
+  <code>.text-*</code> sets <code>color</code> from the theme's <code>--bs-*-rgb</code> variables. Eleven
+  theme colours, plus black and white. Only <code>.text-primary</code> follows the dark-mode swap
+  (gold-700 → gold-500); the rest are fixed.
+</p>
+<x-example>
+  <p class="text-primary">.text-primary — gold-700 / gold-500</p>
+  <p class="text-primary-emphasis">.text-primary-emphasis — #6b5410 / gold-300</p>
+  <p class="text-secondary">.text-secondary — navy-300</p>
+  <p class="text-secondary-emphasis">.text-secondary-emphasis — navy-700 / navy-100</p>
+  <p class="text-success">.text-success — green-600</p>
+  <p class="text-success-emphasis">.text-success-emphasis</p>
+  <p class="text-info">.text-info — navy-500</p>
+  <p class="text-info-emphasis">.text-info-emphasis</p>
+  <p class="text-warning">.text-warning — gold-300</p>
+  <p class="text-warning-emphasis">.text-warning-emphasis</p>
+  <p class="text-danger">.text-danger — red-600</p>
+  <p class="text-danger-emphasis">.text-danger-emphasis</p>
+  <p class="text-light bg-dark p-1 rounded-1">.text-light — cream-50</p>
+  <p class="text-light-emphasis">.text-light-emphasis</p>
+  <p class="text-dark">.text-dark — navy-900</p>
+  <p class="text-dark-emphasis">.text-dark-emphasis</p>
+  <p class="text-gold">.text-gold — gold-500</p>
+  <p class="text-navy">.text-navy — navy-700</p>
+  <p class="text-cream bg-navy p-1 rounded-1">.text-cream — cream-100</p>
+  <p class="text-black">.text-black</p>
+  <p class="text-white bg-dark p-1 rounded-1">.text-white</p>
+  <p class="text-body">.text-body — navy-900 / cream-100</p>
+  <p class="text-body-emphasis">.text-body-emphasis — black / cream-50</p>
+  <p class="text-body-secondary">.text-body-secondary — navy-300 / navy-100</p>
+  <p class="text-body-tertiary">.text-body-tertiary — body colour at 50%</p>
+  <p class="text-black-50 bg-white p-1 rounded-1">.text-black-50 (deprecated)</p>
+  <p class="text-white-50 bg-dark p-1 rounded-1">.text-white-50 (deprecated)</p>
+  <p class="text-muted mb-0">.text-muted (deprecated — use .text-body-secondary)</p>
+</x-example>
+
+<x-callout type="info">
+  Fixed colours do not adapt. In dark mode <code>.text-dark</code>, <code>.text-navy</code>,
+  <code>.text-info</code> and <code>.text-black</code> all but vanish on the navy-900 page, and
+  <code>.text-light</code>, <code>.text-cream</code> and <code>.text-white</code> do the same on cream in light
+  mode. For text that must read in both modes use <code>.text-body</code>, <code>.text-body-secondary</code>
+  or a <code>-emphasis</code> variant; reserve the fixed colours for surfaces whose background is also fixed,
+  such as <code>.bg-navy</code>.
+</x-callout>
+
+<h2 id="contrast">Which gold to use</h2>
+<x-callout type="danger">
+  <strong>Gold text on the cream page fails contrast.</strong> <code>.text-primary</code> (gold-700
+  <code>#b8941f</code> on cream-100 <code>#f4ecd8</code>) is roughly 2.4:1. <code>.text-gold</code>
+  (gold-500) is about 1.8:1 and <code>.text-warning</code> (gold-300) is lower still. None of them pass
+  WCAG AA for text. Use <code>.text-primary-emphasis</code> (<code>#6b5410</code>, about 6:1) for readable
+  gold-toned text, and keep <code>.text-primary</code> and <code>.text-gold</code> for large display type,
+  icons, rules and surfaces that sit on navy.
+</x-callout>
+<x-example>
+  <p class="text-primary">This is .text-primary on the page. Decorative at best.</p>
+  <p class="text-primary-emphasis">This is .text-primary-emphasis. Read this one.</p>
+  <p class="text-gold font-display fs-1 text-uppercase mb-2">.text-gold at display size</p>
+  <div class="text-bg-navy p-3 rounded-1">
+    <p class="text-gold mb-1">.text-gold on navy — about 7:1, fine.</p>
+    <p class="text-primary mb-0">.text-primary on navy — also fine in both modes.</p>
+  </div>
+</x-example>
+<p>
+  The same logic applies to the <code>-emphasis</code> variants of every colour: they are the version tuned
+  for body text on the page background in each mode. <code>.text-secondary-emphasis</code>
+  (navy-700) is readable where <code>.text-secondary</code> (navy-300) is borderline for small text.
+</p>
+<x-callout type="warning">
+  <code>.text-gold-emphasis</code>, <code>.text-navy-emphasis</code> and <code>.text-cream-emphasis</code>
+  are <strong>not generated</strong>, although the variables <code>--bs-gold-text-emphasis</code>
+  (<code>#6b5410</code> / gold-300), <code>--bs-navy-text-emphasis</code> (navy-900 / navy-100) and
+  <code>--bs-cream-text-emphasis</code> (navy-700 / cream-50) are. For gold the answer is simply
+  <code>.text-primary-emphasis</code>, which has the same light value and gold-300 in dark mode. For navy and
+  cream set the variable inline or in your own rule.
+</x-callout>
+<x-code lang="html">
+<p style="color: var(--bs-navy-text-emphasis)">Navy emphasis via the variable</p>
+</x-code>
+
+<h2 id="opacity">Opacity</h2>
+<p>
+  The theme-colour rules set <code>--bs-text-opacity: 1</code> and read it back, so
+  <code>.text-opacity-*</code> fades them. The <code>-emphasis</code> and body utilities read a plain variable
+  and do not respond to it.
+</p>
+<x-example>
+  <div class="text-navy">This is default navy text</div>
+  <div class="text-navy text-opacity-75">This is 75% opacity navy text</div>
+  <div class="text-navy text-opacity-50">This is 50% opacity navy text</div>
+  <div class="text-navy text-opacity-25">This is 25% opacity navy text</div>
+</x-example>
+<x-code lang="html">
+<div class="text-danger" style="--bs-text-opacity: .6">Danger text at 60%</div>
+</x-code>
+
+<h2 id="specificity">Specificity</h2>
+<p>
+  Every colour utility is <code>!important</code>. Nested links inherit nothing from a parent's
+  <code>.text-*</code> — a link keeps <code>--bs-link-color</code> unless you give it its own class. Use the
+  <a href="../helpers/colored-links.html">colored link</a> helpers for that.
+</p>
+<x-example>
+  <p class="text-danger mb-0">Red text with a <a href="#!">default navy link</a> and a <a href="#!" class="link-danger">matching red link</a>.</p>
+</x-example>
+
+<h2 id="css">CSS</h2>
+<x-code lang="css">
+.text-gold {
+  --bs-text-opacity: 1;
+  color: rgba(var(--bs-gold-rgb), var(--bs-text-opacity)) !important;
+}
+.text-primary-emphasis {
+  color: var(--bs-primary-text-emphasis) !important;
+}
+.text-body-secondary {
+  --bs-text-opacity: 1;
+  color: var(--bs-secondary-color) !important;
+}
+</x-code>
+<p>Light and dark values of the variables involved:</p>
+<table class="table table-sm">
+  <thead><tr><th scope="col">Variable</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+  <tbody>
+    <tr><td><code>--bs-primary-text-emphasis</code></td><td>#6b5410</td><td>#e6c769 (gold-300)</td></tr>
+    <tr><td><code>--bs-secondary-text-emphasis</code></td><td>#122553 (navy-700)</td><td>#c8d2e6 (navy-100)</td></tr>
+    <tr><td><code>--bs-success-text-emphasis</code></td><td>#1b4d1e</td><td>#8fd092</td></tr>
+    <tr><td><code>--bs-info-text-emphasis</code></td><td>#0a1b3d (navy-900)</td><td>#c8d2e6 (navy-100)</td></tr>
+    <tr><td><code>--bs-warning-text-emphasis</code></td><td>#6b5410</td><td>#e6c769 (gold-300)</td></tr>
+    <tr><td><code>--bs-danger-text-emphasis</code></td><td>#6b1712</td><td>#f0a19a</td></tr>
+    <tr><td><code>--bs-light-text-emphasis</code></td><td>#122553 (navy-700)</td><td>#faf3df (cream-50)</td></tr>
+    <tr><td><code>--bs-dark-text-emphasis</code></td><td>#0a1b3d (navy-900)</td><td>#f4ecd8 (cream-100)</td></tr>
+    <tr><td><code>--bs-body-color</code></td><td>#0a1b3d (navy-900)</td><td>#f4ecd8 (cream-100)</td></tr>
+    <tr><td><code>--bs-emphasis-color</code></td><td>#000</td><td>#faf3df (cream-50)</td></tr>
+    <tr><td><code>--bs-secondary-color</code></td><td>#5a73a8 (navy-300)</td><td>#c8d2e6 (navy-100)</td></tr>
+    <tr><td><code>--bs-tertiary-color</code></td><td>rgba(10, 27, 61, .5)</td><td>rgba(244, 236, 216, .5)</td></tr>
+  </tbody>
+</table>
+
+<h2 id="sass">Sass</h2>
+<p>Emphasis colours are set per mode in <code>scss/_variables.scss</code> and <code>scss/_variables-dark.scss</code>, then merged into <code>$theme-colors-text</code> in <code>scss/_maps.scss</code>:</p>
+<x-code lang="scss">
+$primary-text-emphasis: #6b5410;
+$primary-text-emphasis-dark: $rb-gold-300;
+
+$theme-colors-text: map-merge(
+  ( "primary": $primary-text-emphasis, /* … */ ),
+  ( "gold": #6b5410, "navy": $rb-navy-900, "cream": $rb-navy-700 )
+);
+</x-code>
+<p>
+  The <code>.text-*</code> classes are generated by the <code>"color"</code> entry in <code>$utilities</code>
+  from <code>$utilities-text-colors</code>; the emphasis classes from <code>$utilities-text-emphasis-colors</code>.
+  See the <a href="api.html">utility API</a>, and <a href="../customize/color.html">Color</a> for the palette.
+</p>

@@ -1,0 +1,318 @@
+<!--
+title: Motifs
+description: The small kit of recurring visual moves — gold ramp, hard rule, bracket frame, marquee type, stat blocks, scanlines — and when to use each.
+section: Brand
+order: 2
+-->
+<x-toc></x-toc>
+
+<p>
+  A motif is a move the brand runs on purpose. There are six. Use them sparingly: one strong motif per surface beats
+  three competing ones. All of them live in
+  <code>scss/_brand.scss</code>
+  and compile to plain classes.
+</p>
+<table class="table align-middle">
+  <thead>
+    <tr>
+      <th scope="col">Motif</th>
+      <th scope="col">Class</th>
+      <th scope="col">Budget</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="#gold-ramp">Gold ramp</a></td>
+      <td>
+        <code>.text-gold-ramp</code>
+        ,
+        <code>.bg-gold-ramp</code>
+      </td>
+      <td>One per page</td>
+    </tr>
+    <tr>
+      <td><a href="#hard-rule">Hard rule</a></td>
+      <td>
+        <code>.rule-hard</code>
+        ,
+        <code>.rule-hard-navy</code>
+      </td>
+      <td>Under any marquee headline</td>
+    </tr>
+    <tr>
+      <td><a href="#bracket-frame">Bracket frame</a></td>
+      <td><code>.frame-bracket</code></td>
+      <td>Cards and lists that carry tournament or card-of-matches data</td>
+    </tr>
+    <tr>
+      <td><a href="#marquee-type">Marquee type</a></td>
+      <td>
+        <code>.display-1 … 6</code>
+        ,
+        <code>.text-marquee</code>
+      </td>
+      <td>Page titles, hero, section plates</td>
+    </tr>
+    <tr>
+      <td><a href="#stat-blocks">Stat blocks</a></td>
+      <td><code>.stat</code></td>
+      <td>Any number that is a fact</td>
+    </tr>
+    <tr>
+      <td><a href="#scanlines">Scanlines</a></td>
+      <td><code>.fx-scanlines</code></td>
+      <td>Opt-in, per moment. Never on chrome.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="gold-ramp">Gold ramp</h2>
+<p>
+  A vertical gradient from gold-300 through gold-500 to gold-700. The single most "wrestling" move in the kit. Reserve
+  it for the championship moment of a page: the title, the winner, the hero stat.
+</p>
+<ul>
+  <li>
+    <code>.text-gold-ramp</code>
+    clips the ramp to the text. Falls back to flat gold-500 where
+    <code>background-clip: text</code>
+    is missing.
+  </li>
+  <li>
+    <code>.bg-gold-ramp</code>
+    fills the box with the ramp and sets navy-900 text on it.
+  </li>
+</ul>
+<x-example title="Both variants — this page spends its one ramp here">
+  <p class="display-2 text-gold-ramp mb-4">And still</p>
+  <div class="bg-gold-ramp frame-bracket p-4">
+    <p class="text-marquee fs-1 mb-1">World Heavyweight Champion</p>
+    <p class="stat mb-0">Ric Flair · 7 reigns · 1981–1993 (NWA)</p>
+  </div>
+</x-example>
+<x-callout type="warning">
+  One ramp per page. If a second element wants it, the first one was not the title shot. Pick.
+</x-callout>
+
+<h2 id="hard-rule">Hard rule</h2>
+<p>
+  A 2 px line under a marquee headline, like a title-card underline. It plays the understated "WORLD HEAVYWEIGHT"
+  sub-line.
+  <code>.rule-hard</code>
+  draws it in
+  <code>--bs-primary</code>
+  (gold);
+  <code>.rule-hard-navy</code>
+  draws it in
+  <code>--bs-emphasis-color</code>
+  (navy in light, cream in dark).
+</p>
+<x-example>
+  <p class="h1 rule-hard">Starrcade</p>
+  <p class="h1 rule-hard-navy">Clash of the Champions</p>
+  <p class="display-6 rule-hard d-inline-block">Royal Rumble</p>
+</x-example>
+<p>
+  The rule spans the element. Add
+  <code>.d-inline-block</code>
+  to stop it at the end of the words. Docs headings on this site use it too: any
+  <code>h2.rule-hard</code>
+  gets the gold line instead of the hairline.
+</p>
+
+<h2 id="bracket-frame">Bracket frame</h2>
+<p>
+  Square-ish corners on cards and lists that carry tournament or card-of-matches data. Roundness reads modern-app. We
+  want bracket-board.
+  <code>.frame-bracket</code>
+  overrides the card, list-group and
+  <code>--bs-border-radius</code>
+  variables to the 2 px
+  <code>sm</code>
+  radius for everything inside it.
+</p>
+<x-example title="Default card vs. bracket-framed card" class="row g-4">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header">Default — 6 px radius</div>
+      <div class="card-body">
+        <p class="card-text mb-0">Fine for a wrestler bio or a news item.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card frame-bracket">
+      <div class="card-header text-marquee fs-5">Semi-finals</div>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item d-flex justify-content-between">
+          <span>Ricky Steamboat vs. Randy Savage</span>
+          <span class="stat text-body-secondary">14:35</span>
+        </li>
+        <li class="list-group-item d-flex justify-content-between">
+          <span>Ted DiBiase vs. Don Muraco</span>
+          <span class="stat text-body-secondary">5:44</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</x-example>
+<x-example title="On a list group by itself">
+  <ol class="list-group list-group-numbered frame-bracket" style="max-width: 28rem">
+    <li class="list-group-item">Hulk Hogan</li>
+    <li class="list-group-item">André the Giant</li>
+    <li class="list-group-item">Randy Savage</li>
+  </ol>
+</x-example>
+
+<h2 id="marquee-type">Marquee type</h2>
+<p>
+  The display classes are already the marquee: Big Shoulders Display, weight 800, line-height 1, uppercase,
+  letter-spacing
+  <code>0.01em</code>
+  .
+  <code>.text-marquee</code>
+  applies the same treatment to any element without changing its size, so a card header or a badge can shout too.
+</p>
+<x-example>
+  <p class="display-1 mb-2">Display 1</p>
+  <p class="display-3 mb-2">Display 3</p>
+  <p class="display-5 mb-4">Display 5</p>
+  <p class="text-marquee fs-3 mb-2">.text-marquee at fs-3</p>
+  <span class="badge text-bg-gold text-marquee">Champion</span>
+  <span class="badge text-bg-navy text-marquee">Main event</span>
+</x-example>
+<ul>
+  <li>
+    Display type wants size. Do not put
+    <code>.text-marquee</code>
+    on anything under 20 px.
+  </li>
+  <li>
+    Keep spacing tight.
+    <code>.ls-display</code>
+    (0.01em) is the ceiling.
+    <code>.ls-wide</code>
+    is for small mono eyebrows, not for display.
+  </li>
+  <li>Do not stretch it. Big Shoulders is already condensed.</li>
+</ul>
+
+<h2 id="stat-blocks">Stat blocks</h2>
+<p>
+  Numbers are facts. Facts stay quiet.
+  <code>.stat</code>
+  sets the monospace stack with tabular numerals so columns line up and a "1" is as wide as a "0". Use it on attendance,
+  times, dates, reign counts, record lines. Pair with
+  <code>.text-end</code>
+  in tables.
+</p>
+<x-example>
+  <table class="table table-sm align-middle mb-4" style="max-width: 32rem">
+    <thead>
+      <tr>
+        <th scope="col">Event</th>
+        <th scope="col" class="text-end">Attendance</th>
+        <th scope="col" class="text-end">Time</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>WrestleMania III</td>
+        <td class="stat text-end">93,173</td>
+        <td class="stat text-end">12:01</td>
+      </tr>
+      <tr>
+        <td>SummerSlam '92</td>
+        <td class="stat text-end">80,355</td>
+        <td class="stat text-end">25:40</td>
+      </tr>
+      <tr>
+        <td>Starrcade '83</td>
+        <td class="stat text-end">15,447</td>
+        <td class="stat text-end">10:28</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="d-flex flex-wrap gap-5">
+    <div>
+      <p class="stat fs-2 mb-0">93,173</p>
+      <p class="small text-body-secondary mb-0">Attendance (billed)</p>
+    </div>
+    <div>
+      <p class="stat fs-2 mb-0">12:01</p>
+      <p class="small text-body-secondary mb-0">Main event</p>
+    </div>
+    <div>
+      <p class="stat fs-2 mb-0">1987-03-29</p>
+      <p class="small text-body-secondary mb-0">Date</p>
+    </div>
+  </div>
+</x-example>
+<p>
+  A stat block can be big. It cannot be display type. The contrast between the hot headline and the cold number is the
+  whole look.
+</p>
+
+<h2 id="scanlines">Scanlines</h2>
+<p>
+  CRT scanlines are special-event juice.
+  <code>.fx-scanlines</code>
+  lays a 1 px repeating dark line over the element with
+  <code>mix-blend-mode: multiply</code>
+  . It is opt-in, per moment. Never on chrome, never on every page. If every screen has it, none do.
+</p>
+<x-example>
+  <div class="bg-navy fx-scanlines p-5 text-center frame-bracket" data-bs-theme="dark">
+    <p class="small stat text-uppercase ls-wide text-body-secondary mb-2">Saturday Night · 6:05 Eastern</p>
+    <p class="display-3 text-cream mb-0">Clash of the Champions</p>
+  </div>
+</x-example>
+<p>
+  Reads best on dark fields with big type. Read the
+  <a href="../getting-started/accessibility.html">accessibility</a>
+  notes before using it behind body copy.
+</p>
+
+<h2 id="not-a-motif">What is not a motif</h2>
+<p>These are not shipped and should not be added as "just this once":</p>
+<ul>
+  <li>
+    <strong>Drop shadows on chrome.</strong>
+    Cards, navbars, buttons, inputs: flat. Floating layers (dropdown, popover, toast, modal) keep their shadow because
+    they float.
+  </li>
+  <li>
+    <strong>Soft neumorphic depth.</strong>
+    No inset highlights, no double shadows.
+  </li>
+  <li>
+    <strong>Pastel gradients.</strong>
+    The only gradient in the theme is the gold ramp.
+  </li>
+  <li>
+    <strong>Glassmorphism.</strong>
+    No
+    <code>backdrop-filter: blur()</code>
+    panels.
+  </li>
+  <li>
+    <strong>Hand-drawn doodles.</strong>
+    Typographic placeholders only.
+  </li>
+</ul>
+
+<h2 id="one-loudest-moment">One Loudest moment per page</h2>
+<p>
+  Every page has a volume map. Most of it is quiet. A couple of surfaces are loud: the page title, the card-of-matches
+  header. Exactly one is
+  <strong>Loudest</strong>
+  . That is where the gold ramp goes. If the champion banner is the title shot, the hero gets display type and a hard
+  rule but no ramp. If the hero is the title shot, the champion banner steps down to navy and solid gold.
+</p>
+<p>
+  The
+  <a href="showcase.html">Showcase</a>
+  runs this rule on a full page. The
+  <a href="overview.html#volume">volume table</a>
+  lists the surfaces.
+</p>

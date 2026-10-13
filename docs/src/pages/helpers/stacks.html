@@ -1,0 +1,97 @@
+<!--
+title: Stacks
+description: Vertical and horizontal flex shortcuts with the theme's 4px gap scale.
+section: Helpers
+order: 8
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  <code>.vstack</code> and <code>.hstack</code> are one-class flex layouts. They are a shortcut, not a
+  component: add <a href="../utilities/spacing.html">gap utilities</a> for spacing and
+  <a href="../utilities/flex.html">flex utilities</a> for anything they do not cover.
+</p>
+<p>Remember the gap scale is nine steps on a 4px base: <code>gap-1</code> = .25rem up to <code>gap-8</code> = 4rem.</p>
+
+<h2 id="vertical">Vertical</h2>
+<p>
+  <code>.vstack</code> stacks children top to bottom and stretches them full width. It also sets
+  <code>flex: 1 1 auto</code> on itself, so it grows inside a parent flex container.
+</p>
+<x-example>
+  <div class="vstack gap-3">
+    <div class="p-2 bg-body-secondary border rounded-1">First item</div>
+    <div class="p-2 bg-body-secondary border rounded-1">Second item</div>
+    <div class="p-2 bg-body-secondary border rounded-1">Third item</div>
+  </div>
+</x-example>
+
+<h2 id="horizontal">Horizontal</h2>
+<p>
+  <code>.hstack</code> lays children left to right and centres them vertically. Use <code>.ms-auto</code> or
+  <code>.me-auto</code> to push items apart.
+</p>
+<x-example>
+  <div class="hstack gap-3">
+    <div class="p-2 bg-body-secondary border rounded-1">First item</div>
+    <div class="p-2 bg-body-secondary border rounded-1">Second item</div>
+    <div class="p-2 bg-body-secondary border rounded-1">Third item</div>
+  </div>
+</x-example>
+<x-example>
+  <div class="hstack gap-3">
+    <div class="p-2 bg-body-secondary border rounded-1">First item</div>
+    <div class="p-2 ms-auto bg-body-secondary border rounded-1">Second item</div>
+    <div class="p-2 bg-body-secondary border rounded-1">Third item</div>
+  </div>
+</x-example>
+<p>A <a href="vertical-rule.html">vertical rule</a> stretches to the row height inside a stack.</p>
+<x-example>
+  <div class="hstack gap-3">
+    <div class="p-2 bg-body-secondary border rounded-1">First item</div>
+    <div class="p-2 ms-auto bg-body-secondary border rounded-1">Second item</div>
+    <div class="vr"></div>
+    <div class="p-2 bg-body-secondary border rounded-1">Third item</div>
+  </div>
+</x-example>
+
+<h2 id="examples">Examples</h2>
+<p>A button stack, as you would use in a card or a confirm step.</p>
+<x-example>
+  <div class="vstack gap-2 col-md-5 mx-auto">
+    <button type="button" class="btn btn-primary">Sign the contract</button>
+    <button type="button" class="btn btn-outline-secondary">Read the fine print</button>
+  </div>
+</x-example>
+<p>An inline form — the control grows, the buttons stay their natural width.</p>
+<x-example>
+  <div class="hstack gap-3">
+    <label class="visually-hidden" for="stacks-search">Search the roster</label>
+    <input class="form-control me-auto" type="text" id="stacks-search" placeholder="Search the roster…">
+    <button type="button" class="btn btn-secondary">Submit</button>
+    <div class="vr"></div>
+    <button type="button" class="btn btn-outline-danger">Reset</button>
+  </div>
+</x-example>
+
+<h2 id="css">CSS</h2>
+<x-code lang="css">
+.hstack {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  align-self: stretch;
+}
+.vstack {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-self: stretch;
+}
+</x-code>
+<p>
+  There is no Sass option or mixin for stacks; they are two plain rules in Bootstrap's
+  <code>helpers/_stacks.scss</code>. Drop the <code>helpers</code> import from your own entry file if you do
+  not want them.
+</p>

@@ -1,0 +1,83 @@
+<!--
+title: Range
+description: Sliders with a cream track and a gold thumb.
+section: Forms
+order: 5
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works in this theme</h2>
+<p>
+  <code>.form-range</code> restyles the native <code>&lt;input type="range"&gt;</code> through its
+  vendor pseudo-elements. The theme sets:
+</p>
+<ul>
+  <li>Track: <code>.5rem</code> tall, <code>cream-300</code> (<code>#d9cdb0</code>), pill-rounded.</li>
+  <li>Thumb: 1 rem circle in <code>gold-700</code>; <code>gold-500</code> in dark mode. While dragging it lightens to a 70 % tint of gold.</li>
+  <li>Focus: the gold ring around the thumb, separated from it by a 1 px <code>cream-100</code> gap.</li>
+  <li>Disabled: the thumb takes <code>--bs-secondary-color</code> and pointer events are removed.</li>
+</ul>
+<p>
+  Only the thumb and the track are styled. The browser still draws the filled portion of the track (where it
+  does) and handles keyboard arrows, so there is no script.
+</p>
+
+<h2 id="overview">Overview</h2>
+<p>
+  Create custom <code>&lt;input type="range"&gt;</code> controls with <code>.form-range</code>. The track is
+  styled to appear the same in WebKit and Firefox.
+</p>
+<x-example>
+  <label for="range-default" class="form-label">Crowd heat</label>
+  <input type="range" class="form-range" id="range-default" />
+</x-example>
+
+<h2 id="disabled">Disabled</h2>
+<p>Add the <code>disabled</code> boolean attribute on an input to give it a greyed-out appearance, remove pointer events, and prevent focusing.</p>
+<x-example>
+  <label for="range-disabled" class="form-label">Disabled range</label>
+  <input type="range" class="form-range" id="range-disabled" disabled />
+</x-example>
+
+<h2 id="min-and-max">Min and max</h2>
+<p>
+  Range inputs have implicit values for <code>min</code> and <code>max</code> — <code>0</code> and
+  <code>100</code>, respectively. You may specify new values for those using the <code>min</code> and
+  <code>max</code> attributes.
+</p>
+<x-example>
+  <label for="range-minmax" class="form-label">Rounds (0–5)</label>
+  <input type="range" class="form-range" min="0" max="5" id="range-minmax" />
+</x-example>
+
+<h2 id="steps">Steps</h2>
+<p>
+  By default, range inputs "snap" to integer values. To change this, you can specify a <code>step</code>
+  value. In the example below, the number of steps is doubled by using <code>step="0.5"</code>.
+</p>
+<x-example>
+  <label for="range-step" class="form-label">Star rating (0–5, half stars)</label>
+  <input type="range" class="form-range" min="0" max="5" step="0.5" id="range-step" />
+</x-example>
+
+<h2 id="sass-variables">Sass variables</h2>
+<p>From <code>scss/_variables.scss</code>:</p>
+<x-code lang="scss">
+$form-range-thumb-bg: $primary;          // gold-700
+$form-range-track-bg: $rb-cream-300;
+</x-code>
+<p>Inherited from Bootstrap's defaults and resolved against the theme:</p>
+<x-code lang="scss">
+$form-range-track-height: .5rem;
+$form-range-track-border-radius: 1rem;
+$form-range-thumb-width: 1rem;
+$form-range-thumb-active-bg: tint-color($component-active-bg, 70%);
+$form-range-thumb-disabled-bg: var(--#{$prefix}secondary-color);
+$form-range-thumb-focus-box-shadow: 0 0 0 1px $body-bg, $input-focus-box-shadow;   // cream-100 gap + gold ring
+</x-code>
+<p>
+  The dark-mode <code>gold-500</code> thumb is a static override on
+  <code>.form-range::-webkit-slider-thumb</code> and <code>::-moz-range-thumb</code> in
+  <code>scss/_tokens.scss</code>, because Bootstrap bakes <code>$form-range-thumb-bg</code> into the
+  pseudo-element rather than a custom property.
+</p>

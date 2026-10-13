@@ -1,0 +1,78 @@
+// Replaces Bootstrap's `_transitions.scss`.
+//
+// `.fade` no longer hides anything (that needed JS to add `.show`); it only
+// opts an element into the fade transition. `.collapse` is a `<details>`.
+
+.fade {
+  @include transition($transition-fade);
+}
+
+// Legacy static markup: a `<div class="collapse">` without `.show` stays hidden.
+.collapse:not(details):not(.show) {
+  display: none;
+}
+
+// <details class="collapse"> — the trigger is the <summary>
+details.collapse {
+  display: block;
+}
+
+summary.btn,
+summary.nav-link,
+summary.dropdown-toggle,
+summary.accordion-button,
+summary.list-group-item {
+  list-style: none;
+  cursor: pointer;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::marker {
+    content: "";
+  }
+}
+
+// Smooth open/close using `::details-content` (progressive)
+@supports selector(details::details-content) {
+  details.collapse,
+  .accordion-item {
+    interpolate-size: allow-keywords;
+  }
+
+  details.collapse::details-content,
+  .accordion-item::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      #{$transition-collapse},
+      content-visibility $rb-duration-slow $rb-ease-standard;
+    transition-behavior: allow-discrete;
+  }
+
+  details.collapse[open]::details-content,
+  .accordion-item[open]::details-content {
+    height: auto;
+  }
+
+  details.collapse-horizontal::details-content {
+    width: 0;
+    height: auto;
+    transition:
+      #{$transition-collapse-width},
+      content-visibility $rb-duration-slow $rb-ease-standard;
+    transition-behavior: allow-discrete;
+  }
+
+  details.collapse-horizontal[open]::details-content {
+    width: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    details.collapse::details-content,
+    .accordion-item::details-content {
+      transition: none;
+    }
+  }
+}

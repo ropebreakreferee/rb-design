@@ -1,0 +1,49 @@
+// Mixin overrides. Loaded after Bootstrap's mixins so these win.
+
+// Color mode: emit the `data-bs-theme` attribute selector (explicit), a
+// `prefers-color-scheme` media query (automatic), and a no-JS toggle: a radio
+// `<input class="color-mode-check" value="dark|light|auto">` anywhere in the
+// document forces the mode via `:has()`. A page with no attribute and no
+// toggle follows the OS; `data-bs-theme="light"` on an ancestor pins it.
+$rb-color-mode-dark: ':root:has(.color-mode-check[value="dark"]:checked)';
+$rb-color-mode-not-light: ':not(:has(.color-mode-check[value="light"]:checked))';
+
+@mixin color-mode($mode: light, $root: false) {
+  @if $mode == dark {
+    [data-bs-theme="dark"],
+    #{$rb-color-mode-dark} {
+      @content;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-bs-theme="light"])#{$rb-color-mode-not-light} {
+        @content;
+      }
+    }
+  } @else {
+    [data-bs-theme="#{$mode}"] {
+      @content;
+    }
+  }
+}
+
+// Form validation without the `.was-validated` JS hook: `:user-invalid` /
+// `:user-valid` fire only after the user has interacted with the field, which
+// is exactly what Bootstrap's JS was emulating. Emitted as separate rules so
+// an engine that lacks the pseudo-class drops only that rule.
+@mixin form-validation-state-selector($state) {
+  @if ($state == "valid" or $state == "invalid") {
+    .was-validated #{if(&, "&", "")}:#{$state},
+    #{if(&, "&", "")}.is-#{$state} {
+      @content;
+    }
+
+    #{if(&, "&", "")}:user-#{$state} {
+      @content;
+    }
+  } @else {
+    #{if(&, "&", "")}.is-#{$state} {
+      @content;
+    }
+  }
+}

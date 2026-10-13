@@ -1,0 +1,122 @@
+// Offcanvas — `<div class="offcanvas offcanvas-start" popover id="oc">` opened
+// by `<button popovertarget="oc">`. Also `:target` with `<a href="#oc">`.
+
+@each $breakpoint in map-keys($grid-breakpoints) {
+  $next: breakpoint-next($breakpoint, $grid-breakpoints);
+  $infix: breakpoint-infix($next, $grid-breakpoints);
+
+  .offcanvas#{$infix} {
+    @include media-breakpoint-down($next) {
+      &[popover] {
+        inset: auto;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+        color: var(--#{$prefix}offcanvas-color);
+        border: 0;
+
+        &.offcanvas-start,
+        &.offcanvas-end {
+          top: 0;
+          bottom: 0;
+          height: auto;
+          max-height: none;
+        }
+
+        &.offcanvas-top,
+        &.offcanvas-bottom {
+          right: 0;
+          left: 0;
+          width: auto;
+          max-width: none;
+        }
+
+        &.offcanvas-start {
+          left: 0;
+          border-right: var(--#{$prefix}offcanvas-border-width) solid
+            var(--#{$prefix}offcanvas-border-color);
+        }
+
+        &.offcanvas-end {
+          right: 0;
+          border-left: var(--#{$prefix}offcanvas-border-width) solid
+            var(--#{$prefix}offcanvas-border-color);
+        }
+
+        &.offcanvas-top {
+          top: 0;
+          border-bottom: var(--#{$prefix}offcanvas-border-width) solid
+            var(--#{$prefix}offcanvas-border-color);
+        }
+
+        &.offcanvas-bottom {
+          bottom: 0;
+          border-top: var(--#{$prefix}offcanvas-border-width) solid
+            var(--#{$prefix}offcanvas-border-color);
+        }
+      }
+
+      &:popover-open {
+        display: flex;
+        visibility: visible;
+        transform: none;
+      }
+
+      &:target {
+        visibility: visible;
+        box-shadow: 0 0 0 100vmax rgba($offcanvas-backdrop-bg, $offcanvas-backdrop-opacity);
+        transform: none;
+      }
+
+      &::backdrop {
+        background-color: rgba($offcanvas-backdrop-bg, $offcanvas-backdrop-opacity);
+      }
+
+      @include transition(
+        var(--#{$prefix}offcanvas-transition),
+        display $offcanvas-transition-duration allow-discrete,
+        overlay $offcanvas-transition-duration allow-discrete,
+        visibility $offcanvas-transition-duration allow-discrete
+      );
+    }
+
+    @if not($infix == "") {
+      @include media-breakpoint-up($next) {
+        &[popover] {
+          display: block;
+          margin: 0;
+          padding: 0;
+          overflow: visible;
+          color: inherit;
+          border: 0;
+        }
+      }
+    }
+  }
+}
+
+@starting-style {
+  .offcanvas-start:popover-open {
+    transform: translateX(-100%);
+  }
+
+  .offcanvas-end:popover-open {
+    transform: translateX(100%);
+  }
+
+  .offcanvas-top:popover-open {
+    transform: translateY(-100%);
+  }
+
+  .offcanvas-bottom:popover-open {
+    transform: translateY(100%);
+  }
+}
+
+body:has(.offcanvas:popover-open) {
+  overflow: hidden;
+}
+
+body:has(.offcanvas:target) {
+  overflow: hidden;
+}

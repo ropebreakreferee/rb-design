@@ -1,0 +1,246 @@
+<!--
+title: Tokens
+description: How every RopeBreak design token maps onto a Bootstrap variable, and why the old token names still work.
+section: Customize
+order: 1
+-->
+<x-toc></x-toc>
+
+<h2 id="three-layers">Three layers</h2>
+<p>The theme keeps the two-layer model from <code>@ropebreak/design</code> and puts Bootstrap in the middle.</p>
+<ol>
+  <li><strong>Raw palette</strong> — <code>$rb-*</code> in Sass, <code>--rb-*</code> in CSS. Private. Components never reference it.</li>
+  <li><strong>Bootstrap</strong> — <code>$primary</code>, <code>$body-bg</code>, <code>$spacers</code> and the rest are set from the palette in <code>scss/_variables.scss</code>, and compile to <code>--bs-*</code>.</li>
+  <li><strong>Semantic compat</strong> — <code>--color-*</code>, <code>--font-*</code>, <code>--space-*</code>, <code>--radius-*</code>, <code>--shadow-*</code>, <code>--duration-*</code>, <code>--ease-*</code>, <code>--z-*</code>. Emitted by <code>scss/_tokens.scss</code> as aliases of the Bootstrap variables, so the two layers can never disagree.</li>
+</ol>
+<x-code lang="css">
+/* compiled: dist/rb-bootstrap.css */
+:root, [data-bs-theme="light"] {
+  --rb-gold-700: #b8941f;            /* 1. raw */
+  --bs-primary: #b8941f;             /* 2. Bootstrap */
+  --color-accent: var(--bs-primary); /* 3. compat alias */
+}
+</x-code>
+<p>Write new CSS against layer 2. Keep old CSS on layer 3. Leave layer 1 alone.</p>
+
+<h2 id="palette">Palette</h2>
+<p>
+  Fourteen raw colors. Each exists three ways: a Sass variable you can override, a private <code>--rb-*</code>
+  property, and a public <code>--bs-*</code> property (the theme adds them to Bootstrap's <code>$colors</code>
+  map). The chips below are painted with <code>var(--rb-…)</code>.
+</p>
+<div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-2 mb-4">
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--rb-navy-50)"></div><div><code>--rb-navy-50</code><br /><code>#e8edf6</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--rb-navy-100)"></div><div><code>--rb-navy-100</code><br /><code>#c8d2e6</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--rb-navy-300)"></div><div><code>--rb-navy-300</code><br /><code>#5a73a8</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--rb-navy-500)"></div><div><code>--rb-navy-500</code><br /><code>#1e3a6e</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--rb-navy-700)"></div><div><code>--rb-navy-700</code><br /><code>#122553</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--rb-navy-900)"></div><div><code>--rb-navy-900</code><br /><code>#0a1b3d</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--rb-gold-300)"></div><div><code>--rb-gold-300</code><br /><code>#e6c769</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--rb-gold-500)"></div><div><code>--rb-gold-500</code><br /><code>#d4af37</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--rb-gold-700)"></div><div><code>--rb-gold-700</code><br /><code>#b8941f</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--rb-cream-50)"></div><div><code>--rb-cream-50</code><br /><code>#faf3df</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--rb-cream-100)"></div><div><code>--rb-cream-100</code><br /><code>#f4ecd8</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--rb-cream-300)"></div><div><code>--rb-cream-300</code><br /><code>#d9cdb0</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--rb-red-600)"></div><div><code>--rb-red-600</code><br /><code>#b3261e</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--rb-green-600)"></div><div><code>--rb-green-600</code><br /><code>#2e7d32</code></div></div></div>
+</div>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Sass</th><th scope="col">Private</th><th scope="col">Public</th><th scope="col">Used for</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>$rb-navy-900</code></td><td><code>--rb-navy-900</code></td><td><code>--bs-navy-900</code></td><td><code>$dark</code>, body text (light), body bg (dark), text on gold</td></tr>
+    <tr><td><code>$rb-navy-700</code></td><td><code>--rb-navy-700</code></td><td><code>--bs-navy-700</code></td><td><code>$navy</code>, link color (light), tertiary bg (dark)</td></tr>
+    <tr><td><code>$rb-navy-500</code></td><td><code>--rb-navy-500</code></td><td><code>--bs-navy-500</code></td><td><code>$info</code>, border color (dark)</td></tr>
+    <tr><td><code>$rb-navy-300</code></td><td><code>--rb-navy-300</code></td><td><code>--bs-navy-300</code></td><td><code>$secondary</code>, secondary text (light)</td></tr>
+    <tr><td><code>$rb-navy-100</code>, <code>-50</code></td><td><code>--rb-navy-100</code>, <code>-50</code></td><td><code>--bs-navy-100</code>, <code>-50</code></td><td>Subtle backgrounds and borders</td></tr>
+    <tr><td><code>$rb-gold-700</code></td><td><code>--rb-gold-700</code></td><td><code>--bs-gold-700</code></td><td><code>$primary</code> (light), link hover (light)</td></tr>
+    <tr><td><code>$rb-gold-500</code></td><td><code>--rb-gold-500</code></td><td><code>--bs-gold-500</code></td><td><code>$gold</code>, primary (dark), <code>$yellow</code></td></tr>
+    <tr><td><code>$rb-gold-300</code></td><td><code>--rb-gold-300</code></td><td><code>--bs-gold-300</code></td><td><code>$warning</code>, link color (dark), <code>mark</code> bg</td></tr>
+    <tr><td><code>$rb-cream-100</code></td><td><code>--rb-cream-100</code></td><td><code>--bs-cream-100</code></td><td><code>$cream</code>, body bg (light), body text (dark)</td></tr>
+    <tr><td><code>$rb-cream-50</code></td><td><code>--rb-cream-50</code></td><td><code>--bs-cream-50</code></td><td><code>$light</code>, tertiary bg, input bg, text on navy</td></tr>
+    <tr><td><code>$rb-cream-300</code></td><td><code>--rb-cream-300</code></td><td><code>--bs-cream-300</code></td><td>Border color (light), secondary bg (light)</td></tr>
+    <tr><td><code>$rb-red-600</code></td><td><code>--rb-red-600</code></td><td><code>--bs-red-600</code></td><td><code>$danger</code>, <code>$red</code></td></tr>
+    <tr><td><code>$rb-green-600</code></td><td><code>--rb-green-600</code></td><td><code>--bs-green-600</code></td><td><code>$success</code>, <code>$green</code></td></tr>
+  </tbody>
+</table>
+<p>Bootstrap's own named colors are remapped too: <code>$blue</code> is <code>navy-500</code>, <code>$indigo</code> is <code>navy-700</code>, <code>$yellow</code> is <code>gold-500</code>, <code>$cyan</code> is <code>navy-300</code>. The gray ramp runs cream on the light end and navy on the dark end.</p>
+
+<h2 id="semantic-colors">Semantic colors</h2>
+<p>Every <code>--color-*</code> token is an alias. It follows <code>data-bs-theme</code> and <code>prefers-color-scheme</code> automatically because the Bootstrap variable underneath does.</p>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Token</th><th scope="col">Alias of</th><th scope="col">Light</th><th scope="col">Dark</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>--color-bg</code></td><td><code>--bs-body-bg</code></td><td>cream-100</td><td>navy-900</td></tr>
+    <tr><td><code>--color-bg-elevated</code></td><td><code>--bs-tertiary-bg</code></td><td>cream-50</td><td>navy-700</td></tr>
+    <tr><td><code>--color-fg</code></td><td><code>--bs-body-color</code></td><td>navy-900</td><td>cream-100</td></tr>
+    <tr><td><code>--color-fg-muted</code></td><td><code>--bs-secondary-color</code></td><td>navy-300</td><td>navy-100</td></tr>
+    <tr><td><code>--color-accent</code></td><td><code>--bs-primary</code></td><td>gold-700</td><td>gold-500</td></tr>
+    <tr><td><code>--color-accent-fg</code></td><td>literal</td><td>navy-900</td><td>navy-900</td></tr>
+    <tr><td><code>--color-link</code></td><td><code>--bs-link-color</code></td><td>navy-700</td><td>gold-300</td></tr>
+    <tr><td><code>--color-link-hover</code></td><td><code>--bs-link-hover-color</code></td><td>gold-700</td><td>gold-500</td></tr>
+    <tr><td><code>--color-border</code></td><td><code>--bs-border-color</code></td><td>cream-300</td><td>navy-500</td></tr>
+    <tr><td><code>--color-danger</code></td><td><code>--bs-danger</code></td><td>red-600</td><td>red-600</td></tr>
+    <tr><td><code>--color-success</code></td><td><code>--bs-success</code></td><td>green-600</td><td>green-600</td></tr>
+  </tbody>
+</table>
+<p>The full set of theme colors, with their emphasis and subtle variants, is on <a href="color.html">Color</a>.</p>
+
+<h2 id="typography">Typography</h2>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Token</th><th scope="col">Bootstrap</th><th scope="col">Value</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>--font-sans</code></td><td><code>--bs-font-sans-serif</code> / <code>$font-family-sans-serif</code></td><td>ui-sans-serif, system-ui, …</td></tr>
+    <tr><td><code>--font-display</code></td><td><code>--bs-font-display</code> (theme addition)</td><td>"Big Shoulders Display", then the sans stack</td></tr>
+    <tr><td><code>--font-mono</code></td><td><code>--bs-font-monospace</code> / <code>$font-family-monospace</code></td><td>ui-monospace, SFMono-Regular, Menlo, …</td></tr>
+    <tr><td><code>--font-weight-regular</code> / <code>-medium</code> / <code>-bold</code></td><td><code>$font-weight-base</code> / <code>-medium</code> / <code>-bold</code></td><td>400 / 500 / 700 (<code>$font-weight-bolder</code> is 800)</td></tr>
+    <tr><td><code>--font-size-xs</code> … <code>-3xl</code></td><td><code>$font-size-sm</code>, <code>$font-size-base</code>, <code>$font-size-lg</code>, <code>$h3</code>–<code>$h1-font-size</code></td><td>0.75 / 0.875 / 1 / 1.125 / 1.5 / 2 / 3 rem</td></tr>
+    <tr><td><code>--line-height-tight</code> / <code>-normal</code> / <code>-loose</code></td><td><code>$line-height-sm</code> / <code>-base</code> / <code>-lg</code> (<code>$headings-line-height</code> is 1.15)</td><td>1.15 / 1.5 / 1.75</td></tr>
+  </tbody>
+</table>
+<p>
+  Heading sizes: h1 3 rem, h2 2 rem, h3 1.5 rem, h4 1.125 rem, h5 1 rem, h6 0.875 rem. h1–h3 are set in the
+  display face by <code>scss/_brand.scss</code>; h4–h6 stay in the sans stack. Display classes are weight 800,
+  line-height 1, uppercase. <a href="../content/typography.html">Typography</a>.
+</p>
+<x-example>
+  <p class="h1 mb-1">H1 in Big Shoulders Display</p>
+  <p class="h4 mb-1">H4 stays system sans</p>
+  <p class="display-6 mb-0">Display: caps, 800</p>
+</x-example>
+
+<h2 id="spacing">Spacing</h2>
+<p>Nine steps on a 4 px base. <code>$spacers</code> and <code>--space-*</code> are the same map, so <code>.p-4</code> and <code>padding: var(--space-4)</code> are both 1 rem.</p>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Step</th><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Utilities</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>0</td><td><code>--space-0</code></td><td>0</td><td><code>.m-0</code> <code>.p-0</code> <code>.gap-0</code> <code>.g-0</code></td></tr>
+    <tr><td>1</td><td><code>--space-1</code></td><td>0.25 rem (4 px)</td><td><code>.m-1</code> …</td></tr>
+    <tr><td>2</td><td><code>--space-2</code></td><td>0.5 rem (8 px)</td><td><code>.m-2</code> …</td></tr>
+    <tr><td>3</td><td><code>--space-3</code></td><td>0.75 rem (12 px)</td><td><code>.m-3</code> …</td></tr>
+    <tr><td>4</td><td><code>--space-4</code></td><td>1 rem (16 px)</td><td><code>.m-4</code> …</td></tr>
+    <tr><td>5</td><td><code>--space-5</code></td><td>1.5 rem (24 px)</td><td><code>.m-5</code> …</td></tr>
+    <tr><td>6</td><td><code>--space-6</code></td><td>2 rem (32 px)</td><td><code>.m-6</code> …</td></tr>
+    <tr><td>7</td><td><code>--space-7</code></td><td>3 rem (48 px)</td><td><code>.m-7</code> …</td></tr>
+    <tr><td>8</td><td><code>--space-8</code></td><td>4 rem (64 px)</td><td><code>.m-8</code> …</td></tr>
+  </tbody>
+</table>
+<x-example class="d-flex flex-wrap align-items-end gap-2">
+  <div class="bg-primary-subtle border border-primary-subtle p-1"><code>p-1</code></div>
+  <div class="bg-primary-subtle border border-primary-subtle p-2"><code>p-2</code></div>
+  <div class="bg-primary-subtle border border-primary-subtle p-3"><code>p-3</code></div>
+  <div class="bg-primary-subtle border border-primary-subtle p-4"><code>p-4</code></div>
+  <div class="bg-primary-subtle border border-primary-subtle p-5"><code>p-5</code></div>
+  <div class="bg-primary-subtle border border-primary-subtle p-6"><code>p-6</code></div>
+</x-example>
+<p>Negative margins are on (<code>.mt-n1</code> … <code>.mt-n8</code>). <a href="../utilities/spacing.html">Spacing</a>.</p>
+
+<h2 id="radius">Radius</h2>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Token</th><th scope="col">Bootstrap</th><th scope="col">Value</th><th scope="col">Where</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>--radius-sm</code></td><td><code>--bs-border-radius-sm</code></td><td>2 px</td><td>Buttons, inputs, badges, alerts, tabs, pagination, dropdowns, toasts, tooltips — the "bracket" corner</td></tr>
+    <tr><td><code>--radius-md</code></td><td><code>--bs-border-radius</code></td><td>6 px</td><td>Cards, modals, popovers, <code>.rounded</code></td></tr>
+    <tr><td><code>--radius-lg</code></td><td><code>--bs-border-radius-lg</code> (also <code>-xl</code>, <code>-xxl</code>)</td><td>12 px</td><td><code>.rounded-3</code> and up</td></tr>
+    <tr><td><code>--radius-pill</code></td><td><code>--bs-border-radius-pill</code></td><td>999 px</td><td><code>.rounded-pill</code></td></tr>
+  </tbody>
+</table>
+<x-example class="d-flex flex-wrap gap-2 align-items-center">
+  <button type="button" class="btn btn-primary">2 px button</button>
+  <span class="badge text-bg-navy">2 px badge</span>
+  <div class="card d-inline-block p-2"><code>6 px card</code></div>
+  <span class="badge rounded-pill text-bg-gold">pill</span>
+</x-example>
+
+<h2 id="shadow">Shadow</h2>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Token</th><th scope="col">Bootstrap</th><th scope="col">Light</th><th scope="col">Dark</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>--shadow-sm</code></td><td><code>--bs-box-shadow-sm</code></td><td><code>0 1px 2px rgba(10, 27, 61, .08)</code></td><td><code>0 1px 2px rgba(0, 0, 0, .4)</code></td></tr>
+    <tr><td><code>--shadow-md</code></td><td><code>--bs-box-shadow</code> (and <code>-lg</code>)</td><td><code>0 4px 12px rgba(10, 27, 61, .16)</code></td><td><code>0 4px 12px rgba(0, 0, 0, .5)</code></td></tr>
+  </tbody>
+</table>
+<p>Light shadows are tinted navy so they sit on cream. <code>$enable-shadows</code> is off, so components ship flat; use <code>.shadow-sm</code>, <code>.shadow</code> or the variables when you want depth. <a href="../utilities/shadows.html">Shadows</a>.</p>
+<x-example class="d-flex gap-4">
+  <div class="p-3 bg-body-tertiary rounded shadow-sm">.shadow-sm</div>
+  <div class="p-3 bg-body-tertiary rounded shadow">.shadow</div>
+</x-example>
+
+<h2 id="motion">Motion</h2>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Bootstrap</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>--duration-fast</code></td><td>120 ms</td><td><code>$transition-fade</code>: <code>opacity 120ms linear</code></td></tr>
+    <tr><td><code>--duration-base</code></td><td>200 ms</td><td><code>$transition-base</code>: <code>all 200ms cubic-bezier(.2, 0, 0, 1)</code></td></tr>
+    <tr><td><code>--duration-slow</code></td><td>320 ms</td><td><code>$transition-collapse</code>: <code>height 320ms cubic-bezier(.2, 0, 0, 1)</code></td></tr>
+    <tr><td><code>--ease-standard</code></td><td><code>cubic-bezier(0.2, 0, 0, 1)</code></td><td>Used by base and collapse transitions</td></tr>
+    <tr><td><code>--ease-emphasized</code></td><td><code>cubic-bezier(0.3, 0, 0, 1)</code></td><td>Not used by Bootstrap; available for your own</td></tr>
+  </tbody>
+</table>
+<p>
+  The three transitions are also published as <code>--bs-transition-base</code>, <code>--bs-transition-fade</code>
+  and <code>--bs-transition-collapse</code> (a theme addition) and as the <code>.transition-base</code> /
+  <code>.transition-fade</code> / <code>.transition-none</code> utilities. All three are set to
+  <code>none</code> under <code>prefers-reduced-motion: reduce</code>.
+</p>
+
+<h2 id="z-index">Z-index</h2>
+<p>The token scale (100 / 200 / 300) with Bootstrap's intermediate layers slotted between.</p>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Layer</th><th scope="col">Sass</th><th scope="col">Value</th><th scope="col">Token / utility</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Base</td><td>—</td><td>0</td><td><code>--z-base</code>, <code>.z-0</code></td></tr>
+    <tr><td>Dropdown</td><td><code>$zindex-dropdown</code></td><td>100</td><td><code>--z-dropdown</code>, <code>.z-dropdown</code></td></tr>
+    <tr><td>Sticky</td><td><code>$zindex-sticky</code></td><td>110</td><td></td></tr>
+    <tr><td>Fixed</td><td><code>$zindex-fixed</code></td><td>120</td><td></td></tr>
+    <tr><td>Offcanvas backdrop / offcanvas</td><td><code>$zindex-offcanvas-backdrop</code> / <code>$zindex-offcanvas</code></td><td>190 / 195</td><td></td></tr>
+    <tr><td>Modal backdrop</td><td><code>$zindex-modal-backdrop</code></td><td>200</td><td><code>.z-modal</code> (200)</td></tr>
+    <tr><td>Modal</td><td><code>$zindex-modal</code></td><td>205</td><td><code>--z-modal</code> (205)</td></tr>
+    <tr><td>Popover</td><td><code>$zindex-popover</code></td><td>210</td><td></td></tr>
+    <tr><td>Tooltip</td><td><code>$zindex-tooltip</code></td><td>220</td><td></td></tr>
+    <tr><td>Toast</td><td><code>$zindex-toast</code></td><td>300</td><td><code>--z-toast</code>, <code>.z-toast</code></td></tr>
+  </tbody>
+</table>
+<p>
+  Most overlays are popovers in the top layer, where z-index does not apply. The values matter for the
+  <code>:target</code> fallbacks, static toasts and your own positioned elements.
+  <a href="../layout/z-index.html">Z-index</a>.
+</p>
+
+<h2 id="old-names-still-work">Old names still work</h2>
+<p>Markup written against <code>tokens.css</code> renders unchanged. This block uses only the old names, inline.</p>
+<x-example>
+  <div style="padding: var(--space-4) var(--space-5); background: var(--color-accent); color: var(--color-accent-fg); font-family: var(--font-display); font-size: var(--font-size-xl); font-weight: var(--font-weight-bold); line-height: var(--line-height-tight); text-transform: uppercase; letter-spacing: 0.01em; border-radius: var(--radius-md); box-shadow: var(--shadow-md);">
+    Pin it.
+  </div>
+  <p class="mt-3 mb-0" style="color: var(--color-fg-muted); font-family: var(--font-mono); font-size: var(--font-size-sm);">
+    WrestleMania III · 1987 · Pontiac Silverdome · 93,173
+  </p>
+</x-example>
+<p>Because <code>--color-accent</code> is <code>var(--bs-primary)</code>, the block turns <code>gold-500</code> in dark mode without any extra rule, and flips inside a <code>data-bs-theme</code> region. <a href="color-modes.html">Color modes</a>.</p>
+
+<h2 id="sass">Sass</h2>
+<p>Override any raw value before importing the entry. Everything in <code>scss/_palette.scss</code> is <code>!default</code>.</p>
+<x-code lang="scss">
+$rb-gold-500: #e0b83c;
+$rb-duration-base: 160ms;
+$rb-shadow-md: 0 6px 16px rgba(10, 27, 61, 0.2);
+
+@import "@ropebreak/bootstrap/scss/rb-bootstrap";
+</x-code>
+<p>Changing a palette variable updates every layer: the Bootstrap variable derived from it, the <code>--bs-*</code> property, and the <code>--color-*</code> alias. See <a href="sass.html">Sass</a>.</p>

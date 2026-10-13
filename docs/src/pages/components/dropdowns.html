@@ -1,0 +1,480 @@
+<!--
+title: Dropdowns
+description: Contextual menus on a native details element, or on a popover with light-dismiss and anchor positioning.
+section: Components
+order: 20
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>Two mechanisms share the same <code>.dropdown-menu</code> styles. Pick per use.</p>
+<ol>
+  <li>
+    <strong><code>&lt;details class="dropdown"&gt;</code></strong> — the summary is the toggle, the
+    <code>.dropdown-menu</code> follows it. Universal. The menu stays open until the summary is clicked
+    again; there is no click-outside dismissal.
+  </li>
+  <li>
+    <strong>Popover</strong> — a <code>&lt;button popovertarget&gt;</code> and a
+    <code>&lt;ul class="dropdown-menu" popover&gt;</code>. Light-dismiss and Escape. With CSS anchor
+    positioning the menu hangs off the button; without it the menu rises as a bottom sheet.
+  </li>
+</ol>
+<ul>
+  <li><strong>Baseline:</strong> <code>&lt;details&gt;</code> (everywhere); Popover API (Chrome 114, Safari 17, Firefox 125).</li>
+  <li><strong>Enhancement:</strong> anchor positioning (<code>position-area</code>, <code>position-try-fallbacks</code>) for the popover variant — the menu flips to stay on screen.</li>
+  <li><strong>Fallback:</strong> the popover variant becomes a full-width bottom sheet. The static <code>.dropdown-menu.show</code> class still renders an open menu.</li>
+</ul>
+<x-callout type="info">
+  <code>data-bs-toggle="dropdown"</code>, <code>data-bs-auto-close</code>, <code>data-bs-offset</code> and
+  <code>data-bs-reference</code> are inert. Popper is not loaded.
+</x-callout>
+
+<h2 id="single-button">Single button</h2>
+<p>The summary takes any button classes. Bootstrap's caret comes from <code>.dropdown-toggle</code>.</p>
+<x-example>
+  <details class="dropdown">
+    <summary class="btn btn-secondary dropdown-toggle">Dropdown button</summary>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="#!">Action</a></li>
+      <li><a class="dropdown-item" href="#!">Another action</a></li>
+      <li><a class="dropdown-item" href="#!">Something else here</a></li>
+    </ul>
+  </details>
+</x-example>
+<p>Works with every variant, including the brand colours.</p>
+<x-example>
+  <details class="dropdown">
+    <summary class="btn btn-primary dropdown-toggle">Primary</summary>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="#!">Action</a></li>
+      <li><a class="dropdown-item" href="#!">Another action</a></li>
+      <li><hr class="dropdown-divider"></li>
+      <li><a class="dropdown-item" href="#!">Separated link</a></li>
+    </ul>
+  </details>
+  <details class="dropdown">
+    <summary class="btn btn-success dropdown-toggle">Success</summary>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="#!">Action</a></li>
+      <li><a class="dropdown-item" href="#!">Another action</a></li>
+    </ul>
+  </details>
+  <details class="dropdown">
+    <summary class="btn btn-danger dropdown-toggle">Danger</summary>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="#!">Action</a></li>
+      <li><a class="dropdown-item" href="#!">Another action</a></li>
+    </ul>
+  </details>
+  <details class="dropdown">
+    <summary class="btn btn-gold dropdown-toggle">Gold</summary>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="#!">Action</a></li>
+      <li><a class="dropdown-item" href="#!">Another action</a></li>
+    </ul>
+  </details>
+  <details class="dropdown">
+    <summary class="btn btn-navy dropdown-toggle">Navy</summary>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="#!">Action</a></li>
+      <li><a class="dropdown-item" href="#!">Another action</a></li>
+    </ul>
+  </details>
+  <details class="dropdown">
+    <summary class="btn btn-cream dropdown-toggle">Cream</summary>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="#!">Action</a></li>
+      <li><a class="dropdown-item" href="#!">Another action</a></li>
+    </ul>
+  </details>
+</x-example>
+
+<h2 id="split-button">Split button</h2>
+<p>
+  Wrap the action button and a <code>&lt;details class="dropdown btn-group"&gt;</code> in an outer
+  <code>.btn-group</code>. The summary gets <code>.dropdown-toggle-split</code> for the narrower padding and a
+  visually hidden label.
+</p>
+<x-example>
+  <div class="btn-group">
+    <button type="button" class="btn btn-primary">Action</button>
+    <details class="dropdown btn-group">
+      <summary class="btn btn-primary dropdown-toggle dropdown-toggle-split"><span class="visually-hidden">Toggle dropdown</span></summary>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#!">Action</a></li>
+        <li><a class="dropdown-item" href="#!">Another action</a></li>
+        <li><a class="dropdown-item" href="#!">Something else here</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><a class="dropdown-item" href="#!">Separated link</a></li>
+      </ul>
+    </details>
+  </div>
+  <div class="btn-group">
+    <button type="button" class="btn btn-navy">Action</button>
+    <details class="dropdown btn-group">
+      <summary class="btn btn-navy dropdown-toggle dropdown-toggle-split"><span class="visually-hidden">Toggle dropdown</span></summary>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#!">Action</a></li>
+        <li><a class="dropdown-item" href="#!">Another action</a></li>
+      </ul>
+    </details>
+  </div>
+  <div class="btn-group">
+    <button type="button" class="btn btn-outline-secondary">Action</button>
+    <details class="dropdown btn-group">
+      <summary class="btn btn-outline-secondary dropdown-toggle dropdown-toggle-split"><span class="visually-hidden">Toggle dropdown</span></summary>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#!">Action</a></li>
+        <li><a class="dropdown-item" href="#!">Another action</a></li>
+      </ul>
+    </details>
+  </div>
+</x-example>
+
+<h2 id="sizing">Sizing</h2>
+<p>Size the summary with <code>.btn-lg</code> or <code>.btn-sm</code>.</p>
+<x-example>
+  <details class="dropdown">
+    <summary class="btn btn-secondary btn-lg dropdown-toggle">Large button</summary>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="#!">Action</a></li>
+      <li><a class="dropdown-item" href="#!">Another action</a></li>
+    </ul>
+  </details>
+  <div class="btn-group">
+    <button type="button" class="btn btn-secondary btn-lg">Large split button</button>
+    <details class="dropdown btn-group">
+      <summary class="btn btn-secondary btn-lg dropdown-toggle dropdown-toggle-split"><span class="visually-hidden">Toggle dropdown</span></summary>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#!">Action</a></li>
+        <li><a class="dropdown-item" href="#!">Another action</a></li>
+      </ul>
+    </details>
+  </div>
+</x-example>
+<x-example>
+  <details class="dropdown">
+    <summary class="btn btn-secondary btn-sm dropdown-toggle">Small button</summary>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="#!">Action</a></li>
+      <li><a class="dropdown-item" href="#!">Another action</a></li>
+    </ul>
+  </details>
+  <div class="btn-group">
+    <button type="button" class="btn btn-secondary btn-sm">Small split button</button>
+    <details class="dropdown btn-group">
+      <summary class="btn btn-secondary btn-sm dropdown-toggle dropdown-toggle-split"><span class="visually-hidden">Toggle dropdown</span></summary>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#!">Action</a></li>
+        <li><a class="dropdown-item" href="#!">Another action</a></li>
+      </ul>
+    </details>
+  </div>
+</x-example>
+
+<h2 id="dark-dropdowns">Dark dropdowns</h2>
+<p>
+  Add <code>data-bs-theme="dark"</code> to the <code>&lt;details&gt;</code> or the menu. The legacy
+  <code>.dropdown-menu-dark</code> class is still compiled but deprecated in Bootstrap 5.3.
+</p>
+<x-example>
+  <details class="dropdown" data-bs-theme="dark">
+    <summary class="btn btn-secondary dropdown-toggle">Dropdown button</summary>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item active" href="#!">Action</a></li>
+      <li><a class="dropdown-item" href="#!">Another action</a></li>
+      <li><a class="dropdown-item" href="#!">Something else here</a></li>
+      <li><hr class="dropdown-divider"></li>
+      <li><a class="dropdown-item" href="#!">Separated link</a></li>
+    </ul>
+  </details>
+</x-example>
+
+<h2 id="directions">Directions</h2>
+<p>Change the class on the <code>&lt;details&gt;</code>. The caret on <code>.dropdown-toggle</code> follows.</p>
+<h3 id="centered">Centered</h3>
+<x-example>
+  <details class="dropdown-center">
+    <summary class="btn btn-secondary dropdown-toggle">Centered dropdown</summary>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="#!">Action</a></li>
+      <li><a class="dropdown-item" href="#!">Action two</a></li>
+      <li><a class="dropdown-item" href="#!">Action three</a></li>
+    </ul>
+  </details>
+</x-example>
+<h3 id="dropup">Dropup</h3>
+<x-example class="pt-8">
+  <details class="dropup">
+    <summary class="btn btn-secondary dropdown-toggle">Dropup</summary>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="#!">Action</a></li>
+      <li><a class="dropdown-item" href="#!">Another action</a></li>
+      <li><a class="dropdown-item" href="#!">Something else here</a></li>
+    </ul>
+  </details>
+  <div class="btn-group dropup">
+    <button type="button" class="btn btn-secondary">Split dropup</button>
+    <details class="dropup btn-group">
+      <summary class="btn btn-secondary dropdown-toggle dropdown-toggle-split"><span class="visually-hidden">Toggle dropup</span></summary>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#!">Action</a></li>
+        <li><a class="dropdown-item" href="#!">Another action</a></li>
+      </ul>
+    </details>
+  </div>
+</x-example>
+<h3 id="dropup-centered">Dropup centered</h3>
+<x-example class="pt-8">
+  <details class="dropup-center">
+    <summary class="btn btn-secondary dropdown-toggle">Centered dropup</summary>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="#!">Action</a></li>
+      <li><a class="dropdown-item" href="#!">Action two</a></li>
+      <li><a class="dropdown-item" href="#!">Action three</a></li>
+    </ul>
+  </details>
+</x-example>
+<h3 id="dropend">Dropend</h3>
+<x-example>
+  <details class="dropend">
+    <summary class="btn btn-secondary dropdown-toggle">Dropend</summary>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="#!">Action</a></li>
+      <li><a class="dropdown-item" href="#!">Another action</a></li>
+      <li><a class="dropdown-item" href="#!">Something else here</a></li>
+    </ul>
+  </details>
+</x-example>
+<h3 id="dropstart">Dropstart</h3>
+<x-example class="text-end">
+  <details class="dropstart">
+    <summary class="btn btn-secondary dropdown-toggle">Dropstart</summary>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="#!">Action</a></li>
+      <li><a class="dropdown-item" href="#!">Another action</a></li>
+      <li><a class="dropdown-item" href="#!">Something else here</a></li>
+    </ul>
+  </details>
+</x-example>
+
+<h2 id="menu-items">Menu items</h2>
+<p>Items can be links or buttons. Mark the current one with <code>.active</code> and <code>aria-current="true"</code>; disable with <code>.disabled</code> and <code>aria-disabled="true"</code>. The active fill is gold with navy text.</p>
+<x-example>
+  <details class="dropdown">
+    <summary class="btn btn-secondary dropdown-toggle">Menu items</summary>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="#!">Regular link</a></li>
+      <li><a class="dropdown-item active" href="#!" aria-current="true">Active link</a></li>
+      <li><button class="dropdown-item" type="button">A button item</button></li>
+      <li><a class="dropdown-item disabled" aria-disabled="true">Disabled link</a></li>
+    </ul>
+  </details>
+</x-example>
+
+<h2 id="menu-alignment">Menu alignment</h2>
+<p>By default the menu aligns to the left edge of the toggle. Add <code>.dropdown-menu-end</code> to the menu to align it right.</p>
+<x-example class="text-end">
+  <details class="dropdown">
+    <summary class="btn btn-secondary dropdown-toggle">Right-aligned menu</summary>
+    <ul class="dropdown-menu dropdown-menu-end">
+      <li><a class="dropdown-item" href="#!">Action</a></li>
+      <li><a class="dropdown-item" href="#!">Another action</a></li>
+      <li><a class="dropdown-item" href="#!">Something else here</a></li>
+    </ul>
+  </details>
+</x-example>
+<h3 id="responsive-alignment">Responsive alignment</h3>
+<p>
+  <code>.dropdown-menu{-sm|-md|-lg|-xl|-xxl}-end</code> and <code>-start</code> switch alignment at a
+  breakpoint. Combine them: start by default, end from <code>lg</code> up.
+</p>
+<x-example>
+  <details class="dropdown">
+    <summary class="btn btn-secondary dropdown-toggle">Left-aligned but right-aligned when large screen</summary>
+    <ul class="dropdown-menu dropdown-menu-lg-end">
+      <li><a class="dropdown-item" href="#!">Action</a></li>
+      <li><a class="dropdown-item" href="#!">Another action</a></li>
+    </ul>
+  </details>
+  <details class="dropdown">
+    <summary class="btn btn-secondary dropdown-toggle">Right-aligned but left-aligned when large screen</summary>
+    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-lg-start">
+      <li><a class="dropdown-item" href="#!">Action</a></li>
+      <li><a class="dropdown-item" href="#!">Another action</a></li>
+    </ul>
+  </details>
+</x-example>
+
+<h2 id="menu-content">Menu content</h2>
+<h3 id="headers">Headers</h3>
+<x-example>
+  <details class="dropdown">
+    <summary class="btn btn-secondary dropdown-toggle">With header</summary>
+    <ul class="dropdown-menu">
+      <li><h6 class="dropdown-header">Dropdown header</h6></li>
+      <li><a class="dropdown-item" href="#!">Action</a></li>
+      <li><a class="dropdown-item" href="#!">Another action</a></li>
+    </ul>
+  </details>
+</x-example>
+<h3 id="dividers">Dividers</h3>
+<x-example>
+  <details class="dropdown">
+    <summary class="btn btn-secondary dropdown-toggle">With divider</summary>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="#!">Action</a></li>
+      <li><a class="dropdown-item" href="#!">Another action</a></li>
+      <li><a class="dropdown-item" href="#!">Something else here</a></li>
+      <li><hr class="dropdown-divider"></li>
+      <li><a class="dropdown-item" href="#!">Separated link</a></li>
+    </ul>
+  </details>
+</x-example>
+<h3 id="text">Text</h3>
+<p>Free-form text with <code>.dropdown-item-text</code>, or any content with spacing utilities.</p>
+<x-example>
+  <details class="dropdown">
+    <summary class="btn btn-secondary dropdown-toggle">With text</summary>
+    <div class="dropdown-menu p-4 text-body-secondary" style="max-width: 200px;">
+      <p>Some example text that is free-flowing within the dropdown menu.</p>
+      <p class="mb-0">And this is more example text.</p>
+    </div>
+  </details>
+</x-example>
+<h3 id="forms">Forms</h3>
+<p>Put a form in the menu. A <code>&lt;details&gt;</code> menu is the better host for a form, since it will not light-dismiss while the user types.</p>
+<x-example>
+  <details class="dropdown">
+    <summary class="btn btn-secondary dropdown-toggle">Sign in</summary>
+    <div class="dropdown-menu">
+      <form class="px-4 py-3">
+        <div class="mb-3">
+          <label for="dropdowns-form-email" class="form-label">Email address</label>
+          <input type="email" class="form-control" id="dropdowns-form-email" placeholder="email@example.com">
+        </div>
+        <div class="mb-3">
+          <label for="dropdowns-form-password" class="form-label">Password</label>
+          <input type="password" class="form-control" id="dropdowns-form-password" placeholder="Password">
+        </div>
+        <div class="mb-3">
+          <div class="form-check">
+            <input type="checkbox" class="form-check-input" id="dropdowns-form-remember">
+            <label class="form-check-label" for="dropdowns-form-remember">Remember me</label>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Sign in</button>
+      </form>
+      <div class="dropdown-divider"></div>
+      <a class="dropdown-item" href="#!">New around here? Sign up</a>
+      <a class="dropdown-item" href="#!">Forgot password?</a>
+    </div>
+  </details>
+</x-example>
+
+<h2 id="popover-dropdowns">Popover dropdowns</h2>
+<p>
+  For click-outside and Escape dismissal, use the Popover API. The wrapper is a plain <code>.dropdown</code>;
+  the button carries <code>popovertarget</code>; the menu carries <code>popover</code> and the matching
+  <code>id</code>. The menu renders in the top layer, so it is never clipped by an <code>overflow</code>
+  ancestor — useful inside cards and tables.
+</p>
+<x-example>
+  <div class="dropdown">
+    <button type="button" class="btn btn-secondary dropdown-toggle" popovertarget="dropdowns-pop-1">Popover menu</button>
+    <ul class="dropdown-menu" popover id="dropdowns-pop-1">
+      <li><a class="dropdown-item" href="#!">Action</a></li>
+      <li><a class="dropdown-item" href="#!">Another action</a></li>
+      <li><a class="dropdown-item" href="#!">Something else here</a></li>
+      <li><hr class="dropdown-divider"></li>
+      <li><a class="dropdown-item" href="#!">Separated link</a></li>
+    </ul>
+  </div>
+</x-example>
+<p>Directions and alignment use the same classes on the wrapper and the menu.</p>
+<x-example class="pt-8">
+  <div class="dropup d-inline-block">
+    <button type="button" class="btn btn-secondary dropdown-toggle" popovertarget="dropdowns-pop-up">Popover dropup</button>
+    <ul class="dropdown-menu" popover id="dropdowns-pop-up">
+      <li><a class="dropdown-item" href="#!">Action</a></li>
+      <li><a class="dropdown-item" href="#!">Another action</a></li>
+    </ul>
+  </div>
+  <div class="dropend d-inline-block">
+    <button type="button" class="btn btn-secondary dropdown-toggle" popovertarget="dropdowns-pop-end">Popover dropend</button>
+    <ul class="dropdown-menu" popover id="dropdowns-pop-end">
+      <li><a class="dropdown-item" href="#!">Action</a></li>
+      <li><a class="dropdown-item" href="#!">Another action</a></li>
+    </ul>
+  </div>
+  <div class="dropdown d-inline-block">
+    <button type="button" class="btn btn-secondary dropdown-toggle" popovertarget="dropdowns-pop-endalign">Right-aligned</button>
+    <ul class="dropdown-menu dropdown-menu-end" popover id="dropdowns-pop-endalign">
+      <li><a class="dropdown-item" href="#!">Action</a></li>
+      <li><a class="dropdown-item" href="#!">Another action</a></li>
+    </ul>
+  </div>
+  <div class="dropdown-center d-inline-block">
+    <button type="button" class="btn btn-secondary dropdown-toggle" popovertarget="dropdowns-pop-center">Centered</button>
+    <ul class="dropdown-menu" popover id="dropdowns-pop-center">
+      <li><a class="dropdown-item" href="#!">Action</a></li>
+      <li><a class="dropdown-item" href="#!">Another action</a></li>
+    </ul>
+  </div>
+</x-example>
+<x-callout type="warning">
+  Without anchor positioning the popover menu is a bottom sheet with a translucent backdrop — full width, up to
+  70 % of the viewport tall, scrollable. The direction and alignment classes are ignored there. Check both
+  renderings before you ship.
+</x-callout>
+
+<h2 id="auto-close">Auto close behavior</h2>
+<p>Bootstrap's <code>data-bs-auto-close</code> options map to the two mechanisms:</p>
+<table class="table table-sm">
+  <thead><tr><th scope="col">Bootstrap option</th><th scope="col">Use</th></tr></thead>
+  <tbody>
+    <tr><td><code>true</code> (close on inside or outside click)</td><td>Popover variant. Items that are links navigate; items that are buttons leave the menu open — add <code>popovertarget</code> + <code>popovertargetaction="hide"</code> to a button item to close on click.</td></tr>
+    <tr><td><code>outside</code></td><td>Popover variant with button items (no extra attributes).</td></tr>
+    <tr><td><code>inside</code></td><td>Not available.</td></tr>
+    <tr><td><code>false</code> (manual)</td><td><code>&lt;details&gt;</code> variant.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="accessibility">Accessibility</h2>
+<ul>
+  <li>The <code>&lt;summary&gt;</code> and the <code>popovertarget</code> button are native toggles. Engines expose the expanded state; do not add <code>aria-expanded</code> yourself.</li>
+  <li>The menu is a list of links. There is no arrow-key navigation between items (that was a plugin feature); Tab moves through them in order.</li>
+  <li>The popover variant closes on Escape and returns focus to the button.</li>
+  <li>Split-button toggles need a <code>.visually-hidden</code> label; the caret has no text.</li>
+  <li>In the <a href="navbar.html">navbar</a>, a <code>&lt;details class="dropdown"&gt;</code> can act as a <code>.nav-item</code> with a <code>&lt;summary class="nav-link"&gt;</code>.</li>
+</ul>
+
+<h2 id="css">CSS</h2>
+<p>All of Bootstrap's <code>--bs-dropdown-*</code> variables apply.</p>
+<x-code lang="scss">
+.dropdown-menu {
+  --bs-dropdown-zindex: 100;                        // token z-dropdown
+  --bs-dropdown-min-width: 10rem;
+  --bs-dropdown-spacer: 0.125rem;
+  --bs-dropdown-border-radius: 2px;                 // $dropdown-border-radius: $border-radius-sm
+  --bs-dropdown-box-shadow: var(--bs-box-shadow);
+  --bs-dropdown-link-hover-bg: var(--bs-tertiary-bg);
+  --bs-dropdown-link-active-color: #0a1b3d;         // navy-900
+  --bs-dropdown-link-active-bg: #b8941f;            // gold-700; gold-500 in dark mode
+  --bs-dropdown-header-color: #5a73a8;              // navy-300
+}
+</x-code>
+<p>The rules from <code>scss/components/_dropdown.scss</code>:</p>
+<x-code lang="scss">
+details[open] > .dropdown-menu                 // shown
+details > .dropdown-menu                       // static placement below the summary
+details.dropup / .dropend / .dropstart         // placement variants
+details.dropdown-center / .dropup-center       // translateX(-50%)
+details > .dropdown-menu{-bp}-end / -start     // alignment
+.btn-group > details.dropdown                  // inline-flex, for split buttons and nesting
+
+.dropdown-menu[popover]:popover-open           // top-layer menu
+  position-area: bottom span-right             // anchored (progressive), with flip fallbacks
+  inset: auto 0 0 0; width: 100%               // bottom sheet when anchors are unsupported
+</x-code>

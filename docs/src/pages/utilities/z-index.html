@@ -1,0 +1,158 @@
+<!--
+title: Z-index
+description: Use our low-level z-index utilities to quickly change the stack level of an element or component — on the theme's dropdown / modal / toast scale.
+section: Utilities
+order: 20
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  Use <code>z-index</code> utilities to stack elements on top of one another. Requires a
+  <code>position</code> value other than <code>static</code>, which can be set with custom styles or using
+  our <a href="position.html">position utilities</a>.
+</p>
+<p>
+  We call these "low-level" <code>z-index</code> utilities because of their default values of
+  <code>-1</code> through <code>3</code>, which we use for the layout of overlapping components. High
+  <code>z-index</code> values are used for overlay components like modals, dropdowns and toasts. This theme
+  adds three named steps for those layers — <code>.z-dropdown</code>, <code>.z-modal</code> and
+  <code>.z-toast</code> — so you can put your own element on the same shelf as a component without guessing a
+  number. Stock Bootstrap has no named steps and uses 1000–1090 for its components.
+</p>
+<x-example>
+  <div class="position-relative" style="height: 160px">
+    <div class="z-3 position-absolute p-5 rounded-3 text-bg-cream border" style="left: 0">
+      <span class="fw-bold">z-3</span>
+    </div>
+    <div class="z-2 position-absolute p-5 rounded-3 text-bg-gold border" style="left: 2.5rem; top: 1rem">
+      <span class="fw-bold">z-2</span>
+    </div>
+    <div class="z-1 position-absolute p-5 rounded-3 text-bg-navy border" style="left: 5rem; top: 2rem">
+      <span class="fw-bold">z-1</span>
+    </div>
+    <div class="z-0 position-absolute p-5 rounded-3 bg-body-tertiary border" style="left: 7.5rem; top: 3rem">
+      <span class="fw-bold">z-0</span>
+    </div>
+    <div class="z-n1 position-absolute p-5 rounded-3 text-bg-light border" style="left: 10rem; top: 4rem">
+      <span class="fw-bold">z-n1</span>
+    </div>
+  </div>
+</x-example>
+<p>
+  <code>.z-n1</code> sits behind the page content, which is why its card is hidden under the preview's
+  background unless the parent creates a stacking context.
+</p>
+
+<h2 id="the-scale">The scale</h2>
+<table class="table">
+  <thead>
+    <tr><th scope="col">Class</th><th scope="col"><code>z-index</code></th><th scope="col">Token</th><th scope="col">Meaning</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>.z-n1</code></td><td>-1</td><td>—</td><td>Behind the parent's content (decorative backgrounds)</td></tr>
+    <tr><td><code>.z-0</code></td><td>0</td><td><code>--z-base</code></td><td>Reset</td></tr>
+    <tr><td><code>.z-1</code></td><td>1</td><td>—</td><td>Overlapping layout, lowest</td></tr>
+    <tr><td><code>.z-2</code></td><td>2</td><td>—</td><td>Overlapping layout</td></tr>
+    <tr><td><code>.z-3</code></td><td>3</td><td>—</td><td>Overlapping layout, highest</td></tr>
+    <tr><td><code>.z-dropdown</code></td><td>100</td><td><code>--z-dropdown</code></td><td>Menus and anything that must clear sticky/fixed chrome (110/120)</td></tr>
+    <tr><td><code>.z-modal</code></td><td>200</td><td><code>--z-modal</code></td><td>Dialog backdrops and boxes</td></tr>
+    <tr><td><code>.z-toast</code></td><td>300</td><td><code>--z-toast</code></td><td>Notifications, above everything</td></tr>
+  </tbody>
+</table>
+
+<h2 id="where-components-sit">Where components sit</h2>
+<p>
+  The theme's component layers are slotted between the three named steps. Knowing them tells you which
+  utility to pick when your own fixed element has to clear one.
+</p>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Layer</th><th scope="col">Sass variable</th><th scope="col">Value</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Dropdown menu (<code>--bs-dropdown-zindex</code>)</td><td><code>$zindex-dropdown</code></td><td>100</td></tr>
+    <tr><td><code>.sticky-top</code> / <code>.sticky-bottom</code></td><td><code>$zindex-sticky</code></td><td>110</td></tr>
+    <tr><td><code>.fixed-top</code> / <code>.fixed-bottom</code></td><td><code>$zindex-fixed</code></td><td>120</td></tr>
+    <tr><td>Offcanvas backdrop</td><td><code>$zindex-offcanvas-backdrop</code></td><td>190</td></tr>
+    <tr><td>Offcanvas panel (<code>--bs-offcanvas-zindex</code>)</td><td><code>$zindex-offcanvas</code></td><td>195</td></tr>
+    <tr><td>Modal backdrop (<code>--bs-backdrop-zindex</code>)</td><td><code>$zindex-modal-backdrop</code></td><td>200</td></tr>
+    <tr><td>Modal box (<code>--bs-modal-zindex</code>)</td><td><code>$zindex-modal</code></td><td>205</td></tr>
+    <tr><td>Popover (<code>--bs-popover-zindex</code>)</td><td><code>$zindex-popover</code></td><td>210</td></tr>
+    <tr><td>Tooltip (<code>--bs-tooltip-zindex</code>)</td><td><code>$zindex-tooltip</code></td><td>220</td></tr>
+    <tr><td>Toast (<code>--bs-toast-zindex</code>)</td><td><code>$zindex-toast</code></td><td>300</td></tr>
+  </tbody>
+</table>
+<x-callout type="info">
+  Most overlays in this theme — <a href="../components/modal.html">modal</a>,
+  <a href="../components/offcanvas.html">offcanvas</a>, <a href="../components/popovers.html">popovers</a>,
+  <a href="../components/toasts.html">toasts</a>, enhanced <a href="../components/dropdowns.html">dropdowns</a> —
+  open through the Popover API into the browser's <strong>top layer</strong>, which paints above every
+  <code>z-index</code> on the page. The values above matter for the <code>:target</code> fallbacks, for
+  sticky and fixed chrome, and for your own positioned elements. See
+  <a href="../layout/z-index.html">Layout: Z-index</a> for the full stacking story.
+</x-callout>
+
+<h2 id="example-with-chrome">Clearing sticky chrome</h2>
+<p>
+  A sticky header is at 110. A floating "back to top" or a chat tab that must sit over it needs
+  <code>.z-dropdown</code> (100) <em>or higher</em> — in practice <code>.z-modal</code> is the safe pick for a
+  fixed element that should clear sticky and fixed bars but stay under dialogs.
+</p>
+<x-example>
+  <div class="docs-scroll-demo position-relative">
+    <div class="position-sticky top-0 z-1 p-2 bg-body border-bottom border-primary border-2 fw-bold">Sticky results header (z-1 here, 110 via .sticky-top)</div>
+    <div class="p-3">
+      <p>Match 1 — Opener, 8:42</p><p>Match 2 — Tag team, 11:05</p><p>Match 3 — Women's title, 9:30</p>
+      <p>Match 4 — Hardcore, 12:18</p><p>Match 5 — Semi-final, 14:55</p><p>Match 6 — Semi-final, 13:40</p>
+      <p>Match 7 — Intercontinental title, 17:02</p><p class="mb-0">Match 8 — Cage main event, 22:31</p>
+    </div>
+    <a href="#example-with-chrome" class="btn btn-primary btn-sm position-absolute bottom-0 end-0 m-3 z-dropdown">Back to top</a>
+  </div>
+</x-example>
+
+<h2 id="css">CSS</h2>
+<h3 id="sass-variables">Sass variables</h3>
+<x-code lang="scss">
+// scss/_variables.scss — the token scale (100 / 200 / 300) with
+// Bootstrap's intermediate layers slotted between.
+$zindex-dropdown: 100;
+$zindex-sticky: 110;
+$zindex-fixed: 120;
+$zindex-offcanvas-backdrop: 190;
+$zindex-offcanvas: 195;
+$zindex-modal-backdrop: 200;
+$zindex-modal: 205;
+$zindex-popover: 210;
+$zindex-tooltip: 220;
+$zindex-toast: 300;
+
+$zindex-levels: (
+  n1: -1,
+  0: 0,
+  1: 1,
+  2: 2,
+  3: 3,
+  dropdown: 100,
+  modal: 200,
+  toast: 300,
+);
+</x-code>
+<h3 id="css-variables">CSS variables</h3>
+<p>The token layer re-emits the three named steps for CSS written against <code>@ropebreak/design</code>:</p>
+<x-code lang="css">
+:root, [data-bs-theme="light"] {
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-modal: 200;
+  --z-toast: 300;
+}
+</x-code>
+<h3 id="utilities-api">Utilities API</h3>
+<x-code lang="scss">
+"z-index": (
+  property: z-index,
+  class: z,
+  values: $zindex-levels,
+),
+</x-code>

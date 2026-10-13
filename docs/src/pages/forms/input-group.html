@@ -1,0 +1,358 @@
+<!--
+title: Input group
+description: Text, buttons, checks and details-based dropdowns on either side of an input, with cream-300 addons.
+section: Forms
+order: 6
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works in this theme</h2>
+<p>
+  <code>.input-group</code> is a flex row. Adjacent children overlap by one border width and lose their inner
+  corners, so a field, its addons and its buttons read as one control. The theme changes:
+</p>
+<ul>
+  <li>Addon (<code>.input-group-text</code>) background and border: <code>cream-300</code> (<code>#d9cdb0</code>).</li>
+  <li>Corners: 2 px, matching inputs and buttons.</li>
+  <li>Dropdown buttons: a <code>&lt;details class="dropdown"&gt;</code> instead of a JavaScript toggle. See <a href="#buttons-with-dropdowns">below</a>.</li>
+</ul>
+
+<h2 id="basic-example">Basic example</h2>
+<p>
+  Place one add-on or button on either side of an input. You may also place one on both sides of an input.
+  Remember to place <code>&lt;label&gt;</code>s outside the input group.
+</p>
+<x-example>
+  <div class="input-group mb-4">
+    <span class="input-group-text" id="input-group-basic-addon1">@</span>
+    <input type="text" class="form-control" placeholder="Username" aria-label="Username" aria-describedby="input-group-basic-addon1" />
+  </div>
+
+  <div class="input-group mb-4">
+    <input type="text" class="form-control" placeholder="Recipient's username" aria-label="Recipient's username" aria-describedby="input-group-basic-addon2" />
+    <span class="input-group-text" id="input-group-basic-addon2">@example.com</span>
+  </div>
+
+  <label for="input-group-basic-url" class="form-label">Your vanity URL</label>
+  <div class="input-group mb-4">
+    <span class="input-group-text" id="input-group-basic-addon3">https://ropebreak.example/</span>
+    <input type="text" class="form-control" id="input-group-basic-url" aria-describedby="input-group-basic-addon3" />
+  </div>
+
+  <div class="input-group mb-4">
+    <span class="input-group-text">$</span>
+    <input type="text" class="form-control" aria-label="Amount (to the nearest dollar)" />
+    <span class="input-group-text">.00</span>
+  </div>
+
+  <div class="input-group mb-4">
+    <input type="text" class="form-control" placeholder="Username" aria-label="Username" />
+    <span class="input-group-text">@</span>
+    <input type="text" class="form-control" placeholder="Server" aria-label="Server" />
+  </div>
+
+  <div class="input-group">
+    <span class="input-group-text">Promo</span>
+    <textarea class="form-control" aria-label="Promo text"></textarea>
+  </div>
+</x-example>
+
+<h2 id="wrapping">Wrapping</h2>
+<p>
+  Input groups wrap by default via <code>flex-wrap: wrap</code> in order to accommodate custom form field
+  validation within an input group. You may disable this with <code>.flex-nowrap</code>.
+</p>
+<x-example>
+  <div class="input-group flex-nowrap">
+    <span class="input-group-text" id="input-group-nowrap-addon">@</span>
+    <input type="text" class="form-control" placeholder="Username" aria-label="Username" aria-describedby="input-group-nowrap-addon" />
+  </div>
+</x-example>
+
+<h2 id="sizing">Sizing</h2>
+<p>
+  Add the relative form sizing classes to the <code>.input-group</code> itself and contents will
+  automatically resize — no need for repeating the form control size classes on each element.
+</p>
+<p><strong>Sizing on the individual input group elements isn't supported.</strong></p>
+<x-example>
+  <div class="input-group input-group-sm mb-4">
+    <span class="input-group-text" id="input-group-sizing-sm">Small</span>
+    <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="input-group-sizing-sm" />
+  </div>
+
+  <div class="input-group mb-4">
+    <span class="input-group-text" id="input-group-sizing-default">Default</span>
+    <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="input-group-sizing-default" />
+  </div>
+
+  <div class="input-group input-group-lg">
+    <span class="input-group-text" id="input-group-sizing-lg">Large</span>
+    <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="input-group-sizing-lg" />
+  </div>
+</x-example>
+
+<h2 id="checkboxes-and-radios">Checkboxes and radios</h2>
+<p>
+  Place any checkbox or radio option within an input group's addon instead of text. We recommend adding
+  <code>.mt-0</code> to the <code>.form-check-input</code> when there's no visible text next to the input.
+</p>
+<x-example>
+  <div class="input-group mb-4">
+    <div class="input-group-text">
+      <input class="form-check-input mt-0" type="checkbox" value="" aria-label="Checkbox for following text input" />
+    </div>
+    <input type="text" class="form-control" aria-label="Text input with checkbox" />
+  </div>
+
+  <div class="input-group">
+    <div class="input-group-text">
+      <input class="form-check-input mt-0" type="radio" value="" aria-label="Radio button for following text input" />
+    </div>
+    <input type="text" class="form-control" aria-label="Text input with radio button" />
+  </div>
+</x-example>
+
+<h2 id="multiple-inputs">Multiple inputs</h2>
+<p>While multiple <code>&lt;input&gt;</code>s are supported visually, validation styles are only available for input groups with a single <code>&lt;input&gt;</code>.</p>
+<x-example>
+  <div class="input-group">
+    <span class="input-group-text">First and last name</span>
+    <input type="text" aria-label="First name" class="form-control" />
+    <input type="text" aria-label="Last name" class="form-control" />
+  </div>
+</x-example>
+
+<h2 id="multiple-addons">Multiple addons</h2>
+<p>Multiple add-ons are supported and can be mixed with checkbox and radio input versions.</p>
+<x-example>
+  <div class="input-group mb-4">
+    <span class="input-group-text">$</span>
+    <span class="input-group-text">0.00</span>
+    <input type="text" class="form-control" aria-label="Dollar amount (with dot and two decimal places)" />
+  </div>
+
+  <div class="input-group">
+    <input type="text" class="form-control" aria-label="Dollar amount (with dot and two decimal places)" />
+    <span class="input-group-text">$</span>
+    <span class="input-group-text">0.00</span>
+  </div>
+</x-example>
+
+<h2 id="button-addons">Button addons</h2>
+<x-example>
+  <div class="input-group mb-4">
+    <button class="btn btn-outline-secondary" type="button" id="input-group-button-addon1">Button</button>
+    <input type="text" class="form-control" placeholder="" aria-label="Example text with button addon" aria-describedby="input-group-button-addon1" />
+  </div>
+
+  <div class="input-group mb-4">
+    <input type="text" class="form-control" placeholder="Recipient's username" aria-label="Recipient's username" aria-describedby="input-group-button-addon2" />
+    <button class="btn btn-outline-secondary" type="button" id="input-group-button-addon2">Button</button>
+  </div>
+
+  <div class="input-group mb-4">
+    <button class="btn btn-outline-secondary" type="button">Button</button>
+    <button class="btn btn-outline-secondary" type="button">Button</button>
+    <input type="text" class="form-control" placeholder="" aria-label="Example text with two button addons" />
+  </div>
+
+  <div class="input-group">
+    <input type="text" class="form-control" placeholder="Recipient's username" aria-label="Recipient's username with two button addons" />
+    <button class="btn btn-outline-secondary" type="button">Button</button>
+    <button class="btn btn-outline-secondary" type="button">Button</button>
+  </div>
+</x-example>
+
+<h2 id="buttons-with-dropdowns">Buttons with dropdowns</h2>
+<p>
+  Stock Bootstrap toggles the menu with JavaScript. Here the dropdown is a
+  <code>&lt;details class="dropdown"&gt;</code> whose <code>&lt;summary&gt;</code> carries the button classes.
+  Two details matter inside an input group:
+</p>
+<ul>
+  <li>Add <code>.d-flex</code> to the <code>&lt;details&gt;</code>. It is a flex item of the group and stretches to the row height; <code>.d-flex</code> makes the summary stretch with it, which matters for a split toggle that has no text.</li>
+  <li>The menu is positioned under the <code>&lt;details&gt;</code>, so a trailing dropdown should use <code>.dropdown-menu-end</code> to keep it inside the group.</li>
+</ul>
+<x-example>
+  <div class="input-group mb-4">
+    <details class="dropdown d-flex">
+      <summary class="btn btn-outline-secondary dropdown-toggle">Dropdown</summary>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#!">Action</a></li>
+        <li><a class="dropdown-item" href="#!">Another action</a></li>
+        <li><a class="dropdown-item" href="#!">Something else here</a></li>
+        <li><hr class="dropdown-divider" /></li>
+        <li><a class="dropdown-item" href="#!">Separated link</a></li>
+      </ul>
+    </details>
+    <input type="text" class="form-control" aria-label="Text input with dropdown button" />
+  </div>
+
+  <div class="input-group mb-4">
+    <input type="text" class="form-control" aria-label="Text input with dropdown button" />
+    <details class="dropdown d-flex">
+      <summary class="btn btn-outline-secondary dropdown-toggle">Dropdown</summary>
+      <ul class="dropdown-menu dropdown-menu-end">
+        <li><a class="dropdown-item" href="#!">Action</a></li>
+        <li><a class="dropdown-item" href="#!">Another action</a></li>
+        <li><a class="dropdown-item" href="#!">Something else here</a></li>
+        <li><hr class="dropdown-divider" /></li>
+        <li><a class="dropdown-item" href="#!">Separated link</a></li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="input-group">
+    <details class="dropdown d-flex">
+      <summary class="btn btn-outline-secondary dropdown-toggle">Dropdown</summary>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#!">Action before</a></li>
+        <li><a class="dropdown-item" href="#!">Another action before</a></li>
+        <li><a class="dropdown-item" href="#!">Something else here</a></li>
+        <li><hr class="dropdown-divider" /></li>
+        <li><a class="dropdown-item" href="#!">Separated link</a></li>
+      </ul>
+    </details>
+    <input type="text" class="form-control" aria-label="Text input with 2 dropdown buttons" />
+    <details class="dropdown d-flex">
+      <summary class="btn btn-outline-secondary dropdown-toggle">Dropdown</summary>
+      <ul class="dropdown-menu dropdown-menu-end">
+        <li><a class="dropdown-item" href="#!">Action</a></li>
+        <li><a class="dropdown-item" href="#!">Another action</a></li>
+        <li><a class="dropdown-item" href="#!">Something else here</a></li>
+        <li><hr class="dropdown-divider" /></li>
+        <li><a class="dropdown-item" href="#!">Separated link</a></li>
+      </ul>
+    </details>
+  </div>
+</x-example>
+<x-callout type="info">
+  A <code>&lt;details&gt;</code> menu does not close when you click elsewhere. If you need light-dismiss, use
+  the <code>popover</code> dropdown variant documented in <a href="../components/dropdowns.html">Dropdowns</a>:
+  a plain <code>&lt;button class="btn … dropdown-toggle" popovertarget="…"&gt;</code> as a direct child of the
+  group, with the <code>&lt;ul class="dropdown-menu" popover&gt;</code> anywhere in the document.
+</x-callout>
+
+<h2 id="segmented-buttons">Segmented buttons</h2>
+<p>
+  Pair an ordinary button with a <code>.dropdown-toggle-split</code> summary. The split toggle contains only
+  a visually-hidden label, which is why <code>.d-flex</code> on the <code>&lt;details&gt;</code> is required to
+  give it full height.
+</p>
+<x-example>
+  <div class="input-group mb-4">
+    <button type="button" class="btn btn-outline-secondary">Action</button>
+    <details class="dropdown d-flex">
+      <summary class="btn btn-outline-secondary dropdown-toggle dropdown-toggle-split"><span class="visually-hidden">Toggle Dropdown</span></summary>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#!">Action</a></li>
+        <li><a class="dropdown-item" href="#!">Another action</a></li>
+        <li><a class="dropdown-item" href="#!">Something else here</a></li>
+        <li><hr class="dropdown-divider" /></li>
+        <li><a class="dropdown-item" href="#!">Separated link</a></li>
+      </ul>
+    </details>
+    <input type="text" class="form-control" aria-label="Text input with segmented dropdown button" />
+  </div>
+
+  <div class="input-group">
+    <input type="text" class="form-control" aria-label="Text input with segmented dropdown button" />
+    <button type="button" class="btn btn-outline-secondary">Action</button>
+    <details class="dropdown d-flex">
+      <summary class="btn btn-outline-secondary dropdown-toggle dropdown-toggle-split"><span class="visually-hidden">Toggle Dropdown</span></summary>
+      <ul class="dropdown-menu dropdown-menu-end">
+        <li><a class="dropdown-item" href="#!">Action</a></li>
+        <li><a class="dropdown-item" href="#!">Another action</a></li>
+        <li><a class="dropdown-item" href="#!">Something else here</a></li>
+        <li><hr class="dropdown-divider" /></li>
+        <li><a class="dropdown-item" href="#!">Separated link</a></li>
+      </ul>
+    </details>
+  </div>
+</x-example>
+
+<h2 id="custom-forms">Custom forms</h2>
+<p>Input groups include support for custom selects and custom file inputs. Browser default versions of these are not supported.</p>
+<h3>Custom select</h3>
+<x-example>
+  <div class="input-group mb-4">
+    <label class="input-group-text" for="input-group-select-1">Options</label>
+    <select class="form-select" id="input-group-select-1">
+      <option selected>Choose…</option>
+      <option value="1">Singles</option>
+      <option value="2">Tag team</option>
+      <option value="3">Steel cage</option>
+    </select>
+  </div>
+
+  <div class="input-group mb-4">
+    <select class="form-select" id="input-group-select-2">
+      <option selected>Choose…</option>
+      <option value="1">Singles</option>
+      <option value="2">Tag team</option>
+      <option value="3">Steel cage</option>
+    </select>
+    <label class="input-group-text" for="input-group-select-2">Options</label>
+  </div>
+
+  <div class="input-group mb-4">
+    <button class="btn btn-outline-secondary" type="button">Button</button>
+    <label class="visually-hidden" for="input-group-select-3">Match type</label>
+    <select class="form-select" id="input-group-select-3" aria-label="Example select with button addon">
+      <option selected>Choose…</option>
+      <option value="1">Singles</option>
+      <option value="2">Tag team</option>
+      <option value="3">Steel cage</option>
+    </select>
+  </div>
+
+  <div class="input-group">
+    <label class="visually-hidden" for="input-group-select-4">Match type</label>
+    <select class="form-select" id="input-group-select-4" aria-label="Example select with button addon">
+      <option selected>Choose…</option>
+      <option value="1">Singles</option>
+      <option value="2">Tag team</option>
+      <option value="3">Steel cage</option>
+    </select>
+    <button class="btn btn-outline-secondary" type="button">Button</button>
+  </div>
+</x-example>
+<h3>Custom file input</h3>
+<x-example>
+  <div class="input-group mb-4">
+    <label class="input-group-text" for="input-group-file-1">Upload</label>
+    <input type="file" class="form-control" id="input-group-file-1" />
+  </div>
+
+  <div class="input-group mb-4">
+    <input type="file" class="form-control" id="input-group-file-2" />
+    <label class="input-group-text" for="input-group-file-2">Upload</label>
+  </div>
+
+  <div class="input-group mb-4">
+    <button class="btn btn-outline-secondary" type="button" id="input-group-file-addon3">Button</button>
+    <label class="visually-hidden" for="input-group-file-3">Upload</label>
+    <input type="file" class="form-control" id="input-group-file-3" aria-describedby="input-group-file-addon3" aria-label="Upload" />
+  </div>
+
+  <div class="input-group">
+    <label class="visually-hidden" for="input-group-file-4">Upload</label>
+    <input type="file" class="form-control" id="input-group-file-4" aria-describedby="input-group-file-addon4" aria-label="Upload" />
+    <button class="btn btn-outline-secondary" type="button" id="input-group-file-addon4">Button</button>
+  </div>
+</x-example>
+
+<h2 id="sass-variables">Sass variables</h2>
+<p>From <code>scss/_variables.scss</code>:</p>
+<x-code lang="scss">
+$input-group-addon-bg: $rb-cream-300;
+</x-code>
+<p>Inherited from Bootstrap's defaults:</p>
+<x-code lang="scss">
+$input-group-addon-padding-y: $input-padding-y;
+$input-group-addon-padding-x: $input-padding-x;
+$input-group-addon-font-weight: $input-font-weight;
+$input-group-addon-color: $input-color;                  // var(--bs-body-color)
+$input-group-addon-border-color: $input-border-color;    // cream-300
+</x-code>

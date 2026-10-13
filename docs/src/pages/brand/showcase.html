@@ -1,0 +1,619 @@
+<!--
+title: Showcase
+description: One event page built end-to-end on the theme. Every component live, every brand rule applied, no script anywhere.
+section: Brand
+order: 4
+-->
+<x-toc></x-toc>
+
+<p>
+  This is the page a stakeholder sees first. It is an event page for WrestleMania III: navbar, marquee, card of matches,
+  champion banner, tale of the tape, tabs, accordion, dropdown, modal, toast, a form and a footer. Every control works.
+  There is no
+  <code>&lt;script&gt;</code>
+  on this page or any other.
+</p>
+<p>
+  The small mono lines between blocks are annotations. They name the block, its volume from the
+  <a href="overview.html#volume">volume table</a>
+  , and the rule it demonstrates. Everything else is the page.
+</p>
+
+<h2 id="the-page">The page</h2>
+<div class="border frame-bracket overflow-hidden mb-5">
+  <!-- 01 · Navbar -->
+  <p class="stat small text-uppercase ls-wide text-body-secondary bg-body-tertiary px-4 py-2 mb-0 border-bottom">
+    01 · Navbar · Quiet · dark chrome pinned with data-bs-theme, compact banner, checkbox collapse
+  </p>
+  <nav class="navbar navbar-expand-lg bg-navy" data-bs-theme="dark" aria-label="Showcase site">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#!">
+        <img src="../assets/ropebreak-banner-compact.svg" alt="RopeBreak" height="32" />
+      </a>
+      <input type="checkbox" class="navbar-toggler-check" id="showcase-nav" />
+      <label class="navbar-toggler" for="showcase-nav" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </label>
+      <div class="navbar-collapse">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="#!">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="#!">Wrestlers</a></li>
+          <li class="nav-item"><a class="nav-link" href="#!">Titles</a></li>
+          <details class="dropdown nav-item">
+            <summary class="nav-link dropdown-toggle">Promotions</summary>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#!">WWF</a></li>
+              <li><a class="dropdown-item" href="#!">NWA / WCW</a></li>
+              <li><a class="dropdown-item" href="#!">ECW</a></li>
+            </ul>
+          </details>
+        </ul>
+        <form class="d-flex" role="search">
+          <input
+            class="form-control form-control-sm me-2"
+            type="search"
+            placeholder="Search the card"
+            aria-label="Search"
+          />
+          <button class="btn btn-outline-primary btn-sm" type="submit">Go</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 02 · Marquee -->
+  <p
+    class="stat small text-uppercase ls-wide text-body-secondary bg-body-tertiary px-4 py-2 mb-0 border-top border-bottom"
+  >
+    02 · Event marquee · Loudest · display-1 + the page's one gold ramp + hard rule; scanlines opted in for the moment
+  </p>
+  <section class="bg-navy fx-scanlines px-4 px-lg-6 py-6 py-lg-7" data-bs-theme="dark">
+    <p class="stat small text-uppercase ls-wide text-body-secondary mb-3">
+      WWF · Pontiac Silverdome · Sunday 29 March 1987
+    </p>
+    <p class="display-1 text-gold-ramp rule-hard mb-4">WrestleMania III</p>
+    <p class="lead text-cream mb-4" style="max-width: 38rem">
+      Twelve matches. The Giant versus the Hulkster for the WWF Championship. Steamboat and Savage for the
+      Intercontinental. Bigger. Better. Badder.
+    </p>
+    <div class="d-flex flex-wrap gap-2">
+      <button class="btn btn-primary btn-lg" popovertarget="showcase-modal">Pin it</button>
+      <a class="btn btn-outline-light btn-lg" href="#showcase-card">Run the card</a>
+    </div>
+  </section>
+
+  <!-- 03 · Card of matches -->
+  <p
+    class="stat small text-uppercase ls-wide text-body-secondary bg-body-tertiary px-4 py-2 mb-0 border-top border-bottom"
+  >
+    03 · Card of matches · Loud header, quiet rows · frame-bracket, text-marquee, stat
+  </p>
+  <section class="p-4 p-lg-5" id="showcase-card">
+    <div class="card frame-bracket">
+      <div class="card-header d-flex justify-content-between align-items-baseline">
+        <span class="text-marquee fs-3">The card</span>
+        <span class="stat small text-body-secondary">12 matches · 93,173 (billed)</span>
+      </div>
+      <ol class="list-group list-group-flush list-group-numbered">
+        <li class="list-group-item d-flex justify-content-between align-items-start">
+          <div class="ms-2 me-auto">Can-Am Connection def. Bob Orton &amp; Don Muraco</div>
+          <span class="stat small text-body-secondary">5:37</span>
+        </li>
+        <li class="list-group-item d-flex justify-content-between align-items-start">
+          <div class="ms-2 me-auto">
+            Billy Jack Haynes vs. Hercules
+            <span class="badge text-bg-secondary ms-1">Double count-out</span>
+          </div>
+          <span class="stat small text-body-secondary">7:53</span>
+        </li>
+        <li class="list-group-item d-flex justify-content-between align-items-start">
+          <div class="ms-2 me-auto">
+            Harley Race def. Junkyard Dog
+            <span class="badge text-bg-secondary ms-1">Loser bows</span>
+          </div>
+          <span class="stat small text-body-secondary">3:22</span>
+        </li>
+        <li class="list-group-item d-flex justify-content-between align-items-start">
+          <div class="ms-2 me-auto">
+            Roddy Piper def. Adrian Adonis
+            <span class="badge text-bg-secondary ms-1">Hair vs. hair</span>
+          </div>
+          <span class="stat small text-body-secondary">6:54</span>
+        </li>
+        <li class="list-group-item d-flex justify-content-between align-items-start">
+          <div class="ms-2 me-auto">
+            Ricky Steamboat def. Randy Savage
+            <span class="badge text-bg-gold ms-1">Intercontinental Championship</span>
+          </div>
+          <span class="stat small text-body-secondary">14:35</span>
+        </li>
+        <li class="list-group-item d-flex justify-content-between align-items-start">
+          <div class="ms-2 me-auto">Honky Tonk Man def. Jake Roberts</div>
+          <span class="stat small text-body-secondary">7:04</span>
+        </li>
+        <li class="list-group-item d-flex justify-content-between align-items-start">
+          <div class="ms-2 me-auto">
+            <strong>Hulk Hogan def. André the Giant</strong>
+            <span class="badge text-bg-gold ms-1">WWF Championship</span>
+          </div>
+          <span class="stat small text-body-secondary">12:01</span>
+        </li>
+      </ol>
+      <div class="card-footer d-flex justify-content-between align-items-center">
+        <span class="small text-body-secondary">Times as broadcast. Full card in the archive.</span>
+        <a class="btn btn-sm btn-outline-primary" href="#!">All 12 matches</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · Champion banner -->
+  <p
+    class="stat small text-uppercase ls-wide text-body-secondary bg-body-tertiary px-4 py-2 mb-0 border-top border-bottom"
+  >
+    04 · Champion banner · Loud · navy and solid gold; the ramp was spent on the marquee, so this steps down
+  </p>
+  <section
+    class="bg-navy text-cream border-top border-bottom border-gold border-3 px-4 px-lg-6 py-5"
+    data-bs-theme="dark"
+  >
+    <div class="row align-items-center g-4">
+      <div class="col-md-8">
+        <p class="stat small text-uppercase ls-wide text-body-secondary mb-2">And still WWF Champion</p>
+        <p class="text-marquee text-gold display-3 mb-2">Hulk Hogan</p>
+        <p class="mb-0">
+          Bodyslam, leg drop, three count. Fourth successful defence of the reign that began 23 January 1984.
+        </p>
+      </div>
+      <div class="col-md-4">
+        <div class="d-flex justify-content-md-end gap-5">
+          <div>
+            <p class="stat fs-2 mb-0">12:01</p>
+            <p class="small text-body-secondary mb-0">Match time</p>
+          </div>
+          <div>
+            <p class="stat fs-2 mb-0">1,474</p>
+            <p class="small text-body-secondary mb-0">Days as champion</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · Tale of the tape -->
+  <p
+    class="stat small text-uppercase ls-wide text-body-secondary bg-body-tertiary px-4 py-2 mb-0 border-top border-bottom"
+  >
+    05 · Tale of the tape · Quiet · plain table, stat numbers, billed figures labelled as billed
+  </p>
+  <section class="p-4 p-lg-5">
+    <h3 class="h4 mb-3">Tale of the tape</h3>
+    <table class="table align-middle mb-2" style="max-width: 40rem">
+      <thead>
+        <tr>
+          <th scope="col"></th>
+          <th scope="col" class="text-end">Hulk Hogan</th>
+          <th scope="col" class="text-end">André the Giant</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row" class="fw-medium">Billed height</th>
+          <td class="stat text-end">6 ft 8 in</td>
+          <td class="stat text-end">7 ft 4 in</td>
+        </tr>
+        <tr>
+          <th scope="row" class="fw-medium">Billed weight</th>
+          <td class="stat text-end">302 lb</td>
+          <td class="stat text-end">520 lb</td>
+        </tr>
+        <tr>
+          <th scope="row" class="fw-medium">Age on the night</th>
+          <td class="stat text-end">33</td>
+          <td class="stat text-end">40</td>
+        </tr>
+        <tr>
+          <th scope="row" class="fw-medium">Billed from</th>
+          <td class="text-end">Venice Beach, CA</td>
+          <td class="text-end">Grenoble, France</td>
+        </tr>
+        <tr>
+          <th scope="row" class="fw-medium">Corner</th>
+          <td class="text-end"><span class="badge text-bg-navy">Blue</span></td>
+          <td class="text-end"><span class="badge text-bg-danger">Red</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="small text-body-secondary mb-0">
+      Billed figures are what the promotion announced. They are not measurements.
+    </p>
+  </section>
+
+  <!-- 06 · Tabs -->
+  <p
+    class="stat small text-uppercase ls-wide text-body-secondary bg-body-tertiary px-4 py-2 mb-0 border-top border-bottom"
+  >
+    06 · Tabs · Quiet · radio inputs drive the pill tabs and panes; arrow keys move between tabs
+  </p>
+  <section class="p-4 p-lg-5">
+    <div class="tabs">
+      <ul class="nav nav-pills mb-3" role="tablist">
+        <li class="nav-item">
+          <input type="radio" class="nav-check" name="showcase-tabs" id="showcase-tab-venue" checked />
+          <label class="nav-link" for="showcase-tab-venue">Venue</label>
+        </li>
+        <li class="nav-item">
+          <input type="radio" class="nav-check" name="showcase-tabs" id="showcase-tab-broadcast" />
+          <label class="nav-link" for="showcase-tab-broadcast">Broadcast</label>
+        </li>
+        <li class="nav-item">
+          <input type="radio" class="nav-check" name="showcase-tabs" id="showcase-tab-sources" />
+          <label class="nav-link" for="showcase-tab-sources">Sources</label>
+        </li>
+      </ul>
+      <div class="tab-content border frame-bracket p-4">
+        <div class="tab-pane">
+          <p class="mb-1">
+            <strong>Pontiac Silverdome</strong>
+            , Pontiac, Michigan.
+          </p>
+          <p class="mb-0 text-body-secondary">
+            Attendance announced as
+            <span class="stat">93,173</span>
+            . Disputed since; the figure is recorded as billed.
+          </p>
+        </div>
+        <div class="tab-pane">
+          <p class="mb-1">
+            Closed-circuit television and pay-per-view. Commentary by Gorilla Monsoon and Jesse "The Body" Ventura.
+          </p>
+          <p class="mb-0 text-body-secondary">Ring announcer: Howard Finkel. Guest ring announcer: Bob Uecker.</p>
+        </div>
+        <div class="tab-pane">
+          <p class="mb-0">Each result links to its source in the archive. Billed figures carry a provenance note.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 · Accordion + dropdown -->
+  <p
+    class="stat small text-uppercase ls-wide text-body-secondary bg-body-tertiary px-4 py-2 mb-0 border-top border-bottom"
+  >
+    07 · Match detail · Quiet · details/summary accordion (exclusive), details dropdown
+  </p>
+  <section class="p-4 p-lg-5">
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <h3 class="h4 mb-3">Main event detail</h3>
+        <div class="accordion frame-bracket">
+          <details class="accordion-item" name="showcase-acc" open>
+            <summary class="accordion-button">Finish</summary>
+            <div class="accordion-body">
+              Hogan bodyslams André, hits the leg drop and pins him at
+              <span class="stat">12:01</span>
+              . Referee Joey Marella counts three.
+            </div>
+          </details>
+          <details class="accordion-item" name="showcase-acc">
+            <summary class="accordion-button">Storyline</summary>
+            <div class="accordion-body">
+              André turns on Hogan on Piper's Pit, aligns with Bobby Heenan and challenges for the title. Billed as "the
+              irresistible force meets the immovable object".
+            </div>
+          </details>
+          <details class="accordion-item" name="showcase-acc">
+            <summary class="accordion-button">Aftermath</summary>
+            <div class="accordion-body">
+              Hogan holds the title until February 1988, when André wins it on The Main Event and hands it to Ted
+              DiBiase.
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <h3 class="h4 mb-3">Jump to</h3>
+        <details class="dropdown">
+          <summary class="btn btn-outline-primary dropdown-toggle">Another WrestleMania</summary>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#!">WrestleMania · 1985</a></li>
+            <li><a class="dropdown-item" href="#!">WrestleMania 2 · 1986</a></li>
+            <li><a class="dropdown-item active" href="#!">WrestleMania III · 1987</a></li>
+            <li><a class="dropdown-item" href="#!">WrestleMania IV · 1988</a></li>
+            <li><hr class="dropdown-divider" /></li>
+            <li><a class="dropdown-item" href="#!">All events</a></li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 · Form -->
+  <p
+    class="stat small text-uppercase ls-wide text-body-secondary bg-body-tertiary px-4 py-2 mb-0 border-top border-bottom"
+  >
+    08 · Form · Quiet · stock controls, 2 px radius, native validation, toast on submit
+  </p>
+  <section class="p-4 p-lg-5 bg-body-tertiary">
+    <h3 class="h4 mb-1">Submit a correction</h3>
+    <p class="text-body-secondary mb-4">Facts stay quiet. If one of ours is wrong, say so.</p>
+    <form class="row g-3" style="max-width: 40rem">
+      <div class="col-md-6">
+        <label for="showcase-form-name" class="form-label">Name</label>
+        <input type="text" class="form-control" id="showcase-form-name" required />
+      </div>
+      <div class="col-md-6">
+        <label for="showcase-form-email" class="form-label">Email</label>
+        <input type="email" class="form-control" id="showcase-form-email" required />
+        <div class="invalid-feedback">Enter a valid email address.</div>
+      </div>
+      <div class="col-md-6">
+        <label for="showcase-form-field" class="form-label">Field</label>
+        <select class="form-select" id="showcase-form-field">
+          <option>Match time</option>
+          <option>Result</option>
+          <option>Attendance</option>
+          <option>Billed figure</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label for="showcase-form-source" class="form-label">Source</label>
+        <div class="input-group">
+          <span class="input-group-text">https://</span>
+          <input type="text" class="form-control" id="showcase-form-source" placeholder="link to the record" />
+        </div>
+      </div>
+      <div class="col-12">
+        <label for="showcase-form-note" class="form-label">What should it say?</label>
+        <textarea class="form-control" id="showcase-form-note" rows="3"></textarea>
+      </div>
+      <div class="col-12">
+        <div class="form-check form-switch">
+          <input class="form-check-input" type="checkbox" role="switch" id="showcase-form-notify" checked />
+          <label class="form-check-label" for="showcase-form-notify">Email me when it is reviewed</label>
+        </div>
+      </div>
+      <div class="col-12 d-flex gap-2">
+        <button type="button" class="btn btn-primary" popovertarget="showcase-toast" popovertargetaction="show">
+          Send correction
+        </button>
+        <button type="reset" class="btn btn-outline-secondary">Clear</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- 09 · Footer -->
+  <p
+    class="stat small text-uppercase ls-wide text-body-secondary bg-body-tertiary px-4 py-2 mb-0 border-top border-bottom"
+  >
+    09 · Footer · Quiet · dark region, full banner mark, hairline rule
+  </p>
+  <footer class="bg-navy text-cream px-4 px-lg-6 py-5" data-bs-theme="dark">
+    <div class="row g-4 align-items-center">
+      <div class="col-md-4">
+        <img src="../assets/ropebreak-banner.svg" alt="RopeBreak" width="210" height="70" />
+      </div>
+      <div class="col-md-8">
+        <ul class="nav justify-content-md-end mb-2">
+          <li class="nav-item"><a class="nav-link link-light" href="#!">Events</a></li>
+          <li class="nav-item"><a class="nav-link link-light" href="#!">Wrestlers</a></li>
+          <li class="nav-item"><a class="nav-link link-light" href="#!">Titles</a></li>
+          <li class="nav-item"><a class="nav-link link-light" href="#!">Provenance</a></li>
+        </ul>
+        <p class="small text-body-secondary text-md-end mb-0">
+          Results and dates are recorded as announced. Billed figures are billed. © RopeBreak.
+        </p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- Modal -->
+<dialog class="modal fade" popover id="showcase-modal" aria-labelledby="showcase-modal-title">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title h5" id="showcase-modal-title">Pin WrestleMania III</h3>
+        <button
+          type="button"
+          class="btn-close"
+          popovertarget="showcase-modal"
+          popovertargetaction="hide"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <p class="mb-2">Add this event to your watch list. You will get a reminder before the anniversary.</p>
+        <p class="stat small text-body-secondary mb-0">29 March · Pontiac Silverdome · 93,173 (billed)</p>
+      </div>
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-outline-secondary"
+          popovertarget="showcase-modal"
+          popovertargetaction="hide"
+        >
+          Not now
+        </button>
+        <button
+          type="button"
+          class="btn btn-primary"
+          popovertarget="showcase-modal"
+          popovertargetaction="hide"
+          autofocus
+        >
+          Pin it
+        </button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- Toast -->
+<div class="toast fade toast-top-end" popover="manual" id="showcase-toast" role="status" aria-live="polite">
+  <div class="toast-header">
+    <img src="../assets/rb-mark-compact.svg" alt="" width="20" height="16" class="me-2" />
+    <strong class="me-auto">Correction sent</strong>
+    <small class="stat">just now</small>
+    <button
+      type="button"
+      class="btn-close"
+      popovertarget="showcase-toast"
+      popovertargetaction="hide"
+      aria-label="Close"
+    ></button>
+  </div>
+  <div class="toast-body">Three count. We will review it and reply by email.</div>
+</div>
+
+<h2 id="block-by-block">Block by block</h2>
+<table class="table align-middle">
+  <thead>
+    <tr>
+      <th scope="col">Block</th>
+      <th scope="col">Volume</th>
+      <th scope="col">Brand rule</th>
+      <th scope="col">Mechanism</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>01 Navbar</td>
+      <td>Quiet</td>
+      <td>Chrome is dark and consistent. Compact banner at nav-bar size.</td>
+      <td>
+        <code>.navbar-toggler-check</code>
+        +
+        <code>:has()</code>
+        ;
+        <code>&lt;details class="dropdown"&gt;</code>
+        in the nav
+      </td>
+    </tr>
+    <tr>
+      <td>02 Marquee</td>
+      <td>Loudest</td>
+      <td>The title shot. One gold ramp, one hard rule, display type at size. Scanlines opted in.</td>
+      <td>
+        <code>.display-1.text-gold-ramp.rule-hard</code>
+        ,
+        <code>.fx-scanlines</code>
+        ,
+        <code>popovertarget</code>
+        button
+      </td>
+    </tr>
+    <tr>
+      <td>03 Card of matches</td>
+      <td>Loud header, quiet rows</td>
+      <td>Bracket frame for card data. Header shouts; rows and times stay plain.</td>
+      <td>
+        <code>.card.frame-bracket</code>
+        ,
+        <code>.text-marquee</code>
+        ,
+        <code>.stat</code>
+      </td>
+    </tr>
+    <tr>
+      <td>04 Champion banner</td>
+      <td>Loud</td>
+      <td>Second-loudest surface. Solid gold, not the ramp: one Loudest per page.</td>
+      <td>
+        <code>.bg-navy</code>
+        ,
+        <code>.text-gold</code>
+        ,
+        <code>.border-gold</code>
+      </td>
+    </tr>
+    <tr>
+      <td>05 Tale of the tape</td>
+      <td>Quiet</td>
+      <td>Facts stay quiet. Billed figures labelled as billed.</td>
+      <td>
+        <code>.table</code>
+        ,
+        <code>.stat.text-end</code>
+      </td>
+    </tr>
+    <tr>
+      <td>06 Tabs</td>
+      <td>Quiet</td>
+      <td>Navigation chrome is plain.</td>
+      <td>
+        <code>.tabs</code>
+        +
+        <code>.nav-pills</code>
+        +
+        <code>.nav-check</code>
+        radios
+      </td>
+    </tr>
+    <tr>
+      <td>07 Match detail</td>
+      <td>Quiet</td>
+      <td>Detail body is quiet; bracket frame because it is match data.</td>
+      <td>
+        <code>&lt;details name&gt;</code>
+        accordion,
+        <code>&lt;details class="dropdown"&gt;</code>
+      </td>
+    </tr>
+    <tr>
+      <td>08 Form</td>
+      <td>Quiet</td>
+      <td>Forms and admin never carry motifs. 2 px radius throughout.</td>
+      <td>
+        Stock form classes;
+        <code>popover="manual"</code>
+        toast
+      </td>
+    </tr>
+    <tr>
+      <td>09 Footer</td>
+      <td>Quiet</td>
+      <td>Full banner mark where it has room. No wink here; the page already spent it.</td>
+      <td>
+        <code>.bg-navy</code>
+        region pinned dark
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="try-it">Try it</h2>
+<ul>
+  <li>Narrow the window below 992 px. The navbar collapses behind the toggler. Click it.</li>
+  <li>
+    Press
+    <kbd>Pin it</kbd>
+    in the marquee. The modal opens in the top layer. Escape or click outside closes it.
+  </li>
+  <li>Tab to the tab strip and use the arrow keys.</li>
+  <li>Open a second accordion item. The first closes; the group is exclusive.</li>
+  <li>
+    Press
+    <kbd>Send correction</kbd>
+    . The toast is a
+    <code>popover="manual"</code>
+    ; close it with its button.
+  </li>
+  <li>Switch your OS colour scheme. Everything outside the pinned regions follows. The pinned regions do not.</li>
+</ul>
+<p>
+  How each of these works is on its component page:
+  <a href="../components/navbar.html">Navbar</a>
+  ,
+  <a href="../components/modal.html">Modal</a>
+  ,
+  <a href="../components/navs-tabs.html">Navs &amp; tabs</a>
+  ,
+  <a href="../components/accordion.html">Accordion</a>
+  ,
+  <a href="../components/dropdowns.html">Dropdowns</a>
+  ,
+  <a href="../components/toasts.html">Toasts</a>
+  ,
+  <a href="../forms/validation.html">Validation</a>
+  .
+</p>

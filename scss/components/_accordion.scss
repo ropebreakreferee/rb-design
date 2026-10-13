@@ -1,0 +1,62 @@
+// Accordion — `<details class="accordion-item" name="…">` inside `.accordion`.
+// The `name` attribute makes the group exclusive (one open at a time).
+
+.accordion-item {
+  > .accordion-button {
+    display: flex;
+  }
+
+  // Closed: the "collapsed" look. Bootstrap styles `:not(.collapsed)` as
+  // active, which would match every <summary>; invert it on state.
+  &:not([open]) > .accordion-button {
+    color: var(--#{$prefix}accordion-btn-color);
+    background-color: var(--#{$prefix}accordion-btn-bg);
+    box-shadow: none;
+
+    &::after {
+      background-image: var(--#{$prefix}accordion-btn-icon);
+      transform: none;
+    }
+  }
+
+  &[open] > .accordion-button {
+    color: var(--#{$prefix}accordion-active-color);
+    background-color: var(--#{$prefix}accordion-active-bg);
+    box-shadow: inset 0 calc(-1 * var(--#{$prefix}accordion-border-width)) 0
+      var(--#{$prefix}accordion-border-color);
+
+    &::after {
+      background-image: var(--#{$prefix}accordion-btn-active-icon);
+      transform: var(--#{$prefix}accordion-btn-icon-transform);
+    }
+  }
+
+  &:first-of-type > .accordion-button {
+    @include border-top-radius(var(--#{$prefix}accordion-inner-border-radius));
+  }
+
+  &:last-of-type {
+    &:not([open]) > .accordion-button {
+      @include border-bottom-radius(var(--#{$prefix}accordion-inner-border-radius));
+    }
+
+    > .accordion-body,
+    > .accordion-collapse {
+      @include border-bottom-radius(var(--#{$prefix}accordion-border-radius));
+    }
+  }
+}
+
+.accordion-flush > .accordion-item {
+  > .accordion-button,
+  > .accordion-body {
+    @include border-radius(0);
+  }
+}
+
+// Heading inside the summary keeps document outline without extra chrome
+.accordion-button > .accordion-header {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}

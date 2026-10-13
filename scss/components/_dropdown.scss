@@ -1,0 +1,184 @@
+// Dropdowns — two mechanisms, same menu styles.
+//
+// 1. `<details class="dropdown">` + `<summary class="dropdown-toggle">`
+//    Universal. In-flow menu, no light-dismiss, no JS.
+// 2. `<button popovertarget="id">` + `<ul class="dropdown-menu" popover id="id">`
+//    Light-dismiss, Escape to close, anchored to the button where the engine
+//    supports CSS anchor positioning; a bottom sheet elsewhere.
+
+// --- 1. <details> ------------------------------------------------------------
+
+details.dropdown,
+details.dropup,
+details.dropend,
+details.dropstart,
+details.dropdown-center,
+details.dropup-center {
+  display: inline-block;
+}
+
+.btn-group > details.dropdown,
+.input-group > details.dropdown {
+  display: inline-flex;
+}
+
+// Split button: the summary is the first child of the inner group, so undo
+// Bootstrap's "first-child loses its end radius" rule on the outer edge
+.btn-group > details.btn-group:last-child > .dropdown-toggle-split {
+  @include border-end-radius(var(--#{$prefix}btn-border-radius));
+}
+
+details[open] > .dropdown-menu {
+  display: block;
+}
+
+// Static placement (what Bootstrap applied via `[data-bs-popper]`)
+details > .dropdown-menu {
+  top: 100%;
+  left: 0;
+  margin-top: var(--#{$prefix}dropdown-spacer);
+}
+
+@each $breakpoint in map-keys($grid-breakpoints) {
+  @include media-breakpoint-up($breakpoint) {
+    $infix: breakpoint-infix($breakpoint, $grid-breakpoints);
+
+    details > .dropdown-menu#{$infix}-start {
+      right: auto;
+      left: 0;
+    }
+
+    details > .dropdown-menu#{$infix}-end {
+      right: 0;
+      left: auto;
+    }
+  }
+}
+
+details.dropup > .dropdown-menu {
+  top: auto;
+  bottom: 100%;
+  margin-top: 0;
+  margin-bottom: var(--#{$prefix}dropdown-spacer);
+}
+
+details.dropend > .dropdown-menu {
+  top: 0;
+  right: auto;
+  left: 100%;
+  margin-top: 0;
+  margin-left: var(--#{$prefix}dropdown-spacer);
+}
+
+details.dropstart > .dropdown-menu {
+  top: 0;
+  right: 100%;
+  left: auto;
+  margin-top: 0;
+  margin-right: var(--#{$prefix}dropdown-spacer);
+}
+
+details.dropdown-center > .dropdown-menu,
+details.dropup-center > .dropdown-menu {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+// Summary used as the toggle
+summary.dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+}
+
+// Navbar: a <details> as .nav-item keeps the nav flow
+.navbar-nav > details.dropdown {
+  display: block;
+}
+
+.navbar-nav > details > summary.nav-link {
+  display: flex;
+  align-items: center;
+}
+
+// --- 2. [popover] ------------------------------------------------------------
+
+.dropdown-menu[popover] {
+  inset: auto;
+  width: max-content;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  color: var(--#{$prefix}dropdown-color);
+
+  &:popover-open {
+    display: block;
+  }
+
+  &::backdrop {
+    background: transparent;
+  }
+}
+
+@supports (position-area: bottom) and (anchor-name: --rb) {
+  .dropdown-menu[popover]:popover-open {
+    position: fixed;
+    position-area: bottom span-right;
+    position-try-fallbacks:
+      flip-block,
+      flip-inline,
+      flip-block flip-inline;
+    margin-top: var(--#{$prefix}dropdown-spacer);
+  }
+
+  .dropdown-menu-end[popover]:popover-open {
+    position-area: bottom span-left;
+  }
+
+  .dropup > .dropdown-menu[popover]:popover-open {
+    position-area: top span-right;
+    margin-top: 0;
+    margin-bottom: var(--#{$prefix}dropdown-spacer);
+  }
+
+  .dropup > .dropdown-menu-end[popover]:popover-open {
+    position-area: top span-left;
+  }
+
+  .dropend > .dropdown-menu[popover]:popover-open {
+    position-area: right span-bottom;
+    margin-top: 0;
+    margin-left: var(--#{$prefix}dropdown-spacer);
+  }
+
+  .dropstart > .dropdown-menu[popover]:popover-open {
+    position-area: left span-bottom;
+    margin-top: 0;
+    margin-right: var(--#{$prefix}dropdown-spacer);
+  }
+
+  .dropdown-center > .dropdown-menu[popover]:popover-open {
+    position-area: bottom;
+  }
+
+  .dropup-center > .dropdown-menu[popover]:popover-open {
+    position-area: top;
+  }
+}
+
+// No anchor positioning: present the menu as a bottom sheet
+@supports not ((position-area: bottom) and (anchor-name: --rb)) {
+  .dropdown-menu[popover]:popover-open {
+    position: fixed;
+    inset: auto 0 0 0;
+    width: 100%;
+    max-height: 70vh;
+    padding-bottom: calc(var(--#{$prefix}dropdown-padding-y) + env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    border-radius: var(--#{$prefix}border-radius-lg) var(--#{$prefix}border-radius-lg) 0 0;
+    box-shadow: var(--#{$prefix}box-shadow);
+
+    &::backdrop {
+      background: rgba($black, 0.3);
+    }
+  }
+}

@@ -1,0 +1,117 @@
+<!--
+title: Position
+description: Fixed and sticky helpers for headers, footers and sidebars, with the theme's z-index values.
+section: Helpers
+order: 6
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  Four classes pin an element to the viewport or to its scroll container. They use the theme's z-index
+  scale: <code>120</code> for fixed and <code>110</code> for sticky. Both sit above dropdowns
+  (<code>100</code>) and below offcanvas (<code>195</code>) and modals (<code>205</code>), so a fixed navbar
+  paints over a dropdown opened further down the page. See <a href="../layout/z-index.html">Z-index</a> for
+  the full ladder.
+</p>
+<p>
+  For plain <code>position</code> values (<code>.position-relative</code>, <code>.top-0</code>,
+  <code>.translate-middle</code>) use the <a href="../utilities/position.html">position utilities</a>.
+</p>
+
+<h2 id="fixed-top">Fixed top</h2>
+<p>
+  Pins to the top of the viewport, edge to edge. Pair it with top padding on <code>&lt;body&gt;</code> so
+  content does not start underneath it. The <a href="../components/navbar.html">navbar</a> page shows the
+  pattern.
+</p>
+<x-code lang="html">
+<nav class="navbar fixed-top">…</nav>
+</x-code>
+
+<h2 id="fixed-bottom">Fixed bottom</h2>
+<x-code lang="html">
+<footer class="fixed-bottom">…</footer>
+</x-code>
+
+<h2 id="sticky-top">Sticky top</h2>
+<p>
+  Scrolls with the page until it reaches the top, then stays. Sticky is relative to the nearest scrolling
+  ancestor, which is why the demo below works inside a 220px box.
+</p>
+<x-code lang="html">
+<div class="sticky-top">…</div>
+</x-code>
+<x-example title="Sticky header inside a scroll container">
+  <div class="docs-scroll-demo bg-body-tertiary">
+    <div class="sticky-top text-bg-navy px-3 py-2 fw-bold">Results · scroll the box</div>
+    <ol class="list-group list-group-flush">
+      <li class="list-group-item">Match 1 — Opener, 8:42</li>
+      <li class="list-group-item">Match 2 — Tag team, 11:05</li>
+      <li class="list-group-item">Match 3 — Cruiserweight, 9:50</li>
+      <li class="list-group-item">Match 4 — Hardcore rules, 13:12</li>
+      <li class="list-group-item">Match 5 — Women's title, 10:30</li>
+      <li class="list-group-item">Match 6 — Intercontinental, 15:18</li>
+      <li class="list-group-item">Match 7 — Tag titles, 14:44</li>
+      <li class="list-group-item">Match 8 — Steel cage, 19:20</li>
+      <li class="list-group-item">Match 9 — Main event, 24:03</li>
+    </ol>
+  </div>
+</x-example>
+
+<h2 id="responsive-sticky-top">Responsive sticky top</h2>
+<p>
+  <code>.sticky-{sm|md|lg|xl|xxl}-top</code> sticks only from that
+  <a href="../layout/breakpoints.html">breakpoint</a> up. Below it the element flows normally — useful for a
+  sidebar that should pin on desktop but stack on phones.
+</p>
+<x-code lang="html">
+<div class="sticky-sm-top">Sticky on viewports sized SM (small) or wider</div>
+<div class="sticky-md-top">Sticky on viewports sized MD (medium) or wider</div>
+<div class="sticky-lg-top">Sticky on viewports sized LG (large) or wider</div>
+<div class="sticky-xl-top">Sticky on viewports sized XL (extra-large) or wider</div>
+<div class="sticky-xxl-top">Sticky on viewports sized XXL (extra-extra-large) or wider</div>
+</x-code>
+
+<h2 id="sticky-bottom">Sticky bottom</h2>
+<p>Same idea, pinned to the bottom edge of the scroller while the rest scrolls past.</p>
+<x-code lang="html">
+<div class="sticky-bottom">…</div>
+</x-code>
+<x-example title="Sticky footer inside a scroll container">
+  <div class="docs-scroll-demo bg-body-tertiary">
+    <ol class="list-group list-group-flush">
+      <li class="list-group-item">Row 1 — Championship history</li>
+      <li class="list-group-item">Row 2 — 1985 · inaugural champion</li>
+      <li class="list-group-item">Row 3 — 1988 · 412-day reign</li>
+      <li class="list-group-item">Row 4 — 1991 · vacated</li>
+      <li class="list-group-item">Row 5 — 1994 · tournament final</li>
+      <li class="list-group-item">Row 6 — 1997 · unified</li>
+      <li class="list-group-item">Row 7 — 1999 · ladder match</li>
+      <li class="list-group-item">Row 8 — 2002 · belt retired</li>
+    </ol>
+    <div class="sticky-bottom text-bg-gold px-3 py-2 fw-bold">Total: 8 reigns</div>
+  </div>
+</x-example>
+
+<h2 id="responsive-sticky-bottom">Responsive sticky bottom</h2>
+<x-code lang="html">
+<div class="sticky-sm-bottom">Sticky on viewports sized SM (small) or wider</div>
+<div class="sticky-md-bottom">Sticky on viewports sized MD (medium) or wider</div>
+<div class="sticky-lg-bottom">Sticky on viewports sized LG (large) or wider</div>
+<div class="sticky-xl-bottom">Sticky on viewports sized XL (extra-large) or wider</div>
+<div class="sticky-xxl-bottom">Sticky on viewports sized XXL (extra-extra-large) or wider</div>
+</x-code>
+
+<h2 id="css">CSS</h2>
+<x-code lang="css">
+.fixed-top    { position: fixed; top: 0; right: 0; left: 0; z-index: 120; }
+.fixed-bottom { position: fixed; right: 0; bottom: 0; left: 0; z-index: 120; }
+.sticky-top    { position: sticky; top: 0; z-index: 110; }
+.sticky-bottom { position: sticky; bottom: 0; z-index: 110; }
+</x-code>
+<p>
+  Sass: <code>$zindex-fixed: 120</code> and <code>$zindex-sticky: 110</code> in
+  <code>scss/_variables.scss</code>. Sticky fails silently if an ancestor has <code>overflow: hidden</code>
+  or if the element is taller than the scroller.
+</p>

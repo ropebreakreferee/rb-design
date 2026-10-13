@@ -1,0 +1,323 @@
+<!--
+title: Logos
+description: The four RopeBreak marks, the sizes they work at, how to crop them responsively, and the one rule about colour.
+section: Brand
+order: 3
+-->
+<x-toc></x-toc>
+
+<h2 id="the-family">The family</h2>
+<p>
+  Two marks ship from the same vocabulary: three red ropes, a gold ring apron, and
+  <strong>.NET</strong>
+  set into the apron. Same family, two scales, each with a compact crop.
+</p>
+<ul>
+  <li>
+    <strong>Square mark</strong>
+    —
+    <em>RB</em>
+    over the ring. Avatars, favicons, app icons, any square chrome. ViewBox 200 × 200.
+  </li>
+  <li>
+    <strong>Banner mark</strong>
+    —
+    <em>ROPEBREAK</em>
+    over the ring. Page headers, og-images, marketing. ViewBox 540 × 180.
+  </li>
+</ul>
+<div class="row g-4 align-items-end mb-4">
+  <div class="col-6 col-md-3 text-center">
+    <img src="../assets/rb-mark.svg" alt="RB square mark with .NET apron" class="img-fluid" width="160" height="160" />
+    <p class="small stat mt-2 mb-0">rb-mark.svg</p>
+  </div>
+  <div class="col-6 col-md-3 text-center">
+    <img
+      src="../assets/rb-mark-compact.svg"
+      alt="RB square mark, apron cropped"
+      class="img-fluid"
+      width="160"
+      height="128"
+    />
+    <p class="small stat mt-2 mb-0">rb-mark-compact.svg</p>
+  </div>
+  <div class="col-md-6 text-center">
+    <img
+      src="../assets/ropebreak-banner.svg"
+      alt="ROPEBREAK banner mark with .NET apron"
+      class="img-fluid"
+      width="420"
+      height="140"
+    />
+    <p class="small stat mt-2 mb-0">ropebreak-banner.svg</p>
+  </div>
+  <div class="col-md-6 offset-md-6 text-center">
+    <img
+      src="../assets/ropebreak-banner-compact.svg"
+      alt="ROPEBREAK banner mark, apron cropped"
+      class="img-fluid"
+      width="420"
+      height="101"
+    />
+    <p class="small stat mt-2 mb-0">ropebreak-banner-compact.svg</p>
+  </div>
+</div>
+
+<h2 id="usage">Usage</h2>
+<table class="table align-middle">
+  <thead>
+    <tr>
+      <th scope="col">File</th>
+      <th scope="col">ViewBox</th>
+      <th scope="col">Use</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>rb-mark.svg</code></td>
+      <td class="stat">200 × 200</td>
+      <td>Square, full apron. Avatars and app icons ≥ 96 px.</td>
+    </tr>
+    <tr>
+      <td><code>rb-mark-compact.svg</code></td>
+      <td class="stat">200 × 160</td>
+      <td>Square, apron cropped. Favicons and avatars ≤ 64 px.</td>
+    </tr>
+    <tr>
+      <td><code>ropebreak-banner.svg</code></td>
+      <td class="stat">540 × 180</td>
+      <td>Wide, full apron. Page headers and heroes ≥ 250 px wide.</td>
+    </tr>
+    <tr>
+      <td><code>ropebreak-banner-compact.svg</code></td>
+      <td class="stat">540 × 130</td>
+      <td>Wide, apron cropped. Nav bars and compact headers ≤ 250 px wide.</td>
+    </tr>
+  </tbody>
+</table>
+<p>
+  All four are colour marks using the heritage palette directly: navy
+  <code>#0a1b3d</code>
+  , the gold ramp
+  <code>#e6c769 → #d4af37 → #b8941f</code>
+  , red ropes
+  <code>#b3261e</code>
+  . The wordmark is set in Big Shoulders Display 800, which the theme stylesheet already loads. Renderers without the
+  font fall back to system sans with a slight shape change.
+</p>
+
+<h2 id="at-size">At size, on light and dark</h2>
+<p>
+  The marks carry their own colour, so they sit on either mode without changes. The apron's
+  <strong>.NET</strong>
+  is the first thing to go as the mark shrinks. Watch where it stops reading.
+</p>
+<x-example title="Square marks — light">
+  <div class="bg-body text-body p-4 d-flex flex-wrap align-items-end gap-5" data-bs-theme="light">
+    <div class="text-center">
+      <img src="../assets/rb-mark.svg" alt="" width="128" height="128" />
+      <p class="stat small mb-0">128</p>
+    </div>
+    <div class="text-center">
+      <img src="../assets/rb-mark.svg" alt="" width="96" height="96" />
+      <p class="stat small mb-0">96</p>
+    </div>
+    <div class="text-center">
+      <img src="../assets/rb-mark-compact.svg" alt="" width="64" height="51" />
+      <p class="stat small mb-0">64 compact</p>
+    </div>
+    <div class="text-center">
+      <img src="../assets/rb-mark-compact.svg" alt="" width="32" height="26" />
+      <p class="stat small mb-0">32 compact</p>
+    </div>
+    <div class="text-center">
+      <img src="../assets/rb-mark-compact.svg" alt="" width="16" height="13" />
+      <p class="stat small mb-0">16</p>
+    </div>
+  </div>
+</x-example>
+<x-example title="Square marks — dark">
+  <div class="bg-body text-body p-4 d-flex flex-wrap align-items-end gap-5" data-bs-theme="dark">
+    <div class="text-center">
+      <img src="../assets/rb-mark.svg" alt="" width="128" height="128" />
+      <p class="stat small mb-0">128</p>
+    </div>
+    <div class="text-center">
+      <img src="../assets/rb-mark.svg" alt="" width="96" height="96" />
+      <p class="stat small mb-0">96</p>
+    </div>
+    <div class="text-center">
+      <img src="../assets/rb-mark-compact.svg" alt="" width="64" height="51" />
+      <p class="stat small mb-0">64 compact</p>
+    </div>
+    <div class="text-center">
+      <img src="../assets/rb-mark-compact.svg" alt="" width="32" height="26" />
+      <p class="stat small mb-0">32 compact</p>
+    </div>
+    <div class="text-center">
+      <img src="../assets/rb-mark-compact.svg" alt="" width="16" height="13" />
+      <p class="stat small mb-0">16</p>
+    </div>
+  </div>
+</x-example>
+<x-example title="Banner marks — light">
+  <div class="bg-body text-body p-4 d-flex flex-column align-items-start gap-4" data-bs-theme="light">
+    <div>
+      <img src="../assets/ropebreak-banner.svg" alt="" width="400" height="133" />
+      <p class="stat small mb-0">400 full</p>
+    </div>
+    <div>
+      <img src="../assets/ropebreak-banner.svg" alt="" width="250" height="83" />
+      <p class="stat small mb-0">250 full</p>
+    </div>
+    <div>
+      <img src="../assets/ropebreak-banner-compact.svg" alt="" width="200" height="48" />
+      <p class="stat small mb-0">200 compact</p>
+    </div>
+    <div>
+      <img src="../assets/ropebreak-banner-compact.svg" alt="" width="120" height="29" />
+      <p class="stat small mb-0">120 compact</p>
+    </div>
+  </div>
+</x-example>
+<x-example title="Banner marks — dark, on .bg-navy">
+  <div class="bg-navy text-body p-4 d-flex flex-column align-items-start gap-4" data-bs-theme="dark">
+    <div>
+      <img src="../assets/ropebreak-banner.svg" alt="" width="400" height="133" />
+      <p class="stat small mb-0">400 full</p>
+    </div>
+    <div>
+      <img src="../assets/ropebreak-banner.svg" alt="" width="250" height="83" />
+      <p class="stat small mb-0">250 full</p>
+    </div>
+    <div>
+      <img src="../assets/ropebreak-banner-compact.svg" alt="" width="200" height="48" />
+      <p class="stat small mb-0">200 compact</p>
+    </div>
+    <div>
+      <img src="../assets/ropebreak-banner-compact.svg" alt="" width="120" height="29" />
+      <p class="stat small mb-0">120 compact</p>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="responsive-crop">Responsive crop</h2>
+<p>
+  Once the apron strip stops reading, swap to the
+  <code>-compact</code>
+  variant. Same image, tighter viewBox, no resizing of the wordmark. The thresholds: below
+  <strong>250 px</strong>
+  wide for the banner, at or below
+  <strong>64 px</strong>
+  for the square mark. Two ways to do it without a script.
+</p>
+<x-example title="&lt;picture&gt; — the browser picks the source">
+  <picture>
+    <source media="(max-width: 575.98px)" srcset="../assets/ropebreak-banner-compact.svg" />
+    <img src="../assets/ropebreak-banner.svg" alt="RopeBreak" width="300" height="100" />
+  </picture>
+</x-example>
+<x-example title="Display utilities — the stylesheet picks">
+  <a class="navbar-brand" href="#!">
+    <img src="../assets/ropebreak-banner.svg" alt="RopeBreak" height="60" class="d-none d-sm-inline" />
+    <img src="../assets/ropebreak-banner-compact.svg" alt="RopeBreak" height="36" class="d-sm-none" />
+  </a>
+</x-example>
+<p>
+  The docs navbar at the top of this page uses the compact banner at 36 px tall. That is the recommended nav-bar
+  treatment: ropes and wordmark carry the brand; the apron does not fit.
+</p>
+
+<h2 id="raster-exports">Raster exports</h2>
+<p>
+  The design package also ships pre-rendered PNGs (with the font embedded) for surfaces that cannot consume SVG. They
+  are not bundled with this theme; pull them from
+  <code>@ropebreak/design</code>
+  .
+</p>
+<table class="table align-middle">
+  <thead>
+    <tr>
+      <th scope="col">Need</th>
+      <th scope="col">File</th>
+      <th scope="col">Variant</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Favicons, OS icons</td>
+      <td><code>png/rb-mark-{16,32,48,64}.png</code></td>
+      <td>Compact</td>
+    </tr>
+    <tr>
+      <td>Apple touch icon</td>
+      <td><code>png/rb-mark-180.png</code></td>
+      <td>Full</td>
+    </tr>
+    <tr>
+      <td>PWA / app icons</td>
+      <td><code>png/rb-mark-{192,512}.png</code></td>
+      <td>Full</td>
+    </tr>
+    <tr>
+      <td>Square social card</td>
+      <td><code>png/rb-mark-1024.png</code></td>
+      <td>Full</td>
+    </tr>
+    <tr>
+      <td>Wide social card, OpenGraph</td>
+      <td><code>png/ropebreak-banner-1200.png</code></td>
+      <td>Full</td>
+    </tr>
+    <tr>
+      <td>Narrow header, email signature</td>
+      <td><code>png/ropebreak-banner-{280,400}.png</code></td>
+      <td>Compact</td>
+    </tr>
+    <tr>
+      <td>Platform composites (profile, header, post, story)</td>
+      <td><code>png/social/*.png</code></td>
+      <td>Mark centred on navy, platform dimensions</td>
+    </tr>
+  </tbody>
+</table>
+<p>
+  The
+  <code>png/social/</code>
+  set covers Twitter/X (profile 400, header 1500 × 500, post 1200 × 675, card 1200 × 628), Instagram (profile 320,
+  square 1080), TikTok (200), Reddit (profile 256, banner 1920 × 384), a 1080 × 1920 story and a generic 1200 × 630
+  og-image.
+</p>
+
+<h2 id="dont-recolor">Don't recolour the marks</h2>
+<p>
+  The palette is locked: gold ramp on the wordmark, red on the ropes, navy on the apron. The "no new core colour" rule
+  from the
+  <a href="overview.html#color">overview</a>
+  applies double here. If a moment needs a different colour, put a spotlight accent on the chrome around the mark, not
+  on the mark.
+</p>
+<x-example title="Right — mark untouched, accent on the surround">
+  <div class="bg-navy p-4 border border-gold border-3 frame-bracket d-inline-block" data-bs-theme="dark">
+    <img src="../assets/rb-mark.svg" alt="RopeBreak" width="96" height="96" />
+  </div>
+</x-example>
+<x-callout type="danger">
+  No
+  <code>filter: grayscale()</code>
+  , no
+  <code>opacity</code>
+  fades, no tinted overlays on the marks, no swapping the ropes to the page's accent colour.
+</x-callout>
+
+<h2 id="mono-mode">Mono and knockout mode</h2>
+<p>
+  The design package has a single-colour silhouette treatment where
+  <strong>.NET</strong>
+  is knocked out of the apron so the background reads through. It relies on an inline SVG mask and
+  <code>currentColor</code>
+  , which only resolve in the DOM. It is not available as a static file and is not part of this theme. On dark chrome,
+  use the colour mark on
+  <code>.bg-navy</code>
+  ; it is designed to sit there.
+</p>

@@ -1,0 +1,87 @@
+<!--
+title: Focus ring
+description: Give any focusable element the theme's gold focus ring, and tune it with CSS variables.
+section: Helpers
+order: 4
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  <code>.focus-ring</code> removes the browser outline on <code>:focus</code> and paints a
+  <code>box-shadow</code> ring instead. The ring is gold: <code>rgba(184, 148, 31, .4)</code> in light mode
+  (gold-700 at 40 %) and <code>rgba(212, 175, 55, .4)</code> in dark mode (gold-500). Form controls and
+  buttons already get the same ring through their own variables; the helper is for links, custom controls and
+  anything else you make focusable with <code>tabindex</code>.
+</p>
+<p>Tab into the example to see it.</p>
+<x-example>
+  <a href="#!" class="d-inline-flex focus-ring py-1 px-2 text-decoration-none border rounded-2">Custom focus ring</a>
+</x-example>
+<x-callout type="info">
+  The rule fires on <code>:focus</code>, not <code>:focus-visible</code>, so a mouse click also shows the
+  ring. If that is unwanted, add your own <code>:focus:not(:focus-visible)</code> override.
+</x-callout>
+
+<h2 id="customize">Customize</h2>
+<p>
+  Six custom properties control the ring. Set them on the element, or on a parent, with a
+  <code>style</code> attribute or your own class.
+</p>
+<x-code lang="css">
+--bs-focus-ring-x: 0;        /* offset-x, default 0 */
+--bs-focus-ring-y: 0;        /* offset-y, default 0 */
+--bs-focus-ring-blur: 0;     /* blur, default 0 */
+--bs-focus-ring-width: .25rem;
+--bs-focus-ring-opacity: .4;
+--bs-focus-ring-color: rgba(184, 148, 31, .4);   /* dark: rgba(212, 175, 55, .4) */
+</x-code>
+<x-example>
+  <a href="#!" class="d-inline-flex focus-ring py-1 px-2 text-decoration-none border rounded-2" style="--bs-focus-ring-color: rgba(var(--bs-navy-rgb), .5)">Navy ring, 50 %</a>
+  <a href="#!" class="d-inline-flex focus-ring py-1 px-2 text-decoration-none border rounded-2" style="--bs-focus-ring-width: 2px; --bs-focus-ring-color: var(--bs-primary)">Hard 2px gold ring</a>
+  <a href="#!" class="d-inline-flex focus-ring py-1 px-2 text-decoration-none border rounded-2" style="--bs-focus-ring-x: .25rem; --bs-focus-ring-y: .25rem; --bs-focus-ring-blur: .5rem">Offset and blurred</a>
+</x-example>
+
+<h2 id="color">Color</h2>
+<p>
+  <code>.focus-ring-*</code> sets <code>--bs-focus-ring-color</code> from the theme colour's
+  <code>-rgb</code> variable at <code>--bs-focus-ring-opacity</code>. All eleven theme colours are generated.
+  <code>.focus-ring-primary</code> follows the dark-mode gold swap; <code>.focus-ring-gold</code> is always
+  gold-500.
+</p>
+<x-example>
+  <p class="d-flex flex-wrap gap-2 mb-0">
+    <a href="#!" class="d-inline-flex focus-ring focus-ring-primary py-1 px-2 text-decoration-none border rounded-2">Primary</a>
+    <a href="#!" class="d-inline-flex focus-ring focus-ring-secondary py-1 px-2 text-decoration-none border rounded-2">Secondary</a>
+    <a href="#!" class="d-inline-flex focus-ring focus-ring-success py-1 px-2 text-decoration-none border rounded-2">Success</a>
+    <a href="#!" class="d-inline-flex focus-ring focus-ring-info py-1 px-2 text-decoration-none border rounded-2">Info</a>
+    <a href="#!" class="d-inline-flex focus-ring focus-ring-warning py-1 px-2 text-decoration-none border rounded-2">Warning</a>
+    <a href="#!" class="d-inline-flex focus-ring focus-ring-danger py-1 px-2 text-decoration-none border rounded-2">Danger</a>
+    <a href="#!" class="d-inline-flex focus-ring focus-ring-light py-1 px-2 text-decoration-none border rounded-2">Light</a>
+    <a href="#!" class="d-inline-flex focus-ring focus-ring-dark py-1 px-2 text-decoration-none border rounded-2">Dark</a>
+    <a href="#!" class="d-inline-flex focus-ring focus-ring-gold py-1 px-2 text-decoration-none border rounded-2">Gold</a>
+    <a href="#!" class="d-inline-flex focus-ring focus-ring-navy py-1 px-2 text-decoration-none border rounded-2">Navy</a>
+    <a href="#!" class="d-inline-flex focus-ring focus-ring-cream py-1 px-2 text-decoration-none border rounded-2">Cream</a>
+  </p>
+</x-example>
+<x-callout type="warning">
+  <code>.focus-ring-light</code> and <code>.focus-ring-cream</code> vanish on the cream page background. Use
+  them inside a navy region only.
+</x-callout>
+
+<h2 id="sass">Sass</h2>
+<p>Variables, from the theme's <code>scss/_variables.scss</code> and Bootstrap's defaults:</p>
+<x-code lang="scss">
+$focus-ring-width: .25rem;
+$focus-ring-opacity: .4;                               // rb-bootstrap: .4 (stock .25)
+$focus-ring-color: rgba($primary, $focus-ring-opacity); // gold-700 at 40%
+$focus-ring-blur: 0;
+$focus-ring-box-shadow: 0 0 $focus-ring-blur $focus-ring-width $focus-ring-color;
+</x-code>
+<p>
+  The dark-mode value is re-emitted in <code>scss/_tokens.scss</code> as
+  <code>--bs-focus-ring-color: rgba($rb-gold-500, $focus-ring-opacity)</code>, because
+  <code>$primary</code> is compiled statically. The colour classes come from the
+  <a href="../utilities/api.html">utility API</a> entry <code>"focus-ring"</code>, which reads
+  <code>$utilities-focus-rings</code>.
+</p>

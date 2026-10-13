@@ -1,0 +1,250 @@
+<!--
+title: Components
+description: Extend the theme — add a theme color, add utilities through the API, and build a new component with no JavaScript.
+section: Customize
+order: 7
+-->
+<x-toc></x-toc>
+
+<h2 id="three-ways-to-extend">Three ways to extend</h2>
+<ol>
+  <li><strong>Add a theme color.</strong> Merge into the theme maps and every <code>.btn-*</code>, <code>.bg-*</code>, <code>.alert-*</code> … appears.</li>
+  <li><strong>Add a utility.</strong> Merge into <code>$utilities</code> and the API generates the classes, responsive variants included.</li>
+  <li><strong>Add a component.</strong> Native element first, <code>@supports</code> enhancement second, no script ever.</li>
+</ol>
+<p>All three happen in Sass, before or between the theme's imports. See <a href="sass.html#import-parts">Import parts</a> for where each hook sits.</p>
+
+<h2 id="adding-a-theme-color">Adding a theme color</h2>
+<p>
+  This is exactly how <code>gold</code>, <code>navy</code> and <code>cream</code> are added in
+  <code>scss/_maps.scss</code>. Bootstrap keeps six maps per color (base, text-emphasis, bg-subtle, border-subtle,
+  and the dark versions of the last three). Merge into all six and the color behaves like a built-in one in both
+  modes.
+</p>
+<x-code lang="scss">
+// _maps.scss — loaded after Bootstrap's variables, before Bootstrap's maps
+$rb-theme-colors: (
+  "gold": $rb-gold-500,
+  "navy": $rb-navy-700,
+  "cream": $rb-cream-100,
+);
+$theme-colors: map-merge($theme-colors, $rb-theme-colors);
+
+$theme-colors-text: map-merge($theme-colors-text, (
+  "gold": #6b5410,
+  "navy": $rb-navy-900,
+  "cream": $rb-navy-700,
+));
+$theme-colors-bg-subtle: map-merge($theme-colors-bg-subtle, (
+  "gold": #f3e8c3,
+  "navy": $rb-navy-50,
+  "cream": $rb-cream-50,
+));
+$theme-colors-border-subtle: map-merge($theme-colors-border-subtle, (
+  "gold": $rb-gold-300,
+  "navy": $rb-navy-100,
+  "cream": $rb-cream-300,
+));
+
+$theme-colors-text-dark: map-merge($theme-colors-text-dark, (
+  "gold": $rb-gold-300,
+  "navy": $rb-navy-100,
+  "cream": $rb-cream-50,
+));
+$theme-colors-bg-subtle-dark: map-merge($theme-colors-bg-subtle-dark, (
+  "gold": #3a2f0a,
+  "navy": $rb-navy-700,
+  "cream": #2b2614,
+));
+$theme-colors-border-subtle-dark: map-merge($theme-colors-border-subtle-dark, (
+  "gold": $rb-gold-700,
+  "navy": $rb-navy-500,
+  "cream": #5c5230,
+));
+</x-code>
+<p>To add a fourth — say a Nitro orange for a special-event page — copy the pattern with one key. Pick the emphasis value so it clears 4.5:1 on the body background of each mode, and let <code>color-contrast()</code> choose the button text.</p>
+<x-code lang="scss">
+$rb-orange-500: #e8641b;
+
+@import "@ropebreak/bootstrap/scss/palette";
+@import "@ropebreak/bootstrap/scss/fonts";
+@import "bootstrap/scss/functions";
+@import "@ropebreak/bootstrap/scss/variables";
+@import "@ropebreak/bootstrap/scss/variables-dark";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "@ropebreak/bootstrap/scss/maps";
+
+$theme-colors: map-merge($theme-colors, ("nitro": $rb-orange-500));
+$theme-colors-text: map-merge($theme-colors-text, ("nitro": #7a2e00));
+$theme-colors-bg-subtle: map-merge($theme-colors-bg-subtle, ("nitro": #fbe3d3));
+$theme-colors-border-subtle: map-merge($theme-colors-border-subtle, ("nitro": #f4b089));
+$theme-colors-text-dark: map-merge($theme-colors-text-dark, ("nitro": #ffb085));
+$theme-colors-bg-subtle-dark: map-merge($theme-colors-bg-subtle-dark, ("nitro": #3d1a06));
+$theme-colors-border-subtle-dark: map-merge($theme-colors-border-subtle-dark, ("nitro": #8a3a0e));
+
+@import "bootstrap/scss/maps";
+// … the rest of the entry, unchanged
+</x-code>
+<p>You get <code>.btn-nitro</code>, <code>.btn-outline-nitro</code>, <code>.bg-nitro</code>, <code>.text-nitro</code>, <code>.text-bg-nitro</code>, <code>.border-nitro</code>, <code>.link-nitro</code>, <code>.alert-nitro</code>, <code>.list-group-item-nitro</code>, <code>.focus-ring-nitro</code> and the <code>--bs-nitro*</code> variables. What you do <em>not</em> get are <code>.text-nitro-emphasis</code>, <code>.bg-nitro-subtle</code> and <code>.border-nitro-subtle</code>: Bootstrap builds those utilities from fixed eight-entry maps (<code>$utilities-text-emphasis-colors</code>, <code>$utilities-bg-subtle</code>, <code>$utilities-border-subtle</code>). Merge into those too if you want the classes. The theme's own extras currently stop at the variables; see <a href="color.html#emphasis-subtle">Color</a>.</p>
+
+<h2 id="adding-utilities">Adding utilities</h2>
+<p>
+  <code>scss/_utilities.scss</code> loads after Bootstrap's <code>_utilities.scss</code> and before the API, so a
+  <code>map-merge</code> there either extends an existing utility or adds a new one. The theme adds five.
+</p>
+<x-code lang="scss">
+$utilities: map-merge($utilities, (
+  // extend: .font-display joins .font-monospace
+  "font-family": map-merge(map-get($utilities, "font-family"), (
+    values: (
+      monospace: var(--#{$prefix}font-monospace),
+      display: var(--#{$prefix}font-display),
+    ),
+  )),
+
+  // extend: .fw-black joins the weight scale
+  "font-weight": map-merge(map-get($utilities, "font-weight"), (
+    values: map-merge(map-get(map-get($utilities, "font-weight"), "values"), ("black": 800)),
+  )),
+
+  // new
+  "letter-spacing": (
+    property: letter-spacing,
+    class: ls,
+    values: (tight: 0, display: 0.01em, wide: 0.08em),
+  ),
+  "transition": (
+    property: transition,
+    class: transition,
+    values: (
+      base: var(--#{$prefix}transition-base),
+      fade: var(--#{$prefix}transition-fade),
+      none: none,
+    ),
+  ),
+  "scroll-snap": (
+    property: scroll-snap-type,
+    class: snap,
+    values: (x: x mandatory, y: y mandatory, both: both mandatory, none: none),
+  ),
+));
+</x-code>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Class</th><th scope="col">Declaration</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>.font-display</code></td><td><code>font-family: var(--bs-font-display)</code></td></tr>
+    <tr><td><code>.fw-black</code></td><td><code>font-weight: 800</code></td></tr>
+    <tr><td><code>.ls-tight</code> / <code>.ls-display</code> / <code>.ls-wide</code></td><td><code>letter-spacing: 0</code> / <code>0.01em</code> / <code>0.08em</code></td></tr>
+    <tr><td><code>.transition-base</code> / <code>.transition-fade</code> / <code>.transition-none</code></td><td><code>transition: var(--bs-transition-base)</code> / <code>var(--bs-transition-fade)</code> / <code>none</code></td></tr>
+    <tr><td><code>.snap-x</code> / <code>.snap-y</code> / <code>.snap-both</code> / <code>.snap-none</code></td><td><code>scroll-snap-type: x mandatory</code> / <code>y mandatory</code> / <code>both mandatory</code> / <code>none</code></td></tr>
+  </tbody>
+</table>
+<x-example>
+  <p class="font-display fw-black ls-display fs-1 text-uppercase mb-2">.font-display .fw-black .ls-display</p>
+  <p class="font-monospace ls-wide text-uppercase small mb-3">.font-monospace .ls-wide — eyebrow text</p>
+  <div class="d-flex gap-2 mb-3">
+    <button type="button" class="btn btn-outline-primary transition-base">.transition-base</button>
+    <button type="button" class="btn btn-outline-primary transition-none">.transition-none</button>
+  </div>
+  <div class="d-flex overflow-auto snap-x gap-3" style="scroll-padding: 0 1rem">
+    <div class="flex-shrink-0 w-75 p-4 text-bg-navy rounded" style="scroll-snap-align: start">.snap-x — 1</div>
+    <div class="flex-shrink-0 w-75 p-4 text-bg-gold rounded" style="scroll-snap-align: start">2</div>
+    <div class="flex-shrink-0 w-75 p-4 text-bg-cream rounded" style="scroll-snap-align: start">3</div>
+  </div>
+</x-example>
+<p>None of these are responsive. Add <code>responsive: true</code> to a utility entry to get <code>.ls-md-wide</code> and friends. The API reference is on <a href="../utilities/api.html">Utilities API</a>.</p>
+<x-code lang="scss">
+// Your own: a text-shadow utility for marquee headings
+$utilities: map-merge($utilities, (
+  "text-shadow": (
+    property: text-shadow,
+    class: text-shadow,
+    values: (
+      marquee: 0 2px 0 rgba(10, 27, 61, 0.4),
+      none: none,
+    ),
+  ),
+));
+</x-code>
+
+<h2 id="building-a-component">Building a no-JS component</h2>
+<p>Every component in <code>scss/components/</code> follows the same shape. Copy it.</p>
+<ol>
+  <li><strong>Pick the native element</strong> that already has the behaviour: <code>&lt;details&gt;</code> for toggling, a <code>popover</code> attribute for overlays, <code>&lt;dialog&gt;</code> for dismissal, radios for exclusive state, scroll-snap for sliding.</li>
+  <li><strong>Style the baseline</strong> with plain, widely-supported CSS. It must be complete on its own.</li>
+  <li><strong>Enhance inside <code>@supports</code></strong>. Engines that pass the test get the animation or positioning; others skip the block and lose nothing but polish.</li>
+  <li><strong>Respect reduced motion</strong> by using the shared transition variables, or by zeroing yours in the same media query.</li>
+  <li><strong>Hand off to the component variables</strong> so people can retheme with inline styles.</li>
+</ol>
+<p>A worked example: a "spoiler" that hides a match result until the reader asks.</p>
+<x-code lang="scss">
+// _spoiler.scss
+.spoiler {
+  --#{$prefix}spoiler-bg: var(--#{$prefix}tertiary-bg);
+  --#{$prefix}spoiler-border: var(--#{$prefix}border-color);
+
+  border: 1px solid var(--#{$prefix}spoiler-border);
+  border-radius: var(--#{$prefix}border-radius-sm);
+  background: var(--#{$prefix}spoiler-bg);
+}
+
+// 1–2. Baseline: a <details>; the summary is a small outline button
+.spoiler > summary {
+  @extend .btn;
+  @extend .btn-sm;
+  @extend .btn-outline-secondary;
+
+  margin: var(--#{$prefix}spacer, 1rem);
+  list-style: none;
+
+  &::-webkit-details-marker { display: none; }
+  &::after { content: " ▸"; }
+}
+
+.spoiler[open] > summary::after { content: " ▾"; }
+
+.spoiler-body {
+  padding: 0 var(--space-4) var(--space-4);
+}
+
+// 3. Enhancement: animate the reveal where ::details-content exists
+@supports selector(details::details-content) {
+  .spoiler { interpolate-size: allow-keywords; }
+
+  .spoiler::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      var(--#{$prefix}transition-collapse),
+      content-visibility $rb-duration-slow $rb-ease-standard;
+    transition-behavior: allow-discrete;
+  }
+
+  .spoiler[open]::details-content { height: auto; }
+}
+
+// 4. Reduced motion is already handled: --bs-transition-collapse is `none`
+//    under prefers-reduced-motion, so the transition collapses to nothing.
+</x-code>
+<p>The same thing in markup, using what the theme already ships (the collapse styles do the animation here):</p>
+<x-example>
+  <details class="collapse border rounded-1 bg-body-tertiary" id="cmp-spoiler">
+    <summary class="btn btn-sm btn-outline-secondary m-4">Show the result</summary>
+    <div class="px-4 pb-4">
+      <p class="mb-1"><strong>Hogan</strong> def. Andre the Giant by pinfall at 12:01.</p>
+      <p class="mb-0 text-body-secondary small">The slam heard round the world. Attendance 93,173.</p>
+    </div>
+  </details>
+</x-example>
+<p>Checklist before you ship a component:</p>
+<ul>
+  <li>Does it work with every <code>@supports</code> block deleted?</li>
+  <li>Does the keyboard reach and operate it with no extra attributes?</li>
+  <li>Does it read <code>--bs-*</code> variables rather than palette hex, so it follows <a href="color-modes.html">color modes</a>?</li>
+  <li>Did you add any new property or pseudo-element to <code>.stylelintrc.json</code>?</li>
+  <li>Is there a docs page, with the markup in the file's header comment?</li>
+</ul>
+<p>Patterns to borrow: <code>components/_transitions.scss</code> for <code>::details-content</code>, <code>components/_popover.scss</code> for anchor positioning with a centred fallback, <code>components/_toast.scss</code> for <code>@starting-style</code>, <code>components/_tabs.scss</code> for index pairing with <code>:has()</code>. Read them with <a href="../getting-started/no-javascript.html">No JavaScript</a> open.</p>

@@ -1,0 +1,491 @@
+<!--
+title: Navs & tabs
+description: Base nav, tabs, pills and underline — with working tab panes driven by radio inputs.
+section: Components
+order: 24
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  Static navs are unchanged Bootstrap: a <code>.nav</code> with <code>.nav-link</code> children and
+  <code>.active</code> on the current one. Tab <em>panes</em> are where the script used to be. Here each tab is
+  a visually hidden <code>&lt;input type="radio" class="nav-check"&gt;</code> followed by a
+  <code>&lt;label class="nav-link"&gt;</code>; the <em>n</em>th checked radio shows the <em>n</em>th
+  <code>.tab-pane</code>.
+</p>
+<ul>
+  <li><strong>Baseline:</strong> radios + <code>:has()</code> (Chrome 105, Safari 15.4, Firefox 121). Arrow keys move between radios, which is the WAI-ARIA tabs keyboard pattern for free.</li>
+  <li><strong>Enhancement:</strong> none needed.</li>
+  <li><strong>Fallback:</strong> link-driven tabs with <code>&lt;a href="#pane"&gt;</code> and <code>.tab-pane:target</code>. Works everywhere, but the link itself is not highlighted.</li>
+</ul>
+<x-callout type="info">
+  Pairing is by position. <code>.nav</code> must be a direct child of <code>.tabs</code>,
+  <code>.tab-content</code> must be a direct child of <code>.tabs</code>, and each pane is the same
+  <code>:nth-child</code> as its tab. Up to 12 tabs per group. Do not add <code>.fade</code> to panes.
+</x-callout>
+
+<h2 id="base-nav">Base nav</h2>
+<p>
+  The base <code>.nav</code> is a flex container with the active-link colour in navy and hover in gold. Use a
+  list, or <code>&lt;nav&gt;</code> with plain links.
+</p>
+<x-example>
+  <ul class="nav">
+    <li class="nav-item">
+      <a class="nav-link active" aria-current="page" href="#!">Active</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="#!">Link</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="#!">Link</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+    </li>
+  </ul>
+</x-example>
+<x-example>
+  <nav class="nav">
+    <a class="nav-link active" aria-current="page" href="#!">Active</a>
+    <a class="nav-link" href="#!">Link</a>
+    <a class="nav-link" href="#!">Link</a>
+    <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+  </nav>
+</x-example>
+
+<h2 id="horizontal-alignment">Horizontal alignment</h2>
+<p>Navs are left-aligned by default. <a href="../utilities/flex.html">Flex utilities</a> move them.</p>
+<x-example>
+  <ul class="nav justify-content-center">
+    <li class="nav-item">
+      <a class="nav-link active" aria-current="page" href="#!">Active</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="#!">Link</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="#!">Link</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+    </li>
+  </ul>
+</x-example>
+<x-example>
+  <ul class="nav justify-content-end">
+    <li class="nav-item">
+      <a class="nav-link active" aria-current="page" href="#!">Active</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="#!">Link</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="#!">Link</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+    </li>
+  </ul>
+</x-example>
+
+<h2 id="vertical">Vertical</h2>
+<p><code>.flex-column</code> stacks the nav. Responsive variants such as <code>.flex-sm-column</code> stack only below a breakpoint.</p>
+<x-example>
+  <ul class="nav flex-column">
+    <li class="nav-item">
+      <a class="nav-link active" aria-current="page" href="#!">Active</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="#!">Link</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="#!">Link</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+    </li>
+  </ul>
+</x-example>
+
+<h2 id="tabs">Tabs</h2>
+<p>Add <code>.nav-tabs</code> for the tabbed look. The active tab lifts off a bottom border; its corners use the 2px radius.</p>
+<x-example>
+  <ul class="nav nav-tabs">
+    <li class="nav-item">
+      <a class="nav-link active" aria-current="page" href="#!">Active</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="#!">Link</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="#!">Link</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+    </li>
+  </ul>
+</x-example>
+
+<h2 id="pills">Pills</h2>
+<p><code>.nav-pills</code>. The active pill is gold with navy text (gold-500 in dark mode).</p>
+<x-example>
+  <ul class="nav nav-pills">
+    <li class="nav-item">
+      <a class="nav-link active" aria-current="page" href="#!">Active</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="#!">Link</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="#!">Link</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+    </li>
+  </ul>
+</x-example>
+
+<h2 id="underline">Underline</h2>
+<p><code>.nav-underline</code>. The active link is bold with a 2px rule in the emphasis colour.</p>
+<x-example>
+  <ul class="nav nav-underline">
+    <li class="nav-item">
+      <a class="nav-link active" aria-current="page" href="#!">Active</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="#!">Link</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="#!">Link</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+    </li>
+  </ul>
+</x-example>
+
+<h2 id="fill-and-justify">Fill and justify</h2>
+<p><code>.nav-fill</code> gives every item a proportional share of the width; <code>.nav-justified</code> makes them equal.</p>
+<x-example>
+  <ul class="nav nav-pills nav-fill">
+    <li class="nav-item">
+      <a class="nav-link active" aria-current="page" href="#!">Active</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="#!">Much longer nav link</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="#!">Link</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+    </li>
+  </ul>
+</x-example>
+<x-example>
+  <ul class="nav nav-pills nav-justified">
+    <li class="nav-item">
+      <a class="nav-link active" aria-current="page" href="#!">Active</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="#!">Much longer nav link</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="#!">Link</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+    </li>
+  </ul>
+</x-example>
+<p>With plain links in a <code>&lt;nav&gt;</code>, add <code>.nav-item</code> to each link so the fill rules apply.</p>
+<x-example>
+  <nav class="nav nav-pills nav-fill">
+    <a class="nav-link active nav-item" aria-current="page" href="#!">Active</a>
+    <a class="nav-link nav-item" href="#!">Much longer nav link</a>
+    <a class="nav-link nav-item" href="#!">Link</a>
+    <a class="nav-link nav-item disabled" aria-disabled="true">Disabled</a>
+  </nav>
+</x-example>
+
+<h2 id="working-with-flex-utilities">Working with flex utilities</h2>
+<p>For responsive variations, stack on small screens and fill horizontally from <code>sm</code> up.</p>
+<x-example>
+  <nav class="nav nav-pills flex-column flex-sm-row">
+    <a class="flex-sm-fill text-sm-center nav-link active" aria-current="page" href="#!">Active</a>
+    <a class="flex-sm-fill text-sm-center nav-link" href="#!">Longer nav link</a>
+    <a class="flex-sm-fill text-sm-center nav-link" href="#!">Link</a>
+    <a class="flex-sm-fill text-sm-center nav-link disabled" aria-disabled="true">Disabled</a>
+  </nav>
+</x-example>
+
+<h2 id="using-dropdowns">Using dropdowns</h2>
+<p>
+  A <a href="dropdowns.html">details dropdown</a> fits inside a nav item. The <code>&lt;summary&gt;</code> takes
+  <code>.nav-link.dropdown-toggle</code>.
+</p>
+<x-example>
+  <ul class="nav nav-tabs">
+    <li class="nav-item">
+      <a class="nav-link active" aria-current="page" href="#!">Active</a>
+    </li>
+    <li class="nav-item">
+      <details class="dropdown">
+        <summary class="nav-link dropdown-toggle">Dropdown</summary>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="#!">Action</a></li>
+          <li><a class="dropdown-item" href="#!">Another action</a></li>
+          <li><a class="dropdown-item" href="#!">Something else here</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="#!">Separated link</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="#!">Link</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+    </li>
+  </ul>
+</x-example>
+<x-example>
+  <ul class="nav nav-pills">
+    <li class="nav-item">
+      <a class="nav-link active" aria-current="page" href="#!">Active</a>
+    </li>
+    <li class="nav-item">
+      <details class="dropdown">
+        <summary class="nav-link dropdown-toggle">Dropdown</summary>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="#!">Action</a></li>
+          <li><a class="dropdown-item" href="#!">Another action</a></li>
+          <li><a class="dropdown-item" href="#!">Something else here</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="#!">Separated link</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="#!">Link</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+    </li>
+  </ul>
+</x-example>
+
+<h2 id="tab-panes">Tab panes</h2>
+<p>
+  Wrap the nav and the panes in <code>.tabs</code>. Each <code>.nav-item</code> holds a radio and a label; the
+  radios share a <code>name</code>. Mark the default tab <code>checked</code>. Click a label, or focus a tab and
+  use the arrow keys.
+</p>
+<x-example>
+  <div class="tabs">
+    <ul class="nav nav-tabs" role="tablist">
+      <li class="nav-item">
+        <input type="radio" class="nav-check" name="navs-tabs-demo" id="navs-tabs-demo-home" checked>
+        <label class="nav-link" for="navs-tabs-demo-home">Home</label>
+      </li>
+      <li class="nav-item">
+        <input type="radio" class="nav-check" name="navs-tabs-demo" id="navs-tabs-demo-profile">
+        <label class="nav-link" for="navs-tabs-demo-profile">Profile</label>
+      </li>
+      <li class="nav-item">
+        <input type="radio" class="nav-check" name="navs-tabs-demo" id="navs-tabs-demo-contact">
+        <label class="nav-link" for="navs-tabs-demo-contact">Contact</label>
+      </li>
+      <li class="nav-item">
+        <input type="radio" class="nav-check" name="navs-tabs-demo" id="navs-tabs-demo-disabled" disabled>
+        <label class="nav-link disabled" for="navs-tabs-demo-disabled">Disabled</label>
+      </li>
+    </ul>
+    <div class="tab-content pt-4">
+      <div class="tab-pane"><strong>Home.</strong> Tonight's card, the house show results and the odd kayfabe interview.</div>
+      <div class="tab-pane"><strong>Profile.</strong> Height, weight, hometown and the finisher. Stats that are mostly true.</div>
+      <div class="tab-pane"><strong>Contact.</strong> Write to the booker. The booker does not write back.</div>
+      <div class="tab-pane"><strong>Disabled.</strong> You should not be able to reach this pane.</div>
+    </div>
+  </div>
+</x-example>
+<p>Pills and underline tabs use the same structure with a different nav class.</p>
+<x-example>
+  <div class="tabs">
+    <ul class="nav nav-pills mb-4" role="tablist">
+      <li class="nav-item">
+        <input type="radio" class="nav-check" name="navs-tabs-pills" id="navs-tabs-pills-home" checked>
+        <label class="nav-link" for="navs-tabs-pills-home">Home</label>
+      </li>
+      <li class="nav-item">
+        <input type="radio" class="nav-check" name="navs-tabs-pills" id="navs-tabs-pills-profile">
+        <label class="nav-link" for="navs-tabs-pills-profile">Profile</label>
+      </li>
+      <li class="nav-item">
+        <input type="radio" class="nav-check" name="navs-tabs-pills" id="navs-tabs-pills-contact">
+        <label class="nav-link" for="navs-tabs-pills-contact">Contact</label>
+      </li>
+    </ul>
+    <div class="tab-content">
+      <div class="tab-pane"><strong>Home.</strong> This is the first pane.</div>
+      <div class="tab-pane"><strong>Profile.</strong> This is the second pane.</div>
+      <div class="tab-pane"><strong>Contact.</strong> This is the third pane.</div>
+    </div>
+  </div>
+</x-example>
+<x-example>
+  <div class="tabs">
+    <ul class="nav nav-underline mb-4" role="tablist">
+      <li class="nav-item">
+        <input type="radio" class="nav-check" name="navs-tabs-underline" id="navs-tabs-underline-home" checked>
+        <label class="nav-link" for="navs-tabs-underline-home">Home</label>
+      </li>
+      <li class="nav-item">
+        <input type="radio" class="nav-check" name="navs-tabs-underline" id="navs-tabs-underline-profile">
+        <label class="nav-link" for="navs-tabs-underline-profile">Profile</label>
+      </li>
+      <li class="nav-item">
+        <input type="radio" class="nav-check" name="navs-tabs-underline" id="navs-tabs-underline-contact">
+        <label class="nav-link" for="navs-tabs-underline-contact">Contact</label>
+      </li>
+    </ul>
+    <div class="tab-content">
+      <div class="tab-pane"><strong>Home.</strong> This is the first pane.</div>
+      <div class="tab-pane"><strong>Profile.</strong> This is the second pane.</div>
+      <div class="tab-pane"><strong>Contact.</strong> This is the third pane.</div>
+    </div>
+  </div>
+</x-example>
+<p>Fill and justify work on tab navs too.</p>
+<x-example>
+  <div class="tabs">
+    <ul class="nav nav-pills nav-fill mb-4" role="tablist">
+      <li class="nav-item">
+        <input type="radio" class="nav-check" name="navs-tabs-fill" id="navs-tabs-fill-1" checked>
+        <label class="nav-link" for="navs-tabs-fill-1">Home</label>
+      </li>
+      <li class="nav-item">
+        <input type="radio" class="nav-check" name="navs-tabs-fill" id="navs-tabs-fill-2">
+        <label class="nav-link" for="navs-tabs-fill-2">Much longer nav link</label>
+      </li>
+      <li class="nav-item">
+        <input type="radio" class="nav-check" name="navs-tabs-fill" id="navs-tabs-fill-3">
+        <label class="nav-link" for="navs-tabs-fill-3">Contact</label>
+      </li>
+    </ul>
+    <div class="tab-content">
+      <div class="tab-pane">First pane.</div>
+      <div class="tab-pane">Second pane.</div>
+      <div class="tab-pane">Third pane.</div>
+    </div>
+  </div>
+</x-example>
+
+<h3>Vertical pills</h3>
+<p>
+  Make <code>.tabs</code> a flex row (<code>.d-flex.align-items-start</code>) with the column nav and the
+  content as its two direct children.
+</p>
+<x-example>
+  <div class="tabs d-flex align-items-start">
+    <ul class="nav flex-column nav-pills me-4" role="tablist" aria-orientation="vertical">
+      <li class="nav-item">
+        <input type="radio" class="nav-check" name="navs-tabs-vertical" id="navs-tabs-vertical-home" checked>
+        <label class="nav-link" for="navs-tabs-vertical-home">Home</label>
+      </li>
+      <li class="nav-item">
+        <input type="radio" class="nav-check" name="navs-tabs-vertical" id="navs-tabs-vertical-profile">
+        <label class="nav-link" for="navs-tabs-vertical-profile">Profile</label>
+      </li>
+      <li class="nav-item">
+        <input type="radio" class="nav-check" name="navs-tabs-vertical" id="navs-tabs-vertical-messages">
+        <label class="nav-link" for="navs-tabs-vertical-messages">Messages</label>
+      </li>
+      <li class="nav-item">
+        <input type="radio" class="nav-check" name="navs-tabs-vertical" id="navs-tabs-vertical-settings">
+        <label class="nav-link" for="navs-tabs-vertical-settings">Settings</label>
+      </li>
+    </ul>
+    <div class="tab-content">
+      <div class="tab-pane"><strong>Home.</strong> Vertical tabs pair by index exactly like horizontal ones.</div>
+      <div class="tab-pane"><strong>Profile.</strong> Second pane.</div>
+      <div class="tab-pane"><strong>Messages.</strong> Third pane.</div>
+      <div class="tab-pane"><strong>Settings.</strong> Fourth pane.</div>
+    </div>
+  </div>
+</x-example>
+
+<h3>:target fallback</h3>
+<p>
+  Link-driven tabs need no <code>:has()</code>. Each link points at a pane <code>id</code>; the targeted pane
+  shows and the default <code>.active</code> pane hides. Trade-offs: the active <em>link</em> is not
+  highlighted, the page scrolls to the pane, and the URL changes.
+</p>
+<x-example>
+  <ul class="nav nav-tabs">
+    <li class="nav-item"><a class="nav-link" href="#navs-tabs-target-home">Home</a></li>
+    <li class="nav-item"><a class="nav-link" href="#navs-tabs-target-profile">Profile</a></li>
+    <li class="nav-item"><a class="nav-link" href="#navs-tabs-target-contact">Contact</a></li>
+  </ul>
+  <div class="tab-content pt-4">
+    <div class="tab-pane active" id="navs-tabs-target-home"><strong>Home.</strong> Shown by default via <code>.active</code>.</div>
+    <div class="tab-pane" id="navs-tabs-target-profile"><strong>Profile.</strong> Shown by <code>:target</code>.</div>
+    <div class="tab-pane" id="navs-tabs-target-contact"><strong>Contact.</strong> Also <code>:target</code>.</div>
+  </div>
+</x-example>
+
+<h2 id="accessibility">Accessibility</h2>
+<ul>
+  <li>Use <code>&lt;nav&gt;</code> for navigation navs, with an <code>aria-label</code> when a page has more than one.</li>
+  <li>Radio tabs: the group of radios is one tab stop. Arrow keys move the selection; Tab moves on to the pane content. This matches the WAI-ARIA tabs pattern.</li>
+  <li>Because the controls are real radios, screen readers announce "Home, radio button, 1 of 3, checked". Honest, if not the word "tab". You may add <code>role="tablist"</code> on the list; do not put <code>role="tab"</code> on the label, as it hides the radio semantics.</li>
+  <li>The gold focus ring is drawn on the label by <code>.nav-check:focus-visible + .nav-link</code>.</li>
+  <li>Disable a tab by disabling its radio and adding <code>.disabled</code> to the label.</li>
+</ul>
+
+<h2 id="css">CSS</h2>
+<p>All of Bootstrap's nav variables apply:</p>
+<x-code lang="css">
+.nav {
+  --bs-nav-link-padding-x: 1rem;
+  --bs-nav-link-padding-y: 0.5rem;
+  --bs-nav-link-font-weight: ;
+  --bs-nav-link-color: var(--bs-link-color);
+  --bs-nav-link-hover-color: var(--bs-link-hover-color);
+  --bs-nav-link-disabled-color: var(--bs-secondary-color);
+}
+
+.nav-tabs {
+  --bs-nav-tabs-border-width: var(--bs-border-width);
+  --bs-nav-tabs-border-color: var(--bs-border-color);
+  --bs-nav-tabs-border-radius: 2px;
+  --bs-nav-tabs-link-hover-border-color: var(--bs-secondary-bg) var(--bs-secondary-bg) var(--bs-border-color);
+  --bs-nav-tabs-link-active-color: #0a1b3d;
+  --bs-nav-tabs-link-active-bg: var(--bs-body-bg);
+  --bs-nav-tabs-link-active-border-color: var(--bs-border-color) var(--bs-border-color) var(--bs-body-bg);
+}
+
+.nav-pills {
+  --bs-nav-pills-border-radius: 2px;
+  --bs-nav-pills-link-active-color: #0a1b3d;
+  --bs-nav-pills-link-active-bg: #b8941f;   /* gold-500 in dark mode */
+}
+
+.nav-underline {
+  --bs-nav-underline-gap: 1rem;
+  --bs-nav-underline-border-width: 0.125rem;
+  --bs-nav-underline-link-active-color: var(--bs-emphasis-color);
+}
+</x-code>
+<p>Behavioural selectors added by the theme:</p>
+<x-code lang="scss">
+.nav-check                                   // visually hidden radio
+.nav-check:checked + .nav-link               // active styles per variant (tabs, pills, underline, base)
+.nav-check:focus-visible + .nav-link         // focus ring
+.tabs:has(> .nav > .nav-item:nth-child(n) > .nav-check:checked) > .tab-content > .tab-pane:nth-child(n)
+                                             // nth tab shows nth pane, n = 1…12
+.tab-content > .tab-pane:target              // link-driven pane
+.tab-content:has(> .tab-pane:target) > .tab-pane.active:not(:target)   // hides the default pane
+</x-code>

@@ -1,0 +1,333 @@
+<!--
+title: Spacing
+description: A wide range of shorthand responsive margin, padding and gap utilities on the theme's 0–8, 4 px scale.
+section: Utilities
+order: 16
+-->
+<x-toc></x-toc>
+
+<h2 id="the-scale">The scale</h2>
+<p>
+  <strong>This theme's spacing scale is not stock Bootstrap's.</strong> Stock Bootstrap has six steps
+  (0–5) where step 3 is 1 rem. rb-bootstrap has nine steps (0–8) on a 4 px base where step
+  <strong>4</strong> is 1 rem. The scale mirrors the <code>--space-0</code> … <code>--space-8</code> design
+  tokens exactly. If you are porting markup from stock Bootstrap, see
+  <a href="../getting-started/migrating.html">Migrating</a> — every <code>.m-3</code> and
+  <code>.p-5</code> needs a second look.
+</p>
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">Step</th>
+      <th scope="col">rb-bootstrap</th>
+      <th scope="col">Token</th>
+      <th scope="col">Stock Bootstrap 5.3</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>0</code></td><td>0</td><td><code>--space-0</code></td><td>0</td></tr>
+    <tr><td><code>1</code></td><td>.25 rem (4 px)</td><td><code>--space-1</code></td><td>.25 rem (4 px)</td></tr>
+    <tr><td><code>2</code></td><td>.5 rem (8 px)</td><td><code>--space-2</code></td><td>.5 rem (8 px)</td></tr>
+    <tr><td><code>3</code></td><td><strong>.75 rem (12 px)</strong></td><td><code>--space-3</code></td><td><strong>1 rem (16 px)</strong></td></tr>
+    <tr><td><code>4</code></td><td><strong>1 rem (16 px)</strong></td><td><code>--space-4</code></td><td><strong>1.5 rem (24 px)</strong></td></tr>
+    <tr><td><code>5</code></td><td><strong>1.5 rem (24 px)</strong></td><td><code>--space-5</code></td><td><strong>3 rem (48 px)</strong></td></tr>
+    <tr><td><code>6</code></td><td>2 rem (32 px)</td><td><code>--space-6</code></td><td>—</td></tr>
+    <tr><td><code>7</code></td><td>3 rem (48 px)</td><td><code>--space-7</code></td><td>—</td></tr>
+    <tr><td><code>8</code></td><td>4 rem (64 px)</td><td><code>--space-8</code></td><td>—</td></tr>
+  </tbody>
+</table>
+<x-callout type="warning">
+  Quick translation from stock: <code>3 → 4</code>, <code>4 → 5</code>, <code>5 → 7</code>. Steps 1 and 2
+  are unchanged.
+</x-callout>
+<p>Every step, drawn to size. The number in each box is its <code>.p-*</code> class; the box grows by the padding on all sides.</p>
+<x-example class="d-flex flex-wrap align-items-end gap-3">
+  <div class="bg-body-tertiary border"><div class="p-0 text-bg-navy text-center fs-6" style="min-width: 2rem">0</div></div>
+  <div class="bg-body-tertiary border p-1"><div class="text-bg-navy text-center fs-6" style="min-width: 2rem">1</div></div>
+  <div class="bg-body-tertiary border p-2"><div class="text-bg-navy text-center fs-6" style="min-width: 2rem">2</div></div>
+  <div class="bg-body-tertiary border p-3"><div class="text-bg-navy text-center fs-6" style="min-width: 2rem">3</div></div>
+  <div class="bg-body-tertiary border p-4"><div class="text-bg-navy text-center fs-6" style="min-width: 2rem">4</div></div>
+  <div class="bg-body-tertiary border p-5"><div class="text-bg-navy text-center fs-6" style="min-width: 2rem">5</div></div>
+  <div class="bg-body-tertiary border p-6"><div class="text-bg-navy text-center fs-6" style="min-width: 2rem">6</div></div>
+  <div class="bg-body-tertiary border p-7"><div class="text-bg-navy text-center fs-6" style="min-width: 2rem">7</div></div>
+  <div class="bg-body-tertiary border p-8"><div class="text-bg-navy text-center fs-6" style="min-width: 2rem">8</div></div>
+</x-example>
+
+<h2 id="margin-and-padding">Margin and padding</h2>
+<p>
+  Assign responsive-friendly <code>margin</code> or <code>padding</code> values to an element or a subset of
+  its sides with shorthand classes. Includes support for individual properties, all properties, and vertical
+  and horizontal properties. Classes are built from the nine-step spacing map above.
+</p>
+<p>
+  Using the CSS Grid layout module? Consider using <a href="#gap">the gap utility</a> instead.
+</p>
+
+<h3 id="notation">Notation</h3>
+<p>
+  Spacing utilities that apply to all breakpoints, from <code>xs</code> to <code>xxl</code>, have no breakpoint
+  abbreviation in them. This is because those classes are applied from <code>min-width: 0</code> and up, and
+  thus are not bound by a media query. The remaining breakpoints, however, do include a breakpoint
+  abbreviation.
+</p>
+<p>
+  The classes are named using the format <code>{property}{sides}-{size}</code> for <code>xs</code> and
+  <code>{property}{sides}-{breakpoint}-{size}</code> for <code>sm</code>, <code>md</code>, <code>lg</code>,
+  <code>xl</code>, and <code>xxl</code>.
+</p>
+<p>Where <em>property</em> is one of:</p>
+<ul>
+  <li><code>m</code> — for classes that set <code>margin</code></li>
+  <li><code>p</code> — for classes that set <code>padding</code></li>
+</ul>
+<p>Where <em>sides</em> is one of:</p>
+<ul>
+  <li><code>t</code> — for classes that set <code>margin-top</code> or <code>padding-top</code></li>
+  <li><code>b</code> — for classes that set <code>margin-bottom</code> or <code>padding-bottom</code></li>
+  <li><code>s</code> — (start) for classes that set <code>margin-left</code> or <code>padding-left</code> in LTR, <code>margin-right</code> or <code>padding-right</code> in RTL</li>
+  <li><code>e</code> — (end) for classes that set <code>margin-right</code> or <code>padding-right</code> in LTR, <code>margin-left</code> or <code>padding-left</code> in RTL</li>
+  <li><code>x</code> — for classes that set both <code>*-left</code> and <code>*-right</code></li>
+  <li><code>y</code> — for classes that set both <code>*-top</code> and <code>*-bottom</code></li>
+  <li>blank — for classes that set a <code>margin</code> or <code>padding</code> on all 4 sides of the element</li>
+</ul>
+<p>Where <em>size</em> is one of:</p>
+<ul>
+  <li><code>0</code> — eliminates the <code>margin</code> or <code>padding</code> by setting it to <code>0</code></li>
+  <li><code>1</code> — <code>.25rem</code> (4 px)</li>
+  <li><code>2</code> — <code>.5rem</code> (8 px)</li>
+  <li><code>3</code> — <code>.75rem</code> (12 px)</li>
+  <li><code>4</code> — <code>1rem</code> (16 px)</li>
+  <li><code>5</code> — <code>1.5rem</code> (24 px)</li>
+  <li><code>6</code> — <code>2rem</code> (32 px)</li>
+  <li><code>7</code> — <code>3rem</code> (48 px)</li>
+  <li><code>8</code> — <code>4rem</code> (64 px)</li>
+  <li><code>auto</code> — for classes that set the <code>margin</code> to auto (margin only)</li>
+</ul>
+<p>(You can add more sizes by adding entries to the <code>$spacers</code> Sass map variable.)</p>
+
+<h3 id="examples">Examples</h3>
+<p>Here are some representative examples of these classes:</p>
+<x-code lang="scss">
+.mt-0 {
+  margin-top: 0 !important;
+}
+
+.ms-4 {
+  margin-left: 1rem !important;
+}
+
+.px-2 {
+  padding-left: .5rem !important;
+  padding-right: .5rem !important;
+}
+
+.p-7 {
+  padding: 3rem !important;
+}
+</x-code>
+<p>Live, with the measurement written in each box. The tinted outer box is the padded element; the navy block is its content.</p>
+<x-example class="d-flex flex-wrap gap-3 align-items-start">
+  <div class="p-2 bg-body-tertiary border"><div class="text-bg-navy px-2">.p-2 = 8 px</div></div>
+  <div class="p-4 bg-body-tertiary border"><div class="text-bg-navy px-2">.p-4 = 16 px</div></div>
+  <div class="px-6 py-2 bg-body-tertiary border"><div class="text-bg-navy px-2">.px-6 .py-2 = 32 px / 8 px</div></div>
+  <div class="pt-8 bg-body-tertiary border"><div class="text-bg-navy px-2">.pt-8 = 64 px above</div></div>
+</x-example>
+<p>Margins are the gap <em>outside</em> the border. The dotted preview background shows the offset.</p>
+<x-example>
+  <div class="bg-body-tertiary border d-inline-block">
+    <div class="m-5 text-bg-navy px-2 py-1">.m-5 = 24 px on all sides</div>
+  </div>
+  <div class="bg-body-tertiary border d-inline-block ms-4">
+    <div class="mt-8 mb-1 mx-2 text-bg-navy px-2 py-1">.mt-8 .mb-1 .mx-2</div>
+  </div>
+</x-example>
+
+<h3 id="horizontal-centering">Horizontal centering</h3>
+<p>
+  Additionally, Bootstrap also includes an <code>.mx-auto</code> class for horizontally centering fixed-width
+  block level content — that is, content that has <code>display: block</code> and a <code>width</code>
+  set — by setting the horizontal margins to <code>auto</code>.
+</p>
+<x-example>
+  <div class="mx-auto p-2 text-bg-navy" style="width: 200px;">
+    Centered element
+  </div>
+</x-example>
+
+<h2 id="negative-margin">Negative margin</h2>
+<p>
+  In CSS, <code>margin</code> properties can utilize negative values (<code>padding</code> cannot). Stock
+  Bootstrap turns negative margin utilities <em>off</em>; this theme turns them <strong>on</strong>
+  (<code>$enable-negative-margins: true</code>), so <code>.m-n1</code> … <code>.m-n8</code> and every side
+  and breakpoint variant exist. The syntax is nearly the same as the default, positive margin utilities, but
+  with the addition of <code>n</code> before the requested size.
+</p>
+<p>Here's an example class that's the opposite of <code>.mt-1</code>:</p>
+<x-code lang="scss">
+.mt-n1 {
+  margin-top: -.25rem !important;
+}
+</x-code>
+<p>
+  The classic use: pull a badge or a figure up over the element above it, or cancel a parent's padding so a
+  full-bleed strip runs edge to edge.
+</p>
+<x-example>
+  <div class="p-4 bg-body-tertiary border">
+    <p class="mb-4">A padded card body (<code>.p-4</code>).</p>
+    <div class="mx-n4 p-2 text-bg-navy text-center">.mx-n4 — a full-bleed strip that cancels the card padding</div>
+    <p class="mt-4 mb-0">Back inside the padding.</p>
+  </div>
+</x-example>
+<x-example>
+  <div class="bg-body-tertiary border p-4 mt-5">
+    <span class="badge text-bg-gold mt-n6 d-inline-block">.mt-n6 pulls this badge 32 px up, over the border</span>
+  </div>
+</x-example>
+<p>All negative steps, for every side and breakpoint:</p>
+<ul>
+  <li><code>.m-n1</code> … <code>.m-n8</code></li>
+  <li><code>.mt-n1</code> … <code>.mt-n8</code>, <code>.mb-n*</code>, <code>.ms-n*</code>, <code>.me-n*</code>, <code>.mx-n*</code>, <code>.my-n*</code></li>
+  <li><code>.m-{sm|md|lg|xl|xxl}-n1</code> … <code>-n8</code>, and the same for every side</li>
+</ul>
+
+<h2 id="gap">Gap</h2>
+<p>
+  When using <code>display: grid</code> or <code>display: flex</code>, you can make use of <code>gap</code>
+  utilities on the parent element. This can save on having to add margin utilities to individual children of
+  the grid or flex container. Gap utilities are responsive by default, and are generated via our utilities
+  API, based on the <code>$spacers</code> Sass map — so they run <code>0–8</code> too.
+</p>
+<x-example>
+  <div class="grid gap-4 text-center">
+    <div class="p-2 g-col-6 bg-body-tertiary border">Grid item 1</div>
+    <div class="p-2 g-col-6 bg-body-tertiary border">Grid item 2</div>
+    <div class="p-2 g-col-6 bg-body-tertiary border">Grid item 3</div>
+    <div class="p-2 g-col-6 bg-body-tertiary border">Grid item 4</div>
+  </div>
+</x-example>
+<p>
+  Support includes responsive options for all of Bootstrap's grid breakpoints, as well as nine sizes from the
+  <code>$spacers</code> map (<code>0–8</code>). There is no <code>.gap-auto</code> utility class as it's
+  effectively the same as <code>.gap-0</code>.
+</p>
+<p>The scale, side by side (each strip is a flex row with the named gap):</p>
+<x-example>
+  <div class="d-flex gap-1 mb-2"><span class="text-bg-navy px-2">gap-1</span><span class="text-bg-navy px-2">4 px</span><span class="text-bg-navy px-2">·</span></div>
+  <div class="d-flex gap-2 mb-2"><span class="text-bg-navy px-2">gap-2</span><span class="text-bg-navy px-2">8 px</span><span class="text-bg-navy px-2">·</span></div>
+  <div class="d-flex gap-3 mb-2"><span class="text-bg-navy px-2">gap-3</span><span class="text-bg-navy px-2">12 px</span><span class="text-bg-navy px-2">·</span></div>
+  <div class="d-flex gap-4 mb-2"><span class="text-bg-navy px-2">gap-4</span><span class="text-bg-navy px-2">16 px</span><span class="text-bg-navy px-2">·</span></div>
+  <div class="d-flex gap-5 mb-2"><span class="text-bg-navy px-2">gap-5</span><span class="text-bg-navy px-2">24 px</span><span class="text-bg-navy px-2">·</span></div>
+  <div class="d-flex gap-6 mb-2"><span class="text-bg-navy px-2">gap-6</span><span class="text-bg-navy px-2">32 px</span><span class="text-bg-navy px-2">·</span></div>
+  <div class="d-flex gap-7 mb-2"><span class="text-bg-navy px-2">gap-7</span><span class="text-bg-navy px-2">48 px</span><span class="text-bg-navy px-2">·</span></div>
+  <div class="d-flex gap-8"><span class="text-bg-navy px-2">gap-8</span><span class="text-bg-navy px-2">64 px</span><span class="text-bg-navy px-2">·</span></div>
+</x-example>
+
+<h3 id="row-gap">row-gap</h3>
+<p><code>row-gap</code> sets the vertical space between children items in the specified container.</p>
+<x-example>
+  <div class="grid gap-0 row-gap-4 text-center">
+    <div class="p-2 g-col-6 bg-body-tertiary border">Grid item 1</div>
+    <div class="p-2 g-col-6 bg-body-tertiary border">Grid item 2</div>
+    <div class="p-2 g-col-6 bg-body-tertiary border">Grid item 3</div>
+    <div class="p-2 g-col-6 bg-body-tertiary border">Grid item 4</div>
+  </div>
+</x-example>
+
+<h3 id="column-gap">column-gap</h3>
+<p><code>column-gap</code> sets the horizontal space between children items in the specified container.</p>
+<x-example>
+  <div class="grid gap-0 column-gap-4 text-center">
+    <div class="p-2 g-col-6 bg-body-tertiary border">Grid item 1</div>
+    <div class="p-2 g-col-6 bg-body-tertiary border">Grid item 2</div>
+    <div class="p-2 g-col-6 bg-body-tertiary border">Grid item 3</div>
+    <div class="p-2 g-col-6 bg-body-tertiary border">Grid item 4</div>
+  </div>
+</x-example>
+<p>
+  Bootstrap's own grid uses <a href="../layout/gutters.html">gutters</a> (<code>.g-*</code>, <code>.gx-*</code>,
+  <code>.gy-*</code>) rather than gap; those also follow the 0–8 scale. The CSS-grid layout
+  (<code>.grid</code> / <code>.g-col-*</code>) is documented on <a href="../layout/css-grid.html">CSS grid</a>.
+</p>
+
+<h2 id="css">CSS</h2>
+<h3 id="sass-maps">Sass maps</h3>
+<p>
+  Spacing utilities are declared via Sass map and then generated with our utilities API. The map lives in
+  <code>scss/_variables.scss</code> and is re-emitted as <code>--space-*</code> custom properties by the
+  token layer, so CSS written against the design tokens and markup written against the utilities always
+  agree.
+</p>
+<x-code lang="scss">
+$spacer: 1rem;
+$spacers: (
+  0: 0,
+  1: 0.25rem,
+  2: 0.5rem,
+  3: 0.75rem,
+  4: 1rem,
+  5: 1.5rem,
+  6: 2rem,
+  7: 3rem,
+  8: 4rem,
+);
+$enable-negative-margins: true;
+</x-code>
+<h3 id="css-variables">CSS variables</h3>
+<x-code lang="css">
+:root, [data-bs-theme="light"] {
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+}
+</x-code>
+<h3 id="utilities-api">Utilities API</h3>
+<p>
+  Spacing utilities are declared in our utilities API in <code>scss/_utilities.scss</code> (Bootstrap's) and
+  picked up by the extended map in the theme's own <code>scss/_utilities.scss</code>. See
+  <a href="api.html">Utility API</a> for how to add, remove or rename them.
+</p>
+<x-code lang="scss">
+"margin": (
+  responsive: true,
+  property: margin,
+  class: m,
+  values: map-merge($spacers, (auto: auto))
+),
+"negative-margin": (
+  responsive: true,
+  property: margin,
+  class: m,
+  values: $negative-spacers
+),
+"padding": (
+  responsive: true,
+  property: padding,
+  class: p,
+  values: $spacers
+),
+"gap": (
+  responsive: true,
+  property: gap,
+  class: gap,
+  values: $spacers
+),
+"row-gap": (
+  responsive: true,
+  property: row-gap,
+  class: row-gap,
+  values: $spacers
+),
+"column-gap": (
+  responsive: true,
+  property: column-gap,
+  class: column-gap,
+  values: $spacers
+),
+</x-code>

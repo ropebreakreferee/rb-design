@@ -1,0 +1,91 @@
+<!--
+title: Visibility
+description: Control the visibility of elements, without modifying their display, with visibility utilities.
+section: Utilities
+order: 19
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  Set the <code>visibility</code> of elements with our visibility utilities. These utility classes do not
+  modify the <code>display</code> value at all and do not affect layout — <code>.invisible</code> elements
+  still take up space in the page.
+</p>
+<x-callout type="warning">
+  Elements with the <code>.invisible</code> class will be hidden <em>both</em> visually and for assistive
+  technology/screen reader users.
+</x-callout>
+<p>Apply <code>.visible</code> or <code>.invisible</code> as needed.</p>
+<x-example>
+  <div class="d-flex gap-3">
+    <div class="p-3 text-bg-navy rounded">visible</div>
+    <div class="invisible p-3 text-bg-navy rounded">invisible — still reserves this space</div>
+    <div class="p-3 text-bg-navy rounded">visible</div>
+  </div>
+</x-example>
+<x-code lang="html">
+<div class="visible">...</div>
+<div class="invisible">...</div>
+</x-code>
+<x-code lang="scss">
+// Class
+.visible {
+  visibility: visible !important;
+}
+.invisible {
+  visibility: hidden !important;
+}
+</x-code>
+
+<h2 id="which-hiding-class">Which hiding class?</h2>
+<p>Four ways to hide something, and they are not interchangeable:</p>
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">Class</th>
+      <th scope="col">Takes space</th>
+      <th scope="col">Visible</th>
+      <th scope="col">Read by screen readers</th>
+      <th scope="col">Page</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>.d-none</code></td><td>No</td><td>No</td><td>No</td><td><a href="display.html">Display</a></td></tr>
+    <tr><td><code>.invisible</code></td><td>Yes</td><td>No</td><td>No</td><td>this page</td></tr>
+    <tr><td><code>.opacity-0</code></td><td>Yes</td><td>No</td><td>Yes (and focusable)</td><td><a href="opacity.html">Opacity</a></td></tr>
+    <tr><td><code>.visually-hidden</code></td><td>No</td><td>No</td><td>Yes</td><td><a href="../helpers/visually-hidden.html">Visually hidden</a></td></tr>
+  </tbody>
+</table>
+<p>
+  <code>.invisible</code> is the right choice when a layout must not shift — a "Sold out" tag that appears
+  later, a placeholder for an icon that is sometimes absent, or the second button in a pair that should keep
+  the first one from moving.
+</p>
+
+<h2 id="in-this-theme">In this theme</h2>
+<p>
+  The no-JS components never toggle <code>.invisible</code> on your behalf; they rely on the native
+  <code>hidden</code> state of <code>&lt;details&gt;</code>, <code>&lt;dialog&gt;</code> and
+  <code>popover</code>. Use these utilities for static layout decisions only. For a hover-reveal, pair
+  <code>.invisible</code> with your own <code>:hover</code> rule and the
+  <code>.transition-fade</code> utility (see <a href="../customize/options.html">Options</a> for the motion
+  tokens):
+</p>
+<x-code lang="css">
+.card .edit-btn { visibility: hidden; opacity: 0; }
+.card:hover .edit-btn,
+.card:focus-within .edit-btn { visibility: visible; opacity: 1; }
+</x-code>
+
+<h2 id="css">CSS</h2>
+<x-code lang="scss">
+"visibility": (
+  property: visibility,
+  class: null,
+  values: (
+    visible: visible,
+    invisible: hidden,
+  )
+),
+</x-code>

@@ -1,0 +1,214 @@
+// Extend Bootstrap's theme maps with the raw brand colors so that
+// `.btn-gold`, `.bg-navy`, `.text-cream`, `.alert-navy`, … all exist.
+// Loaded after Bootstrap's `_variables*.scss` and before its `_maps.scss`.
+
+$rb-theme-colors: (
+  "gold": $rb-gold-500,
+  "navy": $rb-navy-700,
+  "cream": $rb-cream-100,
+);
+$theme-colors: map-merge($theme-colors, $rb-theme-colors);
+
+$theme-colors-text: map-merge(
+  (
+    "primary": $primary-text-emphasis,
+    "secondary": $secondary-text-emphasis,
+    "success": $success-text-emphasis,
+    "info": $info-text-emphasis,
+    "warning": $warning-text-emphasis,
+    "danger": $danger-text-emphasis,
+    "light": $light-text-emphasis,
+    "dark": $dark-text-emphasis,
+  ),
+  (
+    "gold": #6b5410,
+    "navy": $rb-navy-900,
+    "cream": $rb-navy-700,
+  )
+);
+
+$theme-colors-bg-subtle: map-merge(
+  (
+    "primary": $primary-bg-subtle,
+    "secondary": $secondary-bg-subtle,
+    "success": $success-bg-subtle,
+    "info": $info-bg-subtle,
+    "warning": $warning-bg-subtle,
+    "danger": $danger-bg-subtle,
+    "light": $light-bg-subtle,
+    "dark": $dark-bg-subtle,
+  ),
+  (
+    "gold": #f3e8c3,
+    "navy": $rb-navy-50,
+    "cream": $rb-cream-50,
+  )
+);
+
+$theme-colors-border-subtle: map-merge(
+  (
+    "primary": $primary-border-subtle,
+    "secondary": $secondary-border-subtle,
+    "success": $success-border-subtle,
+    "info": $info-border-subtle,
+    "warning": $warning-border-subtle,
+    "danger": $danger-border-subtle,
+    "light": $light-border-subtle,
+    "dark": $dark-border-subtle,
+  ),
+  (
+    "gold": $rb-gold-300,
+    "navy": $rb-navy-100,
+    "cream": $rb-cream-300,
+  )
+);
+
+$theme-colors-text-dark: map-merge(
+  (
+    "primary": $primary-text-emphasis-dark,
+    "secondary": $secondary-text-emphasis-dark,
+    "success": $success-text-emphasis-dark,
+    "info": $info-text-emphasis-dark,
+    "warning": $warning-text-emphasis-dark,
+    "danger": $danger-text-emphasis-dark,
+    "light": $light-text-emphasis-dark,
+    "dark": $dark-text-emphasis-dark,
+  ),
+  (
+    "gold": $rb-gold-300,
+    "navy": $rb-navy-100,
+    "cream": $rb-cream-50,
+  )
+);
+
+$theme-colors-bg-subtle-dark: map-merge(
+  (
+    "primary": $primary-bg-subtle-dark,
+    "secondary": $secondary-bg-subtle-dark,
+    "success": $success-bg-subtle-dark,
+    "info": $info-bg-subtle-dark,
+    "warning": $warning-bg-subtle-dark,
+    "danger": $danger-bg-subtle-dark,
+    "light": $light-bg-subtle-dark,
+    "dark": $dark-bg-subtle-dark,
+  ),
+  (
+    "gold": #3a2f0a,
+    "navy": $rb-navy-700,
+    "cream": #2b2614,
+  )
+);
+
+$theme-colors-border-subtle-dark: map-merge(
+  (
+    "primary": $primary-border-subtle-dark,
+    "secondary": $secondary-border-subtle-dark,
+    "success": $success-border-subtle-dark,
+    "info": $info-border-subtle-dark,
+    "warning": $warning-border-subtle-dark,
+    "danger": $danger-border-subtle-dark,
+    "light": $light-border-subtle-dark,
+    "dark": $dark-border-subtle-dark,
+  ),
+  (
+    "gold": $rb-gold-700,
+    "navy": $rb-navy-500,
+    "cream": #5c5230,
+  )
+);
+
+// Raw palette exposed through `$colors` so `--bs-navy-500` etc. exist.
+$rb-palette: (
+  "navy-50": $rb-navy-50,
+  "navy-100": $rb-navy-100,
+  "navy-300": $rb-navy-300,
+  "navy-500": $rb-navy-500,
+  "navy-700": $rb-navy-700,
+  "navy-900": $rb-navy-900,
+  "gold-300": $rb-gold-300,
+  "gold-500": $rb-gold-500,
+  "gold-700": $rb-gold-700,
+  "cream-50": $rb-cream-50,
+  "cream-100": $rb-cream-100,
+  "cream-300": $rb-cream-300,
+  "red-600": $rb-red-600,
+  "green-600": $rb-green-600,
+);
+$colors: map-merge($colors, $rb-palette);
+
+// Utility maps for the extra colors (Bootstrap hard-codes eight entries)
+$rb-emphasis-utilities: ();
+$rb-bg-subtle-utilities: ();
+$rb-border-subtle-utilities: ();
+@each $name in map-keys($rb-theme-colors) {
+  $rb-emphasis-utilities: map-merge(
+    $rb-emphasis-utilities,
+    (
+      "#{$name}-emphasis": var(--#{$prefix}#{$name}-text-emphasis),
+    )
+  );
+  $rb-bg-subtle-utilities: map-merge(
+    $rb-bg-subtle-utilities,
+    (
+      "#{$name}-subtle": var(--#{$prefix}#{$name}-bg-subtle),
+    )
+  );
+  $rb-border-subtle-utilities: map-merge(
+    $rb-border-subtle-utilities,
+    (
+      "#{$name}-subtle": var(--#{$prefix}#{$name}-border-subtle),
+    )
+  );
+}
+
+$utilities-text-emphasis-colors: map-merge(
+  (
+    "primary-emphasis": var(--#{$prefix}primary-text-emphasis),
+    "secondary-emphasis": var(--#{$prefix}secondary-text-emphasis),
+    "success-emphasis": var(--#{$prefix}success-text-emphasis),
+    "info-emphasis": var(--#{$prefix}info-text-emphasis),
+    "warning-emphasis": var(--#{$prefix}warning-text-emphasis),
+    "danger-emphasis": var(--#{$prefix}danger-text-emphasis),
+    "light-emphasis": var(--#{$prefix}light-text-emphasis),
+    "dark-emphasis": var(--#{$prefix}dark-text-emphasis),
+  ),
+  $rb-emphasis-utilities
+);
+
+$utilities-bg-subtle: map-merge(
+  (
+    "primary-subtle": var(--#{$prefix}primary-bg-subtle),
+    "secondary-subtle": var(--#{$prefix}secondary-bg-subtle),
+    "success-subtle": var(--#{$prefix}success-bg-subtle),
+    "info-subtle": var(--#{$prefix}info-bg-subtle),
+    "warning-subtle": var(--#{$prefix}warning-bg-subtle),
+    "danger-subtle": var(--#{$prefix}danger-bg-subtle),
+    "light-subtle": var(--#{$prefix}light-bg-subtle),
+    "dark-subtle": var(--#{$prefix}dark-bg-subtle),
+  ),
+  $rb-bg-subtle-utilities
+);
+
+$utilities-border-subtle: map-merge(
+  (
+    "primary-subtle": var(--#{$prefix}primary-border-subtle),
+    "secondary-subtle": var(--#{$prefix}secondary-border-subtle),
+    "success-subtle": var(--#{$prefix}success-border-subtle),
+    "info-subtle": var(--#{$prefix}info-border-subtle),
+    "warning-subtle": var(--#{$prefix}warning-border-subtle),
+    "danger-subtle": var(--#{$prefix}danger-border-subtle),
+    "light-subtle": var(--#{$prefix}light-border-subtle),
+    "dark-subtle": var(--#{$prefix}dark-border-subtle),
+  ),
+  $rb-border-subtle-utilities
+);
+
+// Table variants for the extra colors
+$table-variants: map-merge(
+  $table-variants,
+  (
+    "gold": shift-color($rb-gold-500, $table-bg-scale),
+    "navy": shift-color($rb-navy-700, $table-bg-scale),
+    "cream": $rb-cream-100,
+  )
+);

@@ -1,0 +1,102 @@
+<!--
+title: Stretched link
+description: Make a whole card or media object clickable by stretching one link over its containing block.
+section: Helpers
+order: 9
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  <code>.stretched-link</code> adds a <code>::after</code> pseudo-element that is absolutely positioned
+  to cover the link's <em>containing block</em>. The nearest ancestor with <code>position: relative</code>
+  (or any non-static position, or a transform) becomes the click target. Only one stretched link per
+  containing block.
+</p>
+<p>
+  The link itself stays a normal link: it is still in the tab order, screen readers read its text, and the
+  theme's gold hover colour and <a href="focus-ring.html">focus ring</a> still apply to it.
+</p>
+
+<h2 id="cards">Cards</h2>
+<p><code>.card</code> already has <code>position: relative</code>, so the whole card becomes clickable.</p>
+<x-example>
+  <div class="card" style="width: 18rem">
+    <div class="ratio ratio-16x9 card-img-top text-bg-navy"><div class="d-flex align-items-center justify-content-center">Event poster</div></div>
+    <div class="card-body">
+      <h5 class="card-title">Night of Champions '97</h5>
+      <p class="card-text">Six title matches, one steel cage. The whole card is the link.</p>
+      <a href="#!" class="btn btn-primary stretched-link">Get tickets</a>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="custom-components">Custom components</h2>
+<p>
+  Most other elements are <code>position: static</code>, so add <code>.position-relative</code> to the
+  block you want to be clickable. The media-object pattern below relies on it.
+</p>
+<x-example>
+  <div class="d-flex position-relative">
+    <div class="flex-shrink-0 ratio ratio-1x1 text-bg-gold rounded-1 me-3" style="width: 6rem"><div class="d-flex align-items-center justify-content-center">Headshot</div></div>
+    <div>
+      <h5 class="mt-0">Custom component with stretched link</h5>
+      <p>The flex wrapper has <code>.position-relative</code>, so the link covers the headshot and the text.</p>
+      <a href="#!" class="stretched-link">Go somewhere</a>
+    </div>
+  </div>
+</x-example>
+<p>Columns in a <code>.row</code> are already <code>position: relative</code>, so the link stretches over the column.</p>
+<x-example>
+  <div class="row g-0 bg-body-secondary border rounded-1 overflow-hidden" style="max-width: 32rem">
+    <div class="col-md-4">
+      <div class="ratio ratio-1x1 text-bg-cream"><div class="d-flex align-items-center justify-content-center">Belt</div></div>
+    </div>
+    <div class="col-md-8 position-static p-4 ps-md-0">
+      <h5 class="mt-0">Columns with stretched link</h5>
+      <p>With <code>.position-static</code> on the column, the containing block is the <code>.row</code> instead.</p>
+      <a href="#!" class="stretched-link">Go somewhere</a>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="identifying-the-containing-block">Identifying the containing block</h2>
+<p>
+  If the stretched link does not seem to cover what you expect, an element between the link and the intended
+  wrapper is creating its own containing block. Any of these will do that:
+</p>
+<ul>
+  <li>A <code>position</code> other than <code>static</code>.</li>
+  <li>A <code>transform</code>, <code>perspective</code> or <code>filter</code> value other than <code>none</code>.</li>
+  <li><code>will-change: transform</code> or <code>will-change: perspective</code>.</li>
+  <li><code>contain: paint</code> or similar containment.</li>
+</ul>
+<p>Hover effects on cards that use <code>transform</code> are the usual culprit.</p>
+<x-example>
+  <div class="card" style="width: 18rem">
+    <div class="card-body position-relative">
+      <h5 class="card-title">Only the body is clickable</h5>
+      <p class="card-text">The <code>.card-body</code> has <code>.position-relative</code>, so it — not the card — is the containing block.</p>
+      <a href="#!" class="stretched-link">Go somewhere</a>
+    </div>
+    <div class="card-footer text-body-secondary">This footer is not part of the link.</div>
+  </div>
+</x-example>
+
+<h2 id="css">CSS</h2>
+<x-code lang="css">
+.stretched-link::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  content: "";
+}
+</x-code>
+<p>
+  Because the pseudo-element has <code>z-index: 1</code>, other buttons inside the same containing block
+  are covered. Give them <code>.position-relative</code> and a higher <code>.z-2</code> if they must stay
+  clickable; see <a href="../utilities/z-index.html">z-index utilities</a>.
+</p>

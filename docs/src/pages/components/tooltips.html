@@ -1,0 +1,128 @@
+<!--
+title: Tooltips
+description: Hover and focus hints rendered from an attribute by CSS pseudo-elements.
+section: Components
+order: 33
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  Add <code>data-bs-toggle="tooltip"</code> and <code>data-bs-title="…"</code> to any element. The CSS draws
+  the bubble with <code>::after</code> (its text is <code>attr(data-bs-title)</code>) and the arrow with
+  <code>::before</code>. Both appear on <code>:hover</code> and <code>:focus-visible</code>. No element is
+  inserted, no script runs.
+</p>
+<ul>
+  <li><strong>Baseline:</strong> absolutely positioned pseudo-elements on the trigger. Works everywhere, but an <code>overflow: hidden</code> ancestor clips the bubble.</li>
+  <li><strong>Enhancement:</strong> CSS anchor positioning moves the bubble to <code>position: fixed</code> with <code>position-area</code>, so it escapes clipping and flips to the opposite side when there is no room.</li>
+  <li><strong>Fallback:</strong> none needed — the baseline is the fallback.</li>
+</ul>
+<x-callout type="warning">
+  <code>data-bs-toggle="tooltip"</code>, <code>data-bs-title</code> and <code>data-bs-placement</code> are the
+  <em>only</em> <code>data-bs-*</code> attributes this theme's CSS reads. <code>data-bs-html</code>,
+  <code>data-bs-custom-class</code> and <code>data-bs-trigger</code> do nothing.
+</x-callout>
+
+<h2 id="examples">Examples</h2>
+<p>Hover or tab to the buttons. <code>data-bs-placement</code> takes <code>top</code> (default), <code>bottom</code>, <code>start</code> or <code>end</code>.</p>
+<x-example>
+  <button type="button" class="btn btn-secondary" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Tooltip on top">Tooltip on top</button>
+  <button type="button" class="btn btn-secondary" data-bs-toggle="tooltip" data-bs-placement="end" data-bs-title="Tooltip on end">Tooltip on end</button>
+  <button type="button" class="btn btn-secondary" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Tooltip on bottom">Tooltip on bottom</button>
+  <button type="button" class="btn btn-secondary" data-bs-toggle="tooltip" data-bs-placement="start" data-bs-title="Tooltip on start">Tooltip on start</button>
+</x-example>
+<p>Omit <code>data-bs-placement</code> for the default, top.</p>
+<x-example>
+  <button type="button" class="btn btn-primary" data-bs-toggle="tooltip" data-bs-title="Default tooltip">Default placement</button>
+</x-example>
+
+<h2 id="links">Links</h2>
+<p>Inline links work the same way. The trigger gets <code>position: relative</code>, which is harmless on inline elements.</p>
+<x-example>
+  <p class="mb-0">
+    Tight pants, <a href="#!" data-bs-toggle="tooltip" data-bs-title="Default tooltip">big belts</a>, and
+    <a href="#!" data-bs-toggle="tooltip" data-bs-title="Another tooltip">fireworks</a>. The
+    <a href="#!" data-bs-toggle="tooltip" data-bs-title="Another one here too">crowd noise</a> on this
+    <a href="#!" data-bs-toggle="tooltip" data-bs-title="The last tip!">clip</a> is real.
+  </p>
+</x-example>
+
+<h2 id="text-only">Text only</h2>
+<p>
+  The bubble content comes from <code>attr()</code>, which returns a plain string. HTML in
+  <code>data-bs-title</code> is shown as literal characters, and the text is centered and wraps at
+  <code>--bs-tooltip-max-width</code> (200px). Line breaks are not possible. For rich content use a
+  <a href="popovers.html">popover</a>.
+</p>
+<x-example>
+  <button type="button" class="btn btn-secondary" data-bs-toggle="tooltip" data-bs-title="A longer tooltip that wraps onto a second line when it hits the max width.">Long tooltip</button>
+  <button type="button" class="btn btn-secondary" data-bs-toggle="tooltip" data-bs-title="&lt;em&gt;Tags&lt;/em&gt; are literal">HTML is literal</button>
+</x-example>
+
+<h2 id="disabled-elements">Disabled elements</h2>
+<p>
+  Disabled elements do not fire hover or focus, and a disabled button has <code>pointer-events: none</code>.
+  Wrap it in a <code>&lt;span tabindex="0"&gt;</code> and put the tooltip attributes on the span. The span
+  receives the hover that passes through the button and can take keyboard focus.
+</p>
+<x-example>
+  <span class="d-inline-block" tabindex="0" data-bs-toggle="tooltip" data-bs-title="Suspended for 30 days">
+    <button class="btn btn-primary" type="button" disabled>Book this wrestler</button>
+  </span>
+</x-example>
+
+<h2 id="overflow">Escaping overflow</h2>
+<p>
+  The box below has <code>overflow: hidden</code>. In engines with CSS anchor positioning the tooltip is
+  rendered fixed and anchored, so it shows in full above the box. In older engines it is clipped by the box
+  — still legible on hover inside it, just not outside.
+</p>
+<x-example>
+  <div class="overflow-hidden border rounded p-4">
+    <button type="button" class="btn btn-secondary" data-bs-toggle="tooltip" data-bs-title="Anchored tooltips escape the clipping box">Hover me — I'm in an overflow: hidden box</button>
+  </div>
+</x-example>
+
+<h2 id="accessibility">Accessibility</h2>
+<ul>
+  <li>Only put tooltips on elements that can take focus: buttons, links, inputs. Add <code>tabindex="0"</code> to anything else.</li>
+  <li>The tooltip is generated content, which most screen readers do not announce. Use <code>aria-label</code> or <code>aria-describedby</code> on the trigger to carry the same text — or make sure the visible label already says it.</li>
+  <li>The bubble is <code>pointer-events: none</code>; it never blocks a click.</li>
+  <li>The opacity transition respects <code>prefers-reduced-motion</code>.</li>
+  <li>Colours are <code>--bs-emphasis-color</code> on <code>--bs-body-bg</code>, so dark mode inverts the bubble automatically.</li>
+</ul>
+
+<h2 id="css">CSS</h2>
+<p>
+  The variables are set on the trigger, <code>[data-bs-toggle="tooltip"]</code>, rather than on a
+  <code>.tooltip</code> element. Override them inline or on a wrapper.
+</p>
+<x-code lang="css">
+[data-bs-toggle="tooltip"] {
+  --bs-tooltip-zindex: 220;
+  --bs-tooltip-max-width: 200px;
+  --bs-tooltip-padding-x: 0.5rem;
+  --bs-tooltip-padding-y: 0.25rem;
+  --bs-tooltip-font-size: 0.875rem;
+  --bs-tooltip-color: var(--bs-body-bg);
+  --bs-tooltip-bg: var(--bs-emphasis-color);
+  --bs-tooltip-border-radius: 2px;
+  --bs-tooltip-opacity: 1;
+  --bs-tooltip-arrow-width: 0.8rem;
+  --bs-tooltip-arrow-height: 0.4rem;
+}
+</x-code>
+<x-example>
+  <button type="button" class="btn btn-outline-primary" data-bs-toggle="tooltip" data-bs-title="Gold on navy" style="--bs-tooltip-bg: var(--bs-navy); --bs-tooltip-color: var(--bs-gold); --bs-tooltip-max-width: 120px;">Custom tooltip</button>
+</x-example>
+<p>Behavioural selectors:</p>
+<x-code lang="scss">
+[data-bs-toggle="tooltip"]::after          // bubble: content: attr(data-bs-title)
+[data-bs-toggle="tooltip"]::before         // arrow
+[data-bs-toggle="tooltip"]:hover,
+[data-bs-toggle="tooltip"]:focus-visible   // visible
+[data-bs-placement="bottom" | "start" | "end"]
+@supports (position-area: top)            // fixed + anchored, flip-block / flip-inline
+</x-code>
+<p>The legacy <code>.tooltip</code>, <code>.tooltip-inner</code> and <code>.tooltip-arrow</code> classes still compile for static markup, but nothing in this theme generates them.</p>

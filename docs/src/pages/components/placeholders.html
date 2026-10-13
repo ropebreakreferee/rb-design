@@ -1,0 +1,149 @@
+<!--
+title: Placeholders
+description: Loading skeletons built from a single class — the glow and wave animations are pure CSS.
+section: Components
+order: 27
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  A placeholder is any element with <code>.placeholder</code>. It renders as a block of
+  <code>currentcolor</code> at 50 % opacity, sized by its content or a width utility. The animations
+  <code>.placeholder-glow</code> and <code>.placeholder-wave</code> are CSS keyframes, so they run with no
+  script. Swapping the skeleton for real content is your job — the component is only the look.
+</p>
+<ul>
+  <li><strong>Baseline:</strong> plain CSS. Works everywhere.</li>
+  <li><strong>Enhancement:</strong> none needed. <code>.placeholder-wave</code> uses <code>mask-image</code>, which every current engine supports.</li>
+  <li><strong>Fallback:</strong> none needed.</li>
+</ul>
+
+<h2 id="example">Example</h2>
+<p>A card before and after its content arrives.</p>
+<x-example class="d-flex gap-4 flex-wrap">
+  <div class="card" style="width: 18rem;">
+    <svg class="card-img-top" width="100%" height="180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder" preserveAspectRatio="xMidYMid slice" focusable="false"><title>Placeholder</title><rect width="100%" height="100%" fill="#8a8f9f"></rect></svg>
+    <div class="card-body">
+      <h5 class="card-title">Card title</h5>
+      <p class="card-text">Quick example text for the card. The main event starts after the intermission.</p>
+      <a href="#!" class="btn btn-primary">Go somewhere</a>
+    </div>
+  </div>
+
+  <div class="card" aria-hidden="true" style="width: 18rem;">
+    <svg class="card-img-top" width="100%" height="180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder" preserveAspectRatio="xMidYMid slice" focusable="false"><title>Placeholder</title><rect width="100%" height="100%" fill="#8a8f9f"></rect></svg>
+    <div class="card-body">
+      <h5 class="card-title placeholder-glow">
+        <span class="placeholder col-6"></span>
+      </h5>
+      <p class="card-text placeholder-glow">
+        <span class="placeholder col-7"></span>
+        <span class="placeholder col-4"></span>
+        <span class="placeholder col-4"></span>
+        <span class="placeholder col-6"></span>
+        <span class="placeholder col-8"></span>
+      </p>
+      <a class="btn btn-primary disabled placeholder col-6" aria-disabled="true"></a>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="markup">Markup</h2>
+<p>
+  Add <code>.placeholder</code> to a <code>&lt;span&gt;</code> and give it a width — grid columns
+  (<code>.col-6</code>), width utilities (<code>.w-75</code>) or an inline style. Mark the whole skeleton
+  <code>aria-hidden="true"</code> so a screen reader does not read empty spans, and announce the load state
+  elsewhere.
+</p>
+<x-example>
+  <p aria-hidden="true">
+    <span class="placeholder col-6"></span>
+  </p>
+
+  <a class="btn btn-primary disabled placeholder col-4" aria-disabled="true"></a>
+</x-example>
+<x-callout type="info">
+  <code>.placeholder</code> uses <code>cursor: wait</code> and <code>min-height: 1em</code>, so an empty span
+  still has the height of a line of text. On a button the button padding sets the height instead.
+</x-callout>
+
+<h2 id="width">Width</h2>
+<p>Any width method works. Mix them to vary the line lengths.</p>
+<x-example>
+  <span class="placeholder col-6"></span>
+  <span class="placeholder w-75"></span>
+  <span class="placeholder" style="width: 25%;"></span>
+</x-example>
+
+<h2 id="color">Color</h2>
+<p>The block is <code>currentcolor</code>, so any <a href="../utilities/background.html">background utility</a> or <a href="../utilities/colors.html">text colour</a> recolours it.</p>
+<x-example>
+  <span class="placeholder col-12"></span>
+  <span class="placeholder col-12 bg-primary"></span>
+  <span class="placeholder col-12 bg-secondary"></span>
+  <span class="placeholder col-12 bg-success"></span>
+  <span class="placeholder col-12 bg-danger"></span>
+  <span class="placeholder col-12 bg-warning"></span>
+  <span class="placeholder col-12 bg-info"></span>
+  <span class="placeholder col-12 bg-light"></span>
+  <span class="placeholder col-12 bg-dark"></span>
+  <span class="placeholder col-12 bg-gold"></span>
+  <span class="placeholder col-12 bg-navy"></span>
+  <span class="placeholder col-12 bg-cream"></span>
+</x-example>
+
+<h2 id="sizing">Sizing</h2>
+<p>
+  Height follows the font size of the parent. <code>.placeholder-lg</code>, <code>.placeholder-sm</code> and
+  <code>.placeholder-xs</code> change the minimum height (1.2em, 0.8em, 0.6em).
+</p>
+<x-example>
+  <span class="placeholder col-12 placeholder-lg"></span>
+  <span class="placeholder col-12"></span>
+  <span class="placeholder col-12 placeholder-sm"></span>
+  <span class="placeholder col-12 placeholder-xs"></span>
+</x-example>
+
+<h2 id="animation">Animation</h2>
+<p>
+  Put <code>.placeholder-glow</code> or <code>.placeholder-wave</code> on the parent. Glow pulses the opacity
+  of every <code>.placeholder</code> inside. Wave slides a gradient mask across the parent. Both are CSS
+  <code>@keyframes</code> on a 2s loop, and both respect <code>prefers-reduced-motion</code> by stopping.
+</p>
+<x-example>
+  <p class="placeholder-glow">
+    <span class="placeholder col-12"></span>
+  </p>
+
+  <p class="placeholder-wave">
+    <span class="placeholder col-12"></span>
+  </p>
+</x-example>
+
+<h2 id="css">CSS</h2>
+<p>There are no CSS variables for placeholders. The rules are small enough to read in full:</p>
+<x-code lang="css">
+.placeholder {
+  display: inline-block;
+  min-height: 1em;
+  vertical-align: middle;
+  cursor: wait;
+  background-color: currentcolor;
+  opacity: 0.5;
+}
+
+.placeholder-xs { min-height: 0.6em; }
+.placeholder-sm { min-height: 0.8em; }
+.placeholder-lg { min-height: 1.2em; }
+
+.placeholder-glow .placeholder {
+  animation: placeholder-glow 2s ease-in-out infinite;
+}
+
+.placeholder-wave {
+  mask-image: linear-gradient(130deg, #000 55%, rgba(0, 0, 0, 0.8) 75%, #000 95%);
+  mask-size: 200% 100%;
+  animation: placeholder-wave 2s linear infinite;
+}
+</x-code>

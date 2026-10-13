@@ -1,0 +1,101 @@
+<!--
+title: Object fit
+description: Use the object fit utilities to modify how the content of a replaced element, such as an img or video, should be resized to fit its container.
+section: Utilities
+order: 10
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  Change the value of the <code>object-fit</code> property with our responsive <code>object-fit</code> utility
+  classes. This property tells the content to fill the parent container in a variety of ways, such as
+  preserving the aspect ratio or stretching to take up as much space as possible.
+</p>
+<p>Classes for the value of <code>object-fit</code> are named using the format <code>.object-fit-{value}</code>. Choose from the following values:</p>
+<ul>
+  <li><code>contain</code></li>
+  <li><code>cover</code></li>
+  <li><code>fill</code></li>
+  <li><code>scale</code> (for scale-down)</li>
+  <li><code>none</code></li>
+</ul>
+<p>
+  The utility only sets <code>object-fit</code>. The element still needs a width and height to fit into — here
+  the <a href="sizing.html">sizing</a> and <a href="../helpers/ratio.html">ratio</a> helpers do the job.
+</p>
+
+<h2 id="examples">Examples</h2>
+<p>
+  Add the <code>object-fit-{value}</code> class to the replaced element. The placeholders are inline SVGs with
+  a fixed <code>viewBox</code>, which behave exactly like a 320×240 photo would.
+</p>
+<x-example class="d-flex flex-wrap gap-3 align-items-start">
+  <svg class="object-fit-contain border rounded" width="200" height="120" viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: object-fit-contain"><rect width="320" height="240" fill="var(--bs-navy-500)"/><circle cx="160" cy="120" r="80" fill="var(--bs-gold-500)"/><text x="160" y="126" fill="var(--bs-navy-900)" text-anchor="middle" font-size="20">contain</text></svg>
+  <svg class="object-fit-cover border rounded" width="200" height="120" viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: object-fit-cover"><rect width="320" height="240" fill="var(--bs-navy-500)"/><circle cx="160" cy="120" r="80" fill="var(--bs-gold-500)"/><text x="160" y="126" fill="var(--bs-navy-900)" text-anchor="middle" font-size="20">cover</text></svg>
+  <svg class="object-fit-fill border rounded" width="200" height="120" viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: object-fit-fill"><rect width="320" height="240" fill="var(--bs-navy-500)"/><circle cx="160" cy="120" r="80" fill="var(--bs-gold-500)"/><text x="160" y="126" fill="var(--bs-navy-900)" text-anchor="middle" font-size="20">fill</text></svg>
+  <svg class="object-fit-scale border rounded" width="200" height="120" viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: object-fit-scale"><rect width="320" height="240" fill="var(--bs-navy-500)"/><circle cx="160" cy="120" r="80" fill="var(--bs-gold-500)"/><text x="160" y="126" fill="var(--bs-navy-900)" text-anchor="middle" font-size="20">scale</text></svg>
+  <svg class="object-fit-none border rounded" width="200" height="120" viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: object-fit-none"><rect width="320" height="240" fill="var(--bs-navy-500)"/><circle cx="160" cy="120" r="80" fill="var(--bs-gold-500)"/><text x="160" y="126" fill="var(--bs-navy-900)" text-anchor="middle" font-size="20">none</text></svg>
+</x-example>
+<x-callout type="info">
+  An inline <code>&lt;svg&gt;</code> with a <code>viewBox</code> is a replaced element for the purpose of
+  <code>object-fit</code> only when its <code>preserveAspectRatio</code> is left at the default. With
+  <code>fill</code> and <code>none</code> the browser lets the SVG scale through its own
+  <code>viewBox</code> rules, so those two may look identical to <code>contain</code>. On an
+  <code>&lt;img&gt;</code> or <code>&lt;video&gt;</code> every value behaves as described.
+</x-callout>
+
+<h2 id="responsive">Responsive</h2>
+<p>
+  Responsive variations also exist for each <code>object-fit</code> value using the format
+  <code>.object-fit-{breakpoint}-{value}</code>, for the following breakpoint abbreviations:
+  <code>sm</code>, <code>md</code>, <code>lg</code>, <code>xl</code>, and <code>xxl</code>. Classes can be
+  combined for various effects as you need.
+</p>
+<x-example class="d-flex flex-wrap gap-3 align-items-start">
+  <svg class="object-fit-sm-contain border rounded" width="200" height="120" viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: object-fit-sm-contain"><rect width="320" height="240" fill="var(--bs-navy-700)"/><circle cx="160" cy="120" r="80" fill="var(--bs-gold-300)"/><text x="160" y="126" fill="var(--bs-navy-900)" text-anchor="middle" font-size="18">sm-contain</text></svg>
+  <svg class="object-fit-md-contain border rounded" width="200" height="120" viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: object-fit-md-contain"><rect width="320" height="240" fill="var(--bs-navy-700)"/><circle cx="160" cy="120" r="80" fill="var(--bs-gold-300)"/><text x="160" y="126" fill="var(--bs-navy-900)" text-anchor="middle" font-size="18">md-contain</text></svg>
+  <svg class="object-fit-lg-contain border rounded" width="200" height="120" viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: object-fit-lg-contain"><rect width="320" height="240" fill="var(--bs-navy-700)"/><circle cx="160" cy="120" r="80" fill="var(--bs-gold-300)"/><text x="160" y="126" fill="var(--bs-navy-900)" text-anchor="middle" font-size="18">lg-contain</text></svg>
+  <svg class="object-fit-xl-contain border rounded" width="200" height="120" viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: object-fit-xl-contain"><rect width="320" height="240" fill="var(--bs-navy-700)"/><circle cx="160" cy="120" r="80" fill="var(--bs-gold-300)"/><text x="160" y="126" fill="var(--bs-navy-900)" text-anchor="middle" font-size="18">xl-contain</text></svg>
+  <svg class="object-fit-xxl-contain border rounded" width="200" height="120" viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: object-fit-xxl-contain"><rect width="320" height="240" fill="var(--bs-navy-700)"/><circle cx="160" cy="120" r="80" fill="var(--bs-gold-300)"/><text x="160" y="126" fill="var(--bs-navy-900)" text-anchor="middle" font-size="18">xxl-contain</text></svg>
+</x-example>
+<p>All the classes:</p>
+<ul>
+  <li><code>.object-fit-contain</code>, <code>.object-fit-cover</code>, <code>.object-fit-fill</code>, <code>.object-fit-scale</code>, <code>.object-fit-none</code></li>
+  <li><code>.object-fit-sm-contain</code>, <code>-cover</code>, <code>-fill</code>, <code>-scale</code>, <code>-none</code></li>
+  <li><code>.object-fit-md-contain</code>, <code>-cover</code>, <code>-fill</code>, <code>-scale</code>, <code>-none</code></li>
+  <li><code>.object-fit-lg-contain</code>, <code>-cover</code>, <code>-fill</code>, <code>-scale</code>, <code>-none</code></li>
+  <li><code>.object-fit-xl-contain</code>, <code>-cover</code>, <code>-fill</code>, <code>-scale</code>, <code>-none</code></li>
+  <li><code>.object-fit-xxl-contain</code>, <code>-cover</code>, <code>-fill</code>, <code>-scale</code>, <code>-none</code></li>
+</ul>
+
+<h2 id="video">Video</h2>
+<p>
+  The <code>.object-fit-{value}</code> and responsive <code>.object-fit-{breakpoint}-{value}</code> utilities
+  also work on <code>&lt;video&gt;</code> elements. A full-bleed arena-cam loop that must never letterbox is
+  the usual case:
+</p>
+<x-code lang="html">
+<video class="object-fit-cover w-100" style="height: 240px" autoplay muted loop playsinline>
+  <source src="arena-cam.mp4" type="video/mp4">
+</video>
+</x-code>
+<p>
+  Pair it with <a href="../helpers/ratio.html">.ratio</a> when the box should keep a fixed aspect instead
+  of a fixed height.
+</p>
+
+<h2 id="css">CSS</h2>
+<x-code lang="scss">
+"object-fit": (
+  responsive: true,
+  property: object-fit,
+  values: (
+    contain: contain,
+    cover: cover,
+    fill: fill,
+    scale: scale-down,
+    none: none,
+  )
+),
+</x-code>

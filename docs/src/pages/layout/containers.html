@@ -1,0 +1,134 @@
+<!--
+title: Containers
+description: The outermost box that pads, centers and caps the width of your content at each breakpoint.
+section: Layout
+order: 2
+-->
+<x-toc></x-toc>
+
+<h2 id="how-they-work">How they work</h2>
+<p>
+  Containers are the most basic layout element and are required when using the default
+  <a href="grid.html">grid</a>. A container sets a <code>width: 100%</code>, horizontal padding of half the
+  gutter (<code>.75rem</code> each side), and <code>margin-inline: auto</code> to center. At each
+  <a href="breakpoints.html">breakpoint</a> it picks up a <code>max-width</code>.
+</p>
+<p>Three kinds ship, unchanged from Bootstrap:</p>
+<ul>
+  <li><code>.container</code> — a <code>max-width</code> at every breakpoint.</li>
+  <li><code>.container-{breakpoint}</code> — <code>width: 100%</code> until the named breakpoint, then capped.</li>
+  <li><code>.container-fluid</code> — <code>width: 100%</code> always.</li>
+</ul>
+<p>The widths, which are Bootstrap's defaults:</p>
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th scope="col"></th>
+      <th scope="col">Extra small<br><span class="fw-normal">&lt;576px</span></th>
+      <th scope="col">Small<br><span class="fw-normal">≥576px</span></th>
+      <th scope="col">Medium<br><span class="fw-normal">≥768px</span></th>
+      <th scope="col">Large<br><span class="fw-normal">≥992px</span></th>
+      <th scope="col">X-Large<br><span class="fw-normal">≥1200px</span></th>
+      <th scope="col">XX-Large<br><span class="fw-normal">≥1400px</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row"><code>.container</code></th><td>100%</td><td>540px</td><td>720px</td><td>960px</td><td>1140px</td><td>1320px</td></tr>
+    <tr><th scope="row"><code>.container-sm</code></th><td>100%</td><td>540px</td><td>720px</td><td>960px</td><td>1140px</td><td>1320px</td></tr>
+    <tr><th scope="row"><code>.container-md</code></th><td>100%</td><td>100%</td><td>720px</td><td>960px</td><td>1140px</td><td>1320px</td></tr>
+    <tr><th scope="row"><code>.container-lg</code></th><td>100%</td><td>100%</td><td>100%</td><td>960px</td><td>1140px</td><td>1320px</td></tr>
+    <tr><th scope="row"><code>.container-xl</code></th><td>100%</td><td>100%</td><td>100%</td><td>100%</td><td>1140px</td><td>1320px</td></tr>
+    <tr><th scope="row"><code>.container-xxl</code></th><td>100%</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td><td>1320px</td></tr>
+    <tr><th scope="row"><code>.container-fluid</code></th><td>100%</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td></tr>
+  </tbody>
+</table>
+
+<h2 id="default-container">Default container</h2>
+<p>A responsive, fixed-width container. Its <code>max-width</code> steps up at each breakpoint.</p>
+<x-example>
+  <div class="container border bg-body-tertiary p-3">
+    Main event container. Capped at 1320px on the widest screens.
+  </div>
+</x-example>
+<x-code lang="html">
+<div class="container">
+  <!-- Content here -->
+</div>
+</x-code>
+
+<h2 id="responsive-containers">Responsive containers</h2>
+<p>
+  Responsive containers stay at <code>width: 100%</code> until the named breakpoint is reached, then take the
+  <code>max-width</code> for that breakpoint and all the larger ones. Handy for a page that should bleed
+  edge-to-edge on phones but settle into a column on a desk.
+</p>
+<x-example>
+  <div class="container-md border bg-body-tertiary p-3">
+    <code>.container-md</code> — full width below 768px, then capped.
+  </div>
+</x-example>
+<x-code lang="html">
+<div class="container-sm">100% wide until small breakpoint</div>
+<div class="container-md">100% wide until medium breakpoint</div>
+<div class="container-lg">100% wide until large breakpoint</div>
+<div class="container-xl">100% wide until extra large breakpoint</div>
+<div class="container-xxl">100% wide until extra extra large breakpoint</div>
+</x-code>
+
+<h2 id="fluid-containers">Fluid containers</h2>
+<p>Use <code>.container-fluid</code> for a full-width container spanning the entire viewport. The docs navbar above uses one.</p>
+<x-example>
+  <div class="container-fluid border bg-body-tertiary p-3">
+    Fluid — always 100% of the parent, padding on both sides.
+  </div>
+</x-example>
+<x-code lang="html">
+<div class="container-fluid">
+  ...
+</div>
+</x-code>
+
+<h2 id="sass">Sass</h2>
+<p>
+  The theme leaves these at Bootstrap's defaults. Override them before importing
+  <code>@ropebreak/bootstrap/scss/rb-bootstrap</code> if your product wants a narrower reading column.
+</p>
+
+<h3 id="sass-variables">Variables</h3>
+<x-code lang="scss">
+$container-max-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1140px,
+  xxl: 1320px
+);
+
+$container-padding-x: $grid-gutter-width; // 1.5rem → .75rem each side
+</x-code>
+
+<h3 id="sass-mixins">Mixins</h3>
+<p>
+  <code>make-container()</code> builds a container from a custom class. Combine it with a width if you want
+  the max-width behaviour.
+</p>
+<x-code lang="scss">
+// Source mixin
+@mixin make-container($padding-x: $container-padding-x) {
+  width: 100%;
+  padding-right: $padding-x;
+  padding-left: $padding-x;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+// Usage: a 42rem reading column for match reports
+.container-report {
+  @include make-container();
+  max-width: 42rem;
+}
+</x-code>
+<p>
+  Because the padding comes from <code>--bs-gutter-x</code>, a row placed directly inside a container cancels
+  it with its negative margin. That is why <a href="grid.html">rows live inside containers</a>.
+</p>

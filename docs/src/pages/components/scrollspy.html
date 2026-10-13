@@ -1,0 +1,244 @@
+<!--
+title: Scrollspy
+description: Highlight the nav link for the section in view — a scroll-driven animation, with a plain anchor list underneath.
+section: Components
+order: 30
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  Scrollspy is the one component that is <em>enhancement only</em>. Wrap a nav and the content in
+  <code>.scrollspy</code>. Each direct child of <code>.scrollspy-content</code> is a section with its own
+  <code>view-timeline</code>; the <em>n</em>th link in the nav runs an animation on the <em>n</em>th section's
+  timeline, and that animation is simply "look active". When a section occupies the top of the scrollport,
+  its link is highlighted. Scroll past it and the highlight moves on.
+</p>
+<ul>
+  <li><strong>Baseline:</strong> a nav of anchor links. Click one and the browser scrolls to the section. Nothing is highlighted.</li>
+  <li><strong>Enhancement:</strong> scroll-driven animations with <code>timeline-scope</code> (Chrome 116+, Safari 26, Firefox behind a flag). The highlight follows the scroll position.</li>
+  <li><strong>Fallback:</strong> the baseline is the fallback. There is no scripted path.</li>
+</ul>
+<x-callout type="info">
+  Pairing is by position: the first link spies the first section, and so on, up to 12. Links can be
+  <code>.nav-link</code>s inside a <code>.nav</code> (with or without <code>.nav-item</code> wrappers) or
+  <code>.list-group-item</code>s in a <code>.list-group</code>. The nav and the content do not have to be
+  siblings — only descendants of the same <code>.scrollspy</code>.
+</x-callout>
+<p>
+  The scroll container is whatever scrolls the sections. In the demos below <code>.scrollspy-content</code>
+  has a fixed height and <code>overflow-y: auto</code> (the docs helper <code>.docs-scroll-demo</code>). Leave
+  that off and the document itself is the scroller, which is the usual case for a page with a sticky sidebar.
+</p>
+
+<h2 id="example-with-navbar">Example with nav pills</h2>
+<p>A horizontal pill nav above a scrolling box. Scroll the box, or click a pill.</p>
+<x-example>
+  <div class="scrollspy" style="--bs-scrollspy-offset: 0px">
+    <ul class="nav nav-pills mb-4">
+      <li class="nav-item"><a class="nav-link" href="#scrollspy-heading-1">First</a></li>
+      <li class="nav-item"><a class="nav-link" href="#scrollspy-heading-2">Second</a></li>
+      <li class="nav-item"><a class="nav-link" href="#scrollspy-heading-3">Third</a></li>
+      <li class="nav-item"><a class="nav-link" href="#scrollspy-heading-4">Fourth</a></li>
+      <li class="nav-item"><a class="nav-link" href="#scrollspy-heading-5">Fifth</a></li>
+    </ul>
+    <div class="scrollspy-content docs-scroll-demo px-4 pb-8">
+      <section id="scrollspy-heading-1" style="min-height: 220px">
+        <h4 class="pt-3">First heading</h4>
+        <p>The opening bout. Two young talents, ten minutes, a clean finish. Nobody remembers it, everybody enjoyed it.</p>
+      </section>
+      <section id="scrollspy-heading-2" style="min-height: 220px">
+        <h4 class="pt-3">Second heading</h4>
+        <p>Tag team action. One partner does the work, the other gets the pin. A tale as old as the territories.</p>
+      </section>
+      <section id="scrollspy-heading-3" style="min-height: 220px">
+        <h4 class="pt-3">Third heading</h4>
+        <p>The intercontinental title. The workhorse belt. Ladder, rope, time limit — pick a stipulation.</p>
+      </section>
+      <section id="scrollspy-heading-4" style="min-height: 220px">
+        <h4 class="pt-3">Fourth heading</h4>
+        <p>A grudge match. The promos were better than the match. The match was still good.</p>
+      </section>
+      <section id="scrollspy-heading-5" style="min-height: 220px">
+        <h4 class="pt-3">Fifth heading</h4>
+        <p>Main event. Steel cage. The crowd stands for the last five minutes and does not sit back down.</p>
+      </section>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="example-with-nested-nav">Example with nested nav</h2>
+<p>
+  Nesting is <em>visual</em> here. Because pairing is by index, keep one flat <code>.nav</code> and indent the
+  sub-links with a margin utility. A real nested <code>&lt;ul class="nav"&gt;</code> would restart the count
+  at 1 and spy the wrong sections.
+</p>
+<x-example>
+  <div class="scrollspy row" style="--bs-scrollspy-offset: 0px">
+    <div class="col-4">
+      <nav class="h-100 flex-column align-items-stretch pe-4 border-end">
+        <ul class="nav nav-pills flex-column">
+          <li class="nav-item"><a class="nav-link" href="#scrollspy-item-1">Item 1</a></li>
+          <li class="nav-item"><a class="nav-link" href="#scrollspy-item-2">Item 2</a></li>
+          <li class="nav-item ms-5"><a class="nav-link" href="#scrollspy-item-2-1">Item 2-1</a></li>
+          <li class="nav-item ms-5"><a class="nav-link" href="#scrollspy-item-2-2">Item 2-2</a></li>
+          <li class="nav-item"><a class="nav-link" href="#scrollspy-item-3">Item 3</a></li>
+          <li class="nav-item ms-5"><a class="nav-link" href="#scrollspy-item-3-1">Item 3-1</a></li>
+          <li class="nav-item ms-5"><a class="nav-link" href="#scrollspy-item-3-2">Item 3-2</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="col-8">
+      <div class="scrollspy-content docs-scroll-demo px-4 pb-8" style="height: 320px">
+        <div id="scrollspy-item-1" style="min-height: 320px">
+          <h4 class="pt-3">Item 1</h4>
+          <p>Top-level section. Its link is a plain pill.</p>
+        </div>
+        <div id="scrollspy-item-2" style="min-height: 160px">
+          <h4 class="pt-3">Item 2</h4>
+          <p>A parent section, short on purpose so its children come up quickly.</p>
+        </div>
+        <div id="scrollspy-item-2-1" style="min-height: 320px">
+          <h5 class="pt-3">Item 2-1</h5>
+          <p>Indented link, same mechanism. The nav item carries <code>.ms-5</code>.</p>
+        </div>
+        <div id="scrollspy-item-2-2" style="min-height: 320px">
+          <h5 class="pt-3">Item 2-2</h5>
+          <p>Fourth section, fourth link.</p>
+        </div>
+        <div id="scrollspy-item-3" style="min-height: 160px">
+          <h4 class="pt-3">Item 3</h4>
+          <p>Another parent.</p>
+        </div>
+        <div id="scrollspy-item-3-1" style="min-height: 320px">
+          <h5 class="pt-3">Item 3-1</h5>
+          <p>Sixth section, sixth link.</p>
+        </div>
+        <div id="scrollspy-item-3-2" style="min-height: 320px">
+          <h5 class="pt-3">Item 3-2</h5>
+          <p>Seventh and last.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="example-with-list-group">Example with list-group</h2>
+<p>A <a href="list-group.html">list group</a> of <code>.list-group-item-action</code> links works the same way; the active item turns gold.</p>
+<x-example>
+  <div class="scrollspy row" style="--bs-scrollspy-offset: 0px">
+    <div class="col-4">
+      <div class="list-group">
+        <a class="list-group-item list-group-item-action" href="#scrollspy-list-1">Item 1</a>
+        <a class="list-group-item list-group-item-action" href="#scrollspy-list-2">Item 2</a>
+        <a class="list-group-item list-group-item-action" href="#scrollspy-list-3">Item 3</a>
+        <a class="list-group-item list-group-item-action" href="#scrollspy-list-4">Item 4</a>
+      </div>
+    </div>
+    <div class="col-8">
+      <div class="scrollspy-content docs-scroll-demo px-4 pb-8">
+        <div id="scrollspy-list-1" style="min-height: 220px">
+          <h4 class="pt-3">Item 1</h4>
+          <p>The list group item for this section is gold while it is at the top of the box.</p>
+        </div>
+        <div id="scrollspy-list-2" style="min-height: 220px">
+          <h4 class="pt-3">Item 2</h4>
+          <p>Second section.</p>
+        </div>
+        <div id="scrollspy-list-3" style="min-height: 220px">
+          <h4 class="pt-3">Item 3</h4>
+          <p>Third section.</p>
+        </div>
+        <div id="scrollspy-list-4" style="min-height: 220px">
+          <h4 class="pt-3">Item 4</h4>
+          <p>Fourth section.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="simple-anchors">Simple anchors</h2>
+<p>
+  Any <code>.nav</code> will do. Without <code>.nav-pills</code> the active link takes the emphasis colour; with
+  <code>.nav-underline</code> it also gets the rule beneath it. Links may be direct children of the
+  <code>.nav</code>, no <code>.nav-item</code> needed.
+</p>
+<x-example>
+  <div class="scrollspy" style="--bs-scrollspy-offset: 0px">
+    <nav class="nav nav-underline mb-4">
+      <a class="nav-link" href="#scrollspy-simple-1">Red corner</a>
+      <a class="nav-link" href="#scrollspy-simple-2">Blue corner</a>
+      <a class="nav-link" href="#scrollspy-simple-3">Referee</a>
+    </nav>
+    <div class="scrollspy-content docs-scroll-demo px-4 pb-8">
+      <div id="scrollspy-simple-1" style="min-height: 220px">
+        <h4 class="pt-3">Red corner</h4>
+        <p>Weighing in at 275 pounds.</p>
+      </div>
+      <div id="scrollspy-simple-2" style="min-height: 220px">
+        <h4 class="pt-3">Blue corner</h4>
+        <p>Weighing in at 240 pounds.</p>
+      </div>
+      <div id="scrollspy-simple-3" style="min-height: 220px">
+        <h4 class="pt-3">Referee</h4>
+        <p>Counts slow when it matters.</p>
+      </div>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="usage">Usage</h2>
+<ul>
+  <li><strong>Offset.</strong> <code>--bs-scrollspy-offset</code> on <code>.scrollspy</code> is a <code>view-timeline-inset</code> at the top of the scrollport. Set it to the height of a fixed header (e.g. <code>56px</code>) so a section counts as "at the top" when it sits just below the header. Default <code>0px</code>.</li>
+  <li><strong>Sections.</strong> Only <em>direct</em> children of <code>.scrollspy-content</code> are spied. Wrap each section's heading and body together.</li>
+  <li><strong>Count.</strong> Up to 12 sections and links. More links are plain anchors.</li>
+  <li><strong>Page-level.</strong> With no height on <code>.scrollspy-content</code>, the document scrolls and the sections should be the page's own sections. Put <code>.sticky-top</code> on the nav column.</li>
+  <li><strong>Last section.</strong> A section can only reach the top if there is room to scroll it there. Give the last one enough height, or pad the bottom of the scroller — the demos use <code>.pb-8</code>.</li>
+  <li><strong>At rest.</strong> The active range starts the moment a section's top edge passes the (inset) top of the scrollport, so before any scrolling nothing is highlighted. If you want the first link lit on load, set <code>--bs-scrollspy-offset: 1px</code> — the first section is then already one pixel "past" the edge.</li>
+  <li><strong>Smooth scrolling</strong> is the browser's; add <code>scroll-behavior: smooth</code> to the scroller if you want it.</li>
+</ul>
+
+<h2 id="accessibility">Accessibility</h2>
+<ul>
+  <li>The links are real anchors, so the baseline is fully accessible without the enhancement.</li>
+  <li>The highlight is purely visual; it does not change <code>aria-current</code>. Nothing is announced as the user scrolls, which is the same as Bootstrap's behaviour.</li>
+  <li>Give every section a heading with the same text as its link.</li>
+  <li>Scroll-driven animations are not affected by <code>prefers-reduced-motion</code> because nothing moves — the state follows the user's own scrolling.</li>
+</ul>
+
+<h2 id="css">CSS</h2>
+<p>One custom property:</p>
+<x-code lang="css">
+.scrollspy {
+  --bs-scrollspy-offset: 0px;   /* top inset of the scrollport; match a fixed header */
+}
+</x-code>
+<p>The active colours reuse the nav and list-group variables, so overriding those overrides the spy:</p>
+<x-code lang="scss">
+@keyframes rb-spy-nav {
+  from, to {
+    color: var(--bs-nav-pills-link-active-color, var(--bs-emphasis-color));
+    background-color: var(--bs-nav-pills-link-active-bg, transparent);
+    border-bottom-color: currentcolor;
+  }
+}
+
+@keyframes rb-spy-list {
+  from, to {
+    color: var(--bs-list-group-active-color);
+    background-color: var(--bs-list-group-active-bg);
+    border-color: var(--bs-list-group-active-border-color);
+  }
+}
+</x-code>
+<p>Behavioural selectors, all inside <code>@supports (timeline-scope: --rb) and (animation-timeline: --rb)</code>:</p>
+<x-code lang="scss">
+.scrollspy                                   // timeline-scope: --rb-spy-1 … --rb-spy-12
+.scrollspy-content > :nth-child(n)           // view-timeline-name: --rb-spy-n; inset from --bs-scrollspy-offset
+.scrollspy .nav > :nth-child(n) > .nav-link,
+.scrollspy .nav > .nav-link:nth-child(n),
+.scrollspy .list-group > :nth-child(n)       // animation-timeline: --rb-spy-n
+.scrollspy .nav .nav-link                    // animation: rb-spy-nav; animation-range: exit 0% exit 100%
+.scrollspy .list-group > .list-group-item    // animation: rb-spy-list; same range
+</x-code>

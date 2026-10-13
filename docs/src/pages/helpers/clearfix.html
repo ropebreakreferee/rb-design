@@ -1,0 +1,52 @@
+<!--
+title: Clearfix
+description: Clear floated content inside a container with a single class.
+section: Helpers
+order: 1
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  Add <code>.clearfix</code> to a parent whose children are floated. The helper puts an empty
+  <code>::after</code> pseudo-element with <code>clear: both</code> at the end, so the parent grows to wrap
+  its floats. Nothing about it changes in this theme; it is listed here because the
+  <a href="../utilities/float.html">float utilities</a> depend on it.
+</p>
+<x-code lang="html">
+<div class="clearfix">…</div>
+</x-code>
+<p>Or use the mixin in your own Sass.</p>
+<x-code lang="scss">
+.element {
+  @include clearfix;
+}
+</x-code>
+
+<h2 id="example">Example</h2>
+<p>
+  Two floated buttons. Without <code>.clearfix</code> the bordered wrapper would collapse to zero height and the
+  buttons would hang outside it.
+</p>
+<x-example>
+  <div class="bg-info clearfix rounded-1 p-2">
+    <button type="button" class="btn btn-secondary float-start">Red corner</button>
+    <button type="button" class="btn btn-secondary float-end">Blue corner</button>
+  </div>
+</x-example>
+<p>Compare the same markup with the helper removed. The wrapper is only as tall as its padding.</p>
+<x-example>
+  <div class="bg-info rounded-1 p-2 mb-7">
+    <button type="button" class="btn btn-secondary float-start">Red corner</button>
+    <button type="button" class="btn btn-secondary float-end">Blue corner</button>
+  </div>
+</x-example>
+
+<h2 id="when-to-use-it">When to use it</h2>
+<ul>
+  <li>Legacy float layouts, images floated inside prose, and <code>.float-*</code> utilities.</li>
+  <li>
+    New layouts should reach for <a href="../utilities/flex.html">flex</a> or the
+    <a href="../layout/css-grid.html">CSS grid</a> instead. Flex and grid containers never need a clearfix.
+  </li>
+</ul>

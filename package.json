@@ -1,0 +1,40 @@
+{
+  "name": "@ropebreak/bootstrap",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RopeBreak Bootstrap 5.3 SCSS theme \u2014 design-token driven, zero JavaScript",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./dist/rb-bootstrap.css",
+    "./css": "./dist/rb-bootstrap.css",
+    "./css/min": "./dist/rb-bootstrap.min.css",
+    "./scss/*": "./scss/*"
+  },
+  "files": [
+    "dist",
+    "scss",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "npm run build:css && npm run build:docs",
+    "build:css": "node scripts/build-css.mjs",
+    "build:docs": "node scripts/build-docs.mjs",
+    "watch": "node scripts/build-css.mjs --watch",
+    "serve": "node scripts/serve-docs.mjs",
+    "lint": "stylelint \"scss/**/*.scss\"",
+    "format": "prettier --write \"scss/**/*.scss\" \"scripts/**/*.mjs\" \"docs/src/assets/*.css\"",
+    "format:check": "prettier --check \"scss/**/*.scss\" \"scripts/**/*.mjs\" \"docs/src/assets/*.css\"",
+    "test": "node scripts/test.mjs",
+    "check": "npm run format:check && npm run lint && npm run build && npm test && npm run e2e",
+    "e2e": "node scripts/e2e.mjs"
+  },
+  "devDependencies": {
+    "bootstrap": "5.3.8",
+    "playwright-core": "^1.64.0",
+    "prettier": "3.9.10",
+    "sass": "1.105.1",
+    "stylelint": "17.16.0",
+    "stylelint-config-standard-scss": "17.0.0"
+  }
+}

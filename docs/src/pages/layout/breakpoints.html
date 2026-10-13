@@ -1,0 +1,169 @@
+<!--
+title: Breakpoints
+description: The six viewport widths that drive every responsive class, container and media query in the theme.
+section: Layout
+order: 1
+-->
+<x-toc></x-toc>
+
+<h2 id="core-concepts">Core concepts</h2>
+<p>
+  A breakpoint is a viewport width at which the layout is allowed to change. rb-bootstrap keeps Bootstrap's
+  six breakpoints untouched. Everything responsive — the <a href="grid.html">grid</a>,
+  <a href="containers.html">containers</a>, <a href="../utilities/display.html">display</a> and
+  <a href="../utilities/flex.html">flex</a> utilities, the offcanvas and navbar components — reads from the
+  same <code>$grid-breakpoints</code> map.
+</p>
+<ul>
+  <li><strong>Mobile first.</strong> Styles apply from a breakpoint upwards. Write the small layout first and add <code>md</code>, <code>lg</code> … classes to widen it.</li>
+  <li><strong>Media queries use <code>min-width</code>.</strong> A <code>max-width</code> mixin exists for the rare "only below this" case.</li>
+  <li><strong>Infixes name the breakpoint.</strong> <code>.col-md-6</code>, <code>.d-lg-none</code>, <code>.g-xl-6</code> — the same word wherever it appears. The smallest breakpoint, <code>xs</code>, has no infix.</li>
+</ul>
+
+<h2 id="available-breakpoints">Available breakpoints</h2>
+<p>
+  The values are pixel widths because they target device classes, not type sizes. They are also exported as
+  CSS variables (<code>--bs-breakpoint-sm</code> …) on <code>:root</code> for use in your own code.
+</p>
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">Breakpoint</th>
+      <th scope="col">Class infix</th>
+      <th scope="col">Dimensions</th>
+      <th scope="col">CSS variable</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Extra small</td><td><em>none</em></td><td>&lt; 576px</td><td><code>--bs-breakpoint-xs: 0</code></td></tr>
+    <tr><td>Small</td><td><code>sm</code></td><td>≥ 576px</td><td><code>--bs-breakpoint-sm: 576px</code></td></tr>
+    <tr><td>Medium</td><td><code>md</code></td><td>≥ 768px</td><td><code>--bs-breakpoint-md: 768px</code></td></tr>
+    <tr><td>Large</td><td><code>lg</code></td><td>≥ 992px</td><td><code>--bs-breakpoint-lg: 992px</code></td></tr>
+    <tr><td>Extra large</td><td><code>xl</code></td><td>≥ 1200px</td><td><code>--bs-breakpoint-xl: 1200px</code></td></tr>
+    <tr><td>Extra extra large</td><td><code>xxl</code></td><td>≥ 1400px</td><td><code>--bs-breakpoint-xxl: 1400px</code></td></tr>
+  </tbody>
+</table>
+<p>The map in Sass:</p>
+<x-code lang="scss">
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1400px
+);
+</x-code>
+<x-callout type="info">
+  Note the docs site itself switches from an offcanvas sidebar to a fixed one at <code>lg</code>. That is the
+  same breakpoint the <a href="../components/navbar.html">navbar</a> uses to stop collapsing.
+</x-callout>
+
+<h2 id="media-queries">Media queries</h2>
+<p>
+  Bootstrap ships four mixins. Each takes a key from <code>$grid-breakpoints</code>. The theme does not alter
+  them; it only passes different values through them.
+</p>
+
+<h3 id="min-width">Min-width</h3>
+<p>The default. Styles apply at that width and everything above it.</p>
+<x-code lang="scss">
+// No media query for `xs` since it is the baseline
+@include media-breakpoint-up(sm) { ... }
+@include media-breakpoint-up(md) { ... }
+@include media-breakpoint-up(lg) { ... }
+@include media-breakpoint-up(xl) { ... }
+@include media-breakpoint-up(xxl) { ... }
+
+// Example: give the ring-card a border only from md up
+.ring-card {
+  @include media-breakpoint-up(md) {
+    border: var(--bs-border-width) solid var(--bs-border-color);
+  }
+}
+</x-code>
+<p>Compiled output:</p>
+<x-code lang="css">
+@media (min-width: 576px) { ... }
+@media (min-width: 768px) { ... }
+@media (min-width: 992px) { ... }
+@media (min-width: 1200px) { ... }
+@media (min-width: 1400px) { ... }
+</x-code>
+
+<h3 id="max-width">Max-width</h3>
+<p>
+  Occasionally you need the opposite direction. <code>media-breakpoint-down</code> targets everything
+  <em>below</em> the named breakpoint. The value is <code>breakpoint − .02px</code> to avoid overlap at
+  fractional viewport widths.
+</p>
+<x-code lang="scss">
+// No media query necessary for xxl since there is nothing above it
+@include media-breakpoint-down(sm) { ... }
+@include media-breakpoint-down(md) { ... }
+@include media-breakpoint-down(lg) { ... }
+@include media-breakpoint-down(xl) { ... }
+@include media-breakpoint-down(xxl) { ... }
+
+// Example: stack the tale-of-the-tape below md
+.tape {
+  @include media-breakpoint-down(md) {
+    flex-direction: column;
+  }
+}
+</x-code>
+<x-code lang="css">
+@media (max-width: 575.98px) { ... }
+@media (max-width: 767.98px) { ... }
+@media (max-width: 991.98px) { ... }
+@media (max-width: 1199.98px) { ... }
+@media (max-width: 1399.98px) { ... }
+</x-code>
+
+<h3 id="single-breakpoint">Single breakpoint</h3>
+<p>Target one breakpoint only — its minimum up to the next breakpoint's minimum.</p>
+<x-code lang="scss">
+@include media-breakpoint-only(xs) { ... }
+@include media-breakpoint-only(sm) { ... }
+@include media-breakpoint-only(md) { ... }
+@include media-breakpoint-only(lg) { ... }
+@include media-breakpoint-only(xl) { ... }
+@include media-breakpoint-only(xxl) { ... }
+</x-code>
+<p>For example, <code>media-breakpoint-only(md)</code> compiles to:</p>
+<x-code lang="css">
+@media (min-width: 768px) and (max-width: 991.98px) { ... }
+</x-code>
+
+<h3 id="between-breakpoints">Between breakpoints</h3>
+<p>Span a range with a lower and an upper key.</p>
+<x-code lang="scss">
+@include media-breakpoint-between(md, xl) { ... }
+</x-code>
+<x-code lang="css">
+@media (min-width: 768px) and (max-width: 1199.98px) { ... }
+</x-code>
+
+<h2 id="infix-naming">Infix naming</h2>
+<p>
+  Every responsive class follows <code>.{property}-{infix}-{value}</code>. Leave the infix out for the
+  <code>xs</code> baseline. A few examples from this theme, all using the same six keys:
+</p>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Pattern</th><th scope="col">Examples</th><th scope="col">Page</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>.col-{bp}-{n}</code></td><td><code>.col-6</code>, <code>.col-md-4</code>, <code>.col-xxl-auto</code></td><td><a href="grid.html">Grid</a></td></tr>
+    <tr><td><code>.g-{bp}-{0–8}</code></td><td><code>.g-4</code>, <code>.gx-lg-7</code>, <code>.gy-md-0</code></td><td><a href="gutters.html">Gutters</a></td></tr>
+    <tr><td><code>.g-col-{bp}-{n}</code></td><td><code>.g-col-6</code>, <code>.g-col-md-4</code></td><td><a href="css-grid.html">CSS grid</a></td></tr>
+    <tr><td><code>.container-{bp}</code></td><td><code>.container-md</code>, <code>.container-xxl</code></td><td><a href="containers.html">Containers</a></td></tr>
+    <tr><td><code>.d-{bp}-{value}</code></td><td><code>.d-none</code>, <code>.d-lg-flex</code></td><td><a href="../utilities/display.html">Display</a></td></tr>
+    <tr><td><code>.order-{bp}-{n}</code>, <code>.offset-{bp}-{n}</code></td><td><code>.order-md-first</code>, <code>.offset-lg-3</code></td><td><a href="columns.html">Columns</a></td></tr>
+    <tr><td><code>.table-responsive-{bp}</code></td><td><code>.table-responsive-md</code></td><td><a href="../content/tables.html">Tables</a></td></tr>
+  </tbody>
+</table>
+<p>
+  The infix always refers to a <code>min-width</code>. <code>.d-lg-none</code> hides the element at
+  <code>lg</code> <em>and above</em>, not only at <code>lg</code>.
+</p>

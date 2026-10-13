@@ -1,0 +1,143 @@
+// Token compatibility layer.
+//
+// Re-emits the `@ropebreak/design` custom properties so markup written
+// against `tokens.css` keeps working. The semantic layer is aliased onto
+// Bootstrap's own variables so both layers always agree — including inside
+// `[data-bs-theme]` regions. The raw `--rb-*` palette is private.
+
+:root,
+[data-bs-theme="light"] {
+  // Palette — raw values (private)
+  @each $name, $value in $rb-palette {
+    --rb-#{$name}: #{$value};
+  }
+
+  // Semantic — aliased onto Bootstrap
+  --color-bg: var(--#{$prefix}body-bg);
+  --color-bg-elevated: var(--#{$prefix}tertiary-bg);
+  --color-fg: var(--#{$prefix}body-color);
+  --color-fg-muted: var(--#{$prefix}secondary-color);
+  --color-accent: var(--#{$prefix}primary);
+  --color-accent-fg: #{$rb-navy-900};
+  --color-link: var(--#{$prefix}link-color);
+  --color-link-hover: var(--#{$prefix}link-hover-color);
+  --color-border: var(--#{$prefix}border-color);
+  --color-danger: var(--#{$prefix}danger);
+  --color-success: var(--#{$prefix}success);
+
+  // Typography
+  --#{$prefix}font-display: #{inspect($rb-font-display)};
+  --font-sans: var(--#{$prefix}font-sans-serif);
+  --font-display: var(--#{$prefix}font-display);
+  --font-mono: var(--#{$prefix}font-monospace);
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --font-size-3xl: 3rem;
+  --line-height-tight: 1.15;
+  --line-height-normal: 1.5;
+  --line-height-loose: 1.75;
+
+  // Spacing — 4px base
+  @each $key, $value in $spacers {
+    --space-#{$key}: #{$value};
+  }
+
+  // Radius
+  --radius-sm: var(--#{$prefix}border-radius-sm);
+  --radius-md: var(--#{$prefix}border-radius);
+  --radius-lg: var(--#{$prefix}border-radius-lg);
+  --radius-pill: var(--#{$prefix}border-radius-pill);
+
+  // Shadow
+  --shadow-sm: var(--#{$prefix}box-shadow-sm);
+  --shadow-md: var(--#{$prefix}box-shadow);
+
+  // Motion
+  --duration-fast: #{$rb-duration-fast};
+  --duration-base: #{$rb-duration-base};
+  --duration-slow: #{$rb-duration-slow};
+  --ease-standard: #{$rb-ease-standard};
+  --ease-emphasized: #{$rb-ease-emphasized};
+  --#{$prefix}transition-base: #{$transition-base};
+  --#{$prefix}transition-fade: #{$transition-fade};
+  --#{$prefix}transition-collapse: #{$transition-collapse};
+
+  // Z-index
+  --z-base: 0;
+  --z-dropdown: #{map-get($zindex-levels, dropdown)};
+  --z-modal: #{map-get($zindex-levels, modal)};
+  --z-toast: #{map-get($zindex-levels, toast)};
+}
+
+// Dark-mode values that Bootstrap compiles statically: the accent swaps from
+// gold-700 to gold-500 and shadows deepen.
+@include color-mode(dark, true) {
+  --#{$prefix}primary: #{$rb-gold-500};
+  --#{$prefix}primary-rgb: #{to-rgb($rb-gold-500)};
+  --#{$prefix}focus-ring-color: #{rgba($rb-gold-500, $focus-ring-opacity)};
+  --#{$prefix}box-shadow: #{$rb-shadow-md-dark};
+  --#{$prefix}box-shadow-sm: #{$rb-shadow-sm-dark};
+  --#{$prefix}box-shadow-lg: #{$rb-shadow-md-dark};
+  --color-accent-fg: #{$rb-navy-900};
+}
+
+// Components whose accent is compiled from `$primary` at build time
+@include color-mode(dark) {
+  .btn-primary {
+    @include button-variant($rb-gold-500, $rb-gold-500);
+  }
+
+  .btn-outline-primary {
+    @include button-outline-variant($rb-gold-500);
+  }
+
+  .form-check-input:checked,
+  .form-check-input:indeterminate,
+  .btn-check:checked + .btn-outline-primary {
+    background-color: $rb-gold-500;
+    border-color: $rb-gold-500;
+  }
+
+  .form-range::-webkit-slider-thumb {
+    background-color: $rb-gold-500;
+  }
+
+  .form-range::-moz-range-thumb {
+    background-color: $rb-gold-500;
+  }
+
+  .nav-pills {
+    --#{$prefix}nav-pills-link-active-bg: #{$rb-gold-500};
+  }
+
+  .pagination {
+    --#{$prefix}pagination-active-bg: #{$rb-gold-500};
+    --#{$prefix}pagination-active-border-color: #{$rb-gold-500};
+  }
+
+  .list-group {
+    --#{$prefix}list-group-active-bg: #{$rb-gold-500};
+    --#{$prefix}list-group-active-border-color: #{$rb-gold-500};
+  }
+
+  .progress,
+  .progress-stacked {
+    --#{$prefix}progress-bar-bg: #{$rb-gold-500};
+  }
+
+  .dropdown-menu {
+    --#{$prefix}dropdown-link-active-bg: #{$rb-gold-500};
+  }
+
+  .accordion {
+    --#{$prefix}accordion-active-bg: #{$primary-bg-subtle-dark};
+    --#{$prefix}accordion-active-color: #{$rb-gold-300};
+  }
+}

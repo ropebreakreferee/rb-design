@@ -1,0 +1,94 @@
+<!--
+title: Vertical align
+description: Easily change the vertical alignment of inline, inline-block, inline-table, and table cell elements.
+section: Utilities
+order: 18
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  Change the alignment of elements with the <code>vertical-alignment</code> utilities. Please note that
+  vertical-align only affects inline, inline-block, inline-table, and table cell elements. It does
+  <strong>not</strong> move a block inside its parent — for that use <a href="flex.html">flex</a>
+  (<code>.align-items-center</code>) or the <a href="position.html">position</a> utilities.
+</p>
+<p>
+  Choose from <code>.align-baseline</code>, <code>.align-top</code>, <code>.align-middle</code>,
+  <code>.align-bottom</code>, <code>.align-text-bottom</code>, and <code>.align-text-top</code> as needed.
+</p>
+<p>
+  To vertically center non-inline content (like <code>&lt;div&gt;</code>s and more), use our
+  <a href="flex.html#align-items">flex box utilities</a>.
+</p>
+
+<h2 id="inline-elements">With inline elements</h2>
+<p>The spans sit in a line of larger text so the differences are visible.</p>
+<x-example>
+  <span class="align-baseline">baseline</span>
+  <span class="align-top">top</span>
+  <span class="align-middle">middle</span>
+  <span class="align-bottom">bottom</span>
+  <span class="align-text-top">text-top</span>
+  <span class="align-text-bottom">text-bottom</span>
+</x-example>
+<x-example class="fs-2 lh-1">
+  <span class="align-baseline fs-6">baseline</span>
+  <span class="align-top fs-6">top</span>
+  <span class="align-middle fs-6">middle</span>
+  <span class="align-bottom fs-6">bottom</span>
+  <span class="align-text-top fs-6">text-top</span>
+  <span class="align-text-bottom fs-6">text-bottom</span>
+  Title Card
+</x-example>
+
+<h2 id="table-cells">With table cells</h2>
+<p>
+  On a table cell the utility sets how the cell's content sits within a tall row. This is the one most
+  people want: <code>.align-middle</code> on the <code>&lt;table&gt;</code> or on a cell with a tall
+  neighbour.
+</p>
+<x-example>
+  <table class="table" style="height: 100px;">
+    <tbody>
+      <tr>
+        <td class="align-baseline">baseline</td>
+        <td class="align-top">top</td>
+        <td class="align-middle">middle</td>
+        <td class="align-bottom">bottom</td>
+        <td class="align-text-top">text-top</td>
+        <td class="align-text-bottom">text-bottom</td>
+      </tr>
+    </tbody>
+  </table>
+</x-example>
+<p>
+  <a href="../content/tables.html">Tables</a> also accept <code>.align-middle</code> on the
+  <code>&lt;table&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code> or a
+  <code>&lt;tr&gt;</code>, which cascades through the <code>--bs-table-*</code> rules to every cell.
+</p>
+
+<h2 id="icons-next-to-text">Icons next to text</h2>
+<p>
+  The classic use is an inline SVG beside a label. <code>.align-text-bottom</code> usually lines a 1 em
+  icon up with lowercase letters; <code>.align-middle</code> centres it on the x-height.
+</p>
+<x-example>
+  <p class="mb-2">
+    <svg class="align-text-bottom" width="1em" height="1em" viewBox="0 0 16 16" fill="var(--bs-gold-700)" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 1l2.2 4.6 5 .7-3.6 3.5.9 5L8 12.4 3.5 14.8l.9-5L.8 6.3l5-.7z"/></svg>
+    Title match — <code>.align-text-bottom</code>
+  </p>
+  <p class="mb-0">
+    <svg class="align-middle" width="1em" height="1em" viewBox="0 0 16 16" fill="var(--bs-gold-700)" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 1l2.2 4.6 5 .7-3.6 3.5.9 5L8 12.4 3.5 14.8l.9-5L.8 6.3l5-.7z"/></svg>
+    Title match — <code>.align-middle</code>
+  </p>
+</x-example>
+
+<h2 id="css">CSS</h2>
+<x-code lang="scss">
+"align": (
+  property: vertical-align,
+  class: align,
+  values: baseline top middle bottom text-bottom text-top
+),
+</x-code>

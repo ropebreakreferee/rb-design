@@ -1,0 +1,423 @@
+<!--
+title: Grid
+description: The twelve-column flexbox grid — containers, rows and columns, with six responsive tiers.
+section: Layout
+order: 3
+-->
+<x-toc></x-toc>
+
+<h2 id="example">Example</h2>
+<p>
+  The grid is a series of containers, rows and columns built on flexbox. It is fully responsive and mobile
+  first. The theme keeps Bootstrap's twelve columns and six tiers; what changes is the
+  <a href="gutters.html">gutter scale</a>, which follows the 4px spacing tokens.
+</p>
+<x-example>
+  <div class="container text-center">
+    <div class="row">
+      <div class="col"><div class="border bg-body-tertiary p-3">Column</div></div>
+      <div class="col"><div class="border bg-body-tertiary p-3">Column</div></div>
+      <div class="col"><div class="border bg-body-tertiary p-3">Column</div></div>
+    </div>
+  </div>
+</x-example>
+<p>Three equal-width columns on every viewport, with no breakpoint classes at all.</p>
+
+<h2 id="how-it-works">How it works</h2>
+<ul>
+  <li><strong>The grid supports six responsive breakpoints.</strong> Breakpoints are based on <code>min-width</code> media queries, so a class applies at that breakpoint and all above it. See <a href="breakpoints.html">Breakpoints</a>.</li>
+  <li><strong>Containers center and pad your content.</strong> Use <code>.container</code> for a responsive width, <code>.container-fluid</code> for 100% width, or <code>.container-{breakpoint}</code> for a mix. See <a href="containers.html">Containers</a>.</li>
+  <li><strong>Rows are wrappers for columns.</strong> Each column has horizontal padding (the gutter); the row cancels it with a negative margin so content lines up with the container edge.</li>
+  <li><strong>Columns are flexible.</strong> Twelve template columns per row. <code>.col-4</code> takes four of them. Widths are percentages, so columns stay the same size relative to the parent.</li>
+  <li><strong>Gutters are responsive and customisable.</strong> <code>.g-{0–8}</code>, <code>.gx-*</code> and <code>.gy-*</code> use the theme's nine-step scale. <code>.g-0</code> removes them.</li>
+  <li><strong>Sass variables, maps and mixins power the grid.</strong> Or skip the classes and use the mixins directly.</li>
+</ul>
+<x-callout type="info">
+  Need real two-dimensional layout? The theme also compiles Bootstrap's opt-in
+  <a href="css-grid.html">CSS grid</a> (<code>.grid</code>, <code>.g-col-*</code>). Both systems coexist.
+</x-callout>
+
+<h2 id="grid-options">Grid options</h2>
+<p>How the grid behaves across breakpoints:</p>
+<div class="table-responsive">
+  <table class="table table-sm">
+    <thead>
+      <tr>
+        <th scope="col"></th>
+        <th scope="col">xs<br><span class="fw-normal">&lt;576px</span></th>
+        <th scope="col">sm<br><span class="fw-normal">≥576px</span></th>
+        <th scope="col">md<br><span class="fw-normal">≥768px</span></th>
+        <th scope="col">lg<br><span class="fw-normal">≥992px</span></th>
+        <th scope="col">xl<br><span class="fw-normal">≥1200px</span></th>
+        <th scope="col">xxl<br><span class="fw-normal">≥1400px</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Container <code>max-width</code></th><td>None (auto)</td><td>540px</td><td>720px</td><td>960px</td><td>1140px</td><td>1320px</td></tr>
+      <tr><th scope="row">Class prefix</th><td><code>.col-</code></td><td><code>.col-sm-</code></td><td><code>.col-md-</code></td><td><code>.col-lg-</code></td><td><code>.col-xl-</code></td><td><code>.col-xxl-</code></td></tr>
+      <tr><th scope="row"># of columns</th><td colspan="6">12</td></tr>
+      <tr><th scope="row">Gutter width</th><td colspan="6">1.5rem (.75rem on left and right) — the same as <code>.g-5</code> on this scale</td></tr>
+      <tr><th scope="row">Custom gutters</th><td colspan="6"><a href="gutters.html">Yes</a>, nine steps from <code>.g-0</code> to <code>.g-8</code></td></tr>
+      <tr><th scope="row">Nestable</th><td colspan="6"><a href="#nesting">Yes</a></td></tr>
+      <tr><th scope="row">Column ordering</th><td colspan="6"><a href="columns.html#reordering">Yes</a></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="auto-layout-columns">Auto-layout columns</h2>
+<p>Breakpoint-specific column classes for easy sizing without an explicit number, like <code>.col-sm-6</code>.</p>
+
+<h3 id="equal-width">Equal-width</h3>
+<p>
+  Two grids that expand and fill the available width. Two columns in the first row, three in the second,
+  and they remain equal at every breakpoint.
+</p>
+<x-example>
+  <div class="container text-center">
+    <div class="row">
+      <div class="col"><div class="border bg-body-tertiary p-3">1 of 2</div></div>
+      <div class="col"><div class="border bg-body-tertiary p-3">2 of 2</div></div>
+    </div>
+    <div class="row mt-3">
+      <div class="col"><div class="border bg-body-tertiary p-3">1 of 3</div></div>
+      <div class="col"><div class="border bg-body-tertiary p-3">2 of 3</div></div>
+      <div class="col"><div class="border bg-body-tertiary p-3">3 of 3</div></div>
+    </div>
+  </div>
+</x-example>
+
+<h3 id="setting-one-column-width">Setting one column width</h3>
+<p>
+  Set the width of one column and the siblings resize around it. Use predefined classes as shown; the other
+  columns can be any width, as long as the total fits.
+</p>
+<x-example>
+  <div class="container text-center">
+    <div class="row">
+      <div class="col"><div class="border bg-body-tertiary p-3">1 of 3</div></div>
+      <div class="col-6"><div class="border bg-body-tertiary p-3">2 of 3 (wider)</div></div>
+      <div class="col"><div class="border bg-body-tertiary p-3">3 of 3</div></div>
+    </div>
+    <div class="row mt-3">
+      <div class="col"><div class="border bg-body-tertiary p-3">1 of 3</div></div>
+      <div class="col-5"><div class="border bg-body-tertiary p-3">2 of 3 (wider)</div></div>
+      <div class="col"><div class="border bg-body-tertiary p-3">3 of 3</div></div>
+    </div>
+  </div>
+</x-example>
+
+<h3 id="variable-width-content">Variable width content</h3>
+<p>
+  Use <code>.col-{breakpoint}-auto</code> to size a column by the natural width of its content. Here the
+  middle column shrinks to its label and the outer two share the rest.
+</p>
+<x-example>
+  <div class="container text-center">
+    <div class="row justify-content-md-center">
+      <div class="col col-lg-2"><div class="border bg-body-tertiary p-3">1 of 3</div></div>
+      <div class="col-md-auto"><div class="border bg-body-tertiary p-3">Variable width content</div></div>
+      <div class="col col-lg-2"><div class="border bg-body-tertiary p-3">3 of 3</div></div>
+    </div>
+    <div class="row mt-3">
+      <div class="col"><div class="border bg-body-tertiary p-3">1 of 3</div></div>
+      <div class="col-md-auto"><div class="border bg-body-tertiary p-3">Variable width content</div></div>
+      <div class="col col-lg-2"><div class="border bg-body-tertiary p-3">3 of 3</div></div>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="responsive-classes">Responsive classes</h2>
+<p>Six tiers of predefined classes for building complex layouts.</p>
+
+<h3 id="all-breakpoints">All breakpoints</h3>
+<p>
+  For grids that are the same from the smallest devices to the largest, use <code>.col</code> and
+  <code>.col-*</code> with no infix. Specify a number only when you need a particular size.
+</p>
+<x-example>
+  <div class="container text-center">
+    <div class="row">
+      <div class="col"><div class="border bg-body-tertiary p-3">col</div></div>
+      <div class="col"><div class="border bg-body-tertiary p-3">col</div></div>
+      <div class="col"><div class="border bg-body-tertiary p-3">col</div></div>
+      <div class="col"><div class="border bg-body-tertiary p-3">col</div></div>
+    </div>
+    <div class="row mt-3">
+      <div class="col-8"><div class="border bg-body-tertiary p-3">col-8</div></div>
+      <div class="col-4"><div class="border bg-body-tertiary p-3">col-4</div></div>
+    </div>
+  </div>
+</x-example>
+
+<h3 id="stacked-to-horizontal">Stacked to horizontal</h3>
+<p>
+  With a single set of <code>.col-sm-*</code> classes the columns start stacked and become horizontal at
+  576px. Resize the window to see it happen.
+</p>
+<x-example>
+  <div class="container text-center">
+    <div class="row">
+      <div class="col-sm-8"><div class="border bg-body-tertiary p-3">col-sm-8</div></div>
+      <div class="col-sm-4"><div class="border bg-body-tertiary p-3">col-sm-4</div></div>
+    </div>
+    <div class="row mt-3">
+      <div class="col-sm"><div class="border bg-body-tertiary p-3">col-sm</div></div>
+      <div class="col-sm"><div class="border bg-body-tertiary p-3">col-sm</div></div>
+      <div class="col-sm"><div class="border bg-body-tertiary p-3">col-sm</div></div>
+    </div>
+  </div>
+</x-example>
+
+<h3 id="mix-and-match">Mix and match</h3>
+<p>
+  Combine classes from several tiers. Each row below stacks on the smallest screens and takes a different
+  shape as the viewport grows.
+</p>
+<x-example>
+  <div class="container text-center">
+    <!-- Stack the columns on mobile by making one full-width and the other half-width -->
+    <div class="row">
+      <div class="col-md-8"><div class="border bg-body-tertiary p-3">.col-md-8</div></div>
+      <div class="col-6 col-md-4"><div class="border bg-body-tertiary p-3">.col-6 .col-md-4</div></div>
+    </div>
+
+    <!-- Columns start at 50% wide on mobile and bump up to 33.3% wide on desktop -->
+    <div class="row mt-3">
+      <div class="col-6 col-md-4"><div class="border bg-body-tertiary p-3">.col-6 .col-md-4</div></div>
+      <div class="col-6 col-md-4"><div class="border bg-body-tertiary p-3">.col-6 .col-md-4</div></div>
+      <div class="col-6 col-md-4"><div class="border bg-body-tertiary p-3">.col-6 .col-md-4</div></div>
+    </div>
+
+    <!-- Columns are always 50% wide, on mobile and desktop -->
+    <div class="row mt-3">
+      <div class="col-6"><div class="border bg-body-tertiary p-3">.col-6</div></div>
+      <div class="col-6"><div class="border bg-body-tertiary p-3">.col-6</div></div>
+    </div>
+  </div>
+</x-example>
+
+<h3 id="row-columns">Row columns</h3>
+<p>
+  Set the number of columns per row from the <em>row</em> with <code>.row-cols-*</code>. The value goes from
+  1 to 6, plus <code>.row-cols-auto</code> for natural widths. Children can still override with
+  <code>.col-*</code> classes.
+</p>
+<x-example>
+  <div class="container text-center">
+    <div class="row row-cols-2">
+      <div class="col"><div class="border bg-body-tertiary p-3">Column</div></div>
+      <div class="col"><div class="border bg-body-tertiary p-3">Column</div></div>
+      <div class="col"><div class="border bg-body-tertiary p-3">Column</div></div>
+      <div class="col"><div class="border bg-body-tertiary p-3">Column</div></div>
+    </div>
+  </div>
+</x-example>
+<x-example>
+  <div class="container text-center">
+    <div class="row row-cols-3">
+      <div class="col"><div class="border bg-body-tertiary p-3">Column</div></div>
+      <div class="col"><div class="border bg-body-tertiary p-3">Column</div></div>
+      <div class="col"><div class="border bg-body-tertiary p-3">Column</div></div>
+      <div class="col"><div class="border bg-body-tertiary p-3">Column</div></div>
+    </div>
+  </div>
+</x-example>
+<x-example>
+  <div class="container text-center">
+    <div class="row row-cols-auto">
+      <div class="col"><div class="border bg-body-tertiary p-3">Column</div></div>
+      <div class="col"><div class="border bg-body-tertiary p-3">Column</div></div>
+      <div class="col"><div class="border bg-body-tertiary p-3">Column</div></div>
+      <div class="col"><div class="border bg-body-tertiary p-3">Column</div></div>
+    </div>
+  </div>
+</x-example>
+<x-example>
+  <div class="container text-center">
+    <div class="row row-cols-4">
+      <div class="col"><div class="border bg-body-tertiary p-3">Column</div></div>
+      <div class="col"><div class="border bg-body-tertiary p-3">Column</div></div>
+      <div class="col-6"><div class="border bg-body-tertiary p-3">Column (.col-6)</div></div>
+      <div class="col"><div class="border bg-body-tertiary p-3">Column</div></div>
+    </div>
+  </div>
+</x-example>
+<p>Row columns take responsive infixes too. One per row on phones, three from <code>md</code>:</p>
+<x-example>
+  <div class="container text-center">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3">
+      <div class="col"><div class="border bg-body-tertiary p-3">Column</div></div>
+      <div class="col"><div class="border bg-body-tertiary p-3">Column</div></div>
+      <div class="col"><div class="border bg-body-tertiary p-3">Column</div></div>
+      <div class="col"><div class="border bg-body-tertiary p-3">Column</div></div>
+      <div class="col"><div class="border bg-body-tertiary p-3">Column</div></div>
+      <div class="col"><div class="border bg-body-tertiary p-3">Column</div></div>
+    </div>
+  </div>
+</x-example>
+<p>The <code>row-cols()</code> mixin does the same from Sass:</p>
+<x-code lang="scss">
+.element {
+  // Three per row at the baseline
+  @include row-cols(3);
+}
+
+.element-two {
+  @include media-breakpoint-up(md) {
+    // Four per row from md
+    @include row-cols(4);
+  }
+}
+</x-code>
+
+<h2 id="nesting">Nesting</h2>
+<p>
+  To nest, add a <code>.row</code> and <code>.col-*</code> columns inside an existing column. Nested rows
+  should include no more than twelve columns, though you need not fill all twelve.
+</p>
+<x-example>
+  <div class="container text-center">
+    <div class="row">
+      <div class="col-sm-3">
+        <div class="border bg-body-tertiary p-3">Level 1: .col-sm-3</div>
+      </div>
+      <div class="col-sm-9">
+        <div class="row">
+          <div class="col-8 col-sm-6"><div class="border bg-body-tertiary p-3">Level 2: .col-8 .col-sm-6</div></div>
+          <div class="col-4 col-sm-6"><div class="border bg-body-tertiary p-3">Level 2: .col-4 .col-sm-6</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="sass">Sass</h2>
+<p>
+  Bootstrap's grid variables and mixins build the classes above and can build semantic markup of your own.
+  The theme does not change any of them, so the defaults below are what you get.
+</p>
+
+<h3 id="sass-variables">Variables</h3>
+<x-code lang="scss">
+$grid-columns:      12;
+$grid-gutter-width: 1.5rem;
+$grid-row-columns:  6;
+
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1400px
+);
+
+$container-max-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1140px,
+  xxl: 1320px
+);
+</x-code>
+<p>
+  Note that <code>.g-*</code> gutter classes do <em>not</em> come from <code>$grid-gutter-width</code>; they
+  are built from the theme's <code>$spacers</code> map. See <a href="gutters.html">Gutters</a>.
+</p>
+
+<h3 id="sass-mixins">Mixins</h3>
+<p>Mixins are used in conjunction with the grid variables to generate semantic CSS for individual grid columns.</p>
+<x-code lang="scss">
+// Create a container
+@include make-container();
+
+// Create a row
+@include make-row();
+
+// Make the element grid-ready (applying everything but the width)
+@include make-col-ready();
+@include make-col($size, $columns: $grid-columns);
+
+// Get fancy by offsetting, or changing the sort order
+@include make-col-offset($size, $columns: $grid-columns);
+</x-code>
+
+<h3 id="sass-example-usage">Example usage</h3>
+<p>
+  You can modify the variables to your own custom values, or just use the mixins with their default values.
+  Here is a card-of-the-night layout with a main column and a sidebar from <code>md</code> up.
+</p>
+<x-code lang="scss">
+.card-of-the-night {
+  @include make-row();
+}
+
+.card-main,
+.card-sidebar {
+  @include make-col-ready();
+
+  @include media-breakpoint-up(md) {
+    @include make-col(8);
+  }
+}
+
+.card-sidebar {
+  @include media-breakpoint-up(md) {
+    @include make-col(4);
+  }
+}
+</x-code>
+<x-code lang="html">
+<div class="card-of-the-night">
+  <div class="card-main">Main event, Royal Rumble 1992</div>
+  <div class="card-sidebar">Undercard</div>
+</div>
+</x-code>
+
+<h2 id="customizing-the-grid">Customizing the grid</h2>
+<p>
+  Using the built-in grid Sass variables and maps, it is possible to completely customise the predefined
+  grid classes. Change the number of tiers, the media query dimensions and the container widths — then
+  recompile.
+</p>
+
+<h3 id="columns-and-gutters">Columns and gutters</h3>
+<p>
+  The number of grid columns can be modified via Sass variables. <code>$grid-columns</code> is used to
+  generate the widths (in percent) of each individual column, while <code>$grid-gutter-width</code> sets the
+  default column padding.
+</p>
+<x-code lang="scss">
+$grid-columns: 16;
+$grid-gutter-width: 2rem;
+
+@import "@ropebreak/bootstrap/scss/rb-bootstrap";
+</x-code>
+
+<h3 id="grid-tiers">Grid tiers</h3>
+<p>
+  Moving beyond the columns themselves, you may also customise the number of grid tiers. If you only wanted
+  four, update <code>$grid-breakpoints</code> and <code>$container-max-widths</code> together.
+</p>
+<x-code lang="scss">
+$grid-breakpoints: (
+  xs: 0,
+  sm: 480px,
+  md: 768px,
+  lg: 1024px
+);
+
+$container-max-widths: (
+  sm: 420px,
+  md: 720px,
+  lg: 960px
+);
+
+@import "@ropebreak/bootstrap/scss/rb-bootstrap";
+</x-code>
+<p>
+  When making any changes to the Sass variables or maps, save your changes and recompile. Doing so will
+  output a new set of predefined grid classes for column widths, offsets and ordering. Responsive
+  visibility utilities and the <a href="css-grid.html">CSS grid</a> classes are updated to use the custom
+  breakpoints too.
+</p>

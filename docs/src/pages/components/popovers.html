@@ -1,0 +1,164 @@
+<!--
+title: Popovers
+description: Click-to-open bubbles with a title and body — a native popover anchored to its button.
+section: Components
+order: 28
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  A popover is a <code>&lt;div class="popover" popover&gt;</code> with an <code>id</code>. Any
+  <code>&lt;button popovertarget="id"&gt;</code> toggles it. The browser puts it in the top layer, closes it on
+  a click outside or Escape, and treats the invoking button as the popover's <em>implicit anchor</em> — so CSS
+  anchor positioning can place the bubble next to the button without any coordinates.
+</p>
+<ul>
+  <li><strong>Baseline:</strong> Popover API (Chrome 114, Safari 17, Firefox 125). Without anchor positioning the popover is centered in the viewport and the arrow is hidden.</li>
+  <li><strong>Enhancement:</strong> CSS anchor positioning (<code>position-area</code>) puts it on the side named by <code>data-bs-placement</code> and flips it when there is no room.</li>
+  <li><strong>Enhancement:</strong> <code>.fade</code> animates the opacity in with <code>@starting-style</code>.</li>
+  <li><strong>Fallback:</strong> none beyond the baseline. A popover needs the Popover API; for hover text that works everywhere use a <a href="tooltips.html">tooltip</a>.</li>
+</ul>
+<x-callout type="info">
+  <code>data-bs-placement</code> lives on the <code>.popover</code> element, not the button. It is the only
+  <code>data-bs-*</code> attribute the popover CSS reads. Bootstrap's <code>data-bs-toggle="popover"</code>,
+  <code>data-bs-content</code> and <code>title</code> attributes do nothing here — the content is real markup.
+</x-callout>
+
+<h2 id="live-demo">Live demo</h2>
+<x-example>
+  <button type="button" class="btn btn-danger" popovertarget="popovers-demo">Click to toggle popover</button>
+  <div class="popover fade" popover id="popovers-demo" data-bs-placement="end">
+    <div class="popover-arrow"></div>
+    <h3 class="popover-header">Popover title</h3>
+    <div class="popover-body">And here's some amazing content. It's very engaging. Right?</div>
+  </div>
+</x-example>
+<p>
+  The button and the popover do not have to be siblings. Anchoring is tied to the <em>invoker</em>, so the
+  <code>.popover</code> can live anywhere in the document — handy when the button sits inside an
+  <code>overflow: hidden</code> container.
+</p>
+
+<h2 id="four-directions">Four directions</h2>
+<p>
+  <code>data-bs-placement="top"</code> (the default), <code>bottom</code>, <code>start</code> or
+  <code>end</code>. The arrow is drawn for the declared side. When the engine flips the popover to the
+  opposite side for lack of room the arrow stays on its declared side, so prefer placements that usually fit.
+</p>
+<x-example>
+  <button type="button" class="btn btn-secondary" popovertarget="popovers-top">Popover on top</button>
+  <div class="popover fade" popover id="popovers-top" data-bs-placement="top">
+    <div class="popover-arrow"></div>
+    <div class="popover-body">Top popover</div>
+  </div>
+
+  <button type="button" class="btn btn-secondary" popovertarget="popovers-end">Popover on end</button>
+  <div class="popover fade" popover id="popovers-end" data-bs-placement="end">
+    <div class="popover-arrow"></div>
+    <div class="popover-body">End popover</div>
+  </div>
+
+  <button type="button" class="btn btn-secondary" popovertarget="popovers-bottom">Popover on bottom</button>
+  <div class="popover fade" popover id="popovers-bottom" data-bs-placement="bottom">
+    <div class="popover-arrow"></div>
+    <div class="popover-body">Bottom popover</div>
+  </div>
+
+  <button type="button" class="btn btn-secondary" popovertarget="popovers-start">Popover on start</button>
+  <div class="popover fade" popover id="popovers-start" data-bs-placement="start">
+    <div class="popover-arrow"></div>
+    <div class="popover-body">Start popover</div>
+  </div>
+</x-example>
+
+<h2 id="custom-popovers">Custom popovers</h2>
+<p>
+  Override the <code>--bs-popover-*</code> variables on the element. This one is navy with cream text and a
+  gold header.
+</p>
+<x-example>
+  <button type="button" class="btn btn-outline-primary" popovertarget="popovers-custom">Custom popover</button>
+  <div class="popover fade" popover id="popovers-custom" data-bs-placement="end"
+       style="--bs-popover-max-width: 220px; --bs-popover-border-color: var(--bs-navy); --bs-popover-bg: var(--bs-navy); --bs-popover-header-bg: var(--bs-gold); --bs-popover-header-color: var(--bs-navy-900); --bs-popover-body-color: var(--bs-cream); --bs-popover-body-padding-x: 1rem; --bs-popover-body-padding-y: 0.5rem;">
+    <div class="popover-arrow"></div>
+    <h3 class="popover-header">Tale of the tape</h3>
+    <div class="popover-body">Height 6'10". Weight 328 lb. From Death Valley.</div>
+  </div>
+</x-example>
+
+<h2 id="manual">Stay open</h2>
+<p>
+  <code>popover="manual"</code> turns off light-dismiss and Escape. The popover stays until a button with
+  <code>popovertargetaction="hide"</code> or a second press of the toggle closes it. Give it a close button.
+</p>
+<x-example>
+  <button type="button" class="btn btn-primary" popovertarget="popovers-manual">Dismissible popover</button>
+  <div class="popover fade" popover="manual" id="popovers-manual" data-bs-placement="end">
+    <div class="popover-arrow"></div>
+    <h3 class="popover-header d-flex align-items-center justify-content-between">
+      Stays put
+      <button type="button" class="btn-close ms-3" popovertarget="popovers-manual" popovertargetaction="hide" aria-label="Close"></button>
+    </h3>
+    <div class="popover-body">Clicking outside does nothing. Close it with the button or the toggle.</div>
+  </div>
+</x-example>
+
+<h2 id="disabled-elements">Disabled elements</h2>
+<p>
+  A <code>disabled</code> button cannot invoke anything, so it cannot open a popover. Put the
+  <code>popovertarget</code> on a neighbouring button, or use a <a href="tooltips.html#disabled-elements">tooltip</a>
+  on a wrapping span for a hover explanation.
+</p>
+<x-example>
+  <button class="btn btn-primary" type="button" disabled>Sign contract</button>
+  <button class="btn btn-link" type="button" popovertarget="popovers-why" aria-label="Why is this disabled?">Why?</button>
+  <div class="popover fade" popover id="popovers-why" data-bs-placement="bottom">
+    <div class="popover-arrow"></div>
+    <div class="popover-body">Contracts can only be signed after the medical.</div>
+  </div>
+</x-example>
+
+<h2 id="accessibility">Accessibility</h2>
+<ul>
+  <li>Use a real <code>&lt;button&gt;</code> as the trigger. Keyboard focus and Enter/Space come free.</li>
+  <li>The browser moves focus into the popover only if an element inside has <code>autofocus</code>. For purely informational content leave focus on the button.</li>
+  <li>Escape closes an auto popover and returns focus to the button. With <code>popover="manual"</code> include a visible close button.</li>
+  <li>The <code>.popover-header</code> is an <code>&lt;h3&gt;</code> by convention; change the level to fit the page outline, or use a <code>&lt;div&gt;</code>.</li>
+  <li>Dark mode: colours come from <code>--bs-body-bg</code> and friends, so the popover follows <code>data-bs-theme</code> on any ancestor and the system colour scheme.</li>
+</ul>
+
+<h2 id="css">CSS</h2>
+<p>All of Bootstrap's <code>--bs-popover-*</code> variables apply:</p>
+<x-code lang="css">
+.popover {
+  --bs-popover-zindex: 210;
+  --bs-popover-max-width: 276px;
+  --bs-popover-font-size: 0.875rem;
+  --bs-popover-bg: var(--bs-body-bg);
+  --bs-popover-border-width: var(--bs-border-width);
+  --bs-popover-border-color: var(--bs-border-color-translucent);
+  --bs-popover-border-radius: 6px;
+  --bs-popover-inner-border-radius: calc(6px - var(--bs-border-width));
+  --bs-popover-box-shadow: var(--bs-box-shadow);
+  --bs-popover-header-padding-x: 1rem;
+  --bs-popover-header-padding-y: 0.5rem;
+  --bs-popover-header-font-size: 1rem;
+  --bs-popover-header-color: inherit;
+  --bs-popover-header-bg: var(--bs-secondary-bg);
+  --bs-popover-body-padding-x: 1rem;
+  --bs-popover-body-padding-y: 1rem;
+  --bs-popover-body-color: var(--bs-body-color);
+  --bs-popover-arrow-width: 1rem;
+  --bs-popover-arrow-height: 0.5rem;
+  --bs-popover-arrow-border: var(--bs-popover-border-color);
+}
+</x-code>
+<p>Behavioural selectors:</p>
+<x-code lang="scss">
+.popover[popover]                      // top-layer reset: no UA margin, border or inset
+.popover[popover]:popover-open         // shown; position-area from data-bs-placement
+.popover[data-bs-placement="…"]        // arrow geometry (top | bottom | start | end)
+.popover.fade:popover-open             // opacity 1, from 0 via @starting-style
+@supports not (position-area: top)     // centered in the viewport, arrow hidden
+</x-code>

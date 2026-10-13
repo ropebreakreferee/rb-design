@@ -1,0 +1,169 @@
+<!--
+title: Link
+description: Link utilities are used to stylize your anchors to adjust their color, opacity, underline offset, underline color, and more.
+section: Utilities
+order: 9
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  Links in this theme are navy-700 with an underline, and turn gold-700 on hover (gold-500 in dark mode). The
+  utilities below adjust that look without a custom stylesheet: fade the link, move the underline away from the
+  text, recolor the underline on its own, or drop it until hover. They work by setting the
+  <code>--bs-link-opacity</code> and <code>--bs-link-underline-opacity</code> variables that the base link
+  rule reads. Colored links (<code>.link-primary</code>, <code>.link-gold</code>, …) are on
+  <a href="../helpers/colored-links.html">Colored links</a>.
+</p>
+
+<h2 id="link-opacity">Link opacity</h2>
+<p>
+  Change the alpha opacity of the link <code>rgba()</code> color value with utilities. Please be aware that
+  changes to a color's opacity can lead to links with
+  <a href="../getting-started/accessibility.html">insufficient contrast</a>.
+</p>
+<x-example>
+  <p><a class="link-opacity-10" href="#link-opacity">Link opacity 10</a></p>
+  <p><a class="link-opacity-25" href="#link-opacity">Link opacity 25</a></p>
+  <p><a class="link-opacity-50" href="#link-opacity">Link opacity 50</a></p>
+  <p><a class="link-opacity-75" href="#link-opacity">Link opacity 75</a></p>
+  <p><a class="link-opacity-100" href="#link-opacity">Link opacity 100</a></p>
+</x-example>
+<p>You can even change the opacity level on hover.</p>
+<x-example>
+  <p><a class="link-opacity-10-hover" href="#link-opacity">Link hover opacity 10</a></p>
+  <p><a class="link-opacity-25-hover" href="#link-opacity">Link hover opacity 25</a></p>
+  <p><a class="link-opacity-50-hover" href="#link-opacity">Link hover opacity 50</a></p>
+  <p><a class="link-opacity-75-hover" href="#link-opacity">Link hover opacity 75</a></p>
+  <p><a class="link-opacity-100-hover" href="#link-opacity">Link hover opacity 100</a></p>
+</x-example>
+
+<h2 id="link-underlines">Link underlines</h2>
+<h3 id="underline-color">Underline color</h3>
+<p>Change the underline's color independent of the link text color.</p>
+<x-example>
+  <p><a href="#underline-color" class="link-underline-primary">Primary underline</a></p>
+  <p><a href="#underline-color" class="link-underline-secondary">Secondary underline</a></p>
+  <p><a href="#underline-color" class="link-underline-success">Success underline</a></p>
+  <p><a href="#underline-color" class="link-underline-danger">Danger underline</a></p>
+  <p><a href="#underline-color" class="link-underline-warning">Warning underline</a></p>
+  <p><a href="#underline-color" class="link-underline-info">Info underline</a></p>
+  <p><a href="#underline-color" class="link-underline-light">Light underline</a></p>
+  <p><a href="#underline-color" class="link-underline-dark">Dark underline</a></p>
+  <p><a href="#underline-color" class="link-underline-gold">Gold underline</a></p>
+  <p><a href="#underline-color" class="link-underline-navy">Navy underline</a></p>
+  <p><a href="#underline-color" class="link-underline-cream">Cream underline</a></p>
+</x-example>
+<p>
+  The theme's three extra colors — <code>gold</code>, <code>navy</code> and <code>cream</code> — get underline
+  classes too, because they are in the theme-colors map. See <a href="../customize/color.html">Color</a>.
+</p>
+
+<h3 id="underline-offset">Underline offset</h3>
+<p>
+  Change the underline's distance from your text. Offset is set in <code>em</code> units to automatically
+  scale with the element's current <code>font-size</code>.
+</p>
+<x-example>
+  <p><a href="#underline-offset">Default link</a></p>
+  <p><a class="link-offset-1" href="#underline-offset">Offset 1 link</a></p>
+  <p><a class="link-offset-2" href="#underline-offset">Offset 2 link</a></p>
+  <p><a class="link-offset-3" href="#underline-offset">Offset 3 link</a></p>
+</x-example>
+<table class="table">
+  <thead><tr><th scope="col">Class</th><th scope="col"><code>text-underline-offset</code></th></tr></thead>
+  <tbody>
+    <tr><td><code>.link-offset-1</code></td><td>0.125em</td></tr>
+    <tr><td><code>.link-offset-2</code></td><td>0.25em</td></tr>
+    <tr><td><code>.link-offset-3</code></td><td>0.375em</td></tr>
+  </tbody>
+</table>
+
+<h3 id="underline-opacity">Underline opacity</h3>
+<p>
+  Change the underline's opacity. Requires adding <code>.link-underline</code> to first set an
+  <code>rgba()</code> color we use to then modify the alpha opacity.
+</p>
+<x-example>
+  <p><a class="link-offset-2 link-underline link-underline-opacity-0" href="#underline-opacity">Underline opacity 0</a></p>
+  <p><a class="link-offset-2 link-underline link-underline-opacity-10" href="#underline-opacity">Underline opacity 10</a></p>
+  <p><a class="link-offset-2 link-underline link-underline-opacity-25" href="#underline-opacity">Underline opacity 25</a></p>
+  <p><a class="link-offset-2 link-underline link-underline-opacity-50" href="#underline-opacity">Underline opacity 50</a></p>
+  <p><a class="link-offset-2 link-underline link-underline-opacity-75" href="#underline-opacity">Underline opacity 75</a></p>
+  <p><a class="link-offset-2 link-underline link-underline-opacity-100" href="#underline-opacity">Underline opacity 100</a></p>
+</x-example>
+
+<h3 id="hover-variants">Hover variants</h3>
+<p>
+  Just like the <code>.link-opacity-*-hover</code> utilities, <code>.link-offset</code> and
+  <code>.link-underline-opacity</code> utilities include <code>:hover</code> variants by default. Mix and match
+  to create unique link styles.
+</p>
+<x-example>
+  <a class="link-offset-2 link-offset-3-hover link-underline link-underline-opacity-0 link-underline-opacity-75-hover" href="#hover-variants">
+    Underline opacity 0 → 75 and offset 2 → 3 on hover
+  </a>
+</x-example>
+<p>The full list of hover classes:</p>
+<ul>
+  <li><code>.link-opacity-{10|25|50|75|100}-hover</code></li>
+  <li><code>.link-offset-{1|2|3}-hover</code></li>
+  <li><code>.link-underline-opacity-{0|10|25|50|75|100}-hover</code></li>
+</ul>
+
+<h2 id="colored-links">Colored links</h2>
+<p>
+  <a href="../helpers/colored-links.html">Colored link helpers</a> have been updated to pair with the link
+  utilities. Use the new utilities to modify the link opacity, underline opacity, and underline offset.
+</p>
+<x-example>
+  <p><a href="#colored-links" class="link-primary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">Primary link</a></p>
+  <p><a href="#colored-links" class="link-secondary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">Secondary link</a></p>
+  <p><a href="#colored-links" class="link-success link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">Success link</a></p>
+  <p><a href="#colored-links" class="link-danger link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">Danger link</a></p>
+  <p><a href="#colored-links" class="link-warning link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">Warning link</a></p>
+  <p><a href="#colored-links" class="link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">Info link</a></p>
+  <p><a href="#colored-links" class="link-light link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">Light link</a></p>
+  <p><a href="#colored-links" class="link-dark link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">Dark link</a></p>
+  <p><a href="#colored-links" class="link-gold link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">Gold link</a></p>
+  <p><a href="#colored-links" class="link-navy link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">Navy link</a></p>
+  <p><a href="#colored-links" class="link-cream link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">Cream link</a></p>
+  <p><a href="#colored-links" class="link-body-emphasis link-offset-2 link-underline-opacity-25 link-underline-opacity-75-hover">Emphasis link</a></p>
+</x-example>
+<x-callout type="warning">
+  <code>.link-light</code>, <code>.link-cream</code> and <code>.link-warning</code> (gold-300) are low contrast
+  on the cream page background. Use them on a dark surface such as <code>.text-bg-navy</code> or inside a
+  <code>data-bs-theme="dark"</code> region.
+</x-callout>
+
+<h2 id="css">CSS</h2>
+<p>
+  The link utilities write custom properties that the colored-link helpers and the base <code>a</code> rule
+  consume. Overriding the variables on a container changes every link inside it.
+</p>
+<x-code lang="scss">
+"link-opacity": (
+  css-var: true,
+  class: link-opacity,
+  state: hover,
+  values: (10: .1, 25: .25, 50: .5, 75: .75, 100: 1)
+),
+"link-offset": (
+  property: text-underline-offset,
+  class: link-offset,
+  state: hover,
+  values: (1: .125em, 2: .25em, 3: .375em)
+),
+"link-underline": (
+  property: text-decoration-color,
+  class: link-underline,
+  local-vars: (link-underline-opacity: 1),
+  values: map-merge($utilities-links-underline, (null: rgba(var(--bs-link-color-rgb), var(--bs-link-underline-opacity, 1))))
+),
+"link-underline-opacity": (
+  css-var: true,
+  class: link-underline-opacity,
+  state: hover,
+  values: (0: 0, 10: .1, 25: .25, 50: .5, 75: .75, 100: 1)
+),
+</x-code>

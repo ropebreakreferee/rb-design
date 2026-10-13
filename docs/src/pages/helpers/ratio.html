@@ -1,0 +1,104 @@
+<!--
+title: Ratio
+description: Keep embeds and media at a fixed aspect ratio, with four presets and a custom property.
+section: Helpers
+order: 7
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  Wrap the embed in <code>.ratio</code> and add a <code>.ratio-*</code> modifier. The wrapper gets a
+  <code>::before</code> with <code>padding-top: var(--bs-aspect-ratio)</code>, and the one direct child is
+  stretched to fill it. Nothing about it depends on script or on the child's own size.
+</p>
+<ul>
+  <li><code>.ratio</code> — <code>position: relative; width: 100%</code>.</li>
+  <li><code>.ratio > *</code> — absolutely positioned, <code>100% × 100%</code>.</li>
+  <li><code>--bs-aspect-ratio</code> — a percentage: height ÷ width × 100.</li>
+</ul>
+<p>Use it for <code>&lt;iframe&gt;</code>, <code>&lt;video&gt;</code>, <code>&lt;embed&gt;</code> and <code>&lt;object&gt;</code>, or any single block.</p>
+<x-example>
+  <div class="ratio ratio-16x9">
+    <div class="text-bg-navy d-flex align-items-center justify-content-center">16×9 — a highlight reel would go here</div>
+  </div>
+</x-example>
+<x-code lang="html">
+<div class="ratio ratio-16x9">
+  <iframe src="https://www.youtube.com/embed/…" title="Highlight reel" allowfullscreen></iframe>
+</div>
+</x-code>
+
+<h2 id="aspect-ratios">Aspect ratios</h2>
+<p>Four presets are compiled. Each one only sets the custom property.</p>
+<table class="table table-sm">
+  <thead><tr><th scope="col">Class</th><th scope="col"><code>--bs-aspect-ratio</code></th><th scope="col">Typical use</th></tr></thead>
+  <tbody>
+    <tr><td><code>.ratio-1x1</code></td><td>100%</td><td>Square thumbnails, roster headshots</td></tr>
+    <tr><td><code>.ratio-4x3</code></td><td>75%</td><td>Era-accurate broadcast footage</td></tr>
+    <tr><td><code>.ratio-16x9</code></td><td>56.25%</td><td>Modern video embeds</td></tr>
+    <tr><td><code>.ratio-21x9</code></td><td>42.8571428571%</td><td>Banner art</td></tr>
+  </tbody>
+</table>
+<x-example>
+  <div class="row g-4">
+    <div class="col-6 col-md-3">
+      <div class="ratio ratio-1x1"><div class="text-bg-cream border d-flex align-items-center justify-content-center">1×1</div></div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="ratio ratio-4x3"><div class="text-bg-cream border d-flex align-items-center justify-content-center">4×3</div></div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="ratio ratio-16x9"><div class="text-bg-cream border d-flex align-items-center justify-content-center">16×9</div></div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="ratio ratio-21x9"><div class="text-bg-cream border d-flex align-items-center justify-content-center">21×9</div></div>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="custom-ratios">Custom ratios</h2>
+<p>
+  Set <code>--bs-aspect-ratio</code> inline for a one-off. The value is a percentage, so a 2:1 banner is
+  <code>50%</code> and a portrait poster at 2:3 is <code>150%</code>.
+</p>
+<x-example>
+  <div class="row g-4">
+    <div class="col-md-8">
+      <div class="ratio" style="--bs-aspect-ratio: 50%"><div class="text-bg-gold d-flex align-items-center justify-content-center">2×1</div></div>
+    </div>
+    <div class="col-md-4">
+      <div class="ratio" style="--bs-aspect-ratio: 150%"><div class="text-bg-gold d-flex align-items-center justify-content-center">Poster 2×3</div></div>
+    </div>
+  </div>
+</x-example>
+<p>
+  The custom property can also change per breakpoint in your own CSS — a square on phones, widescreen on
+  desktop:
+</p>
+<x-code lang="css">
+.ratio-poster {
+  --bs-aspect-ratio: 100%;
+}
+@media (min-width: 768px) {
+  .ratio-poster {
+    --bs-aspect-ratio: 56.25%;
+  }
+}
+</x-code>
+
+<h2 id="sass">Sass</h2>
+<p>Presets come from <code>$aspect-ratios</code>. Add a key and the class appears; Bootstrap's defaults:</p>
+<x-code lang="scss">
+$aspect-ratios: (
+  "1x1": 100%,
+  "4x3": calc(3 / 4 * 100%),
+  "16x9": calc(9 / 16 * 100%),
+  "21x9": calc(9 / 21 * 100%)
+);
+</x-code>
+<p>
+  Related: the <a href="../utilities/sizing.html">sizing utilities</a> for plain width and height, and
+  <a href="../content/images.html">Images</a> for <code>.img-fluid</code> and
+  <a href="../utilities/object-fit.html">object-fit</a>.
+</p>

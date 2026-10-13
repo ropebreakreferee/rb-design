@@ -1,0 +1,244 @@
+<!--
+title: Buttons
+description: Bootstrap's button styles with the bracket radius, three extra brand colours, and toggle states driven by .btn-check instead of a plugin.
+section: Components
+order: 14
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  Button classes are unchanged from Bootstrap. What changes is the look — a 2 px "bracket" radius, weight 500,
+  gold primary — and the toggle behaviour. Bootstrap's button plugin (<code>data-bs-toggle="button"</code>)
+  is gone. Toggle state comes from a hidden checkbox or radio with <code>.btn-check</code>, which Bootstrap
+  already styles in CSS.
+</p>
+<ul>
+  <li><strong>Baseline:</strong> <code>.btn-check</code> + <code>&lt;label class="btn"&gt;</code>. Works everywhere.</li>
+  <li><strong>Enhancement:</strong> none needed.</li>
+  <li><strong>Fallback:</strong> the static <code>.active</code> class still renders the pressed look.</li>
+</ul>
+
+<h2 id="base-class">Base class</h2>
+<p>
+  <code>.btn</code> alone gives padding, alignment and the focus ring, with transparent background and
+  border. Combine it with a variant.
+</p>
+<x-example>
+  <button type="button" class="btn">Base class</button>
+</x-example>
+
+<h2 id="variants">Variants</h2>
+<p>
+  The eight Bootstrap variants plus <code>.btn-gold</code>, <code>.btn-navy</code> and
+  <code>.btn-cream</code>. Primary is <code>gold-700</code> in light mode and <code>gold-500</code> in dark
+  mode; both carry navy text.
+</p>
+<x-example>
+  <button type="button" class="btn btn-primary">Primary</button>
+  <button type="button" class="btn btn-secondary">Secondary</button>
+  <button type="button" class="btn btn-success">Success</button>
+  <button type="button" class="btn btn-danger">Danger</button>
+  <button type="button" class="btn btn-warning">Warning</button>
+  <button type="button" class="btn btn-info">Info</button>
+  <button type="button" class="btn btn-light">Light</button>
+  <button type="button" class="btn btn-dark">Dark</button>
+  <button type="button" class="btn btn-gold">Gold</button>
+  <button type="button" class="btn btn-navy">Navy</button>
+  <button type="button" class="btn btn-cream">Cream</button>
+  <button type="button" class="btn btn-link">Link</button>
+</x-example>
+<x-callout type="info">
+  <code>.btn-gold</code> is always <code>gold-500</code>; <code>.btn-primary</code> follows the colour mode.
+  Use <code>.btn-gold</code> when the button must look the same on a dark hero as on a cream page.
+</x-callout>
+
+<h2 id="disable-text-wrapping">Disable text wrapping</h2>
+<p>Add <code>.text-nowrap</code> to stop the label from wrapping. Or set <code>$btn-white-space: nowrap</code> in Sass.</p>
+<x-example>
+  <button type="button" class="btn btn-primary text-nowrap" style="width: 8rem;">Do not wrap this</button>
+</x-example>
+
+<h2 id="button-tags">Button tags</h2>
+<p>
+  The classes are made for <code>&lt;button&gt;</code> but work on <code>&lt;a&gt;</code> and
+  <code>&lt;input&gt;</code>. Add <code>role="button"</code> to links used as actions. A
+  <code>&lt;summary class="btn"&gt;</code> is also a button in this theme — that is how
+  <a href="collapse.html">collapse</a> and <a href="dropdowns.html">dropdown</a> triggers are built.
+</p>
+<x-example>
+  <a class="btn btn-primary" href="#!" role="button">Link</a>
+  <button class="btn btn-primary" type="submit">Button</button>
+  <input class="btn btn-primary" type="button" value="Input">
+  <input class="btn btn-primary" type="submit" value="Submit">
+  <input class="btn btn-primary" type="reset" value="Reset">
+</x-example>
+
+<h2 id="outline-buttons">Outline buttons</h2>
+<p>Replace the modifier with <code>.btn-outline-*</code> for a transparent fill that inverts on hover.</p>
+<x-example>
+  <button type="button" class="btn btn-outline-primary">Primary</button>
+  <button type="button" class="btn btn-outline-secondary">Secondary</button>
+  <button type="button" class="btn btn-outline-success">Success</button>
+  <button type="button" class="btn btn-outline-danger">Danger</button>
+  <button type="button" class="btn btn-outline-warning">Warning</button>
+  <button type="button" class="btn btn-outline-info">Info</button>
+  <button type="button" class="btn btn-outline-light">Light</button>
+  <button type="button" class="btn btn-outline-dark">Dark</button>
+  <button type="button" class="btn btn-outline-gold">Gold</button>
+  <button type="button" class="btn btn-outline-navy">Navy</button>
+  <button type="button" class="btn btn-outline-cream">Cream</button>
+</x-example>
+<x-callout type="warning">
+  Outline buttons have no fill, so their contrast against the page is the border and text only.
+  <code>.btn-outline-light</code> and <code>.btn-outline-cream</code> are for dark backgrounds.
+</x-callout>
+
+<h2 id="sizes">Sizes</h2>
+<p><code>.btn-lg</code> and <code>.btn-sm</code>. The radius stays 2 px at every size.</p>
+<x-example>
+  <button type="button" class="btn btn-primary btn-lg">Large button</button>
+  <button type="button" class="btn btn-secondary btn-lg">Large button</button>
+</x-example>
+<x-example>
+  <button type="button" class="btn btn-primary btn-sm">Small button</button>
+  <button type="button" class="btn btn-secondary btn-sm">Small button</button>
+</x-example>
+<p>Or set the CSS variables inline for a custom size.</p>
+<x-example>
+  <button type="button" class="btn btn-primary" style="--bs-btn-padding-y: .25rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem;">Custom button</button>
+</x-example>
+
+<h2 id="disabled-state">Disabled state</h2>
+<p>Use the <code>disabled</code> attribute on buttons. The theme fades them to 65 % opacity.</p>
+<x-example>
+  <button type="button" class="btn btn-primary" disabled>Primary button</button>
+  <button type="button" class="btn btn-secondary" disabled>Button</button>
+  <button type="button" class="btn btn-outline-primary" disabled>Primary button</button>
+  <button type="button" class="btn btn-outline-secondary" disabled>Button</button>
+</x-example>
+<p>
+  Links have no <code>disabled</code> attribute. Add <code>.disabled</code>, <code>aria-disabled="true"</code>
+  and <code>tabindex="-1"</code>; the class also sets <code>pointer-events: none</code>.
+</p>
+<x-example>
+  <a class="btn btn-primary disabled" role="button" aria-disabled="true" tabindex="-1">Primary link</a>
+  <a class="btn btn-secondary disabled" role="button" aria-disabled="true" tabindex="-1">Link</a>
+</x-example>
+
+<h2 id="block-buttons">Block buttons</h2>
+<p>Stack full-width buttons with <code>.d-grid</code> and <code>.gap-*</code>. The gap scale is 4 px based: <code>.gap-2</code> is 0.5 rem.</p>
+<x-example>
+  <div class="d-grid gap-2">
+    <button class="btn btn-primary" type="button">Button</button>
+    <button class="btn btn-primary" type="button">Button</button>
+  </div>
+</x-example>
+<p>Responsive: full width on small screens, inline from <code>md</code> up.</p>
+<x-example>
+  <div class="d-grid gap-2 d-md-block">
+    <button class="btn btn-primary" type="button">Button</button>
+    <button class="btn btn-primary" type="button">Button</button>
+  </div>
+</x-example>
+<p>Right-aligned with equal widths using <code>.col-*</code> and <code>.mx-auto</code>:</p>
+<x-example>
+  <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+    <button class="btn btn-primary me-md-2" type="button">Button</button>
+    <button class="btn btn-primary" type="button">Button</button>
+  </div>
+</x-example>
+
+<h2 id="link-buttons">Link buttons</h2>
+<p>
+  <code>.btn-link</code> looks like a text link but keeps button padding and alignment. It uses
+  <code>--bs-link-color</code> (navy-700) and turns gold on hover.
+</p>
+<x-example>
+  <button type="button" class="btn btn-link">Link button</button>
+  <button type="button" class="btn btn-link" disabled>Disabled link button</button>
+</x-example>
+
+<h2 id="toggle-states">Toggle states</h2>
+<p>
+  In stock Bootstrap, <code>data-bs-toggle="button"</code> flips <code>.active</code> with JavaScript. That
+  attribute is inert here. Use a hidden <code>&lt;input class="btn-check"&gt;</code> followed by a
+  <code>&lt;label class="btn"&gt;</code>; the label renders the pressed state while the input is checked.
+  The <code>id</code> / <code>for</code> pair is what links them.
+</p>
+<x-example>
+  <input type="checkbox" class="btn-check" id="buttons-check-1" autocomplete="off">
+  <label class="btn btn-primary" for="buttons-check-1">Single toggle</label>
+</x-example>
+<x-example>
+  <input type="checkbox" class="btn-check" id="buttons-check-2" checked autocomplete="off">
+  <label class="btn btn-primary" for="buttons-check-2">Checked</label>
+</x-example>
+<p>Outline variants fill in when checked. In dark mode the checked primary fill is <code>gold-500</code>.</p>
+<x-example>
+  <input type="checkbox" class="btn-check" id="buttons-check-outlined" autocomplete="off">
+  <label class="btn btn-outline-primary" for="buttons-check-outlined">Single toggle</label>
+
+  <input type="checkbox" class="btn-check" id="buttons-check-outlined-2" checked autocomplete="off">
+  <label class="btn btn-outline-secondary" for="buttons-check-outlined-2">Checked</label>
+</x-example>
+<p>Radios give you a one-of-many toggle. Share a <code>name</code>.</p>
+<x-example>
+  <input type="radio" class="btn-check" name="buttons-radio" id="buttons-radio-1" autocomplete="off" checked>
+  <label class="btn btn-secondary" for="buttons-radio-1">Checked</label>
+
+  <input type="radio" class="btn-check" name="buttons-radio" id="buttons-radio-2" autocomplete="off">
+  <label class="btn btn-secondary" for="buttons-radio-2">Radio</label>
+
+  <input type="radio" class="btn-check" name="buttons-radio" id="buttons-radio-3" autocomplete="off">
+  <label class="btn btn-secondary" for="buttons-radio-3">Radio</label>
+</x-example>
+<p>Disabled inputs disable the label.</p>
+<x-example>
+  <input type="checkbox" class="btn-check" id="buttons-check-disabled" disabled autocomplete="off">
+  <label class="btn btn-primary" for="buttons-check-disabled">Disabled</label>
+  <input type="checkbox" class="btn-check" id="buttons-check-disabled-2" disabled checked autocomplete="off">
+  <label class="btn btn-outline-primary" for="buttons-check-disabled-2">Disabled checked</label>
+</x-example>
+<x-callout type="info">
+  The static <code>.active</code> class (and <code>aria-pressed="true"</code>) still renders the pressed look
+  for server-rendered state. It just does not toggle on click. For grouped toggles see
+  <a href="button-group.html#checkbox-and-radio-button-groups">Button group</a>.
+</x-callout>
+<x-example>
+  <button type="button" class="btn btn-primary active" aria-pressed="true">Active toggle button</button>
+  <button type="button" class="btn btn-primary active" aria-pressed="true" disabled>Active toggle button</button>
+</x-example>
+
+<h2 id="accessibility">Accessibility</h2>
+<ul>
+  <li>Use <code>&lt;button&gt;</code> for actions and <code>&lt;a&gt;</code> for navigation. A link styled as a button still needs <code>role="button"</code>.</li>
+  <li><code>.btn-check</code> hides the input off-screen but keeps it focusable; the label shows the focus ring via <code>:focus-visible</code>.</li>
+  <li>The focus ring is <code>rgba(gold, .4)</code> in light mode; it stays visible on cream and navy backgrounds.</li>
+  <li>Never rely on colour alone to tell variants apart; the gold primary and the warning yellow are close in hue.</li>
+</ul>
+
+<h2 id="css">CSS</h2>
+<p>All of Bootstrap's <code>--bs-btn-*</code> variables apply.</p>
+<x-code lang="scss">
+.btn {
+  --bs-btn-padding-x: 0.75rem;
+  --bs-btn-padding-y: 0.375rem;
+  --bs-btn-font-size: 1rem;
+  --bs-btn-font-weight: 500;          // $btn-font-weight
+  --bs-btn-border-radius: 2px;        // $btn-border-radius: $border-radius-sm (all sizes)
+  --bs-btn-disabled-opacity: 0.65;
+}
+</x-code>
+<p>Sass variables that differ from stock Bootstrap, from <code>scss/_variables.scss</code>:</p>
+<x-code lang="scss">
+$btn-border-radius: $border-radius-sm;     // 2px
+$btn-border-radius-sm: $border-radius-sm;
+$btn-border-radius-lg: $border-radius-sm;
+$btn-font-weight: 500;
+</x-code>
+<p>
+  The dark-mode swap for <code>.btn-primary</code> and <code>.btn-outline-primary</code> lives in
+  <code>scss/_tokens.scss</code>; it re-runs <code>button-variant()</code> with <code>gold-500</code> under
+  both <code>[data-bs-theme="dark"]</code> and <code>prefers-color-scheme: dark</code>.
+</p>

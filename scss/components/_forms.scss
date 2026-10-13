@@ -1,0 +1,31 @@
+// Forms — `:user-invalid`/`:user-valid` are wired in `_mixins.scss`.
+// Here: native `switch` checkboxes and a label-as-button polish.
+
+label.btn {
+  margin-bottom: 0;
+}
+
+// `<input type="checkbox" switch>` (Safari) keeps the Bootstrap switch look
+.form-switch .form-check-input[switch] {
+  appearance: none;
+}
+
+// Floating labels without JS already work via :placeholder-shown; nothing to add.
+
+// Color mode toggle — radios the theme reads through `:has()` (see _mixins).
+//
+//   <fieldset class="color-mode-toggle btn-group btn-group-sm">
+//     <legend class="visually-hidden">Color mode</legend>
+//     <input type="radio" class="btn-check color-mode-check" name="color-mode" value="auto" id="cm-auto" checked>
+//     <label class="btn btn-outline-secondary" for="cm-auto">Auto</label>
+//     … value="light" … value="dark" …
+//   </fieldset>
+//
+// No script means no storage: the choice lasts for the current page.
+.color-mode-toggle {
+  display: inline-flex;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}

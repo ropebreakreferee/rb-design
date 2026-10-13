@@ -1,0 +1,106 @@
+// Brand layer — the moves from docs/brand.md that Bootstrap has no variable for.
+
+// Display type on h1–h3 only. h4–h6 stay system sans (never ship Big
+// Shoulders under 20px).
+h1,
+h2,
+h3,
+.h1,
+.h2,
+.h3 {
+  font-family: var(--#{$prefix}font-display);
+  letter-spacing: 0.01em;
+}
+
+// Marquee: display classes are caps, tight, and loud.
+.display-1,
+.display-2,
+.display-3,
+.display-4,
+.display-5,
+.display-6 {
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+// `.text-marquee` — opt-in marquee treatment for any element
+.text-marquee {
+  font-family: var(--#{$prefix}font-display);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+// Gold ramp — the single most "wrestling" move. One per page.
+.text-gold-ramp {
+  color: $rb-gold-500; // fallback
+  background-image: linear-gradient(180deg, $rb-gold-300 0%, $rb-gold-500 55%, $rb-gold-700 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-gold-ramp {
+  color: $rb-navy-900;
+  background-image: linear-gradient(180deg, $rb-gold-300 0%, $rb-gold-500 55%, $rb-gold-700 100%);
+}
+
+// Hard rule — a 2px title-card underline
+.rule-hard {
+  padding-bottom: 0.25em;
+  border-bottom: 2px solid var(--#{$prefix}primary);
+}
+
+.rule-hard-navy {
+  padding-bottom: 0.25em;
+  border-bottom: 2px solid var(--#{$prefix}emphasis-color);
+}
+
+// Bracket frame — square corners for tournament/card data
+.frame-bracket {
+  --#{$prefix}border-radius: #{$border-radius-sm};
+  --#{$prefix}card-border-radius: #{$border-radius-sm};
+  --#{$prefix}card-inner-border-radius: #{$border-radius-sm};
+  --#{$prefix}list-group-border-radius: #{$border-radius-sm};
+  --#{$prefix}border-radius-lg: #{$border-radius-sm};
+
+  border-radius: $border-radius-sm;
+}
+
+// Scanlines — opt-in special-event juice. Never on chrome.
+.fx-scanlines {
+  position: relative;
+  isolation: isolate;
+
+  &::after {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    content: "";
+    background-image: repeating-linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0) 0,
+      rgba(0, 0, 0, 0) 2px,
+      rgba(0, 0, 0, 0.12) 2px,
+      rgba(0, 0, 0, 0.12) 3px
+    );
+    mix-blend-mode: multiply;
+  }
+}
+
+// Stat block — mono, blunt numbers
+.stat {
+  font-family: var(--#{$prefix}font-monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+// Reduced motion: honor the user, kill transitions theme-wide
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --#{$prefix}transition-base: none;
+    --#{$prefix}transition-fade: none;
+    --#{$prefix}transition-collapse: none;
+  }
+}

@@ -1,0 +1,377 @@
+<!--
+title: Typography
+description: Headings, display type, body copy, lists and the brand's marquee treatments.
+section: Content
+order: 2
+-->
+<x-toc></x-toc>
+
+<h2 id="global-settings">Global settings</h2>
+<p>
+  The theme sets basic global display, typography and link styles. When more control is needed, check out
+  the <a href="../utilities/text.html">textual utility classes</a>.
+</p>
+<ul>
+  <li>Two families. The <strong>body</strong> is the native system sans stack (<code>--bs-font-sans-serif</code>). The <strong>display</strong> face is Big Shoulders Display, 700 and 800 (<code>--bs-font-display</code>), imported from Google Fonts unless <code>$rb-enable-google-fonts</code> is off.</li>
+  <li>Body type is 1rem / 1.5. <code>$font-size-sm</code> is .875rem, <code>$font-size-lg</code> 1.125rem.</li>
+  <li><code>$font-weight-bolder</code> is 800, so <code>&lt;strong&gt;</code> is heavier than in stock Bootstrap.</li>
+  <li>Links are navy-700 with an underline, turning gold-700 on hover. In dark mode they are gold-300, gold-500 on hover. See <a href="../utilities/link.html">Link utilities</a> and <a href="../helpers/colored-links.html">colored links</a>.</li>
+</ul>
+<x-callout type="warning">
+  <strong>Brand rule: don't ship display type under 20px.</strong> Big Shoulders is condensed and loses its
+  counters at text sizes. That is why only h1–h3 use it, why <code>.text-marquee</code> should sit at
+  <code>.fs-4</code> (1.25rem) or larger, and why <code>.font-display</code> on small text is wrong.
+</x-callout>
+
+<h2 id="headings">Headings</h2>
+<p>
+  All HTML headings, <code>&lt;h1&gt;</code> through <code>&lt;h6&gt;</code>, are available. Sizes come
+  from the type tokens and shrink fluidly below 1200px (see <a href="#responsive-font-sizes">RFS</a>).
+</p>
+<table class="table">
+  <thead><tr><th scope="col">Heading</th><th scope="col">Size</th><th scope="col">Family</th><th scope="col">Example</th></tr></thead>
+  <tbody>
+    <tr><td><code>&lt;h1&gt;&lt;/h1&gt;</code></td><td>3rem (48px)</td><td>Big Shoulders Display</td><td><span class="h1">h1. heading</span></td></tr>
+    <tr><td><code>&lt;h2&gt;&lt;/h2&gt;</code></td><td>2rem (32px)</td><td>Big Shoulders Display</td><td><span class="h2">h2. heading</span></td></tr>
+    <tr><td><code>&lt;h3&gt;&lt;/h3&gt;</code></td><td>1.5rem (24px)</td><td>Big Shoulders Display</td><td><span class="h3">h3. heading</span></td></tr>
+    <tr><td><code>&lt;h4&gt;&lt;/h4&gt;</code></td><td>1.125rem (18px)</td><td>System sans</td><td><span class="h4">h4. heading</span></td></tr>
+    <tr><td><code>&lt;h5&gt;&lt;/h5&gt;</code></td><td>1rem (16px)</td><td>System sans</td><td><span class="h5">h5. heading</span></td></tr>
+    <tr><td><code>&lt;h6&gt;&lt;/h6&gt;</code></td><td>.875rem (14px)</td><td>System sans</td><td><span class="h6">h6. heading</span></td></tr>
+  </tbody>
+</table>
+<x-code lang="html">
+<h1>h1. heading</h1>
+<h2>h2. heading</h2>
+<h3>h3. heading</h3>
+<h4>h4. heading</h4>
+<h5>h5. heading</h5>
+<h6>h6. heading</h6>
+</x-code>
+<p>
+  <code>.h1</code> through <code>.h6</code> classes are also available, for when you want to match the font
+  styling of a heading but cannot use the associated HTML element. The display-font rule follows the class
+  too: <code>.h3</code> is Big Shoulders, <code>.h4</code> is not.
+</p>
+<x-example>
+  <p class="h1">h1. heading</p>
+  <p class="h2">h2. heading</p>
+  <p class="h3">h3. heading</p>
+  <p class="h4">h4. heading</p>
+  <p class="h5">h5. heading</p>
+  <p class="h6">h6. heading</p>
+</x-example>
+
+<h3 id="customizing-headings">Customizing headings</h3>
+<p>Use the included utility classes to recreate the small secondary heading text from Bootstrap 3.</p>
+<x-example>
+  <h3>
+    Fancy display heading
+    <small class="text-body-secondary">With faded secondary text</small>
+  </h3>
+</x-example>
+
+<h2 id="display-headings">Display headings</h2>
+<p>
+  Traditional heading elements are designed to work best in the meat of your page content. When you need a
+  heading to stand out, consider a <strong>display heading</strong> — larger, slightly more opinionated.
+  In this theme they are the marquee: Big Shoulders Display at weight <strong>800</strong>, line-height 1,
+  <strong>uppercase</strong>, .01em tracking.
+</p>
+<x-example>
+  <div class="display-1">Display 1</div>
+  <div class="display-2">Display 2</div>
+  <div class="display-3">Display 3</div>
+  <div class="display-4">Display 4</div>
+  <div class="display-5">Display 5</div>
+  <div class="display-6">Display 6</div>
+</x-example>
+<p>Sizes at 1200px and up, Bootstrap's defaults: 5rem, 4.5rem, 4rem, 3.5rem, 3rem, 2.5rem. All six scale down fluidly on smaller viewports.</p>
+<x-code lang="scss">
+$display-font-family: $rb-font-display;
+$display-font-weight: 800;
+$display-line-height: 1;
+// text-transform: uppercase and letter-spacing: .01em are added in scss/_brand.scss
+</x-code>
+
+<h2 id="lead">Lead</h2>
+<p>Make a paragraph stand out by adding <code>.lead</code>. It is 1.125rem at weight 400 — the same as <code>$font-size-lg</code>.</p>
+<x-example>
+  <p class="lead">
+    This is a lead paragraph. It stands out from regular paragraphs. Use it once, under the title, the way
+    the docs pages do.
+  </p>
+</x-example>
+
+<h2 id="inline-text-elements">Inline text elements</h2>
+<p>Styling for common inline HTML5 elements.</p>
+<x-example>
+  <p>You can use the mark tag to <mark>highlight</mark> text.</p>
+  <p><del>This line of text is meant to be treated as deleted text.</del></p>
+  <p><s>This line of text is meant to be treated as no longer accurate.</s></p>
+  <p><ins>This line of text is meant to be treated as an addition to the document.</ins></p>
+  <p><u>This line of text will render as underlined.</u></p>
+  <p><small>This line of text is meant to be treated as fine print.</small></p>
+  <p><strong>This line rendered as bold text — weight 800 here.</strong></p>
+  <p><em>This line rendered as italicized text.</em></p>
+</x-example>
+<p>
+  Beware that those tags should be used for semantic purposes:
+</p>
+<ul>
+  <li><code>&lt;mark&gt;</code> represents text which is marked or highlighted for reference. Gold-300 behind navy — the title-belt highlight.</li>
+  <li><code>&lt;small&gt;</code> represents side-comments and small print, like copyright and legal text.</li>
+  <li><code>&lt;s&gt;</code> represents elements that are no longer relevant or accurate.</li>
+  <li><code>&lt;u&gt;</code> represents a span of inline text which should be rendered in a way that indicates it has a non-textual annotation.</li>
+</ul>
+<p>
+  If you want to style your text, you should use the following classes instead: <code>.mark</code> and
+  <code>.small</code> apply the same styles without the semantic meaning. While not shown above, feel free
+  to use <code>&lt;b&gt;</code> and <code>&lt;i&gt;</code> in HTML5 — <code>&lt;b&gt;</code> for words or
+  phrases without conveying additional importance, <code>&lt;i&gt;</code> for voice, technical terms, etc.
+</p>
+
+<h2 id="brand-type">Brand type</h2>
+<p>
+  Two classes from <code>scss/_brand.scss</code> carry the wrestling voice, plus a handful of utilities
+  from <code>scss/_utilities.scss</code>.
+</p>
+
+<h3 id="text-marquee">.text-marquee</h3>
+<p>
+  Opt any element into the marquee treatment: display family, weight 800, line-height 1, uppercase, .01em
+  tracking. It does not set a size, so pair it with a <code>.fs-*</code> class — 20px minimum.
+</p>
+<x-example>
+  <p class="text-marquee fs-1 mb-2">Saturday night's main event</p>
+  <p class="text-marquee fs-3 mb-0">Championship · two out of three falls</p>
+</x-example>
+
+<h3 id="text-gold-ramp">.text-gold-ramp</h3>
+<p>
+  The gold ramp — gold-300 to gold-500 to gold-700, clipped to the text. The single most "wrestling" move
+  in the kit, so <strong>one per page</strong>. The fallback colour is gold-500 for engines without
+  <code>background-clip: text</code>. Best on display type; the gradient is invisible at body size.
+</p>
+<x-example>
+  <h2 class="display-3 text-gold-ramp mb-0">Title belt</h2>
+</x-example>
+<p>A background version, <code>.bg-gold-ramp</code>, paints the same ramp behind navy text:</p>
+<x-example>
+  <span class="bg-gold-ramp text-marquee fs-4 px-3 py-2 d-inline-block">Champion</span>
+</x-example>
+
+<h3 id="letter-spacing-and-weight">Letter-spacing, family and weight utilities</h3>
+<table class="table table-sm">
+  <thead><tr><th scope="col">Class</th><th scope="col">Declaration</th><th scope="col">Use</th></tr></thead>
+  <tbody>
+    <tr><td><code>.ls-tight</code></td><td><code>letter-spacing: 0</code></td><td>Undo the display tracking on a heading</td></tr>
+    <tr><td><code>.ls-display</code></td><td><code>letter-spacing: .01em</code></td><td>The marquee tracking</td></tr>
+    <tr><td><code>.ls-wide</code></td><td><code>letter-spacing: .08em</code></td><td>Eyebrows and small caps labels</td></tr>
+    <tr><td><code>.font-display</code></td><td><code>font-family: var(--bs-font-display)</code></td><td>Big Shoulders on h4+ sized text (20px minimum)</td></tr>
+    <tr><td><code>.font-monospace</code></td><td><code>font-family: var(--bs-font-monospace)</code></td><td>Stats and numbers; see also <code>.stat</code></td></tr>
+    <tr><td><code>.fw-black</code></td><td><code>font-weight: 800</code></td><td>The display weight, joining <code>.fw-bold</code> (700)</td></tr>
+  </tbody>
+</table>
+<x-example>
+  <p class="ls-wide text-uppercase small text-body-secondary mb-1">Eyebrow · ls-wide</p>
+  <p class="h2 ls-tight mb-1">A heading with ls-tight</p>
+  <p class="font-display fw-black fs-4 mb-0">font-display fw-black at fs-4</p>
+</x-example>
+
+<h2 id="abbreviations">Abbreviations</h2>
+<p>
+  Stylised implementation of HTML's <code>&lt;abbr&gt;</code> element for abbreviations and acronyms to
+  show the expanded version on hover. Abbreviations have a default underline and gain a help cursor to
+  provide additional context on hover and to users of assistive technologies.
+</p>
+<p>Add <code>.initialism</code> to an abbreviation for a slightly smaller font-size and uppercase.</p>
+<x-example>
+  <p><abbr title="attribute">attr</abbr></p>
+  <p><abbr title="HyperText Markup Language" class="initialism">HTML</abbr></p>
+  <p><abbr title="Pay-per-view" class="initialism">ppv</abbr></p>
+</x-example>
+
+<h2 id="blockquotes">Blockquotes</h2>
+<p>
+  For quoting blocks of content from another source within your document. Wrap
+  <code>&lt;blockquote class="blockquote"&gt;</code> around any HTML as the quote. It renders at 1.25rem.
+</p>
+<x-example>
+  <blockquote class="blockquote">
+    <p>To be the man, you've got to beat the man.</p>
+  </blockquote>
+</x-example>
+
+<h3 id="naming-a-source">Naming a source</h3>
+<p>
+  The HTML spec requires that blockquote attribution be placed outside the <code>&lt;blockquote&gt;</code>.
+  When providing attribution, wrap your <code>&lt;blockquote&gt;</code> in a <code>&lt;figure&gt;</code> and
+  use a <code>&lt;figcaption&gt;</code> or a block level element (e.g. <code>&lt;p&gt;</code>) with the
+  <code>.blockquote-footer</code> class. Be sure to wrap the name of the source work in
+  <code>&lt;cite&gt;</code> as well. The footer is navy-300 with an em-dash prefix.
+</p>
+<x-example>
+  <figure>
+    <blockquote class="blockquote">
+      <p>To be the man, you've got to beat the man.</p>
+    </blockquote>
+    <figcaption class="blockquote-footer">
+      The Nature Boy in <cite title="Source Title">every promo, 1985–2002</cite>
+    </figcaption>
+  </figure>
+</x-example>
+
+<h3 id="alignment">Alignment</h3>
+<p>Use text utilities as needed to change the alignment of your blockquote.</p>
+<x-example>
+  <figure class="text-center">
+    <blockquote class="blockquote">
+      <p>To be the man, you've got to beat the man.</p>
+    </blockquote>
+    <figcaption class="blockquote-footer">
+      The Nature Boy in <cite title="Source Title">every promo</cite>
+    </figcaption>
+  </figure>
+</x-example>
+<x-example>
+  <figure class="text-end">
+    <blockquote class="blockquote">
+      <p>To be the man, you've got to beat the man.</p>
+    </blockquote>
+    <figcaption class="blockquote-footer">
+      The Nature Boy in <cite title="Source Title">every promo</cite>
+    </figcaption>
+  </figure>
+</x-example>
+
+<h2 id="lists">Lists</h2>
+
+<h3 id="unstyled">Unstyled</h3>
+<p>
+  Remove the default <code>list-style</code> and left margin on list items (immediate children only).
+  <strong>This only applies to immediate children list items</strong>, meaning you will need to add the
+  class for any nested lists as well.
+</p>
+<x-example>
+  <ul class="list-unstyled">
+    <li>Opening contest</li>
+    <li>Tag team titles</li>
+    <li>Women's title</li>
+    <li>Nested lists keep their bullets:
+      <ul>
+        <li>Triple threat</li>
+        <li>Fatal four-way</li>
+      </ul>
+    </li>
+    <li>Intercontinental title</li>
+    <li>Main event</li>
+  </ul>
+</x-example>
+
+<h3 id="inline">Inline</h3>
+<p>
+  Remove a list's bullets and apply some light <code>margin</code> with a combination of two classes,
+  <code>.list-inline</code> and <code>.list-inline-item</code>. Items are separated by .5rem.
+</p>
+<x-example>
+  <ul class="list-inline">
+    <li class="list-inline-item">Pinfall</li>
+    <li class="list-inline-item">Submission</li>
+    <li class="list-inline-item">Countout</li>
+    <li class="list-inline-item">Disqualification</li>
+  </ul>
+</x-example>
+
+<h3 id="description-list-alignment">Description list alignment</h3>
+<p>
+  Align terms and descriptions horizontally by using the <a href="../layout/grid.html">grid system's</a>
+  predefined classes (or semantic mixins). For longer terms, you can optionally add a
+  <code>.text-truncate</code> class to truncate the text with an ellipsis.
+</p>
+<x-example>
+  <dl class="row">
+    <dt class="col-sm-3">Billed from</dt>
+    <dd class="col-sm-9">Parts Unknown</dd>
+
+    <dt class="col-sm-3">Height / weight</dt>
+    <dd class="col-sm-9">
+      <p>6 ft 10 in, 328 lb.</p>
+      <p>Announced weights are a work. Nobody minds.</p>
+    </dd>
+
+    <dt class="col-sm-3">Finisher</dt>
+    <dd class="col-sm-9">Running powerslam</dd>
+
+    <dt class="col-sm-3 text-truncate">Truncated term is truncated</dt>
+    <dd class="col-sm-9">Long terms get an ellipsis instead of wrapping.</dd>
+
+    <dt class="col-sm-3">Nesting</dt>
+    <dd class="col-sm-9">
+      <dl class="row">
+        <dt class="col-sm-4">Nested definition list</dt>
+        <dd class="col-sm-8">A tag team inside a stable.</dd>
+      </dl>
+    </dd>
+  </dl>
+</x-example>
+
+<h2 id="responsive-font-sizes">Responsive font sizes</h2>
+<p>
+  Bootstrap's responsive font sizes (RFS) are enabled, so headings, display classes, <code>.fs-1</code> …
+  <code>.fs-4</code> and <code>&lt;legend&gt;</code> scale with the viewport below 1200px. The token
+  sizes above are the <em>maximum</em>; for example <code>h1</code> compiles to
+  <code>calc(1.425rem + 2.1vw)</code> and reaches 3rem at 1200px. <code>h4</code>–<code>h6</code>,
+  <code>.fs-5</code> and <code>.fs-6</code> are already small enough and do not scale.
+</p>
+<x-code lang="css">
+h1, .h1 { font-size: calc(1.425rem + 2.1vw); }
+@media (min-width: 1200px) {
+  h1, .h1 { font-size: 3rem; }
+}
+</x-code>
+
+<h2 id="sass">Sass</h2>
+
+<h3 id="sass-variables">Variables</h3>
+<p>The type values set by <code>scss/_variables.scss</code>. Everything else is Bootstrap's default.</p>
+<x-code lang="scss">
+$font-family-sans-serif: $rb-font-sans;    // system stack
+$font-family-monospace: $rb-font-mono;
+$display-font-family: $rb-font-display;    // "Big Shoulders Display", then the sans stack
+$font-size-base: 1rem;
+$font-size-sm: .875rem;
+$font-size-lg: 1.125rem;
+$font-weight-medium: 500;
+$font-weight-bold: 700;
+$font-weight-bolder: 800;
+$line-height-base: 1.5;
+$line-height-sm: 1.15;
+$line-height-lg: 1.75;
+
+$h1-font-size: 3rem;
+$h2-font-size: 2rem;
+$h3-font-size: 1.5rem;
+$h4-font-size: 1.125rem;
+$h5-font-size: 1rem;
+$h6-font-size: .875rem;
+
+$headings-font-family: null;   // body font; _brand.scss puts the display face on h1–h3
+$headings-font-weight: 700;
+$headings-line-height: 1.15;
+$headings-margin-bottom: $spacer;
+
+$display-font-weight: 800;
+$display-line-height: 1;
+
+$lead-font-size: 1.125rem;
+$lead-font-weight: 400;
+
+$mark-bg: $rb-gold-300;
+$mark-color: $rb-navy-900;
+$code-color: #8a1f5a;
+</x-code>
+<p>
+  The CSS variables <code>--font-sans</code>, <code>--font-display</code>, <code>--font-mono</code> and
+  <code>--font-size-xs</code> … <code>--font-size-3xl</code> from the design package are re-emitted by the
+  <a href="../customize/tokens.html">token layer</a>; <code>--font-size-3xl</code> is 3rem, the h1 size.
+</p>

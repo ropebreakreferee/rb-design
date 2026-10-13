@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" role="img" aria-label="RopeBreak — RB + ropes (cropped)">
+  <defs>
+    <linearGradient id="rb-gold-compact" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e6c769" />
+      <stop offset="55%" stop-color="#d4af37" />
+      <stop offset="100%" stop-color="#b8941f" />
+    </linearGradient>
+  </defs>
+  <text x="100" y="100" text-anchor="middle" font-family="'Big Shoulders Display', system-ui, sans-serif" font-weight="800" font-size="110" fill="url(#rb-gold-compact)">RB</text>
+  <rect x="14" y="120" width="172" height="5" rx="2" fill="#b3261e" />
+  <rect x="14" y="136" width="172" height="5" rx="2" fill="#b3261e" />
+  <rect x="14" y="152" width="172" height="5" rx="2" fill="#b3261e" />
+</svg>

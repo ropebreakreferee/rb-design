@@ -1,0 +1,184 @@
+<!--
+title: Alerts
+description: Contextual feedback messages in all eleven theme colors, dismissible through a native dialog form.
+section: Components
+order: 11
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  A static alert is the same <code>&lt;div class="alert"&gt;</code> you know. A dismissible one is a
+  <code>&lt;dialog open class="alert alert-dismissible"&gt;</code>. Its close button sits inside a
+  <code>&lt;form method="dialog"&gt;</code>; submitting that form removes the <code>open</code> attribute and
+  the alert disappears. Nothing else is involved.
+</p>
+<ul>
+  <li><strong>Baseline:</strong> <code>&lt;dialog open&gt;</code> + <code>&lt;form method="dialog"&gt;</code> (every current engine).</li>
+  <li><strong>Enhancement:</strong> none needed. <code>.fade</code> is accepted for markup parity but a closed dialog is <code>display: none</code> immediately, so there is no fade-out.</li>
+  <li><strong>Fallback:</strong> a dialog without <code>open</code> is hidden, so the alert never flashes back after being closed.</li>
+</ul>
+<x-callout type="warning">
+  Do not use <code>data-bs-dismiss="alert"</code>; it is inert. The theme resets <code>dialog.alert</code> to
+  flow in the document like a normal block (no centering, no max-width) in
+  <code>scss/components/_alert.scss</code>.
+</x-callout>
+
+<h2 id="examples">Examples</h2>
+<p>
+  Alerts take one of the contextual classes. There are eleven: Bootstrap's eight plus the brand's
+  <code>gold</code>, <code>navy</code> and <code>cream</code>. Each uses the matching
+  <code>*-bg-subtle</code>, <code>*-border-subtle</code> and <code>*-text-emphasis</code> colors, which flip
+  automatically in dark mode.
+</p>
+<x-example>
+  <div class="alert alert-primary" role="alert">A simple primary alert — check it out!</div>
+  <div class="alert alert-secondary" role="alert">A simple secondary alert — check it out!</div>
+  <div class="alert alert-success" role="alert">A simple success alert — check it out!</div>
+  <div class="alert alert-danger" role="alert">A simple danger alert — check it out!</div>
+  <div class="alert alert-warning" role="alert">A simple warning alert — check it out!</div>
+  <div class="alert alert-info" role="alert">A simple info alert — check it out!</div>
+  <div class="alert alert-light" role="alert">A simple light alert — check it out!</div>
+  <div class="alert alert-dark" role="alert">A simple dark alert — check it out!</div>
+  <div class="alert alert-gold" role="alert">A simple gold alert — title-belt yellow, for a new champion.</div>
+  <div class="alert alert-navy" role="alert">A simple navy alert — bracket-board blue, for the tale of the tape.</div>
+  <div class="alert alert-cream" role="alert">A simple cream alert — program paper, for the quiet notes.</div>
+</x-example>
+<x-callout type="info">
+  Color alone does not convey meaning. Add the context in the text itself, or with a
+  <code>.visually-hidden</code> prefix, so assistive technology and colour-blind readers get it too.
+</x-callout>
+
+<h2 id="live-example">Live example</h2>
+<p>
+  The same thing, but as a dialog. Click the close button and it is gone. There is no event to hook, so the
+  removal is final for the page's lifetime — reload to bring it back.
+</p>
+<x-example>
+  <dialog open class="alert alert-success alert-dismissible fade" aria-label="Success">
+    <strong>Three count.</strong> Your changes were saved and the referee's hand hit the mat.
+    <form method="dialog">
+      <button type="submit" class="btn-close" aria-label="Close"></button>
+    </form>
+  </dialog>
+</x-example>
+
+<h2 id="link-color">Link color</h2>
+<p>Use <code>.alert-link</code> on anchors inside an alert to match the text emphasis colour.</p>
+<x-example>
+  <div class="alert alert-primary" role="alert">A simple primary alert with <a href="#!" class="alert-link">an example link</a>. Give it a click if you like.</div>
+  <div class="alert alert-success" role="alert">A simple success alert with <a href="#!" class="alert-link">an example link</a>. Give it a click if you like.</div>
+  <div class="alert alert-danger" role="alert">A simple danger alert with <a href="#!" class="alert-link">an example link</a>. Give it a click if you like.</div>
+  <div class="alert alert-gold" role="alert">A simple gold alert with <a href="#!" class="alert-link">an example link</a>. Give it a click if you like.</div>
+  <div class="alert alert-navy" role="alert">A simple navy alert with <a href="#!" class="alert-link">an example link</a>. Give it a click if you like.</div>
+</x-example>
+
+<h2 id="additional-content">Additional content</h2>
+<p>Alerts can hold headings (<code>.alert-heading</code>), paragraphs and dividers.</p>
+<x-example>
+  <div class="alert alert-success" role="alert">
+    <h4 class="alert-heading">Well done!</h4>
+    <p>Aw yeah, you successfully read this important alert message. This example text runs a bit longer so you can see how spacing works inside an alert.</p>
+    <hr>
+    <p class="mb-0">Whenever you need to, use margin utilities to keep things tidy.</p>
+  </div>
+</x-example>
+
+<h2 id="icons">Icons</h2>
+<p>
+  Inline an SVG and use <a href="../utilities/flex.html">flexbox utilities</a> to line it up with the text.
+  The theme ships no icon font; any inline SVG inherits <code>currentColor</code>.
+</p>
+<x-example>
+  <div class="alert alert-primary d-flex align-items-center" role="alert">
+    <svg class="flex-shrink-0 me-2" width="24" height="24" viewBox="0 0 16 16" fill="currentColor" role="img" aria-label="Info:"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2"/></svg>
+    <div>An example alert with an icon</div>
+  </div>
+</x-example>
+<p>Define the symbols once and reuse them with <code>&lt;use&gt;</code>:</p>
+<x-example>
+  <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+    <symbol id="alerts-icon-check" viewBox="0 0 16 16"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/></symbol>
+    <symbol id="alerts-icon-info" viewBox="0 0 16 16"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2"/></symbol>
+    <symbol id="alerts-icon-exclaim" viewBox="0 0 16 16"><path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5m.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/></symbol>
+  </svg>
+  <div class="alert alert-primary d-flex align-items-center" role="alert">
+    <svg class="flex-shrink-0 me-2" width="24" height="24" fill="currentColor" role="img" aria-label="Info:"><use href="#alerts-icon-info"/></svg>
+    <div>An example alert with an icon</div>
+  </div>
+  <div class="alert alert-success d-flex align-items-center" role="alert">
+    <svg class="flex-shrink-0 me-2" width="24" height="24" fill="currentColor" role="img" aria-label="Success:"><use href="#alerts-icon-check"/></svg>
+    <div>An example success alert with an icon</div>
+  </div>
+  <div class="alert alert-warning d-flex align-items-center" role="alert">
+    <svg class="flex-shrink-0 me-2" width="24" height="24" fill="currentColor" role="img" aria-label="Warning:"><use href="#alerts-icon-exclaim"/></svg>
+    <div>An example warning alert with an icon</div>
+  </div>
+  <div class="alert alert-danger d-flex align-items-center" role="alert">
+    <svg class="flex-shrink-0 me-2" width="24" height="24" fill="currentColor" role="img" aria-label="Danger:"><use href="#alerts-icon-exclaim"/></svg>
+    <div>An example danger alert with an icon</div>
+  </div>
+</x-example>
+
+<h2 id="dismissing">Dismissing</h2>
+<p>To make an alert dismissible:</p>
+<ol>
+  <li>Use <code>&lt;dialog open&gt;</code> instead of <code>&lt;div&gt;</code>. The <code>open</code> attribute is what shows it.</li>
+  <li>Add <code>.alert-dismissible</code> for the extra right padding.</li>
+  <li>Put a <code>&lt;button type="submit" class="btn-close"&gt;</code> inside a <code>&lt;form method="dialog"&gt;</code>. The form is <code>display: contents</code>, so the button is positioned top-right as usual.</li>
+</ol>
+<x-example>
+  <dialog open class="alert alert-warning alert-dismissible fade" aria-label="Warning">
+    <strong>Heads up.</strong> The steel cage is still being bolted together. Bell time may slip.
+    <form method="dialog">
+      <button type="submit" class="btn-close" aria-label="Close"></button>
+    </form>
+  </dialog>
+</x-example>
+<p>
+  Any button in the form closes the dialog, so a text button works as well as the icon. Stacked alerts each
+  need their own dialog.
+</p>
+<x-example>
+  <dialog open class="alert alert-navy alert-dismissible" aria-label="Notice">
+    <h4 class="alert-heading">Card subject to change</h4>
+    <p class="mb-2">The main event has been moved to the second hour. Tickets remain valid.</p>
+    <form method="dialog" class="d-flex gap-2">
+      <button type="submit" class="btn btn-sm btn-navy">Got it</button>
+      <button type="submit" class="btn-close" aria-label="Close"></button>
+    </form>
+  </dialog>
+</x-example>
+<x-callout type="info">
+  Because the alert is a <code>&lt;dialog&gt;</code>, it has an implicit <code>dialog</code> role. Give it an
+  <code>aria-label</code> or <code>aria-labelledby</code>. Do not add <code>role="alert"</code> on top.
+</x-callout>
+
+<h2 id="accessibility">Accessibility</h2>
+<ul>
+  <li>Static alerts keep <code>role="alert"</code> only when they appear dynamically after load; for content present on load, prefer a plain <code>&lt;div&gt;</code> or <code>role="status"</code>.</li>
+  <li>A closed <code>&lt;dialog&gt;</code> is removed from the accessibility tree, exactly like a removed node.</li>
+  <li>The close button is a real <code>&lt;button&gt;</code> with an <code>aria-label</code>; focus returns to the document after submit.</li>
+  <li>Dark mode: the <code>.btn-close</code> icon inverts automatically through <code>--bs-btn-close-filter</code>.</li>
+</ul>
+
+<h2 id="css">CSS</h2>
+<p>All of Bootstrap's <code>--bs-alert-*</code> variables apply. The theme uses the 2 px bracket radius.</p>
+<x-code lang="scss">
+.alert {
+  --bs-alert-padding-x: 1rem;
+  --bs-alert-padding-y: 1rem;
+  --bs-alert-margin-bottom: 1rem;
+  --bs-alert-border-radius: 2px;          // $alert-border-radius: $border-radius-sm
+}
+</x-code>
+<p>Additional rules from <code>scss/components/_alert.scss</code>:</p>
+<x-code lang="scss">
+dialog.alert               // reset to a normal in-flow block
+dialog.alert:not([open])   // hidden once dismissed
+.alert-dismissible > form  // display: contents, so .btn-close positions against the alert
+</x-code>
+<p>
+  The contextual variants are generated from <code>$theme-colors</code>; adding a key there (see
+  <a href="../customize/color.html">Color</a>) yields a matching <code>.alert-*</code> class.
+</p>

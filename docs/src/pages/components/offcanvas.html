@@ -1,0 +1,258 @@
+<!--
+title: Offcanvas
+description: Sidebars that slide in from any edge — a native popover opened by a button, with a :target fallback.
+section: Components
+order: 25
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  The offcanvas is a <code>&lt;div class="offcanvas offcanvas-start" popover&gt;</code>. A button with
+  <code>popovertarget</code> pointing at its <code>id</code> opens it in the top layer with a backdrop,
+  light-dismiss and Escape. Close buttons use <code>popovertargetaction="hide"</code>. Page scrolling is
+  locked while it is open.
+</p>
+<ul>
+  <li><strong>Baseline:</strong> Popover API (Chrome 114, Safari 17, Firefox 125).</li>
+  <li><strong>Enhancement:</strong> the slide transition. <code>@starting-style</code> starts the panel off-screen and <code>transition-behavior: allow-discrete</code> lets it slide out again on close. Engines without those show and hide instantly.</li>
+  <li><strong>Fallback:</strong> a plain <code>&lt;div class="offcanvas" id="…"&gt;</code> opened by <code>&lt;a href="#…"&gt;</code> via <code>:target</code>. Works everywhere; the backdrop is a box-shadow and there is no light-dismiss.</li>
+</ul>
+<x-callout type="info">
+  Only one offcanvas can be open at a time — opening a second <code>popover</code> closes the first. That is
+  the Popover API's rule, and it matches Bootstrap's behaviour.
+</x-callout>
+
+<h2 id="live-demo">Live demo</h2>
+<x-example>
+  <button class="btn btn-primary" type="button" popovertarget="offcanvas-demo">Open offcanvas</button>
+
+  <div class="offcanvas offcanvas-start" popover id="offcanvas-demo" aria-labelledby="offcanvas-demo-label">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title h5" id="offcanvas-demo-label">Offcanvas</h2>
+      <button type="button" class="btn-close" popovertarget="offcanvas-demo" popovertargetaction="hide" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div>
+        Some text as placeholder. In real life you can have the elements you have chosen. Like text, images,
+        lists, etc.
+      </div>
+      <details class="dropdown mt-4">
+        <summary class="btn btn-secondary dropdown-toggle">Dropdown button</summary>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="#!">Action</a></li>
+          <li><a class="dropdown-item" href="#!">Another action</a></li>
+          <li><a class="dropdown-item" href="#!">Something else here</a></li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="placement">Placement</h2>
+<p>
+  There is no default placement; pick one. <code>.offcanvas-start</code> (left), <code>.offcanvas-end</code>
+  (right), <code>.offcanvas-top</code> and <code>.offcanvas-bottom</code>. Side panels are 400px wide; top and
+  bottom panels are 30vh tall.
+</p>
+<x-example>
+  <button class="btn btn-primary" type="button" popovertarget="offcanvas-end">Toggle end offcanvas</button>
+  <button class="btn btn-primary" type="button" popovertarget="offcanvas-top">Toggle top offcanvas</button>
+  <button class="btn btn-primary" type="button" popovertarget="offcanvas-bottom">Toggle bottom offcanvas</button>
+
+  <div class="offcanvas offcanvas-end" popover id="offcanvas-end" aria-labelledby="offcanvas-end-label">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title h5" id="offcanvas-end-label">Offcanvas end</h2>
+      <button type="button" class="btn-close" popovertarget="offcanvas-end" popovertargetaction="hide" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      Slides in from the right.
+    </div>
+  </div>
+
+  <div class="offcanvas offcanvas-top" popover id="offcanvas-top" aria-labelledby="offcanvas-top-label">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title h5" id="offcanvas-top-label">Offcanvas top</h2>
+      <button type="button" class="btn-close" popovertarget="offcanvas-top" popovertargetaction="hide" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      Slides down from the top.
+    </div>
+  </div>
+
+  <div class="offcanvas offcanvas-bottom" popover id="offcanvas-bottom" aria-labelledby="offcanvas-bottom-label">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title h5" id="offcanvas-bottom-label">Offcanvas bottom</h2>
+      <button type="button" class="btn-close" popovertarget="offcanvas-bottom" popovertargetaction="hide" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body small">
+      Slides up from the bottom.
+    </div>
+  </div>
+</x-example>
+
+<h2 id="body-scrolling">Body scrolling</h2>
+<p>
+  While an offcanvas is open the page cannot scroll: <code>body:has(.offcanvas:popover-open)</code> sets
+  <code>overflow: hidden</code>. The backdrop is always shown. Bootstrap's <code>data-bs-scroll</code> and
+  <code>data-bs-backdrop="false"</code> options have no equivalent here — a popover always has a
+  <code>::backdrop</code>, and we always dim it. Content inside the panel scrolls on its own when it is taller
+  than the viewport.
+</p>
+<x-example>
+  <button class="btn btn-primary" type="button" popovertarget="offcanvas-scroll">Long content</button>
+
+  <div class="offcanvas offcanvas-start" popover id="offcanvas-scroll" aria-labelledby="offcanvas-scroll-label">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title h5" id="offcanvas-scroll-label">Full card</h2>
+      <button type="button" class="btn-close" popovertarget="offcanvas-scroll" popovertargetaction="hide" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <p>The panel body scrolls; the page behind does not.</p>
+      <p>Match 1 · Match 2 · Match 3 · Match 4 · Match 5 · Match 6 · Match 7 · Match 8.</p>
+      <p>Match 9 · Match 10 · Match 11 · Match 12 · Match 13 · Match 14 · Match 15.</p>
+      <p>Match 16 · Match 17 · Match 18 · Match 19 · Match 20 · Match 21 · Match 22.</p>
+      <p>Match 23 · Match 24 · Match 25 · Match 26 · Match 27 · Match 28 · Match 29.</p>
+      <p>Match 30 · Match 31 · Match 32 · Match 33 · Match 34 · Match 35 · Match 36.</p>
+      <p>Match 37 · Match 38 · Match 39 · Match 40 · Match 41 · Match 42 · Match 43.</p>
+      <p>Match 44 · Match 45 · Match 46 · Match 47 · Match 48 · Match 49 · Match 50.</p>
+      <p>Match 51 · Match 52 · Match 53 · Match 54 · Match 55 · Match 56 · Match 57.</p>
+      <p>Match 58 · Match 59 · Match 60 · Match 61 · Match 62 · Match 63 · Match 64.</p>
+      <p>Match 65 · Match 66 · Match 67 · Match 68 · Match 69 · Match 70 · Match 71.</p>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="static-backdrop">Static backdrop</h2>
+<p>
+  <code>popover="manual"</code> turns off light-dismiss and Escape. The panel closes only through a button
+  with <code>popovertargetaction="hide"</code>.
+</p>
+<x-example>
+  <button class="btn btn-primary" type="button" popovertarget="offcanvas-static">Toggle static offcanvas</button>
+
+  <div class="offcanvas offcanvas-start" popover="manual" id="offcanvas-static" aria-labelledby="offcanvas-static-label">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title h5" id="offcanvas-static-label">Offcanvas</h2>
+      <button type="button" class="btn-close" popovertarget="offcanvas-static" popovertargetaction="hide" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div>
+        I will not close if you click outside of me.
+      </div>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="dark-offcanvas">Dark offcanvas</h2>
+<p>
+  Add <code>data-bs-theme="dark"</code> to the <code>.offcanvas</code>. Every colour inside follows, including
+  the close button, which inverts automatically in Bootstrap 5.3.
+</p>
+<x-example>
+  <button class="btn btn-primary" type="button" popovertarget="offcanvas-dark">Toggle dark offcanvas</button>
+
+  <div class="offcanvas offcanvas-start" popover id="offcanvas-dark" aria-labelledby="offcanvas-dark-label" data-bs-theme="dark">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title h5" id="offcanvas-dark-label">Offcanvas</h2>
+      <button type="button" class="btn-close" popovertarget="offcanvas-dark" popovertargetaction="hide" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <p>Place offcanvas content here.</p>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="responsive">Responsive</h2>
+<p>
+  <code>.offcanvas-{sm|md|lg|xl|xxl}</code> replaces <code>.offcanvas</code>. Below the breakpoint it is a
+  drawer; from the breakpoint up it renders inline where it sits, with the header hidden and no backdrop.
+  Hide the toggle button at the same breakpoint with <code>.d-lg-none</code>.
+</p>
+<x-example>
+  <button class="btn btn-primary d-lg-none" type="button" popovertarget="offcanvas-responsive">Toggle offcanvas</button>
+
+  <div class="alert alert-info d-none d-lg-block">Resize your browser below 992px to see the toggle button; above it the content is inline.</div>
+
+  <div class="offcanvas-lg offcanvas-end" popover id="offcanvas-responsive" aria-labelledby="offcanvas-responsive-label">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title h5" id="offcanvas-responsive-label">Responsive offcanvas</h2>
+      <button type="button" class="btn-close" popovertarget="offcanvas-responsive" popovertargetaction="hide" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <p class="mb-0">This is content within an <code>.offcanvas-lg</code>.</p>
+    </div>
+  </div>
+</x-example>
+<p>Available at each breakpoint: <code>.offcanvas-sm</code> (576px), <code>.offcanvas-md</code> (768px), <code>.offcanvas-lg</code> (992px), <code>.offcanvas-xl</code> (1200px), <code>.offcanvas-xxl</code> (1400px).</p>
+
+<h2 id="target-fallback">:target fallback</h2>
+<p>
+  For environments that cannot rely on the Popover API. Omit the <code>popover</code> attribute and open the
+  panel with a link to its <code>id</code>. Close with <code>href="#!"</code>. The dimmer is a large
+  box-shadow and clicking it does nothing; the page scroll is still locked.
+</p>
+<x-example>
+  <a class="btn btn-outline-primary" href="#offcanvas-target" role="button">Open :target offcanvas</a>
+
+  <div class="offcanvas offcanvas-start" id="offcanvas-target" aria-labelledby="offcanvas-target-label">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title h5" id="offcanvas-target-label">Fragment-driven</h2>
+      <a class="btn-close" href="#!" aria-label="Close"></a>
+    </div>
+    <div class="offcanvas-body">
+      <p>Opened by the URL fragment. Universal, but no light-dismiss and no Escape.</p>
+      <a class="btn btn-primary" href="#!">Close</a>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="accessibility">Accessibility</h2>
+<ul>
+  <li>Add <code>aria-labelledby</code> pointing at the title. For a navigation drawer, <code>&lt;aside&gt;</code> or <code>&lt;nav&gt;</code> are good element choices.</li>
+  <li>An <code>autofocus</code> element inside moves keyboard focus when the panel opens; otherwise focus stays on the button and Tab moves into the panel, which is in the top layer.</li>
+  <li>Escape closes an auto popover and returns focus to the button. For <code>popover="manual"</code>, keep the close button visible.</li>
+  <li>A popover does not make the rest of the page inert. If the drawer demands a decision, use a <a href="modal.html">modal</a> with <code>command="show-modal"</code>.</li>
+  <li>The slide transition respects <code>prefers-reduced-motion</code>.</li>
+</ul>
+
+<h2 id="css">CSS</h2>
+<p>All of Bootstrap's <code>--bs-offcanvas-*</code> variables apply:</p>
+<x-code lang="css">
+.offcanvas, .offcanvas-sm, .offcanvas-md, .offcanvas-lg, .offcanvas-xl, .offcanvas-xxl {
+  --bs-offcanvas-zindex: 195;
+  --bs-offcanvas-width: 400px;
+  --bs-offcanvas-height: 30vh;
+  --bs-offcanvas-padding-x: 1rem;
+  --bs-offcanvas-padding-y: 1rem;
+  --bs-offcanvas-color: var(--bs-body-color);
+  --bs-offcanvas-bg: var(--bs-body-bg);
+  --bs-offcanvas-border-width: var(--bs-border-width);
+  --bs-offcanvas-border-color: var(--bs-border-color-translucent);
+  --bs-offcanvas-box-shadow: var(--bs-box-shadow-sm);
+  --bs-offcanvas-transition: transform 0.3s ease-in-out;
+  --bs-offcanvas-title-line-height: 1.5;
+}
+</x-code>
+<p>A narrower panel, inline:</p>
+<x-example>
+  <button class="btn btn-outline-primary" type="button" popovertarget="offcanvas-narrow">Narrow offcanvas</button>
+  <div class="offcanvas offcanvas-end" popover id="offcanvas-narrow" aria-labelledby="offcanvas-narrow-label" style="--bs-offcanvas-width: 260px;">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title h5" id="offcanvas-narrow-label">260px</h2>
+      <button type="button" class="btn-close" popovertarget="offcanvas-narrow" popovertargetaction="hide" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">Set <code>--bs-offcanvas-width</code> inline.</div>
+  </div>
+</x-example>
+<p>Behavioural selectors added by the theme:</p>
+<x-code lang="scss">
+.offcanvas[popover]              // top-layer reset: no UA inset, margin, padding or border
+.offcanvas:popover-open          // shown: display flex, visible, transform none
+.offcanvas:target                // shown by URL fragment; backdrop via box-shadow
+.offcanvas::backdrop             // 50 % black dimmer
+@starting-style { .offcanvas-start:popover-open { transform: translateX(-100%) } }   // and end/top/bottom
+body:has(.offcanvas:popover-open),
+body:has(.offcanvas:target)      // overflow: hidden — scroll lock
+.offcanvas-lg[popover]           // ≥ lg: display block, inline
+</x-code>

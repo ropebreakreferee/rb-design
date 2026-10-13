@@ -1,0 +1,94 @@
+<!--
+title: Options
+description: The $enable-* flags the theme sets, the ones it leaves alone, and the contrast settings behind every text color.
+section: Customize
+order: 5
+-->
+<x-toc></x-toc>
+
+<h2 id="how-options-work">How options work</h2>
+<p>
+  Bootstrap gates whole features behind <code>$enable-*</code> Sass flags. The theme sets five of them in
+  <code>scss/_variables.scss</code>, which loads before Bootstrap's variables, so these values win over
+  Bootstrap's <code>!default</code>. They are <em>not</em> <code>!default</code> themselves: to change one,
+  set it between the theme's variables and Bootstrap's when <a href="sass.html#import-parts">importing parts</a>.
+</p>
+
+<h2 id="flags-set-by-the-theme">Flags set by the theme</h2>
+<table class="table table-sm align-middle">
+  <thead>
+    <tr><th scope="col">Flag</th><th scope="col">Theme</th><th scope="col">Bootstrap default</th><th scope="col">Effect</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>$enable-dark-mode</code></td><td><code>true</code></td><td><code>true</code></td><td>Emits the dark variable sets. Set explicitly because the theme's <code>color-mode()</code> mixin and the automatic <code>prefers-color-scheme</code> output depend on it. <a href="color-modes.html">Color modes</a></td></tr>
+    <tr><td><code>$enable-cssgrid</code></td><td><code>true</code></td><td><code>false</code></td><td>Adds <code>.grid</code>, <code>.g-col-*</code>, <code>.g-start-*</code> and the responsive variants. The flexbox grid stays on as well. <a href="../layout/css-grid.html">CSS grid</a></td></tr>
+    <tr><td><code>$enable-negative-margins</code></td><td><code>true</code></td><td><code>false</code></td><td>Adds <code>.m-n1</code> … <code>.m-n8</code> (and the side variants) for every spacing step. <a href="../utilities/spacing.html">Spacing</a></td></tr>
+    <tr><td><code>$enable-shadows</code></td><td><code>false</code></td><td><code>false</code></td><td>Components ship flat. The <code>--bs-box-shadow*</code> variables and <code>.shadow*</code> utilities still exist for opt-in depth. <a href="../utilities/shadows.html">Shadows</a></td></tr>
+    <tr><td><code>$enable-gradients</code></td><td><code>false</code></td><td><code>false</code></td><td>No gradient overlays on buttons, pills or progress bars. The brand layer has its own <code>.bg-gold-ramp</code>. <a href="../brand/motifs.html">Motifs</a></td></tr>
+  </tbody>
+</table>
+<p>Shadows and gradients match Bootstrap's defaults; they are pinned so a future Bootstrap change cannot flip them. The program-paper look is flat by design.</p>
+
+<h2 id="flags-left-at-defaults">Flags left at Bootstrap defaults</h2>
+<table class="table table-sm align-middle">
+  <thead>
+    <tr><th scope="col">Flag</th><th scope="col">Value</th><th scope="col">Note</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>$enable-caret</code></td><td><code>true</code></td><td>Dropdown carets, including on <code>&lt;summary class="dropdown-toggle"&gt;</code></td></tr>
+    <tr><td><code>$enable-rounded</code></td><td><code>true</code></td><td>Radii apply. The theme sets them to 2 / 6 / 12 px. <a href="tokens.html#radius">Radius</a></td></tr>
+    <tr><td><code>$enable-transitions</code></td><td><code>true</code></td><td>Durations come from the motion tokens (120 / 200 / 320 ms)</td></tr>
+    <tr><td><code>$enable-reduced-motion</code></td><td><code>true</code></td><td>Per-component <code>prefers-reduced-motion</code> rules. The theme adds a root-level override on top. <a href="../getting-started/accessibility.html#reduced-motion">Reduced motion</a></td></tr>
+    <tr><td><code>$enable-smooth-scroll</code></td><td><code>true</code></td><td><code>scroll-behavior: smooth</code> on the root when motion is allowed. Carousel tracks always smooth-scroll</td></tr>
+    <tr><td><code>$enable-grid-classes</code></td><td><code>true</code></td><td>Flexbox <code>.row</code> / <code>.col-*</code></td></tr>
+    <tr><td><code>$enable-container-classes</code></td><td><code>true</code></td><td><code>.container</code>, <code>.container-fluid</code>, <code>.container-{bp}</code></td></tr>
+    <tr><td><code>$enable-button-pointers</code></td><td><code>true</code></td><td><code>cursor: pointer</code> on buttons; the theme extends it to <code>summary</code> toggles and label buttons</td></tr>
+    <tr><td><code>$enable-rfs</code></td><td><code>true</code></td><td>Responsive font sizes for headings and display classes</td></tr>
+    <tr><td><code>$enable-validation-icons</code></td><td><code>true</code></td><td>Tick and alert icons inside <code>:user-valid</code> / <code>:user-invalid</code> fields</td></tr>
+    <tr><td><code>$enable-deprecation-messages</code></td><td><code>true</code></td><td>Bootstrap's own warnings (not Sass deprecations)</td></tr>
+    <tr><td><code>$enable-important-utilities</code></td><td><code>true</code></td><td>Utilities carry <code>!important</code>, including the theme's extras</td></tr>
+  </tbody>
+</table>
+
+<h2 id="contrast-settings">Contrast settings</h2>
+<p>Three more variables sit with the flags. They drive Bootstrap's <code>color-contrast()</code> function, which picks the text color for every <code>.btn-*</code>, <code>.text-bg-*</code>, badge and table variant at compile time.</p>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Variable</th><th scope="col">Theme</th><th scope="col">Bootstrap default</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>$min-contrast-ratio</code></td><td><code>4.5</code></td><td><code>4.5</code></td></tr>
+    <tr><td><code>$color-contrast-dark</code></td><td><code>$rb-navy-900</code> <code>#0a1b3d</code></td><td><code>$black</code></td></tr>
+    <tr><td><code>$color-contrast-light</code></td><td><code>$rb-cream-50</code> <code>#faf3df</code></td><td><code>$white</code></td></tr>
+  </tbody>
+</table>
+<p>
+  So "dark text" means navy ink and "light text" means program paper, never pure black or white. White and black
+  remain as last-resort candidates; <code>secondary</code> is the one color that falls through to white. The
+  reasoning, with ratios, is on <a href="color.html#contrast">Color</a>.
+</p>
+<x-example class="d-flex flex-wrap gap-2">
+  <button type="button" class="btn btn-primary">navy on gold-700</button>
+  <button type="button" class="btn btn-navy">cream on navy-700</button>
+  <button type="button" class="btn btn-secondary">white on navy-300</button>
+  <button type="button" class="btn btn-warning">navy on gold-300</button>
+</x-example>
+
+<h2 id="theme-options">Theme-specific options</h2>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Variable</th><th scope="col">Default</th><th scope="col">Effect</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>$rb-enable-google-fonts</code></td><td><code>true</code></td><td>Emit the Google Fonts <code>@import</code> for Big Shoulders Display. <a href="sass.html#google-fonts">Self-hosting</a></td></tr>
+    <tr><td><code>$rb-tabs-max</code></td><td><code>12</code></td><td>How many tabs a radio tab group can pair with panes by index. <a href="../components/navs-tabs.html">Navs &amp; tabs</a></td></tr>
+    <tr><td><code>$rb-scrollspy-max</code></td><td><code>12</code></td><td>How many sections a scrollspy can track. <a href="../components/scrollspy.html">Scrollspy</a></td></tr>
+    <tr><td><code>$prefix</code></td><td><code>bs-</code></td><td>Unchanged. The compat tokens (<code>--color-*</code>, <code>--space-*</code> …) are not prefixed; the raw palette is <code>--rb-*</code></td></tr>
+  </tbody>
+</table>
+<x-code lang="scss">
+$rb-enable-google-fonts: false;
+$rb-tabs-max: 6;
+
+@import "@ropebreak/bootstrap/scss/rb-bootstrap";
+</x-code>
