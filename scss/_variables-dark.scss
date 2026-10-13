@@ -36,12 +36,12 @@ $body-secondary-bg-dark: #0e2048;
 $body-tertiary-color-dark: rgba($rb-cream-100, 0.5);
 $body-tertiary-bg-dark: $rb-navy-700;
 
-$border-color-dark: $rb-navy-500;
+$border-color-dark: #344c7f; // navy-500 is 1.5:1 on navy-900; this reads at 2:1
 $border-color-translucent-dark: rgba($rb-cream-100, 0.15);
 
 $link-color-dark: $rb-gold-300;
 $link-hover-color-dark: $rb-gold-500;
-$code-color-dark: #e58ab8;
+$code-color-dark: #e2909c; // rose, same family as danger-text-emphasis
 $mark-color-dark: $rb-navy-900;
 $mark-bg-dark: $rb-gold-500;
 
@@ -49,6 +49,14 @@ $form-valid-color-dark: #8fd092;
 $form-valid-border-color-dark: #8fd092;
 $form-invalid-color-dark: #f0a19a;
 $form-invalid-border-color-dark: #f0a19a;
+
+// Lifted theme colours for text-on-navy uses (`.text-*`, `.link-*`, outline
+// buttons). `$secondary`, `$info`, `$success` and `$danger` are tuned for
+// fills with light text, so as text on navy-900 they sit at 1.5–3.6:1.
+$rb-secondary-dark: #7c93c2;
+$rb-info-dark: #93a8ce;
+$rb-success-dark: #55a45d;
+$rb-danger-dark: #e66f64;
 
 $accordion-icon-color-dark: $rb-cream-100;
 $accordion-icon-active-color-dark: $rb-gold-300;

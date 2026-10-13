@@ -1,9 +1,9 @@
 # rb-bootstrap
 
-## Bootstrap SCSS theme based on @../old/packages/design/
+## Bootstrap SCSS theme for RopeBreakDotNet
 
-- full bootstrap@lts theme based on ropebreak design tokens
-- removes javascript. implements bootstraps javascript features in pure css using progressively enhanced features
+- full bootstrap@lts theme based on RopeBreakDotNet design tokens
+- removes javascript from default bootstrap. implements bootstraps javascript features in pure css using progressively enhanced features
 - includes full documentation for all components and utilities
 
 ---
@@ -35,34 +35,34 @@ $rb-enable-google-fonts: false; // self-host Big Shoulders Display
 
 ## Scripts
 
-| Script                  | What it does                                                        |
-| ----------------------- | ------------------------------------------------------------------- |
-| `npm run build`         | Compile `dist/rb-bootstrap{,.min}.css` and build `docs/site/`       |
-| `npm run build:css`     | Compile the Sass only                                               |
-| `npm run build:docs`    | Build the static docs from `docs/src/pages/**/*.html`               |
-| `npm run watch`         | Rebuild CSS on change                                               |
-| `npm run serve`         | Serve `docs/site/` at http://localhost:4173/                        |
-| `npm run lint`          | stylelint over `scss/`                                              |
-| `npm run format`        | Prettier over scss, scripts and docs sources                        |
-| `npm test`              | Smoke tests: compiled CSS invariants, docs links, no `<script>`     |
-| `npm run e2e`           | Clicks through the no-JS components in local Chrome with page JS disabled |
-| `npm run check`         | format:check + lint + build + test + e2e                            |
+| Script               | What it does                                                              |
+| -------------------- | ------------------------------------------------------------------------- |
+| `npm run build`      | Compile `dist/rb-bootstrap{,.min}.css` and build `docs/site/`             |
+| `npm run build:css`  | Compile the Sass only                                                     |
+| `npm run build:docs` | Build the static docs from `docs/src/pages/**/*.html`                     |
+| `npm run watch`      | Rebuild CSS on change                                                     |
+| `npm run serve`      | Serve `docs/site/` at http://localhost:4173/                              |
+| `npm run lint`       | stylelint over `scss/`                                                    |
+| `npm run format`     | Prettier over scss, scripts and docs sources                              |
+| `npm test`           | Smoke tests: compiled CSS invariants, docs links, no `<script>`           |
+| `npm run e2e`        | Clicks through the no-JS components in local Chrome with page JS disabled |
+| `npm run check`      | format:check + lint + build + test + e2e                                  |
 
 ## What the theme changes
 
-| Area                 | Stock Bootstrap 5.3           | rb-bootstrap                                                              |
-| -------------------- | ----------------------------- | ------------------------------------------------------------------------- |
-| Palette              | Blue / gray                   | Navy, gold, cream, red, green from `design/tokens.css`                    |
-| Primary              | Blue                          | Title-belt gold: `gold-700` light, `gold-500` dark                        |
-| Extra theme colors   | —                             | `gold`, `navy`, `cream` (buttons, backgrounds, alerts, tables, borders…)   |
-| Spacing scale        | `0–5`, 1 rem at step 3        | `0–8`, 4 px base, 1 rem at step 4 (mirrors `--space-*`)                   |
-| Headings             | Body font                     | h1–h3 Big Shoulders Display; h4–h6 system sans; display classes uppercase |
-| Radii                | 0.375 rem                     | 2 / 6 / 12 px tokens; buttons use the 2 px "bracket" radius               |
-| Color modes          | `data-bs-theme` only          | `data-bs-theme`, automatic `prefers-color-scheme`, and a no-JS radio toggle |
-| Z-index              | 1000–1090                     | 100 / 200 / 300 token scale with Bootstrap's layers slotted between       |
-| Form validation      | `.was-validated` via JS       | `:user-invalid` / `:user-valid`, no class needed                          |
-| JavaScript           | 11 plugins + Popper           | None                                                                      |
-| Options              | —                             | CSS grid on, negative margins on, shadows/gradients off                   |
+| Area               | Stock Bootstrap 5.3     | rb-bootstrap                                                                |
+| ------------------ | ----------------------- | --------------------------------------------------------------------------- |
+| Palette            | Blue / gray             | Navy, gold, cream, red, green from `design/tokens.css`                      |
+| Primary            | Blue                    | Title-belt gold: `gold-700` light, `gold-500` dark                          |
+| Extra theme colors | —                       | `gold`, `navy`, `cream` (buttons, backgrounds, alerts, tables, borders…)    |
+| Spacing scale      | `0–5`, 1 rem at step 3  | `0–8`, 4 px base, 1 rem at step 4 (mirrors `--space-*`)                     |
+| Headings           | Body font               | h1–h3 Big Shoulders Display; h4–h6 system sans; display classes uppercase   |
+| Radii              | 0.375 rem               | 2 / 6 / 12 px tokens; buttons use the 2 px "bracket" radius                 |
+| Color modes        | `data-bs-theme` only    | `data-bs-theme`, automatic `prefers-color-scheme`, and a no-JS radio toggle |
+| Z-index            | 1000–1090               | 100 / 200 / 300 token scale with Bootstrap's layers slotted between         |
+| Form validation    | `.was-validated` via JS | `:user-invalid` / `:user-valid`, no class needed                            |
+| JavaScript         | 11 plugins + Popper     | None                                                                        |
+| Options            | —                       | CSS grid on, negative margins on, shadows/gradients off                     |
 
 The original token names (`--color-accent`, `--space-4`, `--radius-md`, `--font-display`, …) still
 resolve; they are aliased onto `--bs-*` in `scss/_tokens.scss`, so markup written against
@@ -73,23 +73,23 @@ resolve; they are aliased onto `--bs-*` in `scss/_tokens.scss`, so markup writte
 Every interactive component has a **baseline** that works with HTML and widely-supported CSS, and
 **enhancements** that newer engines pick up through `@supports`. Nothing requires a script.
 
-| Plugin          | Baseline                                                              | Enhancement                                        |
-| --------------- | --------------------------------------------------------------------- | -------------------------------------------------- |
-| Collapse        | `<details class="collapse">`                                          | Height animation via `::details-content`           |
-| Accordion       | `<details class="accordion-item" name="group">` (exclusive natively)  | Same                                               |
-| Dropdown        | `<details class="dropdown">`                                          | `popover` menu + anchor positioning, light-dismiss |
-| Navbar collapse | Checkbox + `:has()`                                                   | —                                                  |
-| Tabs / pills    | Radio inputs, panes paired by index                                   | —                                                  |
-| Modal           | `<dialog class="modal" popover>` + `popovertarget`; `:target` fallback | `command="show-modal"`; `@starting-style` fade     |
-| Offcanvas       | `popover` + `popovertarget`; `:target` fallback                       | Slide transition                                   |
-| Alert dismiss   | `<dialog open>` + `<form method="dialog">`                            | —                                                  |
-| Toast           | `popover="manual"` shown by a button                                  | Fade, CSS auto-hide                                |
-| Tooltip         | `data-bs-title` rendered with `attr()` on hover/focus                 | Anchor positioning escapes overflow                |
-| Popover         | `popover` element; the invoker is the implicit anchor                 | Anchor positioning with flip fallbacks             |
-| Carousel        | Scroll-snap track + anchor indicators                                 | `::scroll-button()`, `::scroll-marker`, view-timeline fade |
-| Scrollspy       | Plain anchor nav                                                      | Scroll-driven animation with `timeline-scope`      |
-| Form validation | `:user-invalid` / `:user-valid`                                       | —                                                  |
-| Color mode toggle | Radio group with `.color-mode-check` read via `:has()` (per page; no storage without a script) | — |
+| Plugin            | Baseline                                                                                       | Enhancement                                                |
+| ----------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| Collapse          | `<details class="collapse">`                                                                   | Height animation via `::details-content`                   |
+| Accordion         | `<details class="accordion-item" name="group">` (exclusive natively)                           | Same                                                       |
+| Dropdown          | `<details class="dropdown">`                                                                   | `popover` menu + anchor positioning, light-dismiss         |
+| Navbar collapse   | Checkbox + `:has()`                                                                            | —                                                          |
+| Tabs / pills      | Radio inputs, panes paired by index                                                            | —                                                          |
+| Modal             | `<dialog class="modal" popover>` + `popovertarget`; `:target` fallback                         | `command="show-modal"`; `@starting-style` fade             |
+| Offcanvas         | `popover` + `popovertarget`; `:target` fallback                                                | Slide transition                                           |
+| Alert dismiss     | `<dialog open>` + `<form method="dialog">`                                                     | —                                                          |
+| Toast             | `popover="manual"` shown by a button                                                           | Fade, CSS auto-hide                                        |
+| Tooltip           | `data-bs-title` rendered with `attr()` on hover/focus                                          | Anchor positioning escapes overflow                        |
+| Popover           | `popover` element; the invoker is the implicit anchor                                          | Anchor positioning with flip fallbacks                     |
+| Carousel          | Scroll-snap track + anchor indicators                                                          | `::scroll-button()`, `::scroll-marker`, view-timeline fade |
+| Scrollspy         | Plain anchor nav                                                                               | Scroll-driven animation with `timeline-scope`              |
+| Form validation   | `:user-invalid` / `:user-valid`                                                                | —                                                          |
+| Color mode toggle | Radio group with `.color-mode-check` read via `:has()` (per page; no storage without a script) | —                                                          |
 
 Full markup and fallback behaviour for each is on the docs page
 `getting-started/no-javascript` and on each component page.

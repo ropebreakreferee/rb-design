@@ -46,6 +46,12 @@ h3,
   background-image: linear-gradient(180deg, $rb-gold-300 0%, $rb-gold-500 55%, $rb-gold-700 100%);
 }
 
+// Outline primary keeps the gold-700 border but labels in text-safe gold-800;
+// gold-700 on cream is 2.5:1. Dark mode re-runs the variant with gold-500.
+.btn-outline-primary {
+  --#{$prefix}btn-color: #{$rb-gold-800};
+}
+
 // Hard rule — a 2px title-card underline
 .rule-hard {
   padding-bottom: 0.25em;

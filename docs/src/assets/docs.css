@@ -22,6 +22,7 @@
   --bs-btn-color: var(--bs-cream-100);
   --bs-btn-border-color: var(--bs-navy-300);
   --bs-btn-hover-bg: var(--bs-navy-700);
+  --bs-btn-hover-border-color: var(--bs-navy-300);
   --bs-btn-hover-color: var(--bs-gold-300);
   --bs-btn-active-bg: var(--bs-gold-500);
   --bs-btn-active-color: var(--bs-navy-900);

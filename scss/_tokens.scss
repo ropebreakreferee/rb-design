@@ -140,4 +140,25 @@
     --#{$prefix}accordion-active-bg: #{$primary-bg-subtle-dark};
     --#{$prefix}accordion-active-color: #{$rb-gold-300};
   }
+
+  // Theme colours as text on navy. Only the text-facing consumers are lifted;
+  // `--bs-*` itself stays put so `.bg-*` / `.text-bg-*` keep their light text.
+  $rb-lifted: (
+    "secondary": $rb-secondary-dark,
+    "info": $rb-info-dark,
+    "success": $rb-success-dark,
+    "danger": $rb-danger-dark,
+  );
+
+  @each $name, $value in $rb-lifted {
+    .btn-outline-#{$name} {
+      @include button-outline-variant($value);
+    }
+
+    .text-#{$name},
+    .link-#{$name},
+    .border-#{$name} {
+      --#{$prefix}#{$name}-rgb: #{to-rgb($value)};
+    }
+  }
 }

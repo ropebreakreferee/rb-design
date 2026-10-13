@@ -18,9 +18,9 @@ $white: #fff;
 $gray-100: $rb-cream-50;
 $gray-200: $rb-cream-100;
 $gray-300: $rb-cream-300;
-$gray-400: #b7b1a0;
-$gray-500: #8a8f9f;
-$gray-600: $rb-navy-300;
+$gray-400: #b4b0a3; // warm → cool bridge
+$gray-500: #838a9b;
+$gray-600: $rb-navy-400;
 $gray-700: $rb-navy-500;
 $gray-800: $rb-navy-700;
 $gray-900: $rb-navy-900;
@@ -40,7 +40,7 @@ $cyan: $rb-navy-300;
 
 // Theme colors
 $primary: $rb-gold-700; // title-belt gold — swapped to gold-500 in dark mode
-$secondary: $rb-navy-300; // "tale of the tape" stat blue
+$secondary: $rb-navy-400; // "tale of the tape" stat blue (text-safe step)
 $success: $rb-green-600; // three-count green
 $info: $rb-navy-500; // bracket-board navy
 $warning: $rb-gold-300; // top of the gold ramp
@@ -80,14 +80,14 @@ $dark-border-subtle: $rb-navy-300;
 $body-bg: $rb-cream-100;
 $body-color: $rb-navy-900;
 $body-emphasis-color: $black;
-$body-secondary-color: $rb-navy-300;
+$body-secondary-color: $rb-navy-400;
 $body-secondary-bg: $rb-cream-300;
 $body-tertiary-color: rgba($rb-navy-900, 0.5);
 $body-tertiary-bg: $rb-cream-50;
 
 // Links
 $link-color: $rb-navy-700;
-$link-hover-color: $rb-gold-700;
+$link-hover-color: $rb-gold-800; // gold-700 is 2.5:1 on cream; 800 clears AA
 $link-decoration: underline;
 
 // Borders
@@ -165,7 +165,7 @@ $lead-font-weight: 400;
 
 $mark-bg: $rb-gold-300;
 $mark-color: $rb-navy-900;
-$code-color: #8a1f5a;
+$code-color: #8b2c45; // wine, sits between red-600 and navy
 
 // Buttons & forms
 $btn-border-radius: $border-radius-sm;
@@ -194,7 +194,7 @@ $nav-tabs-link-active-color: var(--#{$prefix}emphasis-color);
 $nav-pills-border-radius: $border-radius-sm;
 $nav-pills-link-active-color: $rb-navy-900;
 $navbar-light-color: rgba(var(--#{$prefix}emphasis-color-rgb), 0.75);
-$navbar-light-hover-color: var(--#{$prefix}primary);
+$navbar-light-hover-color: var(--#{$prefix}link-hover-color);
 $navbar-light-active-color: var(--#{$prefix}emphasis-color);
 $navbar-dark-color: rgba($rb-cream-100, 0.75);
 $navbar-dark-hover-color: $rb-gold-300;

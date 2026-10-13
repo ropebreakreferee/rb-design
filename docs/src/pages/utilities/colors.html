@@ -9,15 +9,18 @@ order: 4
 <h2 id="colors">Colors</h2>
 <p>
   <code>.text-*</code> sets <code>color</code> from the theme's <code>--bs-*-rgb</code> variables. Eleven
-  theme colours, plus black and white. Only <code>.text-primary</code> follows the dark-mode swap
-  (gold-700 → gold-500); the rest are fixed.
+  theme colours, plus black and white. <code>.text-primary</code> follows the dark-mode swap
+  (gold-700 → gold-500). <code>.text-secondary</code>, <code>.text-info</code>, <code>.text-success</code>
+  and <code>.text-danger</code> lift to a lighter tint in dark mode so they stay readable on navy; the
+  matching <code>.link-*</code>, <code>.border-*</code> and <code>.btn-outline-*</code> lift with them. The
+  rest are fixed.
 </p>
 <x-example>
   <p class="text-primary">.text-primary — gold-700 / gold-500</p>
   <p class="text-primary-emphasis">.text-primary-emphasis — #6b5410 / gold-300</p>
-  <p class="text-secondary">.text-secondary — navy-300</p>
+  <p class="text-secondary">.text-secondary — navy-400 / #7c93c2</p>
   <p class="text-secondary-emphasis">.text-secondary-emphasis — navy-700 / navy-100</p>
-  <p class="text-success">.text-success — green-600</p>
+  <p class="text-success">.text-success — green-600 / #55a45d</p>
   <p class="text-success-emphasis">.text-success-emphasis</p>
   <p class="text-info">.text-info — navy-500</p>
   <p class="text-info-emphasis">.text-info-emphasis</p>
@@ -36,7 +39,7 @@ order: 4
   <p class="text-white bg-dark p-1 rounded-1">.text-white</p>
   <p class="text-body">.text-body — navy-900 / cream-100</p>
   <p class="text-body-emphasis">.text-body-emphasis — black / cream-50</p>
-  <p class="text-body-secondary">.text-body-secondary — navy-300 / navy-100</p>
+  <p class="text-body-secondary">.text-body-secondary — navy-400 / navy-100</p>
   <p class="text-body-tertiary">.text-body-tertiary — body colour at 50%</p>
   <p class="text-black-50 bg-white p-1 rounded-1">.text-black-50 (deprecated)</p>
   <p class="text-white-50 bg-dark p-1 rounded-1">.text-white-50 (deprecated)</p>
@@ -58,7 +61,8 @@ order: 4
   <code>#b8941f</code> on cream-100 <code>#f4ecd8</code>) is roughly 2.4:1. <code>.text-gold</code>
   (gold-500) is about 1.8:1 and <code>.text-warning</code> (gold-300) is lower still. None of them pass
   WCAG AA for text. Use <code>.text-primary-emphasis</code> (<code>#6b5410</code>, about 6:1) for readable
-  gold-toned text, and keep <code>.text-primary</code> and <code>.text-gold</code> for large display type,
+  gold-toned text (links and <code>.btn-outline-primary</code> labels already use the text-safe gold-800
+  <code>#7e620d</code>, about 4.9:1), and keep <code>.text-primary</code> and <code>.text-gold</code> for large display type,
   icons, rules and surfaces that sit on navy.
 </x-callout>
 <x-example>
@@ -73,7 +77,7 @@ order: 4
 <p>
   The same logic applies to the <code>-emphasis</code> variants of every colour: they are the version tuned
   for body text on the page background in each mode. <code>.text-secondary-emphasis</code>
-  (navy-700) is readable where <code>.text-secondary</code> (navy-300) is borderline for small text.
+  (navy-700) is the stronger choice; <code>.text-secondary</code> (navy-400, about 5:1) clears AA for small text.
 </p>
 <x-callout type="warning">
   <code>.text-gold-emphasis</code>, <code>.text-navy-emphasis</code> and <code>.text-cream-emphasis</code>
@@ -141,7 +145,7 @@ order: 4
     <tr><td><code>--bs-dark-text-emphasis</code></td><td>#0a1b3d (navy-900)</td><td>#f4ecd8 (cream-100)</td></tr>
     <tr><td><code>--bs-body-color</code></td><td>#0a1b3d (navy-900)</td><td>#f4ecd8 (cream-100)</td></tr>
     <tr><td><code>--bs-emphasis-color</code></td><td>#000</td><td>#faf3df (cream-50)</td></tr>
-    <tr><td><code>--bs-secondary-color</code></td><td>#5a73a8 (navy-300)</td><td>#c8d2e6 (navy-100)</td></tr>
+    <tr><td><code>--bs-secondary-color</code></td><td>#4a6398 (navy-400)</td><td>#c8d2e6 (navy-100)</td></tr>
     <tr><td><code>--bs-tertiary-color</code></td><td>rgba(10, 27, 61, .5)</td><td>rgba(244, 236, 216, .5)</td></tr>
   </tbody>
 </table>

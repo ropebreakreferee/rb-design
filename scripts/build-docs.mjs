@@ -279,11 +279,11 @@ function layout(page, content) {
       <fieldset class="color-mode-toggle btn-group btn-group-sm" aria-label="Color mode">
         <legend class="visually-hidden">Color mode</legend>
         <input type="radio" class="btn-check color-mode-check" name="color-mode" value="auto" id="docs-cm-auto" autocomplete="off" checked>
-        <label class="btn btn-outline-secondary" for="docs-cm-auto" title="Follow the system setting">Auto</label>
+        <label class="btn btn-outline-light" for="docs-cm-auto" title="Follow the system setting">Auto</label>
         <input type="radio" class="btn-check color-mode-check" name="color-mode" value="light" id="docs-cm-light" autocomplete="off">
-        <label class="btn btn-outline-secondary" for="docs-cm-light">Light</label>
+        <label class="btn btn-outline-light" for="docs-cm-light">Light</label>
         <input type="radio" class="btn-check color-mode-check" name="color-mode" value="dark" id="docs-cm-dark" autocomplete="off">
-        <label class="btn btn-outline-secondary" for="docs-cm-dark">Dark</label>
+        <label class="btn btn-outline-light" for="docs-cm-dark">Dark</label>
       </fieldset>
       <button class="navbar-toggler d-lg-none" type="button" popovertarget="docs-sidebar" aria-label="Toggle docs navigation"><span class="navbar-toggler-icon"></span></button>
     </div>
