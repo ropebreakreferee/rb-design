@@ -83,6 +83,10 @@ check(
   "closed popovers hidden",
   /\.popover\[popover\]:not\(:popover-open\) \{\s*display: none;/.test(css),
 );
+check(
+  "citation inline fallback without popover",
+  /@supports not selector\(:popover-open\)/.test(css),
+);
 check("native validation :user-invalid", /\.form-control:user-invalid \{/.test(css));
 check(
   "separate rule for :user-invalid (no selector-list poisoning)",
@@ -151,6 +155,7 @@ const required = [
   "components/button-group",
   "components/calendar",
   "components/card",
+  "components/citations",
   "components/carousel",
   "components/close-button",
   "components/collapse",

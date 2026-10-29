@@ -1309,7 +1309,7 @@ $calendar-focus-ring: 0 0 0 $focus-ring-width var(--#{$prefix}focus-ring-color) 
 // Dark mode: navy-ish accents disappear on a navy page, and the theme's dark
 // `.form-check-input:checked` gold would override the filter colours.
 @include color-mode(dark) {
-  @each $color in navy, info, dark {
+  @each $color in "navy", "info", "dark" {
     .calendar-event-#{$color},
     .calendar-filter-check[value="#{$color}"] {
       --#{$prefix}calendar-event-accent: var(--#{$prefix}#{$color}-text-emphasis);

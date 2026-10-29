@@ -1,0 +1,386 @@
+// Citations — one quiet marker per data point; it opens a list of every source.
+//
+//   <span class="cite">
+//     <button type="button" class="cite-marker" popovertarget="cite-1" aria-label="2 sources">
+//       <span class="cite-count" aria-hidden="true">2</span>
+//     </button>
+//     <span class="cite-popover" popover id="cite-1" role="dialog" aria-labelledby="cite-1-title">
+//       <span class="cite-header">
+//         <span class="cite-title" id="cite-1-title">2 sources</span>
+//         <button type="button" class="btn-close" popovertarget="cite-1" popovertargetaction="hide" aria-label="Close"></button>
+//       </span>
+//       <span class="cite-list" role="list">
+//         <span class="cite-item" role="listitem"><a class="cite-source" href="…">Source</a><span class="cite-meta">…</span></span>
+//       </span>
+//     </span>
+//   </span>
+//
+// Everything is a <span> so a citation can sit inside a heading, a paragraph,
+// a table cell or a <dd>. The popover lives next to its marker, so it
+// inherits that context's text styles; the reset below undoes them.
+//
+// - Baseline: Popover API. Light-dismiss, Escape and aria-expanded for free.
+// - Enhancement: anchor positioning puts the list under the marker; phones
+//   get a bottom sheet instead.
+// - Fallback (no Popover API) and print: the marker hides and the sources
+//   render inline as a short parenthetical.
+
+$cite-sheet-breakpoint: 576px !default;
+$cite-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath d='M3 4.5A1.5 1.5 0 0 1 4.5 3h2A1.5 1.5 0 0 1 8 4.5v2.2c0 2.5-1.3 4.4-3.6 5.3l-.5-1.1C5.1 10.3 5.8 9.3 6 8H4.5A1.5 1.5 0 0 1 3 6.5zm6 0A1.5 1.5 0 0 1 10.5 3h2A1.5 1.5 0 0 1 14 4.5v2.2c0 2.5-1.3 4.4-3.6 5.3l-.5-1.1c1.2-.6 1.9-1.6 2.1-2.9h-1.5A1.5 1.5 0 0 1 9 6.5z'/%3e%3c/svg%3e") !default;
+
+.cite {
+  --#{$prefix}cite-color: var(--#{$prefix}secondary-color);
+  --#{$prefix}cite-hover-color: var(--#{$prefix}primary-text-emphasis);
+  --#{$prefix}cite-bg: transparent;
+  --#{$prefix}cite-hover-bg: var(--#{$prefix}primary-bg-subtle);
+  --#{$prefix}cite-open-bg: var(--#{$prefix}primary);
+  --#{$prefix}cite-open-color: var(--color-accent-fg);
+  --#{$prefix}cite-popover-width: 22rem;
+  --#{$prefix}cite-popover-bg: var(--#{$prefix}body-bg);
+  --#{$prefix}cite-popover-color: var(--#{$prefix}body-color);
+  --#{$prefix}cite-popover-border-color: var(--#{$prefix}border-color);
+  --#{$prefix}cite-popover-border-radius: var(--#{$prefix}border-radius);
+  --#{$prefix}cite-popover-box-shadow: var(--#{$prefix}box-shadow);
+  --#{$prefix}cite-accent: var(--#{$prefix}primary);
+
+  display: inline;
+  white-space: nowrap;
+}
+
+// ---------- marker -------------------------------------------------------------
+
+.cite-marker {
+  position: relative;
+  display: inline-flex;
+  gap: 0.1em;
+  align-items: center;
+  height: 1.35em;
+  min-width: 1.35em;
+  padding: 0 0.3em;
+  margin-inline-start: 0.2em;
+  font-family: var(--#{$prefix}font-sans-serif);
+  font-size: clamp(0.6875rem, 0.65em, 0.875rem); // legible in body text, small in display headings
+  font-style: normal;
+  font-weight: $font-weight-bold;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--#{$prefix}cite-color);
+  text-transform: none;
+  letter-spacing: 0;
+  vertical-align: 0.35em;
+  cursor: pointer;
+  background-color: var(--#{$prefix}cite-bg);
+  border: 1px solid color-mix(in srgb, currentcolor 35%, transparent);
+  border-radius: var(--#{$prefix}border-radius-pill);
+  -webkit-text-fill-color: currentcolor; // undo .text-gold-ramp on a parent
+
+  // Quote glyph
+  &::before {
+    width: 0.95em;
+    height: 0.95em;
+    content: "";
+    background-color: currentcolor;
+    mask: $cite-icon center / contain no-repeat;
+    forced-color-adjust: none; // keep the glyph in high-contrast modes
+  }
+
+  // 24×24px minimum hit area (WCAG 2.2 target size) without a bigger mark
+  &::after {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: max(100%, 24px);
+    height: max(100%, 24px);
+    content: "";
+    translate: -50% -50%;
+  }
+
+  &:hover {
+    color: var(--#{$prefix}cite-hover-color);
+    background-color: var(--#{$prefix}cite-hover-bg);
+  }
+
+  &:focus-visible {
+    outline: 0;
+    box-shadow: 0 0 0 $focus-ring-width var(--#{$prefix}focus-ring-color);
+  }
+
+  .cite:has(> .cite-popover:popover-open) > & {
+    color: var(--#{$prefix}cite-open-color);
+    background-color: var(--#{$prefix}cite-open-bg);
+    border-color: var(--#{$prefix}cite-open-bg);
+  }
+}
+
+// A single source shows only the glyph
+.cite-count:empty {
+  display: none;
+}
+
+// Opt-in: in a dense table or list, markers stay faint until the row is
+// hovered or focused. Touch screens and keyboards always see them.
+@media (hover: hover) {
+  .cite-quiet .cite-marker {
+    opacity: 0.45;
+  }
+
+  .cite-quiet :is(:hover, :focus-within) > .cite > .cite-marker,
+  .cite-quiet .cite-marker:is(:hover, :focus-visible),
+  .cite-quiet .cite:has(> .cite-popover:popover-open) > .cite-marker {
+    opacity: 1;
+  }
+}
+
+// ---------- popover ------------------------------------------------------------
+
+.cite-popover {
+  // Reset whatever the surrounding heading or cell set
+  font-family: var(--#{$prefix}font-sans-serif);
+  font-size: $font-size-sm;
+  font-style: normal;
+  font-weight: $font-weight-normal;
+  line-height: $line-height-base;
+  color: var(--#{$prefix}cite-popover-color);
+  text-align: start;
+  text-transform: none;
+  text-shadow: none;
+  letter-spacing: normal;
+  word-spacing: normal;
+  white-space: normal;
+  vertical-align: baseline;
+  -webkit-text-fill-color: currentcolor;
+}
+
+.cite-popover[popover] {
+  inset: auto;
+  box-sizing: border-box;
+  width: min(var(--#{$prefix}cite-popover-width), calc(100vw - 2rem));
+  max-height: min(24rem, calc(100dvh - 2rem));
+  padding: 0;
+  margin: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background-color: var(--#{$prefix}cite-popover-bg);
+  border: var(--#{$prefix}border-width) solid var(--#{$prefix}cite-popover-border-color);
+  border-top: 3px solid var(--#{$prefix}cite-accent);
+  border-radius: var(--#{$prefix}cite-popover-border-radius);
+  box-shadow: var(--#{$prefix}cite-popover-box-shadow);
+
+  &:not(:popover-open) {
+    display: none;
+  }
+
+  &:popover-open {
+    display: block;
+  }
+
+  &::backdrop {
+    background: transparent;
+  }
+}
+
+.cite-header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  gap: $spacer * 0.5;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacer * 0.5 $spacer * 0.5 $spacer * 0.5 $spacer * 0.875;
+  background-color: inherit;
+  border-bottom: var(--#{$prefix}border-width) solid var(--#{$prefix}cite-popover-border-color);
+
+  > .btn-close {
+    flex-shrink: 0;
+    width: 0.75em;
+    height: 0.75em;
+    padding: 0.5em;
+  }
+}
+
+.cite-title {
+  font-size: 0.75rem;
+  font-weight: $font-weight-bold;
+  color: var(--#{$prefix}secondary-color);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.cite-list {
+  display: block;
+  padding: $spacer * 0.25 0;
+  margin: 0;
+  list-style: none;
+}
+
+.cite-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: $spacer * 0.5 $spacer * 0.875;
+
+  + .cite-item {
+    border-top: var(--#{$prefix}border-width) solid var(--#{$prefix}border-color-translucent);
+  }
+}
+
+.cite-source {
+  font-weight: $font-weight-bold;
+  overflow-wrap: anywhere;
+}
+
+.cite-meta {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.5em;
+  font-size: 0.8125rem;
+  color: var(--#{$prefix}secondary-color);
+
+  > * + *::before {
+    display: inline-block; // keeps a link's underline off the dot
+    margin-inline-end: 0.5em;
+    content: "·";
+  }
+}
+
+.cite-footer {
+  display: block;
+  padding: $spacer * 0.5 $spacer * 0.875;
+  font-size: 0.8125rem;
+  border-top: var(--#{$prefix}border-width) solid var(--#{$prefix}cite-popover-border-color);
+}
+
+// Wider screens: anchored under the marker (engines with anchor positioning),
+// otherwise centred like every other popover in the theme.
+@media (min-width: $cite-sheet-breakpoint) {
+  @supports (position-area: bottom) and (anchor-name: --rb) {
+    .cite-popover[popover]:popover-open {
+      position: fixed;
+      position-area: bottom span-right;
+      position-try-fallbacks:
+        flip-block,
+        flip-inline,
+        flip-block flip-inline;
+      margin: 0.375rem 0;
+    }
+  }
+
+  @supports not ((position-area: bottom) and (anchor-name: --rb)) {
+    .cite-popover[popover]:popover-open {
+      position: fixed;
+      inset: 0;
+      height: fit-content;
+      margin: auto;
+    }
+  }
+}
+
+// Phones: a bottom sheet, thumb-reachable and never off-screen
+@media (max-width: ($cite-sheet-breakpoint - 0.02px)) {
+  .cite-popover[popover]:popover-open {
+    position: fixed;
+    inset: auto 0 0;
+    width: 100%;
+    max-height: 70dvh;
+    border-right: 0;
+    border-bottom: 0;
+    border-left: 0;
+    border-radius: var(--#{$prefix}border-radius-lg) var(--#{$prefix}border-radius-lg) 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .cite-popover[popover]::backdrop {
+    background: rgba($black, 0.35);
+  }
+
+  .cite-item {
+    padding-block: $spacer * 0.75;
+  }
+
+  .cite-header > .btn-close {
+    padding: 0.75em;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cite-popover[popover] {
+    transition:
+      opacity var(--duration-fast, 0.12s) var(--ease-standard, ease),
+      translate var(--duration-base, 0.2s) var(--ease-emphasized, ease);
+  }
+
+  @starting-style {
+    .cite-popover[popover]:popover-open {
+      opacity: 0;
+    }
+  }
+
+  @media (max-width: ($cite-sheet-breakpoint - 0.02px)) {
+    @starting-style {
+      .cite-popover[popover]:popover-open {
+        translate: 0 100%;
+      }
+    }
+  }
+}
+
+// ---------- fallback: inline sources -------------------------------------------
+
+@mixin cite-inline {
+  .cite-marker,
+  .cite-header,
+  .cite-footer,
+  .cite-meta {
+    display: none;
+  }
+
+  // Beats the `[popover]:not(:popover-open)` rule above
+  .cite > :is(.cite-popover, .cite-popover[popover]:not(:popover-open)) {
+    position: static;
+    display: inline;
+    width: auto;
+    max-height: none;
+    padding: 0;
+    margin: 0 0 0 0.25em;
+    overflow: visible;
+    font-size: 0.75em;
+    color: var(--#{$prefix}secondary-color);
+    background: none;
+    border: 0;
+    box-shadow: none;
+
+    &::before {
+      content: "(";
+    }
+
+    &::after {
+      content: ")";
+    }
+  }
+
+  .cite-list,
+  .cite-item {
+    display: inline;
+    padding: 0;
+    border: 0;
+  }
+
+  .cite-item + .cite-item::before {
+    content: "; ";
+  }
+
+  .cite-source {
+    font-weight: $font-weight-normal;
+  }
+}
+
+@supports not selector(:popover-open) {
+  @include cite-inline;
+}
+
+@media print {
+  @include cite-inline;
+
+  .cite-source[href^="http"]::after {
+    content: " <" attr(href) ">";
+  }
+}

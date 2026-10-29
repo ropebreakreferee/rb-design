@@ -302,6 +302,52 @@ check(
 );
 await page.setViewportSize({ width: 1280, height: 900 });
 
+console.log("citations");
+await page.goto(`${site}/components/citations.html`);
+const citeBtn = page.locator('button.cite-marker[popovertarget="cite-demo-2"]');
+check("multi-source marker shows its count", (await citeBtn.innerText()).trim() === "3");
+check("marker has an accessible name", (await citeBtn.getAttribute("aria-label")) === "3 sources");
+check("citation list hidden at rest", !(await page.locator("#cite-demo-2").isVisible()));
+await citeBtn.click();
+check("marker opens the source list", await isOpen("#cite-demo-2"));
+check(
+  "every source is a link",
+  (await page.locator("#cite-demo-2 .cite-item a.cite-source").count()) === 3,
+);
+const hit = await page
+  .locator('button.cite-marker[popovertarget="cite-demo-1"]')
+  .evaluate((el) => getComputedStyle(el, "::after").width);
+check("marker hit area is at least 24px", parseFloat(hit) >= 24, hit);
+await page.keyboard.press("Escape");
+check("Escape closes the source list", !(await isOpen("#cite-demo-2")));
+check("focus returns to the marker", await citeBtn.evaluate((el) => el === document.activeElement));
+const headingFont = await page
+  .locator("#cite-demo-h")
+  .evaluate((el) => [getComputedStyle(el).textTransform, getComputedStyle(el).fontSize]);
+check(
+  "list resets heading caps and size",
+  headingFont[0] === "none" && headingFont[1] === "14px",
+  headingFont.join(),
+);
+await page.setViewportSize({ width: 390, height: 800 });
+await citeBtn.click();
+await page.waitForTimeout(400); // let the slide-in finish
+const sheet = await page.locator("#cite-demo-2").boundingBox();
+check(
+  "phones get a bottom sheet",
+  sheet && sheet.x === 0 && sheet.width === 390 && Math.round(sheet.y + sheet.height) === 800,
+  JSON.stringify(sheet),
+);
+await page.keyboard.press("Escape");
+await page.setViewportSize({ width: 1280, height: 900 });
+await page.emulateMedia({ media: "print" });
+check(
+  "print shows sources inline",
+  await page.locator("#cite-demo-2 .cite-source").first().isVisible(),
+);
+check("print hides the marker", !(await citeBtn.isVisible()));
+await page.emulateMedia({ media: "screen" });
+
 console.log("popover hygiene");
 await page.goto(`${site}/components/popovers.html`);
 check("closed popovers are display:none", !(await page.locator("#popovers-demo").isVisible()));
