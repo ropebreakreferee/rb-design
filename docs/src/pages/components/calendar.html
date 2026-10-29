@@ -1,0 +1,1995 @@
+<!--
+title: Calendar
+description: Month, week, day and agenda views with event chips, a mini date picker and category filters. Radios switch views, container queries handle every width.
+section: Components
+order: 15.5
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  The calendar is a set of layout components. Your server renders the dates and events; the CSS lays them
+  out and handles the interaction. Nothing calculates dates in the browser.
+</p>
+<ul>
+  <li><strong>Views</strong> are radio inputs. A checked <code>.calendar-view-check[value="week"]</code> hides every element whose <code>data-calendar-view</code> does not list <code>week</code>. This uses <code>:has()</code>, so view switching works anywhere tabs work.</li>
+  <li><strong>Event placement</strong> uses inline custom properties. Month and all-day events take a column and a span. Timed events take a start and end hour. CSS grid and <code>calc()</code> do the rest.</li>
+  <li><strong>Responsive behaviour</strong> uses container queries, not media queries. Each view adapts to the width of its own box, so it behaves the same in a sidebar or a full page. Month chips turn into colour bars, the week grid scrolls and snaps one day at a time, and the agenda stacks.</li>
+  <li><strong>Event details</strong> are native popovers. Any chip can be a <code>&lt;button popovertarget&gt;</code>, and one popover can serve the same event in every view.</li>
+  <li><strong>Filters</strong> are checkboxes. Unchecking <code>.calendar-filter-check[value="danger"]</code> hides every <code>.calendar-event-danger</code> in the calendar.</li>
+</ul>
+<ul>
+  <li><strong>Baseline:</strong> CSS grid, custom properties, <code>:has()</code> and size container queries (Chrome 105, Safari 16, Firefox 121).</li>
+  <li><strong>Enhancement:</strong> anchor positioning puts event popovers next to their chip. Without it they open centred, like every <a href="popovers.html">popover</a> in this theme.</li>
+  <li><strong>Fallback:</strong> without <code>:has()</code> every view is shown, stacked. Without container queries the views keep their wide layouts and the week grid scrolls sideways.</li>
+</ul>
+<x-callout type="info">
+  Previous, Today and Next are plain links. Each one loads the next period from your server, as a
+  server-rendered calendar should. Clicking them on this page does nothing.
+</x-callout>
+
+<h2 id="example">Example</h2>
+<p>
+  A full calendar: toolbar, view switcher, mini month, category filters, and all four views. Today is
+  Thursday 29 October 2026. Click any event for its details. Uncheck a calendar to hide its events. Resize the
+  window, or open the page on a phone, to see each view adapt.
+</p>
+<x-example hide-code>
+  <div class="calendar" role="region" aria-label="Talent schedule">
+    <div class="calendar-toolbar">
+      <div class="calendar-toolbar-group">
+        <div class="btn-group" role="group" aria-label="Change period">
+          <a class="btn btn-outline-secondary" href="#!" aria-label="Previous"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></a>
+          <a class="btn btn-outline-secondary" href="#!">Today</a>
+          <a class="btn btn-outline-secondary" href="#!" aria-label="Next"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
+        </div>
+      </div>
+      <h3 class="calendar-title" data-calendar-view="month">October 2026</h3>
+      <h3 class="calendar-title" data-calendar-view="week">Oct 26 – Nov 1, 2026</h3>
+      <h3 class="calendar-title" data-calendar-view="day">Thursday, October 29</h3>
+      <h3 class="calendar-title" data-calendar-view="agenda">Oct 29 – Nov 4, 2026</h3>
+      <div class="calendar-toolbar-group">
+        <div class="btn-group" role="group" aria-label="Calendar view">
+          <input type="radio" class="btn-check calendar-view-check" name="calendar-demo-view" id="calendar-demo-view-month" value="month" autocomplete="off" checked>
+          <label class="btn btn-outline-primary" for="calendar-demo-view-month">Month</label>
+          <input type="radio" class="btn-check calendar-view-check" name="calendar-demo-view" id="calendar-demo-view-week" value="week" autocomplete="off">
+          <label class="btn btn-outline-primary" for="calendar-demo-view-week">Week</label>
+          <input type="radio" class="btn-check calendar-view-check" name="calendar-demo-view" id="calendar-demo-view-day" value="day" autocomplete="off">
+          <label class="btn btn-outline-primary" for="calendar-demo-view-day">Day</label>
+          <input type="radio" class="btn-check calendar-view-check" name="calendar-demo-view" id="calendar-demo-view-agenda" value="agenda" autocomplete="off">
+          <label class="btn btn-outline-primary" for="calendar-demo-view-agenda">Agenda</label>
+        </div>
+      </div>
+    </div>
+    <div class="calendar-layout">
+      <aside class="calendar-sidebar" aria-label="Calendar options">
+        <div class="calendar-mini">
+          <div class="calendar-mini-header">
+            <a class="calendar-mini-nav" href="#!" aria-label="Previous month">‹</a>
+            <h4 class="calendar-mini-title">October 2026</h4>
+            <a class="calendar-mini-nav" href="#!" aria-label="Next month">›</a>
+          </div>
+          <div class="calendar-mini-grid">
+            <span class="calendar-mini-weekday" aria-hidden="true">M</span>
+            <span class="calendar-mini-weekday" aria-hidden="true">T</span>
+            <span class="calendar-mini-weekday" aria-hidden="true">W</span>
+            <span class="calendar-mini-weekday" aria-hidden="true">T</span>
+            <span class="calendar-mini-weekday" aria-hidden="true">F</span>
+            <span class="calendar-mini-weekday" aria-hidden="true">S</span>
+            <span class="calendar-mini-weekday" aria-hidden="true">S</span>
+            <a class="calendar-mini-day is-outside" href="#!" aria-label="Monday 28 September">28</a>
+            <a class="calendar-mini-day is-outside" href="#!" aria-label="Tuesday 29 September">29</a>
+            <a class="calendar-mini-day is-outside" href="#!" aria-label="Wednesday 30 September">30</a>
+            <a class="calendar-mini-day has-events" href="#!" aria-label="Thursday 1 October">1</a>
+            <a class="calendar-mini-day has-events" href="#!" aria-label="Friday 2 October">2</a>
+            <a class="calendar-mini-day" href="#!" aria-label="Saturday 3 October">3</a>
+            <a class="calendar-mini-day" href="#!" aria-label="Sunday 4 October">4</a>
+            <a class="calendar-mini-day has-events" href="#!" aria-label="Monday 5 October">5</a>
+            <a class="calendar-mini-day has-events" href="#!" aria-label="Tuesday 6 October">6</a>
+            <a class="calendar-mini-day has-events" href="#!" aria-label="Wednesday 7 October">7</a>
+            <a class="calendar-mini-day" href="#!" aria-label="Thursday 8 October">8</a>
+            <a class="calendar-mini-day has-events" href="#!" aria-label="Friday 9 October">9</a>
+            <a class="calendar-mini-day has-events" href="#!" aria-label="Saturday 10 October">10</a>
+            <a class="calendar-mini-day" href="#!" aria-label="Sunday 11 October">11</a>
+            <a class="calendar-mini-day has-events" href="#!" aria-label="Monday 12 October">12</a>
+            <a class="calendar-mini-day has-events" href="#!" aria-label="Tuesday 13 October">13</a>
+            <a class="calendar-mini-day has-events" href="#!" aria-label="Wednesday 14 October">14</a>
+            <a class="calendar-mini-day" href="#!" aria-label="Thursday 15 October">15</a>
+            <a class="calendar-mini-day has-events" href="#!" aria-label="Friday 16 October">16</a>
+            <a class="calendar-mini-day" href="#!" aria-label="Saturday 17 October">17</a>
+            <a class="calendar-mini-day" href="#!" aria-label="Sunday 18 October">18</a>
+            <a class="calendar-mini-day has-events" href="#!" aria-label="Monday 19 October">19</a>
+            <a class="calendar-mini-day has-events" href="#!" aria-label="Tuesday 20 October">20</a>
+            <a class="calendar-mini-day" href="#!" aria-label="Wednesday 21 October">21</a>
+            <a class="calendar-mini-day has-events" href="#!" aria-label="Thursday 22 October">22</a>
+            <a class="calendar-mini-day has-events" href="#!" aria-label="Friday 23 October">23</a>
+            <a class="calendar-mini-day has-events" href="#!" aria-label="Saturday 24 October">24</a>
+            <a class="calendar-mini-day has-events" href="#!" aria-label="Sunday 25 October">25</a>
+            <a class="calendar-mini-day has-events" href="#!" aria-label="Monday 26 October">26</a>
+            <a class="calendar-mini-day has-events" href="#!" aria-label="Tuesday 27 October">27</a>
+            <a class="calendar-mini-day has-events" href="#!" aria-label="Wednesday 28 October">28</a>
+            <a class="calendar-mini-day is-today is-selected has-events" href="#!" aria-label="Thursday 29 October" aria-current="date">29</a>
+            <a class="calendar-mini-day has-events" href="#!" aria-label="Friday 30 October">30</a>
+            <a class="calendar-mini-day has-events" href="#!" aria-label="Saturday 31 October">31</a>
+            <a class="calendar-mini-day is-outside has-events" href="#!" aria-label="Sunday 1 November">1</a>
+          </div>
+        </div>
+        <fieldset class="calendar-legend">
+          <legend>Calendars</legend>
+          <div class="form-check">
+            <input class="form-check-input calendar-filter-check" type="checkbox" value="primary" id="calendar-demo-filter-primary" checked>
+            <label class="form-check-label" for="calendar-demo-filter-primary">Shows</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input calendar-filter-check" type="checkbox" value="navy" id="calendar-demo-filter-navy" checked>
+            <label class="form-check-label" for="calendar-demo-filter-navy">Training</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input calendar-filter-check" type="checkbox" value="success" id="calendar-demo-filter-success" checked>
+            <label class="form-check-label" for="calendar-demo-filter-success">Media</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input calendar-filter-check" type="checkbox" value="info" id="calendar-demo-filter-info" checked>
+            <label class="form-check-label" for="calendar-demo-filter-info">Travel</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input calendar-filter-check" type="checkbox" value="danger" id="calendar-demo-filter-danger" checked>
+            <label class="form-check-label" for="calendar-demo-filter-danger">Medical</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input calendar-filter-check" type="checkbox" value="secondary" id="calendar-demo-filter-secondary" checked>
+            <label class="form-check-label" for="calendar-demo-filter-secondary">Admin</label>
+          </div>
+        </fieldset>
+      </aside>
+      <div class="calendar-main">
+        <div class="calendar-view" data-calendar-view="month">
+          <div class="calendar-month">
+            <div class="calendar-weekdays" aria-hidden="true">
+              <div class="calendar-weekday">Mon</div>
+              <div class="calendar-weekday">Tue</div>
+              <div class="calendar-weekday">Wed</div>
+              <div class="calendar-weekday">Thu</div>
+              <div class="calendar-weekday">Fri</div>
+              <div class="calendar-weekday">Sat</div>
+              <div class="calendar-weekday">Sun</div>
+            </div>
+            <div class="calendar-week">
+              <div class="calendar-days">
+                <div class="calendar-day is-outside"><a class="calendar-date" href="#!" aria-label="Monday 28 September">28</a></div>
+                <div class="calendar-day is-outside"><a class="calendar-date" href="#!" aria-label="Tuesday 29 September">29</a></div>
+                <div class="calendar-day is-outside"><a class="calendar-date" href="#!" aria-label="Wednesday 30 September">30</a></div>
+                <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Thursday 1 October">1</a></div>
+                <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Friday 2 October">2</a></div>
+                <div class="calendar-day is-weekend"><a class="calendar-date" href="#!" aria-label="Saturday 3 October">3</a></div>
+                <div class="calendar-day is-weekend"><a class="calendar-date" href="#!" aria-label="Sunday 4 October">4</a></div>
+              </div>
+              <div class="calendar-events">
+                <button type="button" popovertarget="calendar-demo-ev6" class="calendar-event calendar-event-primary calendar-event-solid is-past" style="--bs-calendar-col: 4;"><span class="visually-hidden">Thu 1 Oct, </span><span class="calendar-event-time">7p</span><span class="calendar-event-title">Thursday Night Throwdown</span></button>
+                <button type="button" popovertarget="calendar-demo-ev7" class="calendar-event calendar-event-success calendar-event-dot is-past" style="--bs-calendar-col: 5;"><span class="visually-hidden">Fri 2 Oct, </span><span class="calendar-event-time">10a</span><span class="calendar-event-title">Media day</span></button>
+              </div>
+            </div>
+            <div class="calendar-week">
+              <div class="calendar-days">
+                <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Monday 5 October">5</a></div>
+                <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Tuesday 6 October">6</a></div>
+                <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Wednesday 7 October">7</a></div>
+                <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Thursday 8 October">8</a></div>
+                <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Friday 9 October">9</a></div>
+                <div class="calendar-day is-weekend"><a class="calendar-date" href="#!" aria-label="Saturday 10 October">10</a></div>
+                <div class="calendar-day is-weekend"><a class="calendar-date" href="#!" aria-label="Sunday 11 October">11</a></div>
+              </div>
+              <div class="calendar-events">
+                <button type="button" popovertarget="calendar-demo-ev1" class="calendar-event calendar-event-navy" style="--bs-calendar-col: 1; --bs-calendar-span: 3;"><span class="visually-hidden">Mon 5 Oct – Wed 7 Oct: </span><span class="calendar-event-title">Ring camp</span></button>
+                <button type="button" popovertarget="calendar-demo-ev5" class="calendar-event calendar-event-info" style="--bs-calendar-col: 5;"><span class="visually-hidden">All day, Fri 9 Oct: </span><span class="calendar-event-title">Fly to Chicago</span></button>
+                <button type="button" popovertarget="calendar-demo-ev8" class="calendar-event calendar-event-danger calendar-event-dot is-past" style="--bs-calendar-col: 2;"><span class="visually-hidden">Tue 6 Oct, </span><span class="calendar-event-time">9a</span><span class="calendar-event-title">Physio check</span></button>
+                <button type="button" popovertarget="calendar-demo-ev9" class="calendar-event calendar-event-primary calendar-event-solid is-past" style="--bs-calendar-col: 6;"><span class="visually-hidden">Sat 10 Oct, </span><span class="calendar-event-time">7p</span><span class="calendar-event-title">Windy City Rumble</span></button>
+              </div>
+            </div>
+            <div class="calendar-week">
+              <div class="calendar-days">
+                <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Monday 12 October">12</a></div>
+                <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Tuesday 13 October">13</a></div>
+                <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Wednesday 14 October">14</a></div>
+                <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Thursday 15 October">15</a></div>
+                <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Friday 16 October">16</a></div>
+                <div class="calendar-day is-weekend"><a class="calendar-date" href="#!" aria-label="Saturday 17 October">17</a></div>
+                <div class="calendar-day is-weekend"><a class="calendar-date" href="#!" aria-label="Sunday 18 October">18</a></div>
+              </div>
+              <div class="calendar-events">
+                <button type="button" popovertarget="calendar-demo-ev4" class="calendar-event calendar-event-secondary" style="--bs-calendar-col: 2;"><span class="visually-hidden">All day, Tue 13 Oct: </span><span class="calendar-event-title">Merch inventory</span></button>
+                <button type="button" popovertarget="calendar-demo-ev10" class="calendar-event calendar-event-secondary calendar-event-dot is-past" style="--bs-calendar-col: 1;"><span class="visually-hidden">Mon 12 Oct, </span><span class="calendar-event-time">11a</span><span class="calendar-event-title">Booking meeting</span></button>
+                <button type="button" popovertarget="calendar-demo-ev11" class="calendar-event calendar-event-navy calendar-event-dot is-past" style="--bs-calendar-col: 3;"><span class="visually-hidden">Wed 14 Oct, </span><span class="calendar-event-time">6p</span><span class="calendar-event-title">Tag team practice</span></button>
+                <button type="button" popovertarget="calendar-demo-ev12" class="calendar-event calendar-event-primary calendar-event-solid is-past" style="--bs-calendar-col: 5;"><span class="visually-hidden">Fri 16 Oct, </span><span class="calendar-event-time">8p</span><span class="calendar-event-title">Friday Night Ropebreak</span></button>
+              </div>
+            </div>
+            <div class="calendar-week">
+              <div class="calendar-days">
+                <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Monday 19 October">19</a></div>
+                <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Tuesday 20 October">20</a></div>
+                <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Wednesday 21 October">21</a></div>
+                <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Thursday 22 October">22</a></div>
+                <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Friday 23 October">23</a></div>
+                <div class="calendar-day is-weekend"><a class="calendar-date" href="#!" aria-label="Saturday 24 October">24</a></div>
+                <div class="calendar-day is-weekend"><a class="calendar-date" href="#!" aria-label="Sunday 25 October">25</a></div>
+              </div>
+              <div class="calendar-events">
+                <button type="button" popovertarget="calendar-demo-ev2" class="calendar-event calendar-event-info is-continued-after" style="--bs-calendar-col: 6; --bs-calendar-span: 2;"><span class="visually-hidden">Sat 24 Oct – Tue 27 Oct: </span><span class="calendar-event-title">Scouting trip</span></button>
+                <button type="button" popovertarget="calendar-demo-ev13" class="calendar-event calendar-event-success calendar-event-dot is-past" style="--bs-calendar-col: 1;"><span class="visually-hidden">Mon 19 Oct, </span><span class="calendar-event-time">3p</span><span class="calendar-event-title">Podcast guest spot</span></button>
+                <button type="button" popovertarget="calendar-demo-ev14" class="calendar-event calendar-event-danger calendar-event-dot is-past" style="--bs-calendar-col: 2;"><span class="visually-hidden">Tue 20 Oct, </span><span class="calendar-event-time">9a</span><span class="calendar-event-title">Physio check</span></button>
+                <button type="button" popovertarget="calendar-demo-ev15" class="calendar-event calendar-event-navy calendar-event-dot is-past" style="--bs-calendar-col: 4;"><span class="visually-hidden">Thu 22 Oct, </span><span class="calendar-event-time">10a</span><span class="calendar-event-title">Sparring</span></button>
+                <button type="button" popovertarget="calendar-demo-ev16" class="calendar-event calendar-event-primary calendar-event-solid is-past" style="--bs-calendar-col: 5;"><span class="visually-hidden">Fri 23 Oct, </span><span class="calendar-event-time">8p</span><span class="calendar-event-title">Friday Night Ropebreak</span></button>
+              </div>
+            </div>
+            <div class="calendar-week">
+              <div class="calendar-days">
+                <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Monday 26 October">26</a></div>
+                <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Tuesday 27 October">27</a></div>
+                <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Wednesday 28 October">28</a></div>
+                <div class="calendar-day is-today"><a class="calendar-date" href="#!" aria-label="Thursday 29 October" aria-current="date">29</a></div>
+                <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Friday 30 October">30</a></div>
+                <div class="calendar-day is-weekend"><a class="calendar-date" href="#!" aria-label="Saturday 31 October">31</a></div>
+                <div class="calendar-day is-outside is-weekend"><a class="calendar-date" href="#!" aria-label="Sunday 1 November">1</a></div>
+              </div>
+              <div class="calendar-events">
+                <button type="button" popovertarget="calendar-demo-ev2" class="calendar-event calendar-event-info is-continued-before" style="--bs-calendar-col: 1; --bs-calendar-span: 2;"><span class="visually-hidden">Sat 24 Oct – Tue 27 Oct: </span><span class="calendar-event-title">Scouting trip</span></button>
+                <button type="button" popovertarget="calendar-demo-ev3" class="calendar-event calendar-event-primary calendar-event-solid" style="--bs-calendar-col: 5; --bs-calendar-span: 3;"><span class="visually-hidden">Fri 30 Oct – Sun 1 Nov: </span><span class="calendar-event-title">Halloween Havoc weekend</span></button>
+                <button type="button" popovertarget="calendar-demo-ev17" class="calendar-event calendar-event-navy calendar-event-dot is-past" style="--bs-calendar-col: 1;"><span class="visually-hidden">Mon 26 Oct, </span><span class="calendar-event-time">9a</span><span class="calendar-event-title">Ring drills</span></button>
+                <button type="button" popovertarget="calendar-demo-ev18" class="calendar-event calendar-event-secondary calendar-event-dot is-past" style="--bs-calendar-col: 1;"><span class="visually-hidden">Mon 26 Oct, </span><span class="calendar-event-time">11:30a</span><span class="calendar-event-title">Booking meeting</span></button>
+                <button type="button" popovertarget="calendar-demo-ev19" class="calendar-event calendar-event-danger calendar-event-dot is-past" style="--bs-calendar-col: 2;"><span class="visually-hidden">Tue 27 Oct, </span><span class="calendar-event-time">8a</span><span class="calendar-event-title">Physio check</span></button>
+                <button type="button" popovertarget="calendar-demo-ev20" class="calendar-event calendar-event-navy calendar-event-dot is-past" style="--bs-calendar-col: 2;"><span class="visually-hidden">Tue 27 Oct, </span><span class="calendar-event-time">10a</span><span class="calendar-event-title">Tag team practice</span></button>
+                <button type="button" popovertarget="calendar-demo-ev21" class="calendar-event calendar-event-success calendar-event-dot is-past" style="--bs-calendar-col: 2;"><span class="visually-hidden">Tue 27 Oct, </span><span class="calendar-event-time">6p</span><span class="calendar-event-title">Podcast taping</span></button>
+                <button type="button" popovertarget="calendar-demo-ev22" class="calendar-event calendar-event-navy calendar-event-dot is-past" style="--bs-calendar-col: 3;"><span class="visually-hidden">Wed 28 Oct, </span><span class="calendar-event-time">9a</span><span class="calendar-event-title">Cardio block</span></button>
+                <button type="button" popovertarget="calendar-demo-ev23" class="calendar-event calendar-event-secondary calendar-event-dot is-tentative is-past" style="--bs-calendar-col: 3;"><span class="visually-hidden">Wed 28 Oct, </span><span class="calendar-event-time">9:30a</span><span class="calendar-event-title">Booking call</span></button>
+                <button type="button" popovertarget="calendar-demo-ev24" class="calendar-event calendar-event-secondary calendar-event-dot is-past" style="--bs-calendar-col: 3;"><span class="visually-hidden">Wed 28 Oct, </span><span class="calendar-event-time">2p</span><span class="calendar-event-title">Merch design review</span></button>
+                <button type="button" popovertarget="calendar-demo-ev25" class="calendar-event calendar-event-navy calendar-event-dot is-past" style="--bs-calendar-col: 4;"><span class="visually-hidden">Thu 29 Oct, </span><span class="calendar-event-time">9a</span><span class="calendar-event-title">Ring drills</span></button>
+                <button type="button" popovertarget="calendar-demo-ev26" class="calendar-event calendar-event-success calendar-event-dot is-past" style="--bs-calendar-col: 4;"><span class="visually-hidden">Thu 29 Oct, </span><span class="calendar-event-time">1p</span><span class="calendar-event-title">Promo taping</span></button>
+                <button type="button" class="calendar-more" style="--bs-calendar-col: 4;" popovertarget="calendar-demo-more-2026-10-29">+3<span class="calendar-more-label"> more</span><span class="visually-hidden"> on Thursday 29 October</span></button>
+                <button type="button" popovertarget="calendar-demo-ev30" class="calendar-event calendar-event-info calendar-event-dot" style="--bs-calendar-col: 5;"><span class="visually-hidden">Fri 30 Oct, </span><span class="calendar-event-time">7a</span><span class="calendar-event-title">Flight to Detroit</span></button>
+                <button type="button" popovertarget="calendar-demo-ev31" class="calendar-event calendar-event-secondary calendar-event-dot" style="--bs-calendar-col: 5;"><span class="visually-hidden">Fri 30 Oct, </span><span class="calendar-event-time">12p</span><span class="calendar-event-title">Venue walkthrough</span></button>
+                <button type="button" popovertarget="calendar-demo-ev32" class="calendar-event calendar-event-success calendar-event-dot is-cancelled" style="--bs-calendar-col: 5;"><span class="visually-hidden">Fri 30 Oct, </span><span class="calendar-event-time">5p</span><span class="calendar-event-title">Press scrum</span></button>
+                <button type="button" popovertarget="calendar-demo-ev33" class="calendar-event calendar-event-navy calendar-event-dot" style="--bs-calendar-col: 6;"><span class="visually-hidden">Sat 31 Oct, </span><span class="calendar-event-time">10a</span><span class="calendar-event-title">Light workout</span></button>
+                <button type="button" popovertarget="calendar-demo-ev34" class="calendar-event calendar-event-success calendar-event-dot" style="--bs-calendar-col: 6;"><span class="visually-hidden">Sat 31 Oct, </span><span class="calendar-event-time">4p</span><span class="calendar-event-title">Meet & greet</span></button>
+                <button type="button" popovertarget="calendar-demo-ev35" class="calendar-event calendar-event-primary calendar-event-solid" style="--bs-calendar-col: 6;"><span class="visually-hidden">Sat 31 Oct, </span><span class="calendar-event-time">7p</span><span class="calendar-event-title">Halloween Havoc</span></button>
+                <button type="button" popovertarget="calendar-demo-ev36" class="calendar-event calendar-event-info calendar-event-dot" style="--bs-calendar-col: 7;"><span class="visually-hidden">Sun 1 Nov, </span><span class="calendar-event-time">11a</span><span class="calendar-event-title">Flight home</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="calendar-view" data-calendar-view="week">
+          <div class="calendar-timegrid" style="--bs-calendar-days: 7; --bs-calendar-day-start: 7; --bs-calendar-day-end: 23;" tabindex="0" role="region" aria-label="Week of October 26">
+            <div class="calendar-timegrid-head">
+              <div class="calendar-timegrid-row">
+                <div class="calendar-timegrid-corner">CDT</div>
+                <div class="calendar-column-header"><span class="calendar-column-weekday">Mon</span><a class="calendar-date" href="#!" aria-label="Monday 26 October">26</a></div>
+                <div class="calendar-column-header"><span class="calendar-column-weekday">Tue</span><a class="calendar-date" href="#!" aria-label="Tuesday 27 October">27</a></div>
+                <div class="calendar-column-header"><span class="calendar-column-weekday">Wed</span><a class="calendar-date" href="#!" aria-label="Wednesday 28 October">28</a></div>
+                <div class="calendar-column-header is-today"><span class="calendar-column-weekday">Thu</span><a class="calendar-date" href="#!" aria-label="Thursday 29 October" aria-current="date">29</a></div>
+                <div class="calendar-column-header"><span class="calendar-column-weekday">Fri</span><a class="calendar-date" href="#!" aria-label="Friday 30 October">30</a></div>
+                <div class="calendar-column-header"><span class="calendar-column-weekday">Sat</span><a class="calendar-date" href="#!" aria-label="Saturday 31 October">31</a></div>
+                <div class="calendar-column-header"><span class="calendar-column-weekday">Sun</span><a class="calendar-date" href="#!" aria-label="Sunday 1 November">1</a></div>
+              </div>
+              <div class="calendar-allday">
+                <div class="calendar-allday-label">All day</div>
+                <div class="calendar-allday-events">
+                  <button type="button" popovertarget="calendar-demo-ev2" class="calendar-event calendar-event-info is-continued-before" style="--bs-calendar-col: 1; --bs-calendar-span: 2;"><span class="visually-hidden">Sat 24 Oct – Tue 27 Oct: </span><span class="calendar-event-title">Scouting trip</span></button>
+                  <button type="button" popovertarget="calendar-demo-ev3" class="calendar-event calendar-event-primary calendar-event-solid" style="--bs-calendar-col: 5; --bs-calendar-span: 3;"><span class="visually-hidden">Fri 30 Oct – Sun 1 Nov: </span><span class="calendar-event-title">Halloween Havoc weekend</span></button>
+                </div>
+              </div>
+            </div>
+            <div class="calendar-timegrid-body">
+              <div class="calendar-times" aria-hidden="true">
+                <div class="calendar-time">7 AM</div>
+                <div class="calendar-time">8 AM</div>
+                <div class="calendar-time">9 AM</div>
+                <div class="calendar-time">10 AM</div>
+                <div class="calendar-time">11 AM</div>
+                <div class="calendar-time">12 PM</div>
+                <div class="calendar-time">1 PM</div>
+                <div class="calendar-time">2 PM</div>
+                <div class="calendar-time">3 PM</div>
+                <div class="calendar-time">4 PM</div>
+                <div class="calendar-time">5 PM</div>
+                <div class="calendar-time">6 PM</div>
+                <div class="calendar-time">7 PM</div>
+                <div class="calendar-time">8 PM</div>
+                <div class="calendar-time">9 PM</div>
+                <div class="calendar-time">10 PM</div>
+              </div>
+              <div class="calendar-column" role="group" aria-label="Monday 26 October">
+                <button type="button" popovertarget="calendar-demo-ev17" class="calendar-event calendar-event-navy is-past" style="--bs-calendar-start: 9; --bs-calendar-end: 11;"><span class="calendar-event-title">Ring drills</span><span class="calendar-event-time"><time datetime="2026-10-26T09:00">9:00 AM</time> – <time datetime="2026-10-26T11:00">11:00 AM</time></span><span class="calendar-event-meta">Performance Center</span></button>
+                <button type="button" popovertarget="calendar-demo-ev18" class="calendar-event calendar-event-secondary is-past" style="--bs-calendar-start: 11.5; --bs-calendar-end: 12.5;"><span class="calendar-event-title">Booking meeting</span><span class="calendar-event-time"><time datetime="2026-10-26T11:30">11:30 AM</time> – <time datetime="2026-10-26T12:30">12:30 PM</time></span><span class="calendar-event-meta">Office</span></button>
+              </div>
+              <div class="calendar-column" role="group" aria-label="Tuesday 27 October">
+                <button type="button" popovertarget="calendar-demo-ev19" class="calendar-event calendar-event-danger is-past" style="--bs-calendar-start: 8; --bs-calendar-end: 9;"><span class="calendar-event-title">Physio check</span><span class="calendar-event-time"><time datetime="2026-10-27T08:00">8:00 AM</time> – <time datetime="2026-10-27T09:00">9:00 AM</time></span><span class="calendar-event-meta">Clinic</span></button>
+                <button type="button" popovertarget="calendar-demo-ev20" class="calendar-event calendar-event-navy is-past" style="--bs-calendar-start: 10; --bs-calendar-end: 12;"><span class="calendar-event-title">Tag team practice</span><span class="calendar-event-time"><time datetime="2026-10-27T10:00">10:00 AM</time> – <time datetime="2026-10-27T12:00">12:00 PM</time></span><span class="calendar-event-meta">Gym</span></button>
+                <button type="button" popovertarget="calendar-demo-ev21" class="calendar-event calendar-event-success is-past" style="--bs-calendar-start: 18; --bs-calendar-end: 19;"><span class="calendar-event-title">Podcast taping</span><span class="calendar-event-time"><time datetime="2026-10-27T18:00">6:00 PM</time> – <time datetime="2026-10-27T19:00">7:00 PM</time></span><span class="calendar-event-meta">Studio B</span></button>
+              </div>
+              <div class="calendar-column" role="group" aria-label="Wednesday 28 October">
+                <button type="button" popovertarget="calendar-demo-ev22" class="calendar-event calendar-event-navy is-past" style="--bs-calendar-start: 9; --bs-calendar-end: 10.5; --bs-calendar-lane: 0; --bs-calendar-lanes: 2;"><span class="calendar-event-title">Cardio block</span><span class="calendar-event-time"><time datetime="2026-10-28T09:00">9:00 AM</time> – <time datetime="2026-10-28T10:30">10:30 AM</time></span><span class="calendar-event-meta">Gym</span></button>
+                <button type="button" popovertarget="calendar-demo-ev23" class="calendar-event calendar-event-secondary is-tentative is-past" style="--bs-calendar-start: 9.5; --bs-calendar-end: 11; --bs-calendar-lane: 1; --bs-calendar-lanes: 2;"><span class="calendar-event-title">Booking call</span><span class="calendar-event-time"><time datetime="2026-10-28T09:30">9:30 AM</time> – <time datetime="2026-10-28T11:00">11:00 AM</time></span><span class="calendar-event-meta">Phone</span></button>
+                <button type="button" popovertarget="calendar-demo-ev24" class="calendar-event calendar-event-secondary is-past" style="--bs-calendar-start: 14; --bs-calendar-end: 15;"><span class="calendar-event-title">Merch design review</span><span class="calendar-event-time"><time datetime="2026-10-28T14:00">2:00 PM</time> – <time datetime="2026-10-28T15:00">3:00 PM</time></span><span class="calendar-event-meta">Office</span></button>
+              </div>
+              <div class="calendar-column is-today" role="group" aria-label="Thursday 29 October">
+                <button type="button" popovertarget="calendar-demo-ev25" class="calendar-event calendar-event-navy is-past" style="--bs-calendar-start: 9; --bs-calendar-end: 11;"><span class="calendar-event-title">Ring drills</span><span class="calendar-event-time"><time datetime="2026-10-29T09:00">9:00 AM</time> – <time datetime="2026-10-29T11:00">11:00 AM</time></span><span class="calendar-event-meta">Performance Center</span></button>
+                <button type="button" popovertarget="calendar-demo-ev26" class="calendar-event calendar-event-success is-past" style="--bs-calendar-start: 13; --bs-calendar-end: 14; --bs-calendar-lane: 0; --bs-calendar-lanes: 2;"><span class="calendar-event-title">Promo taping</span><span class="calendar-event-time"><time datetime="2026-10-29T13:00">1:00 PM</time> – <time datetime="2026-10-29T14:00">2:00 PM</time></span><span class="calendar-event-meta">Studio B</span></button>
+                <button type="button" popovertarget="calendar-demo-ev27" class="calendar-event calendar-event-success is-past" style="--bs-calendar-start: 13.5; --bs-calendar-end: 14.25; --bs-calendar-lane: 1; --bs-calendar-lanes: 2;"><span class="calendar-event-title">Radio interview</span><span class="calendar-event-time"><time datetime="2026-10-29T13:30">1:30 PM</time> – <time datetime="2026-10-29T14:15">2:15 PM</time></span><span class="calendar-event-meta">WRBK 101.5</span></button>
+                <button type="button" popovertarget="calendar-demo-ev28" class="calendar-event calendar-event-danger" style="--bs-calendar-start: 15; --bs-calendar-end: 15.5;"><span class="calendar-event-title">Physio check</span><span class="calendar-event-time"><time datetime="2026-10-29T15:00">3:00 PM</time> – <time datetime="2026-10-29T15:30">3:30 PM</time></span><span class="calendar-event-meta">Clinic</span></button>
+                <button type="button" popovertarget="calendar-demo-ev29" class="calendar-event calendar-event-primary calendar-event-solid" style="--bs-calendar-start: 19; --bs-calendar-end: 22;"><span class="calendar-event-title">Thursday Night Throwdown</span><span class="calendar-event-time"><time datetime="2026-10-29T19:00">7:00 PM</time> – <time datetime="2026-10-29T22:00">10:00 PM</time></span><span class="calendar-event-meta">The Armory</span></button>
+                <div class="calendar-now" style="--bs-calendar-start: 14.5;" role="presentation" title="Now, 2:30 PM"></div>
+              </div>
+              <div class="calendar-column" role="group" aria-label="Friday 30 October">
+                <button type="button" popovertarget="calendar-demo-ev30" class="calendar-event calendar-event-info" style="--bs-calendar-start: 7; --bs-calendar-end: 9;"><span class="calendar-event-title">Flight to Detroit</span><span class="calendar-event-time"><time datetime="2026-10-30T07:00">7:00 AM</time> – <time datetime="2026-10-30T09:00">9:00 AM</time></span><span class="calendar-event-meta">DTW · Gate B12</span></button>
+                <button type="button" popovertarget="calendar-demo-ev31" class="calendar-event calendar-event-secondary" style="--bs-calendar-start: 12; --bs-calendar-end: 13;"><span class="calendar-event-title">Venue walkthrough</span><span class="calendar-event-time"><time datetime="2026-10-30T12:00">12:00 PM</time> – <time datetime="2026-10-30T13:00">1:00 PM</time></span><span class="calendar-event-meta">Little Caesars Arena</span></button>
+                <button type="button" popovertarget="calendar-demo-ev32" class="calendar-event calendar-event-success is-cancelled" style="--bs-calendar-start: 17; --bs-calendar-end: 17.75;"><span class="calendar-event-title">Press scrum</span><span class="calendar-event-time"><time datetime="2026-10-30T17:00">5:00 PM</time> – <time datetime="2026-10-30T17:45">5:45 PM</time></span><span class="calendar-event-meta">Media room</span></button>
+              </div>
+              <div class="calendar-column is-weekend" role="group" aria-label="Saturday 31 October">
+                <button type="button" popovertarget="calendar-demo-ev33" class="calendar-event calendar-event-navy" style="--bs-calendar-start: 10; --bs-calendar-end: 11;"><span class="calendar-event-title">Light workout</span><span class="calendar-event-time"><time datetime="2026-10-31T10:00">10:00 AM</time> – <time datetime="2026-10-31T11:00">11:00 AM</time></span><span class="calendar-event-meta">Hotel gym</span></button>
+                <button type="button" popovertarget="calendar-demo-ev34" class="calendar-event calendar-event-success" style="--bs-calendar-start: 16; --bs-calendar-end: 17;"><span class="calendar-event-title">Meet & greet</span><span class="calendar-event-time"><time datetime="2026-10-31T16:00">4:00 PM</time> – <time datetime="2026-10-31T17:00">5:00 PM</time></span><span class="calendar-event-meta">Concourse</span></button>
+                <button type="button" popovertarget="calendar-demo-ev35" class="calendar-event calendar-event-primary calendar-event-solid" style="--bs-calendar-start: 19; --bs-calendar-end: 23;"><span class="calendar-event-title">Halloween Havoc</span><span class="calendar-event-time"><time datetime="2026-10-31T19:00">7:00 PM</time> – <time datetime="2026-10-31T23:00">11:00 PM</time></span><span class="calendar-event-meta">Little Caesars Arena</span></button>
+              </div>
+              <div class="calendar-column is-weekend" role="group" aria-label="Sunday 1 November">
+                <button type="button" popovertarget="calendar-demo-ev36" class="calendar-event calendar-event-info" style="--bs-calendar-start: 11; --bs-calendar-end: 13;"><span class="calendar-event-title">Flight home</span><span class="calendar-event-time"><time datetime="2026-11-01T11:00">11:00 AM</time> – <time datetime="2026-11-01T13:00">1:00 PM</time></span><span class="calendar-event-meta">DTW → ORD</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="calendar-view" data-calendar-view="day">
+          <div class="calendar-timegrid" style="--bs-calendar-days: 1; --bs-calendar-day-start: 7; --bs-calendar-day-end: 23; --bs-calendar-hour-height: 3.5rem;" tabindex="0" role="region" aria-label="Thursday 29 October">
+            <div class="calendar-timegrid-head">
+              <div class="calendar-timegrid-row">
+                <div class="calendar-timegrid-corner">CDT</div>
+                <div class="calendar-column-header is-today"><span class="calendar-column-weekday">Thu</span><a class="calendar-date" href="#!" aria-label="Thursday 29 October" aria-current="date">29</a></div>
+              </div>
+              <div class="calendar-allday">
+                <div class="calendar-allday-label">All day</div>
+                <div class="calendar-allday-events">
+                </div>
+              </div>
+            </div>
+            <div class="calendar-timegrid-body">
+              <div class="calendar-times" aria-hidden="true">
+                <div class="calendar-time">7 AM</div>
+                <div class="calendar-time">8 AM</div>
+                <div class="calendar-time">9 AM</div>
+                <div class="calendar-time">10 AM</div>
+                <div class="calendar-time">11 AM</div>
+                <div class="calendar-time">12 PM</div>
+                <div class="calendar-time">1 PM</div>
+                <div class="calendar-time">2 PM</div>
+                <div class="calendar-time">3 PM</div>
+                <div class="calendar-time">4 PM</div>
+                <div class="calendar-time">5 PM</div>
+                <div class="calendar-time">6 PM</div>
+                <div class="calendar-time">7 PM</div>
+                <div class="calendar-time">8 PM</div>
+                <div class="calendar-time">9 PM</div>
+                <div class="calendar-time">10 PM</div>
+              </div>
+              <div class="calendar-column is-today" role="group" aria-label="Thursday 29 October">
+                <button type="button" popovertarget="calendar-demo-ev25" class="calendar-event calendar-event-navy is-past" style="--bs-calendar-start: 9; --bs-calendar-end: 11;"><span class="calendar-event-title">Ring drills</span><span class="calendar-event-time"><time datetime="2026-10-29T09:00">9:00 AM</time> – <time datetime="2026-10-29T11:00">11:00 AM</time></span><span class="calendar-event-meta">Performance Center</span></button>
+                <button type="button" popovertarget="calendar-demo-ev26" class="calendar-event calendar-event-success is-past" style="--bs-calendar-start: 13; --bs-calendar-end: 14; --bs-calendar-lane: 0; --bs-calendar-lanes: 2;"><span class="calendar-event-title">Promo taping</span><span class="calendar-event-time"><time datetime="2026-10-29T13:00">1:00 PM</time> – <time datetime="2026-10-29T14:00">2:00 PM</time></span><span class="calendar-event-meta">Studio B</span></button>
+                <button type="button" popovertarget="calendar-demo-ev27" class="calendar-event calendar-event-success is-past" style="--bs-calendar-start: 13.5; --bs-calendar-end: 14.25; --bs-calendar-lane: 1; --bs-calendar-lanes: 2;"><span class="calendar-event-title">Radio interview</span><span class="calendar-event-time"><time datetime="2026-10-29T13:30">1:30 PM</time> – <time datetime="2026-10-29T14:15">2:15 PM</time></span><span class="calendar-event-meta">WRBK 101.5</span></button>
+                <button type="button" popovertarget="calendar-demo-ev28" class="calendar-event calendar-event-danger" style="--bs-calendar-start: 15; --bs-calendar-end: 15.5;"><span class="calendar-event-title">Physio check</span><span class="calendar-event-time"><time datetime="2026-10-29T15:00">3:00 PM</time> – <time datetime="2026-10-29T15:30">3:30 PM</time></span><span class="calendar-event-meta">Clinic</span></button>
+                <button type="button" popovertarget="calendar-demo-ev29" class="calendar-event calendar-event-primary calendar-event-solid" style="--bs-calendar-start: 19; --bs-calendar-end: 22;"><span class="calendar-event-title">Thursday Night Throwdown</span><span class="calendar-event-time"><time datetime="2026-10-29T19:00">7:00 PM</time> – <time datetime="2026-10-29T22:00">10:00 PM</time></span><span class="calendar-event-meta">The Armory</span></button>
+                <div class="calendar-now" style="--bs-calendar-start: 14.5;" role="presentation" title="Now, 2:30 PM"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="calendar-view" data-calendar-view="agenda">
+          <div class="calendar-agenda">
+            <section class="calendar-agenda-day is-today" aria-labelledby="calendar-demo-day-2026-10-29">
+              <h4 class="calendar-agenda-date" id="calendar-demo-day-2026-10-29"><span class="calendar-date" aria-current="date">29</span><span class="calendar-agenda-dayname">Thursday<small>October 2026 · Today</small></span></h4>
+              <ul class="calendar-agenda-list">
+                <li><button type="button" popovertarget="calendar-demo-ev25" class="calendar-agenda-item calendar-event-navy"><span class="calendar-agenda-time"><time datetime="2026-10-29T09:00">9:00 AM</time><span>– <time datetime="2026-10-29T11:00">11:00 AM</time></span></span><span class="calendar-agenda-body"><span class="calendar-agenda-title">Ring drills</span><span class="calendar-agenda-meta">Performance Center</span></span></button></li>
+                <li><button type="button" popovertarget="calendar-demo-ev26" class="calendar-agenda-item calendar-event-success"><span class="calendar-agenda-time"><time datetime="2026-10-29T13:00">1:00 PM</time><span>– <time datetime="2026-10-29T14:00">2:00 PM</time></span></span><span class="calendar-agenda-body"><span class="calendar-agenda-title">Promo taping</span><span class="calendar-agenda-meta">Studio B</span></span></button></li>
+                <li><button type="button" popovertarget="calendar-demo-ev27" class="calendar-agenda-item calendar-event-success"><span class="calendar-agenda-time"><time datetime="2026-10-29T13:30">1:30 PM</time><span>– <time datetime="2026-10-29T14:15">2:15 PM</time></span></span><span class="calendar-agenda-body"><span class="calendar-agenda-title">Radio interview</span><span class="calendar-agenda-meta">WRBK 101.5</span></span></button></li>
+                <li><button type="button" popovertarget="calendar-demo-ev28" class="calendar-agenda-item calendar-event-danger"><span class="calendar-agenda-time"><time datetime="2026-10-29T15:00">3:00 PM</time><span>– <time datetime="2026-10-29T15:30">3:30 PM</time></span></span><span class="calendar-agenda-body"><span class="calendar-agenda-title">Physio check</span><span class="calendar-agenda-meta">Clinic</span></span></button></li>
+                <li><button type="button" popovertarget="calendar-demo-ev29" class="calendar-agenda-item calendar-event-primary"><span class="calendar-agenda-time"><time datetime="2026-10-29T19:00">7:00 PM</time><span>– <time datetime="2026-10-29T22:00">10:00 PM</time></span></span><span class="calendar-agenda-body"><span class="calendar-agenda-title">Thursday Night Throwdown</span><span class="calendar-agenda-meta">The Armory</span></span><span class="badge text-bg-primary">Live</span></button></li>
+              </ul>
+            </section>
+            <section class="calendar-agenda-day" aria-labelledby="calendar-demo-day-2026-10-30">
+              <h4 class="calendar-agenda-date" id="calendar-demo-day-2026-10-30"><span class="calendar-date">30</span><span class="calendar-agenda-dayname">Friday<small>October 2026</small></span></h4>
+              <ul class="calendar-agenda-list">
+                <li><button type="button" popovertarget="calendar-demo-ev3" class="calendar-agenda-item calendar-event-primary"><span class="calendar-agenda-time"><span>All day</span><span>Day 1 of 3</span></span><span class="calendar-agenda-body"><span class="calendar-agenda-title">Halloween Havoc weekend</span><span class="calendar-agenda-meta">Detroit, MI</span></span></button></li>
+                <li><button type="button" popovertarget="calendar-demo-ev30" class="calendar-agenda-item calendar-event-info"><span class="calendar-agenda-time"><time datetime="2026-10-30T07:00">7:00 AM</time><span>– <time datetime="2026-10-30T09:00">9:00 AM</time></span></span><span class="calendar-agenda-body"><span class="calendar-agenda-title">Flight to Detroit</span><span class="calendar-agenda-meta">DTW · Gate B12</span></span></button></li>
+                <li><button type="button" popovertarget="calendar-demo-ev31" class="calendar-agenda-item calendar-event-secondary"><span class="calendar-agenda-time"><time datetime="2026-10-30T12:00">12:00 PM</time><span>– <time datetime="2026-10-30T13:00">1:00 PM</time></span></span><span class="calendar-agenda-body"><span class="calendar-agenda-title">Venue walkthrough</span><span class="calendar-agenda-meta">Little Caesars Arena</span></span></button></li>
+                <li><button type="button" popovertarget="calendar-demo-ev32" class="calendar-agenda-item calendar-event-success is-cancelled"><span class="calendar-agenda-time"><time datetime="2026-10-30T17:00">5:00 PM</time><span>– <time datetime="2026-10-30T17:45">5:45 PM</time></span></span><span class="calendar-agenda-body"><span class="calendar-agenda-title">Press scrum</span><span class="calendar-agenda-meta">Media room</span></span><span class="badge text-bg-danger">Cancelled</span></button></li>
+              </ul>
+            </section>
+            <section class="calendar-agenda-day" aria-labelledby="calendar-demo-day-2026-10-31">
+              <h4 class="calendar-agenda-date" id="calendar-demo-day-2026-10-31"><span class="calendar-date">31</span><span class="calendar-agenda-dayname">Saturday<small>October 2026</small></span></h4>
+              <ul class="calendar-agenda-list">
+                <li><button type="button" popovertarget="calendar-demo-ev3" class="calendar-agenda-item calendar-event-primary"><span class="calendar-agenda-time"><span>All day</span><span>Day 2 of 3</span></span><span class="calendar-agenda-body"><span class="calendar-agenda-title">Halloween Havoc weekend</span><span class="calendar-agenda-meta">Detroit, MI</span></span></button></li>
+                <li><button type="button" popovertarget="calendar-demo-ev33" class="calendar-agenda-item calendar-event-navy"><span class="calendar-agenda-time"><time datetime="2026-10-31T10:00">10:00 AM</time><span>– <time datetime="2026-10-31T11:00">11:00 AM</time></span></span><span class="calendar-agenda-body"><span class="calendar-agenda-title">Light workout</span><span class="calendar-agenda-meta">Hotel gym</span></span></button></li>
+                <li><button type="button" popovertarget="calendar-demo-ev34" class="calendar-agenda-item calendar-event-success"><span class="calendar-agenda-time"><time datetime="2026-10-31T16:00">4:00 PM</time><span>– <time datetime="2026-10-31T17:00">5:00 PM</time></span></span><span class="calendar-agenda-body"><span class="calendar-agenda-title">Meet & greet</span><span class="calendar-agenda-meta">Concourse</span></span></button></li>
+                <li><button type="button" popovertarget="calendar-demo-ev35" class="calendar-agenda-item calendar-event-primary"><span class="calendar-agenda-time"><time datetime="2026-10-31T19:00">7:00 PM</time><span>– <time datetime="2026-10-31T23:00">11:00 PM</time></span></span><span class="calendar-agenda-body"><span class="calendar-agenda-title">Halloween Havoc</span><span class="calendar-agenda-meta">Little Caesars Arena</span></span><span class="badge text-bg-primary">Live</span></button></li>
+              </ul>
+            </section>
+            <section class="calendar-agenda-day" aria-labelledby="calendar-demo-day-2026-11-01">
+              <h4 class="calendar-agenda-date" id="calendar-demo-day-2026-11-01"><span class="calendar-date">1</span><span class="calendar-agenda-dayname">Sunday<small>November 2026</small></span></h4>
+              <ul class="calendar-agenda-list">
+                <li><button type="button" popovertarget="calendar-demo-ev3" class="calendar-agenda-item calendar-event-primary"><span class="calendar-agenda-time"><span>All day</span><span>Day 3 of 3</span></span><span class="calendar-agenda-body"><span class="calendar-agenda-title">Halloween Havoc weekend</span><span class="calendar-agenda-meta">Detroit, MI</span></span></button></li>
+                <li><button type="button" popovertarget="calendar-demo-ev36" class="calendar-agenda-item calendar-event-info"><span class="calendar-agenda-time"><time datetime="2026-11-01T11:00">11:00 AM</time><span>– <time datetime="2026-11-01T13:00">1:00 PM</time></span></span><span class="calendar-agenda-body"><span class="calendar-agenda-title">Flight home</span><span class="calendar-agenda-meta">DTW → ORD</span></span></button></li>
+              </ul>
+            </section>
+            <section class="calendar-agenda-day" aria-labelledby="calendar-demo-day-2026-11-02">
+              <h4 class="calendar-agenda-date" id="calendar-demo-day-2026-11-02"><span class="calendar-date">2</span><span class="calendar-agenda-dayname">Monday<small>November 2026</small></span></h4>
+              <p class="calendar-agenda-empty">No bookings. Rest day.</p>
+            </section>
+            <section class="calendar-agenda-day" aria-labelledby="calendar-demo-day-2026-11-03">
+              <h4 class="calendar-agenda-date" id="calendar-demo-day-2026-11-03"><span class="calendar-date">3</span><span class="calendar-agenda-dayname">Tuesday<small>November 2026</small></span></h4>
+              <ul class="calendar-agenda-list">
+                <li><button type="button" popovertarget="calendar-demo-ev37" class="calendar-agenda-item calendar-event-danger"><span class="calendar-agenda-time"><time datetime="2026-11-03T10:00">10:00 AM</time><span>– <time datetime="2026-11-03T11:00">11:00 AM</time></span></span><span class="calendar-agenda-body"><span class="calendar-agenda-title">Recovery session</span><span class="calendar-agenda-meta">Clinic</span></span></button></li>
+              </ul>
+            </section>
+            <section class="calendar-agenda-day" aria-labelledby="calendar-demo-day-2026-11-04">
+              <h4 class="calendar-agenda-date" id="calendar-demo-day-2026-11-04"><span class="calendar-date">4</span><span class="calendar-agenda-dayname">Wednesday<small>November 2026</small></span></h4>
+              <ul class="calendar-agenda-list">
+                <li><button type="button" popovertarget="calendar-demo-ev38" class="calendar-agenda-item calendar-event-secondary is-tentative"><span class="calendar-agenda-time"><time datetime="2026-11-04T11:00">11:00 AM</time><span>– <time datetime="2026-11-04T12:00">12:00 PM</time></span></span><span class="calendar-agenda-body"><span class="calendar-agenda-title">Booking meeting</span><span class="calendar-agenda-meta">Office</span></span><span class="badge text-bg-secondary">Tentative</span></button></li>
+              </ul>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Event details: one popover per event, shared by every view -->
+    <div class="popover calendar-popover calendar-event-navy fade" popover id="calendar-demo-ev1" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Ring camp</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>Mon 5 Oct – Wed 7 Oct</dd>
+          <dt>Where</dt><dd>Performance Center</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Training</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-info fade" popover id="calendar-demo-ev2" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Scouting trip</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>Sat 24 Oct – Tue 27 Oct</dd>
+          <dt>Where</dt><dd>Indie shows, Ohio</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Travel</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-primary fade" popover id="calendar-demo-ev3" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Halloween Havoc weekend</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>Fri 30 Oct – Sun 1 Nov</dd>
+          <dt>Where</dt><dd>Detroit, MI</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Shows</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-secondary fade" popover id="calendar-demo-ev4" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Merch inventory</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>All day</dd>
+          <dt>Where</dt><dd>Warehouse</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Admin</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-info fade" popover id="calendar-demo-ev5" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Fly to Chicago</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>All day</dd>
+          <dt>Where</dt><dd>ORD</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Travel</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-primary fade" popover id="calendar-demo-ev6" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Thursday Night Throwdown</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>Thu 1 Oct, 7:00 PM – 10:00 PM</dd>
+          <dt>Where</dt><dd>The Armory</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Shows</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-success fade" popover id="calendar-demo-ev7" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Media day</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>Fri 2 Oct, 10:00 AM – 1:00 PM</dd>
+          <dt>Where</dt><dd>Studio B</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Media</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-danger fade" popover id="calendar-demo-ev8" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Physio check</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>Tue 6 Oct, 9:00 AM – 10:00 AM</dd>
+          <dt>Where</dt><dd>Clinic</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Medical</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-primary fade" popover id="calendar-demo-ev9" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Windy City Rumble</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>Sat 10 Oct, 7:00 PM – 11:00 PM</dd>
+          <dt>Where</dt><dd>Chicago, IL</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Shows</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-secondary fade" popover id="calendar-demo-ev10" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Booking meeting</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>Mon 12 Oct, 11:00 AM – 12:00 PM</dd>
+          <dt>Where</dt><dd>Office</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Admin</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-navy fade" popover id="calendar-demo-ev11" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Tag team practice</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>Wed 14 Oct, 6:00 PM – 8:00 PM</dd>
+          <dt>Where</dt><dd>Gym</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Training</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-primary fade" popover id="calendar-demo-ev12" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Friday Night Ropebreak</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>Fri 16 Oct, 8:00 PM – 11:00 PM</dd>
+          <dt>Where</dt><dd>The Armory</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Shows</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-success fade" popover id="calendar-demo-ev13" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Podcast guest spot</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>Mon 19 Oct, 3:00 PM – 4:00 PM</dd>
+          <dt>Where</dt><dd>Remote</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Media</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-danger fade" popover id="calendar-demo-ev14" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Physio check</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>Tue 20 Oct, 9:00 AM – 10:00 AM</dd>
+          <dt>Where</dt><dd>Clinic</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Medical</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-navy fade" popover id="calendar-demo-ev15" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Sparring</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>Thu 22 Oct, 10:00 AM – 12:00 PM</dd>
+          <dt>Where</dt><dd>Gym</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Training</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-primary fade" popover id="calendar-demo-ev16" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Friday Night Ropebreak</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>Fri 23 Oct, 8:00 PM – 11:00 PM</dd>
+          <dt>Where</dt><dd>The Armory</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Shows</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-navy fade" popover id="calendar-demo-ev17" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Ring drills</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>Mon 26 Oct, 9:00 AM – 11:00 AM</dd>
+          <dt>Where</dt><dd>Performance Center</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Training</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-secondary fade" popover id="calendar-demo-ev18" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Booking meeting</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>Mon 26 Oct, 11:30 AM – 12:30 PM</dd>
+          <dt>Where</dt><dd>Office</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Admin</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-danger fade" popover id="calendar-demo-ev19" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Physio check</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>Tue 27 Oct, 8:00 AM – 9:00 AM</dd>
+          <dt>Where</dt><dd>Clinic</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Medical</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-navy fade" popover id="calendar-demo-ev20" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Tag team practice</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>Tue 27 Oct, 10:00 AM – 12:00 PM</dd>
+          <dt>Where</dt><dd>Gym</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Training</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-success fade" popover id="calendar-demo-ev21" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Podcast taping</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>Tue 27 Oct, 6:00 PM – 7:00 PM</dd>
+          <dt>Where</dt><dd>Studio B</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Media</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-navy fade" popover id="calendar-demo-ev22" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Cardio block</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>Wed 28 Oct, 9:00 AM – 10:30 AM</dd>
+          <dt>Where</dt><dd>Gym</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Training</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-secondary fade" popover id="calendar-demo-ev23" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Booking call</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>Wed 28 Oct, 9:30 AM – 11:00 AM</dd>
+          <dt>Where</dt><dd>Phone</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Admin · tentative</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-secondary fade" popover id="calendar-demo-ev24" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Merch design review</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>Wed 28 Oct, 2:00 PM – 3:00 PM</dd>
+          <dt>Where</dt><dd>Office</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Admin</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-navy fade" popover id="calendar-demo-ev25" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Ring drills</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>Thu 29 Oct, 9:00 AM – 11:00 AM</dd>
+          <dt>Where</dt><dd>Performance Center</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Training</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-success fade" popover id="calendar-demo-ev26" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Promo taping</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>Thu 29 Oct, 1:00 PM – 2:00 PM</dd>
+          <dt>Where</dt><dd>Studio B</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Media</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-success fade" popover id="calendar-demo-ev27" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Radio interview</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>Thu 29 Oct, 1:30 PM – 2:15 PM</dd>
+          <dt>Where</dt><dd>WRBK 101.5</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Media</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-danger fade" popover id="calendar-demo-ev28" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Physio check</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>Thu 29 Oct, 3:00 PM – 3:30 PM</dd>
+          <dt>Where</dt><dd>Clinic</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Medical</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-primary fade" popover id="calendar-demo-ev29" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Thursday Night Throwdown</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>Thu 29 Oct, 7:00 PM – 10:00 PM</dd>
+          <dt>Where</dt><dd>The Armory</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Shows</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-info fade" popover id="calendar-demo-ev30" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Flight to Detroit</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>Fri 30 Oct, 7:00 AM – 9:00 AM</dd>
+          <dt>Where</dt><dd>DTW · Gate B12</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Travel</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-secondary fade" popover id="calendar-demo-ev31" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Venue walkthrough</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>Fri 30 Oct, 12:00 PM – 1:00 PM</dd>
+          <dt>Where</dt><dd>Little Caesars Arena</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Admin</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-success fade" popover id="calendar-demo-ev32" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Press scrum</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>Fri 30 Oct, 5:00 PM – 5:45 PM</dd>
+          <dt>Where</dt><dd>Media room</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Media · cancelled</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-navy fade" popover id="calendar-demo-ev33" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Light workout</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>Sat 31 Oct, 10:00 AM – 11:00 AM</dd>
+          <dt>Where</dt><dd>Hotel gym</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Training</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-success fade" popover id="calendar-demo-ev34" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Meet & greet</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>Sat 31 Oct, 4:00 PM – 5:00 PM</dd>
+          <dt>Where</dt><dd>Concourse</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Media</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-primary fade" popover id="calendar-demo-ev35" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Halloween Havoc</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>Sat 31 Oct, 7:00 PM – 11:00 PM</dd>
+          <dt>Where</dt><dd>Little Caesars Arena</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Shows</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-info fade" popover id="calendar-demo-ev36" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Flight home</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>Sun 1 Nov, 11:00 AM – 1:00 PM</dd>
+          <dt>Where</dt><dd>DTW → ORD</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Travel</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-danger fade" popover id="calendar-demo-ev37" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Recovery session</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>Tue 3 Nov, 10:00 AM – 11:00 AM</dd>
+          <dt>Where</dt><dd>Clinic</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Medical</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover calendar-event-secondary fade" popover id="calendar-demo-ev38" data-bs-placement="top">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Booking meeting</h4>
+      <div class="popover-body">
+        <dl class="calendar-event-details">
+          <dt>When</dt><dd>Wed 4 Nov, 11:00 AM – 12:00 PM</dd>
+          <dt>Where</dt><dd>Office</dd>
+          <dt>Type</dt><dd><span class="calendar-swatch"></span>Admin · tentative</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="popover calendar-popover fade" popover id="calendar-demo-more-2026-10-29" data-bs-placement="bottom">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Thursday 29 October</h4>
+      <div class="popover-body d-grid gap-1">
+        <button type="button" popovertarget="calendar-demo-ev25" class="calendar-event calendar-event-navy is-past"><span class="calendar-event-time">9a</span><span class="calendar-event-title">Ring drills</span></button>
+        <button type="button" popovertarget="calendar-demo-ev26" class="calendar-event calendar-event-success is-past"><span class="calendar-event-time">1p</span><span class="calendar-event-title">Promo taping</span></button>
+        <button type="button" popovertarget="calendar-demo-ev27" class="calendar-event calendar-event-success is-past"><span class="calendar-event-time">1:30p</span><span class="calendar-event-title">Radio interview</span></button>
+        <button type="button" popovertarget="calendar-demo-ev28" class="calendar-event calendar-event-danger"><span class="calendar-event-time">3p</span><span class="calendar-event-title">Physio check</span></button>
+        <button type="button" popovertarget="calendar-demo-ev29" class="calendar-event calendar-event-primary calendar-event-solid"><span class="calendar-event-time">7p</span><span class="calendar-event-title">Thursday Night Throwdown</span></button>
+      </div>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="anatomy">Anatomy</h2>
+<p>
+  <code>.calendar</code> is the shell and the container that the toolbar and layout query. Inside it,
+  <code>.calendar-layout</code> places an optional <code>.calendar-sidebar</code> beside
+  <code>.calendar-main</code> once the calendar is at least 52rem wide. Below that the sidebar moves under the
+  views. Each view is a standalone component. You can use <code>.calendar-month</code>,
+  <code>.calendar-timegrid</code> or <code>.calendar-agenda</code> without the shell.
+</p>
+<x-code lang="html">
+<div class="calendar" role="region" aria-label="Talent schedule">
+  <div class="calendar-toolbar">
+    <div class="calendar-toolbar-group"><!-- prev / today / next links --></div>
+
+    <!-- One title per view; data-calendar-view shows the right one -->
+    <h3 class="calendar-title" data-calendar-view="month">October 2026</h3>
+    <h3 class="calendar-title" data-calendar-view="week">Oct 26 – Nov 1, 2026</h3>
+
+    <div class="btn-group" role="group" aria-label="Calendar view">
+      <input type="radio" class="btn-check calendar-view-check" name="cal-view" id="cal-month" value="month" checked>
+      <label class="btn btn-outline-primary" for="cal-month">Month</label>
+      <input type="radio" class="btn-check calendar-view-check" name="cal-view" id="cal-week" value="week">
+      <label class="btn btn-outline-primary" for="cal-week">Week</label>
+      <!-- day, agenda … -->
+    </div>
+  </div>
+
+  <div class="calendar-layout">
+    <aside class="calendar-sidebar"><!-- .calendar-mini, .calendar-legend --></aside>
+    <div class="calendar-main">
+      <div class="calendar-view" data-calendar-view="month"><!-- .calendar-month --></div>
+      <div class="calendar-view" data-calendar-view="week"><!-- .calendar-timegrid --></div>
+      <div class="calendar-view" data-calendar-view="day"><!-- .calendar-timegrid, 1 day --></div>
+      <div class="calendar-view" data-calendar-view="agenda"><!-- .calendar-agenda --></div>
+    </div>
+  </div>
+</div>
+</x-code>
+<p>
+  <code>data-calendar-view</code> takes a space-separated list. <code>data-calendar-view="week day"</code>
+  shows an element in both time-grid views. Elements without the attribute are always shown. The built-in
+  views are <code>day</code>, <code>week</code>, <code>month</code> and <code>agenda</code>. Add more names to
+  <code>$calendar-views</code>.
+</p>
+
+<h2 id="month-view">Month view</h2>
+<p>
+  <code>.calendar-month</code> stacks <code>.calendar-week</code> rows under a <code>.calendar-weekdays</code>
+  header. Each week has two layers. <code>.calendar-days</code> holds the seven cells and their date links.
+  <code>.calendar-events</code> is a seven-column grid laid over them. Events go in the second layer, and
+  dense auto-placement packs them into rows under the date numbers. A busy week grows taller; it never
+  overlaps.
+</p>
+<x-example>
+  <div class="calendar-month">
+    <div class="calendar-weekdays" aria-hidden="true">
+      <div class="calendar-weekday">Mon</div>
+      <div class="calendar-weekday">Tue</div>
+      <div class="calendar-weekday">Wed</div>
+      <div class="calendar-weekday">Thu</div>
+      <div class="calendar-weekday">Fri</div>
+      <div class="calendar-weekday">Sat</div>
+      <div class="calendar-weekday">Sun</div>
+    </div>
+    <div class="calendar-week">
+      <div class="calendar-days">
+        <div class="calendar-day is-outside"><a class="calendar-date" href="#!" aria-label="Monday 28 September">28</a></div>
+        <div class="calendar-day is-outside"><a class="calendar-date" href="#!" aria-label="Tuesday 29 September">29</a></div>
+        <div class="calendar-day is-outside"><a class="calendar-date" href="#!" aria-label="Wednesday 30 September">30</a></div>
+        <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Thursday 1 October">1</a></div>
+        <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Friday 2 October">2</a></div>
+        <div class="calendar-day is-weekend"><a class="calendar-date" href="#!" aria-label="Saturday 3 October">3</a></div>
+        <div class="calendar-day is-weekend"><a class="calendar-date" href="#!" aria-label="Sunday 4 October">4</a></div>
+      </div>
+      <div class="calendar-events">
+        <a href="#!" class="calendar-event calendar-event-primary calendar-event-solid is-past" style="--bs-calendar-col: 4;"><span class="visually-hidden">Thu 1 Oct, </span><span class="calendar-event-time">7p</span><span class="calendar-event-title">Thursday Night Throwdown</span></a>
+        <a href="#!" class="calendar-event calendar-event-success calendar-event-dot is-past" style="--bs-calendar-col: 5;"><span class="visually-hidden">Fri 2 Oct, </span><span class="calendar-event-time">10a</span><span class="calendar-event-title">Media day</span></a>
+      </div>
+    </div>
+    <div class="calendar-week">
+      <div class="calendar-days">
+        <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Monday 5 October">5</a></div>
+        <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Tuesday 6 October">6</a></div>
+        <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Wednesday 7 October">7</a></div>
+        <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Thursday 8 October">8</a></div>
+        <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Friday 9 October">9</a></div>
+        <div class="calendar-day is-weekend"><a class="calendar-date" href="#!" aria-label="Saturday 10 October">10</a></div>
+        <div class="calendar-day is-weekend"><a class="calendar-date" href="#!" aria-label="Sunday 11 October">11</a></div>
+      </div>
+      <div class="calendar-events">
+        <a href="#!" class="calendar-event calendar-event-navy" style="--bs-calendar-col: 1; --bs-calendar-span: 3;"><span class="visually-hidden">Mon 5 Oct – Wed 7 Oct: </span><span class="calendar-event-title">Ring camp</span></a>
+        <a href="#!" class="calendar-event calendar-event-info" style="--bs-calendar-col: 5;"><span class="visually-hidden">All day, Fri 9 Oct: </span><span class="calendar-event-title">Fly to Chicago</span></a>
+        <a href="#!" class="calendar-event calendar-event-danger calendar-event-dot is-past" style="--bs-calendar-col: 2;"><span class="visually-hidden">Tue 6 Oct, </span><span class="calendar-event-time">9a</span><span class="calendar-event-title">Physio check</span></a>
+        <a href="#!" class="calendar-event calendar-event-primary calendar-event-solid is-past" style="--bs-calendar-col: 6;"><span class="visually-hidden">Sat 10 Oct, </span><span class="calendar-event-time">7p</span><span class="calendar-event-title">Windy City Rumble</span></a>
+      </div>
+    </div>
+    <div class="calendar-week">
+      <div class="calendar-days">
+        <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Monday 12 October">12</a></div>
+        <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Tuesday 13 October">13</a></div>
+        <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Wednesday 14 October">14</a></div>
+        <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Thursday 15 October">15</a></div>
+        <div class="calendar-day is-selected"><a class="calendar-date" href="#!" aria-label="Friday 16 October">16</a></div>
+        <div class="calendar-day is-weekend"><a class="calendar-date" href="#!" aria-label="Saturday 17 October">17</a></div>
+        <div class="calendar-day is-weekend"><a class="calendar-date" href="#!" aria-label="Sunday 18 October">18</a></div>
+      </div>
+      <div class="calendar-events">
+        <a href="#!" class="calendar-event calendar-event-secondary" style="--bs-calendar-col: 2;"><span class="visually-hidden">All day, Tue 13 Oct: </span><span class="calendar-event-title">Merch inventory</span></a>
+        <a href="#!" class="calendar-event calendar-event-secondary calendar-event-dot is-past" style="--bs-calendar-col: 1;"><span class="visually-hidden">Mon 12 Oct, </span><span class="calendar-event-time">11a</span><span class="calendar-event-title">Booking meeting</span></a>
+        <a href="#!" class="calendar-event calendar-event-navy calendar-event-dot is-past" style="--bs-calendar-col: 3;"><span class="visually-hidden">Wed 14 Oct, </span><span class="calendar-event-time">6p</span><span class="calendar-event-title">Tag team practice</span></a>
+        <a href="#!" class="calendar-event calendar-event-primary calendar-event-solid is-past" style="--bs-calendar-col: 5;"><span class="visually-hidden">Fri 16 Oct, </span><span class="calendar-event-time">8p</span><span class="calendar-event-title">Friday Night Ropebreak</span></a>
+      </div>
+    </div>
+    <div class="calendar-week">
+      <div class="calendar-days">
+        <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Monday 19 October">19</a></div>
+        <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Tuesday 20 October">20</a></div>
+        <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Wednesday 21 October">21</a></div>
+        <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Thursday 22 October">22</a></div>
+        <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Friday 23 October">23</a></div>
+        <div class="calendar-day is-weekend"><a class="calendar-date" href="#!" aria-label="Saturday 24 October">24</a></div>
+        <div class="calendar-day is-weekend"><a class="calendar-date" href="#!" aria-label="Sunday 25 October">25</a></div>
+      </div>
+      <div class="calendar-events">
+        <a href="#!" class="calendar-event calendar-event-info is-continued-after" style="--bs-calendar-col: 6; --bs-calendar-span: 2;"><span class="visually-hidden">Sat 24 Oct – Tue 27 Oct: </span><span class="calendar-event-title">Scouting trip</span></a>
+        <a href="#!" class="calendar-event calendar-event-success calendar-event-dot is-past" style="--bs-calendar-col: 1;"><span class="visually-hidden">Mon 19 Oct, </span><span class="calendar-event-time">3p</span><span class="calendar-event-title">Podcast guest spot</span></a>
+        <a href="#!" class="calendar-event calendar-event-danger calendar-event-dot is-past" style="--bs-calendar-col: 2;"><span class="visually-hidden">Tue 20 Oct, </span><span class="calendar-event-time">9a</span><span class="calendar-event-title">Physio check</span></a>
+        <a href="#!" class="calendar-event calendar-event-navy calendar-event-dot is-past" style="--bs-calendar-col: 4;"><span class="visually-hidden">Thu 22 Oct, </span><span class="calendar-event-time">10a</span><span class="calendar-event-title">Sparring</span></a>
+        <a href="#!" class="calendar-event calendar-event-primary calendar-event-solid is-past" style="--bs-calendar-col: 5;"><span class="visually-hidden">Fri 23 Oct, </span><span class="calendar-event-time">8p</span><span class="calendar-event-title">Friday Night Ropebreak</span></a>
+      </div>
+    </div>
+    <div class="calendar-week">
+      <div class="calendar-days">
+        <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Monday 26 October">26</a></div>
+        <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Tuesday 27 October">27</a></div>
+        <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Wednesday 28 October">28</a></div>
+        <div class="calendar-day is-today"><a class="calendar-date" href="#!" aria-label="Thursday 29 October" aria-current="date">29</a></div>
+        <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Friday 30 October">30</a></div>
+        <div class="calendar-day is-weekend"><a class="calendar-date" href="#!" aria-label="Saturday 31 October">31</a></div>
+        <div class="calendar-day is-outside is-weekend"><a class="calendar-date" href="#!" aria-label="Sunday 1 November">1</a></div>
+      </div>
+      <div class="calendar-events">
+        <a href="#!" class="calendar-event calendar-event-info is-continued-before" style="--bs-calendar-col: 1; --bs-calendar-span: 2;"><span class="visually-hidden">Sat 24 Oct – Tue 27 Oct: </span><span class="calendar-event-title">Scouting trip</span></a>
+        <a href="#!" class="calendar-event calendar-event-primary calendar-event-solid" style="--bs-calendar-col: 5; --bs-calendar-span: 3;"><span class="visually-hidden">Fri 30 Oct – Sun 1 Nov: </span><span class="calendar-event-title">Halloween Havoc weekend</span></a>
+        <a href="#!" class="calendar-event calendar-event-navy calendar-event-dot is-past" style="--bs-calendar-col: 1;"><span class="visually-hidden">Mon 26 Oct, </span><span class="calendar-event-time">9a</span><span class="calendar-event-title">Ring drills</span></a>
+        <a href="#!" class="calendar-event calendar-event-secondary calendar-event-dot is-past" style="--bs-calendar-col: 1;"><span class="visually-hidden">Mon 26 Oct, </span><span class="calendar-event-time">11:30a</span><span class="calendar-event-title">Booking meeting</span></a>
+        <a href="#!" class="calendar-event calendar-event-danger calendar-event-dot is-past" style="--bs-calendar-col: 2;"><span class="visually-hidden">Tue 27 Oct, </span><span class="calendar-event-time">8a</span><span class="calendar-event-title">Physio check</span></a>
+        <a href="#!" class="calendar-event calendar-event-navy calendar-event-dot is-past" style="--bs-calendar-col: 2;"><span class="visually-hidden">Tue 27 Oct, </span><span class="calendar-event-time">10a</span><span class="calendar-event-title">Tag team practice</span></a>
+        <a href="#!" class="calendar-event calendar-event-success calendar-event-dot is-past" style="--bs-calendar-col: 2;"><span class="visually-hidden">Tue 27 Oct, </span><span class="calendar-event-time">6p</span><span class="calendar-event-title">Podcast taping</span></a>
+        <a href="#!" class="calendar-event calendar-event-navy calendar-event-dot is-past" style="--bs-calendar-col: 3;"><span class="visually-hidden">Wed 28 Oct, </span><span class="calendar-event-time">9a</span><span class="calendar-event-title">Cardio block</span></a>
+        <a href="#!" class="calendar-event calendar-event-secondary calendar-event-dot is-tentative is-past" style="--bs-calendar-col: 3;"><span class="visually-hidden">Wed 28 Oct, </span><span class="calendar-event-time">9:30a</span><span class="calendar-event-title">Booking call</span></a>
+        <a href="#!" class="calendar-event calendar-event-secondary calendar-event-dot is-past" style="--bs-calendar-col: 3;"><span class="visually-hidden">Wed 28 Oct, </span><span class="calendar-event-time">2p</span><span class="calendar-event-title">Merch design review</span></a>
+        <a href="#!" class="calendar-event calendar-event-navy calendar-event-dot is-past" style="--bs-calendar-col: 4;"><span class="visually-hidden">Thu 29 Oct, </span><span class="calendar-event-time">9a</span><span class="calendar-event-title">Ring drills</span></a>
+        <a href="#!" class="calendar-event calendar-event-success calendar-event-dot is-past" style="--bs-calendar-col: 4;"><span class="visually-hidden">Thu 29 Oct, </span><span class="calendar-event-time">1p</span><span class="calendar-event-title">Promo taping</span></a>
+        <button type="button" class="calendar-more" style="--bs-calendar-col: 4;" popovertarget="calendar-month-more-2026-10-29">+3<span class="calendar-more-label"> more</span><span class="visually-hidden"> on Thursday 29 October</span></button>
+        <a href="#!" class="calendar-event calendar-event-info calendar-event-dot" style="--bs-calendar-col: 5;"><span class="visually-hidden">Fri 30 Oct, </span><span class="calendar-event-time">7a</span><span class="calendar-event-title">Flight to Detroit</span></a>
+        <a href="#!" class="calendar-event calendar-event-secondary calendar-event-dot" style="--bs-calendar-col: 5;"><span class="visually-hidden">Fri 30 Oct, </span><span class="calendar-event-time">12p</span><span class="calendar-event-title">Venue walkthrough</span></a>
+        <a href="#!" class="calendar-event calendar-event-success calendar-event-dot is-cancelled" style="--bs-calendar-col: 5;"><span class="visually-hidden">Fri 30 Oct, </span><span class="calendar-event-time">5p</span><span class="calendar-event-title">Press scrum</span></a>
+        <a href="#!" class="calendar-event calendar-event-navy calendar-event-dot" style="--bs-calendar-col: 6;"><span class="visually-hidden">Sat 31 Oct, </span><span class="calendar-event-time">10a</span><span class="calendar-event-title">Light workout</span></a>
+        <a href="#!" class="calendar-event calendar-event-success calendar-event-dot" style="--bs-calendar-col: 6;"><span class="visually-hidden">Sat 31 Oct, </span><span class="calendar-event-time">4p</span><span class="calendar-event-title">Meet & greet</span></a>
+        <a href="#!" class="calendar-event calendar-event-primary calendar-event-solid" style="--bs-calendar-col: 6;"><span class="visually-hidden">Sat 31 Oct, </span><span class="calendar-event-time">7p</span><span class="calendar-event-title">Halloween Havoc</span></a>
+        <a href="#!" class="calendar-event calendar-event-info calendar-event-dot" style="--bs-calendar-col: 7;"><span class="visually-hidden">Sun 1 Nov, </span><span class="calendar-event-time">11a</span><span class="calendar-event-title">Flight home</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="popover calendar-popover fade" popover id="calendar-month-more-2026-10-29" data-bs-placement="bottom">
+    <div class="popover-arrow"></div>
+    <h4 class="popover-header">Thursday 29 October</h4>
+    <div class="popover-body d-grid gap-1">
+      <a href="#!" class="calendar-event calendar-event-navy is-past"><span class="calendar-event-time">9a</span><span class="calendar-event-title">Ring drills</span></a>
+      <a href="#!" class="calendar-event calendar-event-success is-past"><span class="calendar-event-time">1p</span><span class="calendar-event-title">Promo taping</span></a>
+      <a href="#!" class="calendar-event calendar-event-success is-past"><span class="calendar-event-time">1:30p</span><span class="calendar-event-title">Radio interview</span></a>
+      <a href="#!" class="calendar-event calendar-event-danger"><span class="calendar-event-time">3p</span><span class="calendar-event-title">Physio check</span></a>
+      <a href="#!" class="calendar-event calendar-event-primary calendar-event-solid"><span class="calendar-event-time">7p</span><span class="calendar-event-title">Thursday Night Throwdown</span></a>
+    </div>
+  </div>
+</x-example>
+
+<h3 id="month-placing-events">Placing events</h3>
+<p>
+  Set <code>--bs-calendar-col</code> to the weekday column (1–7) and, for multi-day events,
+  <code>--bs-calendar-span</code> to the number of days. Put spanning events first in the source so they get
+  the top rows. An event that crosses a week boundary is two elements, one per week, marked
+  <code>.is-continued-after</code> and <code>.is-continued-before</code> to square off the joined ends.
+</p>
+<x-code lang="html">
+<div class="calendar-week">
+  <div class="calendar-days">
+    <div class="calendar-day is-outside"><a class="calendar-date" href="…" aria-label="Monday 28 September">28</a></div>
+    <div class="calendar-day is-today"><a class="calendar-date" href="…" aria-current="date">29</a></div>
+    <div class="calendar-day is-weekend">…</div>
+    <!-- 7 cells -->
+  </div>
+  <div class="calendar-events">
+    <a class="calendar-event calendar-event-navy" href="…" style="--bs-calendar-col: 1; --bs-calendar-span: 3;">
+      <span class="calendar-event-title">Ring camp</span>
+    </a>
+    <a class="calendar-event calendar-event-info is-continued-after" href="…" style="--bs-calendar-col: 6; --bs-calendar-span: 2;">…</a>
+    <a class="calendar-event calendar-event-danger calendar-event-dot" href="…" style="--bs-calendar-col: 2;">
+      <span class="calendar-event-time">9a</span><span class="calendar-event-title">Physio check</span>
+    </a>
+    <button type="button" class="calendar-more" style="--bs-calendar-col: 4;" popovertarget="more-29">
+      +2<span class="calendar-more-label"> more</span>
+    </button>
+  </div>
+</div>
+</x-code>
+
+<h3 id="day-states">Day states</h3>
+<table class="table table-sm align-middle">
+  <thead><tr><th scope="col">Class</th><th scope="col">On</th><th scope="col">Effect</th></tr></thead>
+  <tbody>
+    <tr><td><code>.is-today</code></td><td><code>.calendar-day</code>, <code>.calendar-column-header</code>, <code>.calendar-mini-day</code></td><td>Gold date badge. Also add <code>aria-current="date"</code> to the date link.</td></tr>
+    <tr><td><code>.is-outside</code></td><td>Day cell, mini day</td><td>A day from the previous or next month. Shaded, with a muted number.</td></tr>
+    <tr><td><code>.is-weekend</code></td><td>Day cell, time-grid column</td><td>Light shading.</td></tr>
+    <tr><td><code>.is-selected</code></td><td>Day cell, mini day</td><td>Gold ring (month) or navy fill (mini).</td></tr>
+    <tr><td><code>.is-disabled</code></td><td>Day cell, mini day</td><td>Hatched, struck through, not clickable.</td></tr>
+  </tbody>
+</table>
+
+<h3 id="more-events">"More" overflow</h3>
+<p>
+  The calendar does not count events for you. When a day has more than fits, render the first few and a
+  <code>.calendar-more</code> button. Give it the same <code>--bs-calendar-col</code> and point it at a
+  popover that lists the whole day. In narrow months the label shrinks to "+2". Thursday 29 above has one.
+</p>
+
+<h2 id="week-view">Week view</h2>
+<p>
+  <code>.calendar-timegrid</code> is a scroll box with a sticky head (column headers and an all-day row) and
+  a body of hour columns. Set <code>--bs-calendar-days</code>, <code>--bs-calendar-day-start</code> and
+  <code>--bs-calendar-day-end</code> on it. The grid draws hour and half-hour lines, and sizes every column
+  from <code>--bs-calendar-hour-height</code>.
+</p>
+<x-example>
+  <div class="calendar-timegrid" style="--bs-calendar-days: 7; --bs-calendar-day-start: 7; --bs-calendar-day-end: 23;" tabindex="0" role="region" aria-label="Week of October 26">
+    <div class="calendar-timegrid-head">
+      <div class="calendar-timegrid-row">
+        <div class="calendar-timegrid-corner">CDT</div>
+        <div class="calendar-column-header"><span class="calendar-column-weekday">Mon</span><a class="calendar-date" href="#!" aria-label="Monday 26 October">26</a></div>
+        <div class="calendar-column-header"><span class="calendar-column-weekday">Tue</span><a class="calendar-date" href="#!" aria-label="Tuesday 27 October">27</a></div>
+        <div class="calendar-column-header"><span class="calendar-column-weekday">Wed</span><a class="calendar-date" href="#!" aria-label="Wednesday 28 October">28</a></div>
+        <div class="calendar-column-header is-today"><span class="calendar-column-weekday">Thu</span><a class="calendar-date" href="#!" aria-label="Thursday 29 October" aria-current="date">29</a></div>
+        <div class="calendar-column-header"><span class="calendar-column-weekday">Fri</span><a class="calendar-date" href="#!" aria-label="Friday 30 October">30</a></div>
+        <div class="calendar-column-header"><span class="calendar-column-weekday">Sat</span><a class="calendar-date" href="#!" aria-label="Saturday 31 October">31</a></div>
+        <div class="calendar-column-header"><span class="calendar-column-weekday">Sun</span><a class="calendar-date" href="#!" aria-label="Sunday 1 November">1</a></div>
+      </div>
+      <div class="calendar-allday">
+        <div class="calendar-allday-label">All day</div>
+        <div class="calendar-allday-events">
+          <a href="#!" class="calendar-event calendar-event-info is-continued-before" style="--bs-calendar-col: 1; --bs-calendar-span: 2;"><span class="visually-hidden">Sat 24 Oct – Tue 27 Oct: </span><span class="calendar-event-title">Scouting trip</span></a>
+          <a href="#!" class="calendar-event calendar-event-primary calendar-event-solid" style="--bs-calendar-col: 5; --bs-calendar-span: 3;"><span class="visually-hidden">Fri 30 Oct – Sun 1 Nov: </span><span class="calendar-event-title">Halloween Havoc weekend</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="calendar-timegrid-body">
+      <div class="calendar-times" aria-hidden="true">
+        <div class="calendar-time">7 AM</div>
+        <div class="calendar-time">8 AM</div>
+        <div class="calendar-time">9 AM</div>
+        <div class="calendar-time">10 AM</div>
+        <div class="calendar-time">11 AM</div>
+        <div class="calendar-time">12 PM</div>
+        <div class="calendar-time">1 PM</div>
+        <div class="calendar-time">2 PM</div>
+        <div class="calendar-time">3 PM</div>
+        <div class="calendar-time">4 PM</div>
+        <div class="calendar-time">5 PM</div>
+        <div class="calendar-time">6 PM</div>
+        <div class="calendar-time">7 PM</div>
+        <div class="calendar-time">8 PM</div>
+        <div class="calendar-time">9 PM</div>
+        <div class="calendar-time">10 PM</div>
+      </div>
+      <div class="calendar-column" role="group" aria-label="Monday 26 October">
+        <a href="#!" class="calendar-event calendar-event-navy is-past" style="--bs-calendar-start: 9; --bs-calendar-end: 11;"><span class="calendar-event-title">Ring drills</span><span class="calendar-event-time"><time datetime="2026-10-26T09:00">9:00 AM</time> – <time datetime="2026-10-26T11:00">11:00 AM</time></span><span class="calendar-event-meta">Performance Center</span></a>
+        <a href="#!" class="calendar-event calendar-event-secondary is-past" style="--bs-calendar-start: 11.5; --bs-calendar-end: 12.5;"><span class="calendar-event-title">Booking meeting</span><span class="calendar-event-time"><time datetime="2026-10-26T11:30">11:30 AM</time> – <time datetime="2026-10-26T12:30">12:30 PM</time></span><span class="calendar-event-meta">Office</span></a>
+      </div>
+      <div class="calendar-column" role="group" aria-label="Tuesday 27 October">
+        <a href="#!" class="calendar-event calendar-event-danger is-past" style="--bs-calendar-start: 8; --bs-calendar-end: 9;"><span class="calendar-event-title">Physio check</span><span class="calendar-event-time"><time datetime="2026-10-27T08:00">8:00 AM</time> – <time datetime="2026-10-27T09:00">9:00 AM</time></span><span class="calendar-event-meta">Clinic</span></a>
+        <a href="#!" class="calendar-event calendar-event-navy is-past" style="--bs-calendar-start: 10; --bs-calendar-end: 12;"><span class="calendar-event-title">Tag team practice</span><span class="calendar-event-time"><time datetime="2026-10-27T10:00">10:00 AM</time> – <time datetime="2026-10-27T12:00">12:00 PM</time></span><span class="calendar-event-meta">Gym</span></a>
+        <a href="#!" class="calendar-event calendar-event-success is-past" style="--bs-calendar-start: 18; --bs-calendar-end: 19;"><span class="calendar-event-title">Podcast taping</span><span class="calendar-event-time"><time datetime="2026-10-27T18:00">6:00 PM</time> – <time datetime="2026-10-27T19:00">7:00 PM</time></span><span class="calendar-event-meta">Studio B</span></a>
+      </div>
+      <div class="calendar-column" role="group" aria-label="Wednesday 28 October">
+        <a href="#!" class="calendar-event calendar-event-navy is-past" style="--bs-calendar-start: 9; --bs-calendar-end: 10.5; --bs-calendar-lane: 0; --bs-calendar-lanes: 2;"><span class="calendar-event-title">Cardio block</span><span class="calendar-event-time"><time datetime="2026-10-28T09:00">9:00 AM</time> – <time datetime="2026-10-28T10:30">10:30 AM</time></span><span class="calendar-event-meta">Gym</span></a>
+        <a href="#!" class="calendar-event calendar-event-secondary is-tentative is-past" style="--bs-calendar-start: 9.5; --bs-calendar-end: 11; --bs-calendar-lane: 1; --bs-calendar-lanes: 2;"><span class="calendar-event-title">Booking call</span><span class="calendar-event-time"><time datetime="2026-10-28T09:30">9:30 AM</time> – <time datetime="2026-10-28T11:00">11:00 AM</time></span><span class="calendar-event-meta">Phone</span></a>
+        <a href="#!" class="calendar-event calendar-event-secondary is-past" style="--bs-calendar-start: 14; --bs-calendar-end: 15;"><span class="calendar-event-title">Merch design review</span><span class="calendar-event-time"><time datetime="2026-10-28T14:00">2:00 PM</time> – <time datetime="2026-10-28T15:00">3:00 PM</time></span><span class="calendar-event-meta">Office</span></a>
+      </div>
+      <div class="calendar-column is-today" role="group" aria-label="Thursday 29 October">
+        <a href="#!" class="calendar-event calendar-event-navy is-past" style="--bs-calendar-start: 9; --bs-calendar-end: 11;"><span class="calendar-event-title">Ring drills</span><span class="calendar-event-time"><time datetime="2026-10-29T09:00">9:00 AM</time> – <time datetime="2026-10-29T11:00">11:00 AM</time></span><span class="calendar-event-meta">Performance Center</span></a>
+        <a href="#!" class="calendar-event calendar-event-success is-past" style="--bs-calendar-start: 13; --bs-calendar-end: 14; --bs-calendar-lane: 0; --bs-calendar-lanes: 2;"><span class="calendar-event-title">Promo taping</span><span class="calendar-event-time"><time datetime="2026-10-29T13:00">1:00 PM</time> – <time datetime="2026-10-29T14:00">2:00 PM</time></span><span class="calendar-event-meta">Studio B</span></a>
+        <a href="#!" class="calendar-event calendar-event-success is-past" style="--bs-calendar-start: 13.5; --bs-calendar-end: 14.25; --bs-calendar-lane: 1; --bs-calendar-lanes: 2;"><span class="calendar-event-title">Radio interview</span><span class="calendar-event-time"><time datetime="2026-10-29T13:30">1:30 PM</time> – <time datetime="2026-10-29T14:15">2:15 PM</time></span><span class="calendar-event-meta">WRBK 101.5</span></a>
+        <a href="#!" class="calendar-event calendar-event-danger" style="--bs-calendar-start: 15; --bs-calendar-end: 15.5;"><span class="calendar-event-title">Physio check</span><span class="calendar-event-time"><time datetime="2026-10-29T15:00">3:00 PM</time> – <time datetime="2026-10-29T15:30">3:30 PM</time></span><span class="calendar-event-meta">Clinic</span></a>
+        <a href="#!" class="calendar-event calendar-event-primary calendar-event-solid" style="--bs-calendar-start: 19; --bs-calendar-end: 22;"><span class="calendar-event-title">Thursday Night Throwdown</span><span class="calendar-event-time"><time datetime="2026-10-29T19:00">7:00 PM</time> – <time datetime="2026-10-29T22:00">10:00 PM</time></span><span class="calendar-event-meta">The Armory</span></a>
+        <div class="calendar-now" style="--bs-calendar-start: 14.5;" role="presentation" title="Now, 2:30 PM"></div>
+      </div>
+      <div class="calendar-column" role="group" aria-label="Friday 30 October">
+        <a href="#!" class="calendar-event calendar-event-info" style="--bs-calendar-start: 7; --bs-calendar-end: 9;"><span class="calendar-event-title">Flight to Detroit</span><span class="calendar-event-time"><time datetime="2026-10-30T07:00">7:00 AM</time> – <time datetime="2026-10-30T09:00">9:00 AM</time></span><span class="calendar-event-meta">DTW · Gate B12</span></a>
+        <a href="#!" class="calendar-event calendar-event-secondary" style="--bs-calendar-start: 12; --bs-calendar-end: 13;"><span class="calendar-event-title">Venue walkthrough</span><span class="calendar-event-time"><time datetime="2026-10-30T12:00">12:00 PM</time> – <time datetime="2026-10-30T13:00">1:00 PM</time></span><span class="calendar-event-meta">Little Caesars Arena</span></a>
+        <a href="#!" class="calendar-event calendar-event-success is-cancelled" style="--bs-calendar-start: 17; --bs-calendar-end: 17.75;"><span class="calendar-event-title">Press scrum</span><span class="calendar-event-time"><time datetime="2026-10-30T17:00">5:00 PM</time> – <time datetime="2026-10-30T17:45">5:45 PM</time></span><span class="calendar-event-meta">Media room</span></a>
+      </div>
+      <div class="calendar-column is-weekend" role="group" aria-label="Saturday 31 October">
+        <a href="#!" class="calendar-event calendar-event-navy" style="--bs-calendar-start: 10; --bs-calendar-end: 11;"><span class="calendar-event-title">Light workout</span><span class="calendar-event-time"><time datetime="2026-10-31T10:00">10:00 AM</time> – <time datetime="2026-10-31T11:00">11:00 AM</time></span><span class="calendar-event-meta">Hotel gym</span></a>
+        <a href="#!" class="calendar-event calendar-event-success" style="--bs-calendar-start: 16; --bs-calendar-end: 17;"><span class="calendar-event-title">Meet & greet</span><span class="calendar-event-time"><time datetime="2026-10-31T16:00">4:00 PM</time> – <time datetime="2026-10-31T17:00">5:00 PM</time></span><span class="calendar-event-meta">Concourse</span></a>
+        <a href="#!" class="calendar-event calendar-event-primary calendar-event-solid" style="--bs-calendar-start: 19; --bs-calendar-end: 23;"><span class="calendar-event-title">Halloween Havoc</span><span class="calendar-event-time"><time datetime="2026-10-31T19:00">7:00 PM</time> – <time datetime="2026-10-31T23:00">11:00 PM</time></span><span class="calendar-event-meta">Little Caesars Arena</span></a>
+      </div>
+      <div class="calendar-column is-weekend" role="group" aria-label="Sunday 1 November">
+        <a href="#!" class="calendar-event calendar-event-info" style="--bs-calendar-start: 11; --bs-calendar-end: 13;"><span class="calendar-event-title">Flight home</span><span class="calendar-event-time"><time datetime="2026-11-01T11:00">11:00 AM</time> – <time datetime="2026-11-01T13:00">1:00 PM</time></span><span class="calendar-event-meta">DTW → ORD</span></a>
+      </div>
+    </div>
+  </div>
+</x-example>
+
+<h3 id="timed-events">Timed events</h3>
+<p>
+  A timed event is a <code>.calendar-event</code> inside a <code>.calendar-column</code>.
+  <code>--bs-calendar-start</code> and <code>--bs-calendar-end</code> take decimal hours: 13.5 is 1:30 PM.
+  Events can show a title, a <code>.calendar-event-time</code> and a <code>.calendar-event-meta</code> line. Each event is
+  a size container, so short events drop the meta line and very short ones drop the time too.
+</p>
+<x-code lang="html">
+<div class="calendar-timegrid" style="--bs-calendar-days: 7; --bs-calendar-day-start: 7; --bs-calendar-day-end: 23;"
+     tabindex="0" role="region" aria-label="Week of October 26">
+  <div class="calendar-timegrid-head">
+    <div class="calendar-timegrid-row">
+      <div class="calendar-timegrid-corner">CDT</div>
+      <div class="calendar-column-header is-today">
+        <span class="calendar-column-weekday">Thu</span>
+        <a class="calendar-date" href="…" aria-current="date">29</a>
+      </div>
+      <!-- one header per day -->
+    </div>
+    <div class="calendar-allday">
+      <div class="calendar-allday-label">All day</div>
+      <div class="calendar-allday-events">
+        <a class="calendar-event calendar-event-primary calendar-event-solid" href="…"
+           style="--bs-calendar-col: 5; --bs-calendar-span: 3;">…</a>
+      </div>
+    </div>
+  </div>
+  <div class="calendar-timegrid-body">
+    <div class="calendar-times" aria-hidden="true">
+      <div class="calendar-time">7 AM</div>
+      <!-- one label per hour -->
+    </div>
+    <div class="calendar-column is-today" role="group" aria-label="Thursday 29 October">
+      <a class="calendar-event calendar-event-success" href="…"
+         style="--bs-calendar-start: 13; --bs-calendar-end: 14; --bs-calendar-lane: 0; --bs-calendar-lanes: 2;">
+        <span class="calendar-event-title">Promo taping</span>
+        <span class="calendar-event-time">1:00 PM – 2:00 PM</span>
+        <span class="calendar-event-meta">Studio B</span>
+      </a>
+      <div class="calendar-now" style="--bs-calendar-start: 14.5;" role="presentation"></div>
+    </div>
+    <!-- one column per day -->
+  </div>
+</div>
+</x-code>
+
+<h3 id="overlapping-events">Overlapping events</h3>
+<p>
+  Events that overlap share the column in lanes. Give each one <code>--bs-calendar-lanes</code> (how many
+  share the slot) and <code>--bs-calendar-lane</code> (its position, from 0). Your server already knows which
+  events collide, so it can assign lanes. Wednesday and Thursday above both have a two-lane overlap.
+</p>
+
+<h3 id="now-indicator">Now indicator</h3>
+<p>
+  <code>.calendar-now</code> draws the red current-time line at <code>--bs-calendar-start</code>. It shows
+  the time when the page was rendered and does not move. Put it in today's column only.
+</p>
+
+<h2 id="day-view">Day view</h2>
+<p>
+  The day view is the same time grid with <code>--bs-calendar-days: 1</code>. With more room per event, a
+  taller <code>--bs-calendar-hour-height</code> lets each one show its location.
+</p>
+<x-example>
+  <div class="calendar-timegrid" style="--bs-calendar-days: 1; --bs-calendar-day-start: 7; --bs-calendar-day-end: 23; --bs-calendar-hour-height: 3.5rem;" tabindex="0" role="region" aria-label="Thursday 29 October">
+    <div class="calendar-timegrid-head">
+      <div class="calendar-timegrid-row">
+        <div class="calendar-timegrid-corner">CDT</div>
+        <div class="calendar-column-header is-today"><span class="calendar-column-weekday">Thu</span><a class="calendar-date" href="#!" aria-label="Thursday 29 October" aria-current="date">29</a></div>
+      </div>
+      <div class="calendar-allday">
+        <div class="calendar-allday-label">All day</div>
+        <div class="calendar-allday-events">
+        </div>
+      </div>
+    </div>
+    <div class="calendar-timegrid-body">
+      <div class="calendar-times" aria-hidden="true">
+        <div class="calendar-time">7 AM</div>
+        <div class="calendar-time">8 AM</div>
+        <div class="calendar-time">9 AM</div>
+        <div class="calendar-time">10 AM</div>
+        <div class="calendar-time">11 AM</div>
+        <div class="calendar-time">12 PM</div>
+        <div class="calendar-time">1 PM</div>
+        <div class="calendar-time">2 PM</div>
+        <div class="calendar-time">3 PM</div>
+        <div class="calendar-time">4 PM</div>
+        <div class="calendar-time">5 PM</div>
+        <div class="calendar-time">6 PM</div>
+        <div class="calendar-time">7 PM</div>
+        <div class="calendar-time">8 PM</div>
+        <div class="calendar-time">9 PM</div>
+        <div class="calendar-time">10 PM</div>
+      </div>
+      <div class="calendar-column is-today" role="group" aria-label="Thursday 29 October">
+        <a href="#!" class="calendar-event calendar-event-navy is-past" style="--bs-calendar-start: 9; --bs-calendar-end: 11;"><span class="calendar-event-title">Ring drills</span><span class="calendar-event-time"><time datetime="2026-10-29T09:00">9:00 AM</time> – <time datetime="2026-10-29T11:00">11:00 AM</time></span><span class="calendar-event-meta">Performance Center</span></a>
+        <a href="#!" class="calendar-event calendar-event-success is-past" style="--bs-calendar-start: 13; --bs-calendar-end: 14; --bs-calendar-lane: 0; --bs-calendar-lanes: 2;"><span class="calendar-event-title">Promo taping</span><span class="calendar-event-time"><time datetime="2026-10-29T13:00">1:00 PM</time> – <time datetime="2026-10-29T14:00">2:00 PM</time></span><span class="calendar-event-meta">Studio B</span></a>
+        <a href="#!" class="calendar-event calendar-event-success is-past" style="--bs-calendar-start: 13.5; --bs-calendar-end: 14.25; --bs-calendar-lane: 1; --bs-calendar-lanes: 2;"><span class="calendar-event-title">Radio interview</span><span class="calendar-event-time"><time datetime="2026-10-29T13:30">1:30 PM</time> – <time datetime="2026-10-29T14:15">2:15 PM</time></span><span class="calendar-event-meta">WRBK 101.5</span></a>
+        <a href="#!" class="calendar-event calendar-event-danger" style="--bs-calendar-start: 15; --bs-calendar-end: 15.5;"><span class="calendar-event-title">Physio check</span><span class="calendar-event-time"><time datetime="2026-10-29T15:00">3:00 PM</time> – <time datetime="2026-10-29T15:30">3:30 PM</time></span><span class="calendar-event-meta">Clinic</span></a>
+        <a href="#!" class="calendar-event calendar-event-primary calendar-event-solid" style="--bs-calendar-start: 19; --bs-calendar-end: 22;"><span class="calendar-event-title">Thursday Night Throwdown</span><span class="calendar-event-time"><time datetime="2026-10-29T19:00">7:00 PM</time> – <time datetime="2026-10-29T22:00">10:00 PM</time></span><span class="calendar-event-meta">The Armory</span></a>
+        <div class="calendar-now" style="--bs-calendar-start: 14.5;" role="presentation" title="Now, 2:30 PM"></div>
+      </div>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="agenda-view">Agenda view</h2>
+<p>
+  <code>.calendar-agenda</code> is a list of days. Each <code>.calendar-agenda-day</code> has a sticky date
+  heading beside its events. Below 36rem the heading becomes a bar across the top. Each
+  <code>.calendar-agenda-item</code> is a link or button with a time column, a title and meta line, and an
+  optional badge at the end. Empty days take a <code>.calendar-agenda-empty</code> line. The agenda is the
+  most screen-reader-friendly view, so consider making it the default on small screens.
+</p>
+<x-example>
+  <div class="calendar-agenda">
+    <section class="calendar-agenda-day is-today" aria-labelledby="calendar-agenda-day-2026-10-29">
+      <h4 class="calendar-agenda-date" id="calendar-agenda-day-2026-10-29"><span class="calendar-date" aria-current="date">29</span><span class="calendar-agenda-dayname">Thursday<small>October 2026 · Today</small></span></h4>
+      <ul class="calendar-agenda-list">
+        <li><a href="#!" class="calendar-agenda-item calendar-event-navy"><span class="calendar-agenda-time"><time datetime="2026-10-29T09:00">9:00 AM</time><span>– <time datetime="2026-10-29T11:00">11:00 AM</time></span></span><span class="calendar-agenda-body"><span class="calendar-agenda-title">Ring drills</span><span class="calendar-agenda-meta">Performance Center</span></span></a></li>
+        <li><a href="#!" class="calendar-agenda-item calendar-event-success"><span class="calendar-agenda-time"><time datetime="2026-10-29T13:00">1:00 PM</time><span>– <time datetime="2026-10-29T14:00">2:00 PM</time></span></span><span class="calendar-agenda-body"><span class="calendar-agenda-title">Promo taping</span><span class="calendar-agenda-meta">Studio B</span></span></a></li>
+        <li><a href="#!" class="calendar-agenda-item calendar-event-success"><span class="calendar-agenda-time"><time datetime="2026-10-29T13:30">1:30 PM</time><span>– <time datetime="2026-10-29T14:15">2:15 PM</time></span></span><span class="calendar-agenda-body"><span class="calendar-agenda-title">Radio interview</span><span class="calendar-agenda-meta">WRBK 101.5</span></span></a></li>
+        <li><a href="#!" class="calendar-agenda-item calendar-event-danger"><span class="calendar-agenda-time"><time datetime="2026-10-29T15:00">3:00 PM</time><span>– <time datetime="2026-10-29T15:30">3:30 PM</time></span></span><span class="calendar-agenda-body"><span class="calendar-agenda-title">Physio check</span><span class="calendar-agenda-meta">Clinic</span></span></a></li>
+        <li><a href="#!" class="calendar-agenda-item calendar-event-primary"><span class="calendar-agenda-time"><time datetime="2026-10-29T19:00">7:00 PM</time><span>– <time datetime="2026-10-29T22:00">10:00 PM</time></span></span><span class="calendar-agenda-body"><span class="calendar-agenda-title">Thursday Night Throwdown</span><span class="calendar-agenda-meta">The Armory</span></span><span class="badge text-bg-primary">Live</span></a></li>
+      </ul>
+    </section>
+    <section class="calendar-agenda-day" aria-labelledby="calendar-agenda-day-2026-10-30">
+      <h4 class="calendar-agenda-date" id="calendar-agenda-day-2026-10-30"><span class="calendar-date">30</span><span class="calendar-agenda-dayname">Friday<small>October 2026</small></span></h4>
+      <ul class="calendar-agenda-list">
+        <li><a href="#!" class="calendar-agenda-item calendar-event-primary"><span class="calendar-agenda-time"><span>All day</span><span>Day 1 of 3</span></span><span class="calendar-agenda-body"><span class="calendar-agenda-title">Halloween Havoc weekend</span><span class="calendar-agenda-meta">Detroit, MI</span></span></a></li>
+        <li><a href="#!" class="calendar-agenda-item calendar-event-info"><span class="calendar-agenda-time"><time datetime="2026-10-30T07:00">7:00 AM</time><span>– <time datetime="2026-10-30T09:00">9:00 AM</time></span></span><span class="calendar-agenda-body"><span class="calendar-agenda-title">Flight to Detroit</span><span class="calendar-agenda-meta">DTW · Gate B12</span></span></a></li>
+        <li><a href="#!" class="calendar-agenda-item calendar-event-secondary"><span class="calendar-agenda-time"><time datetime="2026-10-30T12:00">12:00 PM</time><span>– <time datetime="2026-10-30T13:00">1:00 PM</time></span></span><span class="calendar-agenda-body"><span class="calendar-agenda-title">Venue walkthrough</span><span class="calendar-agenda-meta">Little Caesars Arena</span></span></a></li>
+        <li><a href="#!" class="calendar-agenda-item calendar-event-success is-cancelled"><span class="calendar-agenda-time"><time datetime="2026-10-30T17:00">5:00 PM</time><span>– <time datetime="2026-10-30T17:45">5:45 PM</time></span></span><span class="calendar-agenda-body"><span class="calendar-agenda-title">Press scrum</span><span class="calendar-agenda-meta">Media room</span></span><span class="badge text-bg-danger">Cancelled</span></a></li>
+      </ul>
+    </section>
+    <section class="calendar-agenda-day" aria-labelledby="calendar-agenda-day-2026-10-31">
+      <h4 class="calendar-agenda-date" id="calendar-agenda-day-2026-10-31"><span class="calendar-date">31</span><span class="calendar-agenda-dayname">Saturday<small>October 2026</small></span></h4>
+      <ul class="calendar-agenda-list">
+        <li><a href="#!" class="calendar-agenda-item calendar-event-primary"><span class="calendar-agenda-time"><span>All day</span><span>Day 2 of 3</span></span><span class="calendar-agenda-body"><span class="calendar-agenda-title">Halloween Havoc weekend</span><span class="calendar-agenda-meta">Detroit, MI</span></span></a></li>
+        <li><a href="#!" class="calendar-agenda-item calendar-event-navy"><span class="calendar-agenda-time"><time datetime="2026-10-31T10:00">10:00 AM</time><span>– <time datetime="2026-10-31T11:00">11:00 AM</time></span></span><span class="calendar-agenda-body"><span class="calendar-agenda-title">Light workout</span><span class="calendar-agenda-meta">Hotel gym</span></span></a></li>
+        <li><a href="#!" class="calendar-agenda-item calendar-event-success"><span class="calendar-agenda-time"><time datetime="2026-10-31T16:00">4:00 PM</time><span>– <time datetime="2026-10-31T17:00">5:00 PM</time></span></span><span class="calendar-agenda-body"><span class="calendar-agenda-title">Meet & greet</span><span class="calendar-agenda-meta">Concourse</span></span></a></li>
+        <li><a href="#!" class="calendar-agenda-item calendar-event-primary"><span class="calendar-agenda-time"><time datetime="2026-10-31T19:00">7:00 PM</time><span>– <time datetime="2026-10-31T23:00">11:00 PM</time></span></span><span class="calendar-agenda-body"><span class="calendar-agenda-title">Halloween Havoc</span><span class="calendar-agenda-meta">Little Caesars Arena</span></span><span class="badge text-bg-primary">Live</span></a></li>
+      </ul>
+    </section>
+    <section class="calendar-agenda-day" aria-labelledby="calendar-agenda-day-2026-11-01">
+      <h4 class="calendar-agenda-date" id="calendar-agenda-day-2026-11-01"><span class="calendar-date">1</span><span class="calendar-agenda-dayname">Sunday<small>November 2026</small></span></h4>
+      <ul class="calendar-agenda-list">
+        <li><a href="#!" class="calendar-agenda-item calendar-event-primary"><span class="calendar-agenda-time"><span>All day</span><span>Day 3 of 3</span></span><span class="calendar-agenda-body"><span class="calendar-agenda-title">Halloween Havoc weekend</span><span class="calendar-agenda-meta">Detroit, MI</span></span></a></li>
+        <li><a href="#!" class="calendar-agenda-item calendar-event-info"><span class="calendar-agenda-time"><time datetime="2026-11-01T11:00">11:00 AM</time><span>– <time datetime="2026-11-01T13:00">1:00 PM</time></span></span><span class="calendar-agenda-body"><span class="calendar-agenda-title">Flight home</span><span class="calendar-agenda-meta">DTW → ORD</span></span></a></li>
+      </ul>
+    </section>
+    <section class="calendar-agenda-day" aria-labelledby="calendar-agenda-day-2026-11-02">
+      <h4 class="calendar-agenda-date" id="calendar-agenda-day-2026-11-02"><span class="calendar-date">2</span><span class="calendar-agenda-dayname">Monday<small>November 2026</small></span></h4>
+      <p class="calendar-agenda-empty">No bookings. Rest day.</p>
+    </section>
+    <section class="calendar-agenda-day" aria-labelledby="calendar-agenda-day-2026-11-03">
+      <h4 class="calendar-agenda-date" id="calendar-agenda-day-2026-11-03"><span class="calendar-date">3</span><span class="calendar-agenda-dayname">Tuesday<small>November 2026</small></span></h4>
+      <ul class="calendar-agenda-list">
+        <li><a href="#!" class="calendar-agenda-item calendar-event-danger"><span class="calendar-agenda-time"><time datetime="2026-11-03T10:00">10:00 AM</time><span>– <time datetime="2026-11-03T11:00">11:00 AM</time></span></span><span class="calendar-agenda-body"><span class="calendar-agenda-title">Recovery session</span><span class="calendar-agenda-meta">Clinic</span></span></a></li>
+      </ul>
+    </section>
+    <section class="calendar-agenda-day" aria-labelledby="calendar-agenda-day-2026-11-04">
+      <h4 class="calendar-agenda-date" id="calendar-agenda-day-2026-11-04"><span class="calendar-date">4</span><span class="calendar-agenda-dayname">Wednesday<small>November 2026</small></span></h4>
+      <ul class="calendar-agenda-list">
+        <li><a href="#!" class="calendar-agenda-item calendar-event-secondary is-tentative"><span class="calendar-agenda-time"><time datetime="2026-11-04T11:00">11:00 AM</time><span>– <time datetime="2026-11-04T12:00">12:00 PM</time></span></span><span class="calendar-agenda-body"><span class="calendar-agenda-title">Booking meeting</span><span class="calendar-agenda-meta">Office</span></span><span class="badge text-bg-secondary">Tentative</span></a></li>
+      </ul>
+    </section>
+  </div>
+</x-example>
+<x-code lang="html">
+<div class="calendar-agenda">
+  <section class="calendar-agenda-day is-today" aria-labelledby="agenda-2026-10-29">
+    <h4 class="calendar-agenda-date" id="agenda-2026-10-29">
+      <span class="calendar-date" aria-current="date">29</span>
+      <span class="calendar-agenda-dayname">Thursday<small>October 2026 · Today</small></span>
+    </h4>
+    <ul class="calendar-agenda-list">
+      <li>
+        <a class="calendar-agenda-item calendar-event-primary" href="…">
+          <span class="calendar-agenda-time"><time datetime="2026-10-29T19:00">7:00 PM</time><span>– 10:00 PM</span></span>
+          <span class="calendar-agenda-body">
+            <span class="calendar-agenda-title">Thursday Night Throwdown</span>
+            <span class="calendar-agenda-meta">The Armory</span>
+          </span>
+          <span class="badge text-bg-primary">Live</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+</div>
+</x-code>
+<p>
+  Set <code>--bs-calendar-agenda-sticky-top</code> when the page has a sticky header, so date headings stop
+  below it.
+</p>
+
+<h2 id="events">Events</h2>
+<p>
+  <code>.calendar-event</code> is the chip used in every view. It is a link, a button or plain text. Add a
+  <code>.calendar-event-{color}</code> class for any theme colour, including <code>gold</code>,
+  <code>navy</code> and <code>cream</code>.
+</p>
+
+<h3 id="event-colors">Colours</h3>
+<x-example class="d-grid gap-1" title="Subtle (default)">
+  <a class="calendar-event calendar-event-primary" href="#!"><span class="calendar-event-time">7p</span><span class="calendar-event-title">Main event</span></a>
+  <a class="calendar-event calendar-event-navy" href="#!"><span class="calendar-event-time">9a</span><span class="calendar-event-title">Ring drills</span></a>
+  <a class="calendar-event calendar-event-gold" href="#!"><span class="calendar-event-time">4p</span><span class="calendar-event-title">Title presentation</span></a>
+  <a class="calendar-event calendar-event-success" href="#!"><span class="calendar-event-time">1p</span><span class="calendar-event-title">Promo taping</span></a>
+  <a class="calendar-event calendar-event-info" href="#!"><span class="calendar-event-time">7a</span><span class="calendar-event-title">Flight to Detroit</span></a>
+  <a class="calendar-event calendar-event-warning" href="#!"><span class="calendar-event-time">2p</span><span class="calendar-event-title">Contract review</span></a>
+  <a class="calendar-event calendar-event-danger" href="#!"><span class="calendar-event-time">3p</span><span class="calendar-event-title">Physio check</span></a>
+  <a class="calendar-event calendar-event-secondary" href="#!"><span class="calendar-event-time">11a</span><span class="calendar-event-title">Booking meeting</span></a>
+  <a class="calendar-event" href="#!"><span class="calendar-event-time">6p</span><span class="calendar-event-title">No colour class</span></a>
+</x-example>
+
+<h3 id="event-styles">Styles</h3>
+<p>
+  <code>.calendar-event-solid</code> fills the chip with the accent colour, which suits headline events.
+  <code>.calendar-event-dot</code> drops the fill for a leading dot, which keeps busy month cells readable.
+  The month view above uses solid chips for shows and dots for other timed events.
+</p>
+<x-example class="d-grid gap-1">
+  <a class="calendar-event calendar-event-primary calendar-event-solid" href="#!"><span class="calendar-event-time">7p</span><span class="calendar-event-title">Halloween Havoc</span></a>
+  <a class="calendar-event calendar-event-navy calendar-event-solid" href="#!"><span class="calendar-event-title">Ring camp</span></a>
+  <a class="calendar-event calendar-event-danger calendar-event-solid" href="#!"><span class="calendar-event-title">Injury report due</span></a>
+  <a class="calendar-event calendar-event-success calendar-event-dot" href="#!"><span class="calendar-event-time">1p</span><span class="calendar-event-title">Promo taping</span></a>
+  <a class="calendar-event calendar-event-info calendar-event-dot" href="#!"><span class="calendar-event-time">7a</span><span class="calendar-event-title">Flight to Detroit</span></a>
+</x-example>
+
+<h3 id="event-states">States</h3>
+<table class="table table-sm align-middle">
+  <thead><tr><th scope="col">Class</th><th scope="col">Effect</th></tr></thead>
+  <tbody>
+    <tr><td><code>.is-tentative</code></td><td>Hatched fill and a dashed accent edge.</td></tr>
+    <tr><td><code>.is-cancelled</code></td><td>Struck-through title, faded.</td></tr>
+    <tr><td><code>.is-past</code></td><td>Faded. The month and week examples above mark everything before 2:30 PM today.</td></tr>
+    <tr><td><code>.is-continued-before</code> / <code>.is-continued-after</code></td><td>Square ends for multi-day events cut by a week edge.</td></tr>
+  </tbody>
+</table>
+<x-example class="d-grid gap-1">
+  <a class="calendar-event calendar-event-secondary is-tentative" href="#!"><span class="calendar-event-time">11a</span><span class="calendar-event-title">Booking call (maybe)</span></a>
+  <a class="calendar-event calendar-event-success is-cancelled" href="#!"><span class="calendar-event-time">5p</span><span class="calendar-event-title">Press scrum</span></a>
+  <a class="calendar-event calendar-event-navy is-past" href="#!"><span class="calendar-event-time">9a</span><span class="calendar-event-title">Ring drills</span></a>
+</x-example>
+
+<h3 id="event-details">Event details</h3>
+<p>
+  Make the chip a <code>&lt;button popovertarget&gt;</code> and give the popover
+  <code>.calendar-popover</code> plus the event's colour class. The header takes the colour as an accent
+  edge, and <code>.calendar-event-details</code> lays out a <code>&lt;dl&gt;</code>. Several chips can open the
+  same popover. In the full example above, the month, week, day and agenda entries for an event all share
+  one.
+</p>
+<x-example>
+  <button type="button" class="calendar-event calendar-event-primary calendar-event-solid" popovertarget="calendar-details-demo" style="max-width: 16rem;">
+    <span class="calendar-event-time">7p</span><span class="calendar-event-title">Thursday Night Throwdown</span>
+  </button>
+  <div class="popover calendar-popover calendar-event-primary fade" popover id="calendar-details-demo" data-bs-placement="bottom">
+    <div class="popover-arrow"></div>
+    <h4 class="popover-header">Thursday Night Throwdown</h4>
+    <div class="popover-body">
+      <dl class="calendar-event-details">
+        <dt>When</dt><dd>Thu 29 Oct, 7:00 PM – 10:00 PM</dd>
+        <dt>Where</dt><dd>The Armory</dd>
+        <dt>Card</dt><dd>Six matches, title on the line</dd>
+      </dl>
+      <div class="d-flex gap-2 mt-3">
+        <a class="btn btn-sm btn-primary" href="#!">Open event</a>
+        <button type="button" class="btn btn-sm btn-outline-secondary" popovertarget="calendar-details-demo" popovertargetaction="hide">Close</button>
+      </div>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="mini-calendar">Mini calendar</h2>
+<p>
+  <code>.calendar-mini</code> is a compact month for sidebars and forms. With links it navigates. Add
+  <code>.has-events</code> for a dot under busy days.
+</p>
+<x-example class="d-flex flex-wrap gap-5">
+  <div class="calendar-mini">
+    <div class="calendar-mini-header">
+      <a class="calendar-mini-nav" href="#!" aria-label="Previous month">‹</a>
+      <h4 class="calendar-mini-title">October 2026</h4>
+      <a class="calendar-mini-nav" href="#!" aria-label="Next month">›</a>
+    </div>
+    <div class="calendar-mini-grid">
+      <span class="calendar-mini-weekday" aria-hidden="true">M</span>
+      <span class="calendar-mini-weekday" aria-hidden="true">T</span>
+      <span class="calendar-mini-weekday" aria-hidden="true">W</span>
+      <span class="calendar-mini-weekday" aria-hidden="true">T</span>
+      <span class="calendar-mini-weekday" aria-hidden="true">F</span>
+      <span class="calendar-mini-weekday" aria-hidden="true">S</span>
+      <span class="calendar-mini-weekday" aria-hidden="true">S</span>
+      <a class="calendar-mini-day is-outside" href="#!" aria-label="Monday 28 September">28</a>
+      <a class="calendar-mini-day is-outside" href="#!" aria-label="Tuesday 29 September">29</a>
+      <a class="calendar-mini-day is-outside" href="#!" aria-label="Wednesday 30 September">30</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Thursday 1 October">1</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Friday 2 October">2</a>
+      <a class="calendar-mini-day" href="#!" aria-label="Saturday 3 October">3</a>
+      <a class="calendar-mini-day" href="#!" aria-label="Sunday 4 October">4</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Monday 5 October">5</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Tuesday 6 October">6</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Wednesday 7 October">7</a>
+      <a class="calendar-mini-day" href="#!" aria-label="Thursday 8 October">8</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Friday 9 October">9</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Saturday 10 October">10</a>
+      <a class="calendar-mini-day" href="#!" aria-label="Sunday 11 October">11</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Monday 12 October">12</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Tuesday 13 October">13</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Wednesday 14 October">14</a>
+      <a class="calendar-mini-day" href="#!" aria-label="Thursday 15 October">15</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Friday 16 October">16</a>
+      <a class="calendar-mini-day" href="#!" aria-label="Saturday 17 October">17</a>
+      <a class="calendar-mini-day" href="#!" aria-label="Sunday 18 October">18</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Monday 19 October">19</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Tuesday 20 October">20</a>
+      <a class="calendar-mini-day" href="#!" aria-label="Wednesday 21 October">21</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Thursday 22 October">22</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Friday 23 October">23</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Saturday 24 October">24</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Sunday 25 October">25</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Monday 26 October">26</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Tuesday 27 October">27</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Wednesday 28 October">28</a>
+      <a class="calendar-mini-day is-today is-selected has-events" href="#!" aria-label="Thursday 29 October" aria-current="date">29</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Friday 30 October">30</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Saturday 31 October">31</a>
+      <a class="calendar-mini-day is-outside has-events" href="#!" aria-label="Sunday 1 November">1</a>
+    </div>
+  </div>
+  <div class="calendar-mini">
+    <div class="calendar-mini-header">
+      <a class="calendar-mini-nav" href="#!" aria-label="Previous month">‹</a>
+      <h4 class="calendar-mini-title">October 2026</h4>
+      <a class="calendar-mini-nav" href="#!" aria-label="Next month">›</a>
+    </div>
+    <div class="calendar-mini-grid">
+      <span class="calendar-mini-weekday" aria-hidden="true">M</span>
+      <span class="calendar-mini-weekday" aria-hidden="true">T</span>
+      <span class="calendar-mini-weekday" aria-hidden="true">W</span>
+      <span class="calendar-mini-weekday" aria-hidden="true">T</span>
+      <span class="calendar-mini-weekday" aria-hidden="true">F</span>
+      <span class="calendar-mini-weekday" aria-hidden="true">S</span>
+      <span class="calendar-mini-weekday" aria-hidden="true">S</span>
+      <a class="calendar-mini-day is-outside" href="#!" aria-label="Monday 28 September">28</a>
+      <a class="calendar-mini-day is-outside" href="#!" aria-label="Tuesday 29 September">29</a>
+      <a class="calendar-mini-day is-outside" href="#!" aria-label="Wednesday 30 September">30</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Thursday 1 October">1</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Friday 2 October">2</a>
+      <a class="calendar-mini-day" href="#!" aria-label="Saturday 3 October">3</a>
+      <a class="calendar-mini-day" href="#!" aria-label="Sunday 4 October">4</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Monday 5 October">5</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Tuesday 6 October">6</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Wednesday 7 October">7</a>
+      <a class="calendar-mini-day" href="#!" aria-label="Thursday 8 October">8</a>
+      <a class="calendar-mini-day is-selected has-events" href="#!" aria-label="Friday 9 October">9</a>
+      <a class="calendar-mini-day is-in-range has-events" href="#!" aria-label="Saturday 10 October">10</a>
+      <a class="calendar-mini-day is-in-range" href="#!" aria-label="Sunday 11 October">11</a>
+      <a class="calendar-mini-day is-in-range has-events" href="#!" aria-label="Monday 12 October">12</a>
+      <a class="calendar-mini-day is-selected has-events" href="#!" aria-label="Tuesday 13 October">13</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Wednesday 14 October">14</a>
+      <a class="calendar-mini-day" href="#!" aria-label="Thursday 15 October">15</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Friday 16 October">16</a>
+      <a class="calendar-mini-day" href="#!" aria-label="Saturday 17 October">17</a>
+      <a class="calendar-mini-day" href="#!" aria-label="Sunday 18 October">18</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Monday 19 October">19</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Tuesday 20 October">20</a>
+      <a class="calendar-mini-day" href="#!" aria-label="Wednesday 21 October">21</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Thursday 22 October">22</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Friday 23 October">23</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Saturday 24 October">24</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Sunday 25 October">25</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Monday 26 October">26</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Tuesday 27 October">27</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Wednesday 28 October">28</a>
+      <a class="calendar-mini-day is-today has-events" href="#!" aria-label="Thursday 29 October" aria-current="date">29</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Friday 30 October">30</a>
+      <a class="calendar-mini-day has-events" href="#!" aria-label="Saturday 31 October">31</a>
+      <a class="calendar-mini-day is-outside has-events" href="#!" aria-label="Sunday 1 November">1</a>
+    </div>
+  </div>
+</x-example>
+
+<h3 id="date-picker">Date picker</h3>
+<p>
+  Wrap a radio in each <code>&lt;label class="calendar-mini-day"&gt;</code> and the mini calendar becomes a
+  form control. The checked date gets the navy fill, arrow keys move between dates, and the form submits the
+  <code>value</code>. Disabled radios grey their day out; here every day before today is disabled.
+</p>
+<x-example>
+  <form class="d-inline-flex flex-column gap-3" action="#!">
+  <div class="calendar-mini">
+    <div class="calendar-mini-header">
+      <a class="calendar-mini-nav" href="#!" aria-label="Previous month">‹</a>
+      <h4 class="calendar-mini-title">October 2026</h4>
+      <a class="calendar-mini-nav" href="#!" aria-label="Next month">›</a>
+    </div>
+    <fieldset class="calendar-mini-grid">
+      <legend class="visually-hidden">Pick a date</legend>
+      <span class="calendar-mini-weekday" aria-hidden="true">M</span>
+      <span class="calendar-mini-weekday" aria-hidden="true">T</span>
+      <span class="calendar-mini-weekday" aria-hidden="true">W</span>
+      <span class="calendar-mini-weekday" aria-hidden="true">T</span>
+      <span class="calendar-mini-weekday" aria-hidden="true">F</span>
+      <span class="calendar-mini-weekday" aria-hidden="true">S</span>
+      <span class="calendar-mini-weekday" aria-hidden="true">S</span>
+      <label class="calendar-mini-day is-outside"><input type="radio" name="calendar-pick" value="2026-09-28" aria-label="Monday 28 September" disabled>28</label>
+      <label class="calendar-mini-day is-outside"><input type="radio" name="calendar-pick" value="2026-09-29" aria-label="Tuesday 29 September" disabled>29</label>
+      <label class="calendar-mini-day is-outside"><input type="radio" name="calendar-pick" value="2026-09-30" aria-label="Wednesday 30 September" disabled>30</label>
+      <label class="calendar-mini-day"><input type="radio" name="calendar-pick" value="2026-10-01" aria-label="Thursday 1 October" disabled>1</label>
+      <label class="calendar-mini-day"><input type="radio" name="calendar-pick" value="2026-10-02" aria-label="Friday 2 October" disabled>2</label>
+      <label class="calendar-mini-day"><input type="radio" name="calendar-pick" value="2026-10-03" aria-label="Saturday 3 October" disabled>3</label>
+      <label class="calendar-mini-day"><input type="radio" name="calendar-pick" value="2026-10-04" aria-label="Sunday 4 October" disabled>4</label>
+      <label class="calendar-mini-day"><input type="radio" name="calendar-pick" value="2026-10-05" aria-label="Monday 5 October" disabled>5</label>
+      <label class="calendar-mini-day"><input type="radio" name="calendar-pick" value="2026-10-06" aria-label="Tuesday 6 October" disabled>6</label>
+      <label class="calendar-mini-day"><input type="radio" name="calendar-pick" value="2026-10-07" aria-label="Wednesday 7 October" disabled>7</label>
+      <label class="calendar-mini-day"><input type="radio" name="calendar-pick" value="2026-10-08" aria-label="Thursday 8 October" disabled>8</label>
+      <label class="calendar-mini-day"><input type="radio" name="calendar-pick" value="2026-10-09" aria-label="Friday 9 October" disabled>9</label>
+      <label class="calendar-mini-day"><input type="radio" name="calendar-pick" value="2026-10-10" aria-label="Saturday 10 October" disabled>10</label>
+      <label class="calendar-mini-day"><input type="radio" name="calendar-pick" value="2026-10-11" aria-label="Sunday 11 October" disabled>11</label>
+      <label class="calendar-mini-day"><input type="radio" name="calendar-pick" value="2026-10-12" aria-label="Monday 12 October" disabled>12</label>
+      <label class="calendar-mini-day"><input type="radio" name="calendar-pick" value="2026-10-13" aria-label="Tuesday 13 October" disabled>13</label>
+      <label class="calendar-mini-day"><input type="radio" name="calendar-pick" value="2026-10-14" aria-label="Wednesday 14 October" disabled>14</label>
+      <label class="calendar-mini-day"><input type="radio" name="calendar-pick" value="2026-10-15" aria-label="Thursday 15 October" disabled>15</label>
+      <label class="calendar-mini-day"><input type="radio" name="calendar-pick" value="2026-10-16" aria-label="Friday 16 October" disabled>16</label>
+      <label class="calendar-mini-day"><input type="radio" name="calendar-pick" value="2026-10-17" aria-label="Saturday 17 October" disabled>17</label>
+      <label class="calendar-mini-day"><input type="radio" name="calendar-pick" value="2026-10-18" aria-label="Sunday 18 October" disabled>18</label>
+      <label class="calendar-mini-day"><input type="radio" name="calendar-pick" value="2026-10-19" aria-label="Monday 19 October" disabled>19</label>
+      <label class="calendar-mini-day"><input type="radio" name="calendar-pick" value="2026-10-20" aria-label="Tuesday 20 October" disabled>20</label>
+      <label class="calendar-mini-day"><input type="radio" name="calendar-pick" value="2026-10-21" aria-label="Wednesday 21 October" disabled>21</label>
+      <label class="calendar-mini-day"><input type="radio" name="calendar-pick" value="2026-10-22" aria-label="Thursday 22 October" disabled>22</label>
+      <label class="calendar-mini-day"><input type="radio" name="calendar-pick" value="2026-10-23" aria-label="Friday 23 October" disabled>23</label>
+      <label class="calendar-mini-day"><input type="radio" name="calendar-pick" value="2026-10-24" aria-label="Saturday 24 October" disabled>24</label>
+      <label class="calendar-mini-day"><input type="radio" name="calendar-pick" value="2026-10-25" aria-label="Sunday 25 October" disabled>25</label>
+      <label class="calendar-mini-day"><input type="radio" name="calendar-pick" value="2026-10-26" aria-label="Monday 26 October" disabled>26</label>
+      <label class="calendar-mini-day"><input type="radio" name="calendar-pick" value="2026-10-27" aria-label="Tuesday 27 October" disabled>27</label>
+      <label class="calendar-mini-day"><input type="radio" name="calendar-pick" value="2026-10-28" aria-label="Wednesday 28 October" disabled>28</label>
+      <label class="calendar-mini-day is-today"><input type="radio" name="calendar-pick" value="2026-10-29" aria-label="Thursday 29 October">29</label>
+      <label class="calendar-mini-day"><input type="radio" name="calendar-pick" value="2026-10-30" aria-label="Friday 30 October">30</label>
+      <label class="calendar-mini-day"><input type="radio" name="calendar-pick" value="2026-10-31" aria-label="Saturday 31 October" checked>31</label>
+      <label class="calendar-mini-day is-outside"><input type="radio" name="calendar-pick" value="2026-11-01" aria-label="Sunday 1 November">1</label>
+    </fieldset>
+  </div>
+    <button type="submit" class="btn btn-primary btn-sm align-self-start">Book this date</button>
+  </form>
+</x-example>
+<x-code lang="html">
+<fieldset class="calendar-mini-grid">
+  <legend class="visually-hidden">Pick a date</legend>
+  <span class="calendar-mini-weekday" aria-hidden="true">M</span>
+  <!-- … -->
+  <label class="calendar-mini-day"><input type="radio" name="date" value="2026-10-28" disabled>28</label>
+  <label class="calendar-mini-day is-today"><input type="radio" name="date" value="2026-10-29">29</label>
+  <label class="calendar-mini-day"><input type="radio" name="date" value="2026-10-31" checked>31</label>
+</fieldset>
+</x-code>
+
+<h2 id="filters">Filters and legend</h2>
+<p>
+  A <code>.calendar-legend</code> fieldset holds one checkbox per colour. Give each
+  <code>.calendar-filter-check</code> a <code>value</code> that names a theme colour. The checkbox takes that
+  colour, and unchecking it hides every matching event in the enclosing <code>.calendar</code>. It also
+  hides agenda list items. The checkboxes must be inside the <code>.calendar</code>. Try them in the
+  <a href="#example">full example</a>. Use <code>.calendar-legend-inline</code> to lay them out in a row.
+</p>
+<x-example>
+  <fieldset class="calendar-legend">
+    <legend>Calendars</legend>
+    <div class="form-check">
+      <input class="form-check-input calendar-filter-check" type="checkbox" value="primary" id="calendar-filters-filter-primary" checked>
+      <label class="form-check-label" for="calendar-filters-filter-primary">Shows</label>
+    </div>
+    <div class="form-check">
+      <input class="form-check-input calendar-filter-check" type="checkbox" value="navy" id="calendar-filters-filter-navy" checked>
+      <label class="form-check-label" for="calendar-filters-filter-navy">Training</label>
+    </div>
+    <div class="form-check">
+      <input class="form-check-input calendar-filter-check" type="checkbox" value="success" id="calendar-filters-filter-success" checked>
+      <label class="form-check-label" for="calendar-filters-filter-success">Media</label>
+    </div>
+    <div class="form-check">
+      <input class="form-check-input calendar-filter-check" type="checkbox" value="info" id="calendar-filters-filter-info" checked>
+      <label class="form-check-label" for="calendar-filters-filter-info">Travel</label>
+    </div>
+    <div class="form-check">
+      <input class="form-check-input calendar-filter-check" type="checkbox" value="danger" id="calendar-filters-filter-danger" checked>
+      <label class="form-check-label" for="calendar-filters-filter-danger">Medical</label>
+    </div>
+    <div class="form-check">
+      <input class="form-check-input calendar-filter-check" type="checkbox" value="secondary" id="calendar-filters-filter-secondary" checked>
+      <label class="form-check-label" for="calendar-filters-filter-secondary">Admin</label>
+    </div>
+  </fieldset>
+</x-example>
+<p>
+  For a legend with no filtering, use <code>.calendar-swatch</code> with a colour class:
+</p>
+<x-example>
+  <ul class="calendar-legend calendar-legend-inline">
+    <li><span class="calendar-swatch calendar-event-primary"></span>Shows</li>
+    <li><span class="calendar-swatch calendar-event-navy"></span>Training</li>
+    <li><span class="calendar-swatch calendar-event-success"></span>Media</li>
+    <li><span class="calendar-swatch calendar-event-info"></span>Travel</li>
+  </ul>
+</x-example>
+
+<h2 id="responsive">Responsive behaviour</h2>
+<p>
+  Every view is a size container, so it responds to its own width. The breakpoints are
+  <code>$calendar-narrow</code> (36rem) and <code>$calendar-wide</code> (52rem).
+</p>
+<table class="table table-sm align-middle">
+  <thead><tr><th scope="col">Component</th><th scope="col">Under 36rem</th><th scope="col">52rem and over</th></tr></thead>
+  <tbody>
+    <tr><td><code>.calendar</code></td><td>Title gets its own row; toolbar buttons shrink.</td><td>Sidebar moves beside the views.</td></tr>
+    <tr><td><code>.calendar-month</code></td><td>Chips become colour bars (text kept for screen readers); "+2 more" becomes "+2"; dates centre.</td><td>—</td></tr>
+    <tr><td><code>.calendar-timegrid</code></td><td>Columns stay at least 7.5rem wide. The grid scrolls sideways, snaps one day at a time, and keeps the time gutter pinned.</td><td>—</td></tr>
+    <tr><td><code>.calendar-agenda</code></td><td>Date heading becomes a full-width sticky bar; time moves above the title.</td><td>—</td></tr>
+  </tbody>
+</table>
+<p>The same month and week at phone width (22rem), whatever your screen size:</p>
+<x-example hide-code class="d-flex flex-wrap gap-4 align-items-start">
+  <div style="width: 22rem; max-width: 100%;">
+    <div class="calendar-month">
+      <div class="calendar-weekdays" aria-hidden="true">
+        <div class="calendar-weekday">Mon</div>
+        <div class="calendar-weekday">Tue</div>
+        <div class="calendar-weekday">Wed</div>
+        <div class="calendar-weekday">Thu</div>
+        <div class="calendar-weekday">Fri</div>
+        <div class="calendar-weekday">Sat</div>
+        <div class="calendar-weekday">Sun</div>
+      </div>
+      <div class="calendar-week">
+        <div class="calendar-days">
+          <div class="calendar-day is-outside"><a class="calendar-date" href="#!" aria-label="Monday 28 September">28</a></div>
+          <div class="calendar-day is-outside"><a class="calendar-date" href="#!" aria-label="Tuesday 29 September">29</a></div>
+          <div class="calendar-day is-outside"><a class="calendar-date" href="#!" aria-label="Wednesday 30 September">30</a></div>
+          <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Thursday 1 October">1</a></div>
+          <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Friday 2 October">2</a></div>
+          <div class="calendar-day is-weekend"><a class="calendar-date" href="#!" aria-label="Saturday 3 October">3</a></div>
+          <div class="calendar-day is-weekend"><a class="calendar-date" href="#!" aria-label="Sunday 4 October">4</a></div>
+        </div>
+        <div class="calendar-events">
+          <a href="#!" class="calendar-event calendar-event-primary calendar-event-solid is-past" style="--bs-calendar-col: 4;"><span class="visually-hidden">Thu 1 Oct, </span><span class="calendar-event-time">7p</span><span class="calendar-event-title">Thursday Night Throwdown</span></a>
+          <a href="#!" class="calendar-event calendar-event-success calendar-event-dot is-past" style="--bs-calendar-col: 5;"><span class="visually-hidden">Fri 2 Oct, </span><span class="calendar-event-time">10a</span><span class="calendar-event-title">Media day</span></a>
+        </div>
+      </div>
+      <div class="calendar-week">
+        <div class="calendar-days">
+          <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Monday 5 October">5</a></div>
+          <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Tuesday 6 October">6</a></div>
+          <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Wednesday 7 October">7</a></div>
+          <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Thursday 8 October">8</a></div>
+          <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Friday 9 October">9</a></div>
+          <div class="calendar-day is-weekend"><a class="calendar-date" href="#!" aria-label="Saturday 10 October">10</a></div>
+          <div class="calendar-day is-weekend"><a class="calendar-date" href="#!" aria-label="Sunday 11 October">11</a></div>
+        </div>
+        <div class="calendar-events">
+          <a href="#!" class="calendar-event calendar-event-navy" style="--bs-calendar-col: 1; --bs-calendar-span: 3;"><span class="visually-hidden">Mon 5 Oct – Wed 7 Oct: </span><span class="calendar-event-title">Ring camp</span></a>
+          <a href="#!" class="calendar-event calendar-event-info" style="--bs-calendar-col: 5;"><span class="visually-hidden">All day, Fri 9 Oct: </span><span class="calendar-event-title">Fly to Chicago</span></a>
+          <a href="#!" class="calendar-event calendar-event-danger calendar-event-dot is-past" style="--bs-calendar-col: 2;"><span class="visually-hidden">Tue 6 Oct, </span><span class="calendar-event-time">9a</span><span class="calendar-event-title">Physio check</span></a>
+          <a href="#!" class="calendar-event calendar-event-primary calendar-event-solid is-past" style="--bs-calendar-col: 6;"><span class="visually-hidden">Sat 10 Oct, </span><span class="calendar-event-time">7p</span><span class="calendar-event-title">Windy City Rumble</span></a>
+        </div>
+      </div>
+      <div class="calendar-week">
+        <div class="calendar-days">
+          <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Monday 12 October">12</a></div>
+          <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Tuesday 13 October">13</a></div>
+          <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Wednesday 14 October">14</a></div>
+          <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Thursday 15 October">15</a></div>
+          <div class="calendar-day is-selected"><a class="calendar-date" href="#!" aria-label="Friday 16 October">16</a></div>
+          <div class="calendar-day is-weekend"><a class="calendar-date" href="#!" aria-label="Saturday 17 October">17</a></div>
+          <div class="calendar-day is-weekend"><a class="calendar-date" href="#!" aria-label="Sunday 18 October">18</a></div>
+        </div>
+        <div class="calendar-events">
+          <a href="#!" class="calendar-event calendar-event-secondary" style="--bs-calendar-col: 2;"><span class="visually-hidden">All day, Tue 13 Oct: </span><span class="calendar-event-title">Merch inventory</span></a>
+          <a href="#!" class="calendar-event calendar-event-secondary calendar-event-dot is-past" style="--bs-calendar-col: 1;"><span class="visually-hidden">Mon 12 Oct, </span><span class="calendar-event-time">11a</span><span class="calendar-event-title">Booking meeting</span></a>
+          <a href="#!" class="calendar-event calendar-event-navy calendar-event-dot is-past" style="--bs-calendar-col: 3;"><span class="visually-hidden">Wed 14 Oct, </span><span class="calendar-event-time">6p</span><span class="calendar-event-title">Tag team practice</span></a>
+          <a href="#!" class="calendar-event calendar-event-primary calendar-event-solid is-past" style="--bs-calendar-col: 5;"><span class="visually-hidden">Fri 16 Oct, </span><span class="calendar-event-time">8p</span><span class="calendar-event-title">Friday Night Ropebreak</span></a>
+        </div>
+      </div>
+      <div class="calendar-week">
+        <div class="calendar-days">
+          <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Monday 19 October">19</a></div>
+          <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Tuesday 20 October">20</a></div>
+          <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Wednesday 21 October">21</a></div>
+          <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Thursday 22 October">22</a></div>
+          <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Friday 23 October">23</a></div>
+          <div class="calendar-day is-weekend"><a class="calendar-date" href="#!" aria-label="Saturday 24 October">24</a></div>
+          <div class="calendar-day is-weekend"><a class="calendar-date" href="#!" aria-label="Sunday 25 October">25</a></div>
+        </div>
+        <div class="calendar-events">
+          <a href="#!" class="calendar-event calendar-event-info is-continued-after" style="--bs-calendar-col: 6; --bs-calendar-span: 2;"><span class="visually-hidden">Sat 24 Oct – Tue 27 Oct: </span><span class="calendar-event-title">Scouting trip</span></a>
+          <a href="#!" class="calendar-event calendar-event-success calendar-event-dot is-past" style="--bs-calendar-col: 1;"><span class="visually-hidden">Mon 19 Oct, </span><span class="calendar-event-time">3p</span><span class="calendar-event-title">Podcast guest spot</span></a>
+          <a href="#!" class="calendar-event calendar-event-danger calendar-event-dot is-past" style="--bs-calendar-col: 2;"><span class="visually-hidden">Tue 20 Oct, </span><span class="calendar-event-time">9a</span><span class="calendar-event-title">Physio check</span></a>
+          <a href="#!" class="calendar-event calendar-event-navy calendar-event-dot is-past" style="--bs-calendar-col: 4;"><span class="visually-hidden">Thu 22 Oct, </span><span class="calendar-event-time">10a</span><span class="calendar-event-title">Sparring</span></a>
+          <a href="#!" class="calendar-event calendar-event-primary calendar-event-solid is-past" style="--bs-calendar-col: 5;"><span class="visually-hidden">Fri 23 Oct, </span><span class="calendar-event-time">8p</span><span class="calendar-event-title">Friday Night Ropebreak</span></a>
+        </div>
+      </div>
+      <div class="calendar-week">
+        <div class="calendar-days">
+          <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Monday 26 October">26</a></div>
+          <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Tuesday 27 October">27</a></div>
+          <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Wednesday 28 October">28</a></div>
+          <div class="calendar-day is-today"><a class="calendar-date" href="#!" aria-label="Thursday 29 October" aria-current="date">29</a></div>
+          <div class="calendar-day"><a class="calendar-date" href="#!" aria-label="Friday 30 October">30</a></div>
+          <div class="calendar-day is-weekend"><a class="calendar-date" href="#!" aria-label="Saturday 31 October">31</a></div>
+          <div class="calendar-day is-outside is-weekend"><a class="calendar-date" href="#!" aria-label="Sunday 1 November">1</a></div>
+        </div>
+        <div class="calendar-events">
+          <a href="#!" class="calendar-event calendar-event-info is-continued-before" style="--bs-calendar-col: 1; --bs-calendar-span: 2;"><span class="visually-hidden">Sat 24 Oct – Tue 27 Oct: </span><span class="calendar-event-title">Scouting trip</span></a>
+          <a href="#!" class="calendar-event calendar-event-primary calendar-event-solid" style="--bs-calendar-col: 5; --bs-calendar-span: 3;"><span class="visually-hidden">Fri 30 Oct – Sun 1 Nov: </span><span class="calendar-event-title">Halloween Havoc weekend</span></a>
+          <a href="#!" class="calendar-event calendar-event-navy calendar-event-dot is-past" style="--bs-calendar-col: 1;"><span class="visually-hidden">Mon 26 Oct, </span><span class="calendar-event-time">9a</span><span class="calendar-event-title">Ring drills</span></a>
+          <a href="#!" class="calendar-event calendar-event-secondary calendar-event-dot is-past" style="--bs-calendar-col: 1;"><span class="visually-hidden">Mon 26 Oct, </span><span class="calendar-event-time">11:30a</span><span class="calendar-event-title">Booking meeting</span></a>
+          <a href="#!" class="calendar-event calendar-event-danger calendar-event-dot is-past" style="--bs-calendar-col: 2;"><span class="visually-hidden">Tue 27 Oct, </span><span class="calendar-event-time">8a</span><span class="calendar-event-title">Physio check</span></a>
+          <a href="#!" class="calendar-event calendar-event-navy calendar-event-dot is-past" style="--bs-calendar-col: 2;"><span class="visually-hidden">Tue 27 Oct, </span><span class="calendar-event-time">10a</span><span class="calendar-event-title">Tag team practice</span></a>
+          <a href="#!" class="calendar-event calendar-event-success calendar-event-dot is-past" style="--bs-calendar-col: 2;"><span class="visually-hidden">Tue 27 Oct, </span><span class="calendar-event-time">6p</span><span class="calendar-event-title">Podcast taping</span></a>
+          <a href="#!" class="calendar-event calendar-event-navy calendar-event-dot is-past" style="--bs-calendar-col: 3;"><span class="visually-hidden">Wed 28 Oct, </span><span class="calendar-event-time">9a</span><span class="calendar-event-title">Cardio block</span></a>
+          <a href="#!" class="calendar-event calendar-event-secondary calendar-event-dot is-tentative is-past" style="--bs-calendar-col: 3;"><span class="visually-hidden">Wed 28 Oct, </span><span class="calendar-event-time">9:30a</span><span class="calendar-event-title">Booking call</span></a>
+          <a href="#!" class="calendar-event calendar-event-secondary calendar-event-dot is-past" style="--bs-calendar-col: 3;"><span class="visually-hidden">Wed 28 Oct, </span><span class="calendar-event-time">2p</span><span class="calendar-event-title">Merch design review</span></a>
+          <a href="#!" class="calendar-event calendar-event-navy calendar-event-dot is-past" style="--bs-calendar-col: 4;"><span class="visually-hidden">Thu 29 Oct, </span><span class="calendar-event-time">9a</span><span class="calendar-event-title">Ring drills</span></a>
+          <a href="#!" class="calendar-event calendar-event-success calendar-event-dot is-past" style="--bs-calendar-col: 4;"><span class="visually-hidden">Thu 29 Oct, </span><span class="calendar-event-time">1p</span><span class="calendar-event-title">Promo taping</span></a>
+          <button type="button" class="calendar-more" style="--bs-calendar-col: 4;" popovertarget="calendar-narrow-more-2026-10-29">+3<span class="calendar-more-label"> more</span><span class="visually-hidden"> on Thursday 29 October</span></button>
+          <a href="#!" class="calendar-event calendar-event-info calendar-event-dot" style="--bs-calendar-col: 5;"><span class="visually-hidden">Fri 30 Oct, </span><span class="calendar-event-time">7a</span><span class="calendar-event-title">Flight to Detroit</span></a>
+          <a href="#!" class="calendar-event calendar-event-secondary calendar-event-dot" style="--bs-calendar-col: 5;"><span class="visually-hidden">Fri 30 Oct, </span><span class="calendar-event-time">12p</span><span class="calendar-event-title">Venue walkthrough</span></a>
+          <a href="#!" class="calendar-event calendar-event-success calendar-event-dot is-cancelled" style="--bs-calendar-col: 5;"><span class="visually-hidden">Fri 30 Oct, </span><span class="calendar-event-time">5p</span><span class="calendar-event-title">Press scrum</span></a>
+          <a href="#!" class="calendar-event calendar-event-navy calendar-event-dot" style="--bs-calendar-col: 6;"><span class="visually-hidden">Sat 31 Oct, </span><span class="calendar-event-time">10a</span><span class="calendar-event-title">Light workout</span></a>
+          <a href="#!" class="calendar-event calendar-event-success calendar-event-dot" style="--bs-calendar-col: 6;"><span class="visually-hidden">Sat 31 Oct, </span><span class="calendar-event-time">4p</span><span class="calendar-event-title">Meet & greet</span></a>
+          <a href="#!" class="calendar-event calendar-event-primary calendar-event-solid" style="--bs-calendar-col: 6;"><span class="visually-hidden">Sat 31 Oct, </span><span class="calendar-event-time">7p</span><span class="calendar-event-title">Halloween Havoc</span></a>
+          <a href="#!" class="calendar-event calendar-event-info calendar-event-dot" style="--bs-calendar-col: 7;"><span class="visually-hidden">Sun 1 Nov, </span><span class="calendar-event-time">11a</span><span class="calendar-event-title">Flight home</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="popover calendar-popover fade" popover id="calendar-narrow-more-2026-10-29" data-bs-placement="bottom">
+      <div class="popover-arrow"></div>
+      <h4 class="popover-header">Thursday 29 October</h4>
+      <div class="popover-body d-grid gap-1">
+        <a href="#!" class="calendar-event calendar-event-navy is-past"><span class="calendar-event-time">9a</span><span class="calendar-event-title">Ring drills</span></a>
+        <a href="#!" class="calendar-event calendar-event-success is-past"><span class="calendar-event-time">1p</span><span class="calendar-event-title">Promo taping</span></a>
+        <a href="#!" class="calendar-event calendar-event-success is-past"><span class="calendar-event-time">1:30p</span><span class="calendar-event-title">Radio interview</span></a>
+        <a href="#!" class="calendar-event calendar-event-danger"><span class="calendar-event-time">3p</span><span class="calendar-event-title">Physio check</span></a>
+        <a href="#!" class="calendar-event calendar-event-primary calendar-event-solid"><span class="calendar-event-time">7p</span><span class="calendar-event-title">Thursday Night Throwdown</span></a>
+      </div>
+    </div>
+  </div>
+  <div style="width: 22rem; max-width: 100%;">
+    <div class="calendar-timegrid" style="--bs-calendar-days: 7; --bs-calendar-day-start: 7; --bs-calendar-day-end: 23;" tabindex="0" role="region" aria-label="Week of October 26">
+      <div class="calendar-timegrid-head">
+        <div class="calendar-timegrid-row">
+          <div class="calendar-timegrid-corner">CDT</div>
+          <div class="calendar-column-header"><span class="calendar-column-weekday">Mon</span><a class="calendar-date" href="#!" aria-label="Monday 26 October">26</a></div>
+          <div class="calendar-column-header"><span class="calendar-column-weekday">Tue</span><a class="calendar-date" href="#!" aria-label="Tuesday 27 October">27</a></div>
+          <div class="calendar-column-header"><span class="calendar-column-weekday">Wed</span><a class="calendar-date" href="#!" aria-label="Wednesday 28 October">28</a></div>
+          <div class="calendar-column-header is-today"><span class="calendar-column-weekday">Thu</span><a class="calendar-date" href="#!" aria-label="Thursday 29 October" aria-current="date">29</a></div>
+          <div class="calendar-column-header"><span class="calendar-column-weekday">Fri</span><a class="calendar-date" href="#!" aria-label="Friday 30 October">30</a></div>
+          <div class="calendar-column-header"><span class="calendar-column-weekday">Sat</span><a class="calendar-date" href="#!" aria-label="Saturday 31 October">31</a></div>
+          <div class="calendar-column-header"><span class="calendar-column-weekday">Sun</span><a class="calendar-date" href="#!" aria-label="Sunday 1 November">1</a></div>
+        </div>
+        <div class="calendar-allday">
+          <div class="calendar-allday-label">All day</div>
+          <div class="calendar-allday-events">
+            <a href="#!" class="calendar-event calendar-event-info is-continued-before" style="--bs-calendar-col: 1; --bs-calendar-span: 2;"><span class="visually-hidden">Sat 24 Oct – Tue 27 Oct: </span><span class="calendar-event-title">Scouting trip</span></a>
+            <a href="#!" class="calendar-event calendar-event-primary calendar-event-solid" style="--bs-calendar-col: 5; --bs-calendar-span: 3;"><span class="visually-hidden">Fri 30 Oct – Sun 1 Nov: </span><span class="calendar-event-title">Halloween Havoc weekend</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="calendar-timegrid-body">
+        <div class="calendar-times" aria-hidden="true">
+          <div class="calendar-time">7 AM</div>
+          <div class="calendar-time">8 AM</div>
+          <div class="calendar-time">9 AM</div>
+          <div class="calendar-time">10 AM</div>
+          <div class="calendar-time">11 AM</div>
+          <div class="calendar-time">12 PM</div>
+          <div class="calendar-time">1 PM</div>
+          <div class="calendar-time">2 PM</div>
+          <div class="calendar-time">3 PM</div>
+          <div class="calendar-time">4 PM</div>
+          <div class="calendar-time">5 PM</div>
+          <div class="calendar-time">6 PM</div>
+          <div class="calendar-time">7 PM</div>
+          <div class="calendar-time">8 PM</div>
+          <div class="calendar-time">9 PM</div>
+          <div class="calendar-time">10 PM</div>
+        </div>
+        <div class="calendar-column" role="group" aria-label="Monday 26 October">
+          <a href="#!" class="calendar-event calendar-event-navy is-past" style="--bs-calendar-start: 9; --bs-calendar-end: 11;"><span class="calendar-event-title">Ring drills</span><span class="calendar-event-time"><time datetime="2026-10-26T09:00">9:00 AM</time> – <time datetime="2026-10-26T11:00">11:00 AM</time></span><span class="calendar-event-meta">Performance Center</span></a>
+          <a href="#!" class="calendar-event calendar-event-secondary is-past" style="--bs-calendar-start: 11.5; --bs-calendar-end: 12.5;"><span class="calendar-event-title">Booking meeting</span><span class="calendar-event-time"><time datetime="2026-10-26T11:30">11:30 AM</time> – <time datetime="2026-10-26T12:30">12:30 PM</time></span><span class="calendar-event-meta">Office</span></a>
+        </div>
+        <div class="calendar-column" role="group" aria-label="Tuesday 27 October">
+          <a href="#!" class="calendar-event calendar-event-danger is-past" style="--bs-calendar-start: 8; --bs-calendar-end: 9;"><span class="calendar-event-title">Physio check</span><span class="calendar-event-time"><time datetime="2026-10-27T08:00">8:00 AM</time> – <time datetime="2026-10-27T09:00">9:00 AM</time></span><span class="calendar-event-meta">Clinic</span></a>
+          <a href="#!" class="calendar-event calendar-event-navy is-past" style="--bs-calendar-start: 10; --bs-calendar-end: 12;"><span class="calendar-event-title">Tag team practice</span><span class="calendar-event-time"><time datetime="2026-10-27T10:00">10:00 AM</time> – <time datetime="2026-10-27T12:00">12:00 PM</time></span><span class="calendar-event-meta">Gym</span></a>
+          <a href="#!" class="calendar-event calendar-event-success is-past" style="--bs-calendar-start: 18; --bs-calendar-end: 19;"><span class="calendar-event-title">Podcast taping</span><span class="calendar-event-time"><time datetime="2026-10-27T18:00">6:00 PM</time> – <time datetime="2026-10-27T19:00">7:00 PM</time></span><span class="calendar-event-meta">Studio B</span></a>
+        </div>
+        <div class="calendar-column" role="group" aria-label="Wednesday 28 October">
+          <a href="#!" class="calendar-event calendar-event-navy is-past" style="--bs-calendar-start: 9; --bs-calendar-end: 10.5; --bs-calendar-lane: 0; --bs-calendar-lanes: 2;"><span class="calendar-event-title">Cardio block</span><span class="calendar-event-time"><time datetime="2026-10-28T09:00">9:00 AM</time> – <time datetime="2026-10-28T10:30">10:30 AM</time></span><span class="calendar-event-meta">Gym</span></a>
+          <a href="#!" class="calendar-event calendar-event-secondary is-tentative is-past" style="--bs-calendar-start: 9.5; --bs-calendar-end: 11; --bs-calendar-lane: 1; --bs-calendar-lanes: 2;"><span class="calendar-event-title">Booking call</span><span class="calendar-event-time"><time datetime="2026-10-28T09:30">9:30 AM</time> – <time datetime="2026-10-28T11:00">11:00 AM</time></span><span class="calendar-event-meta">Phone</span></a>
+          <a href="#!" class="calendar-event calendar-event-secondary is-past" style="--bs-calendar-start: 14; --bs-calendar-end: 15;"><span class="calendar-event-title">Merch design review</span><span class="calendar-event-time"><time datetime="2026-10-28T14:00">2:00 PM</time> – <time datetime="2026-10-28T15:00">3:00 PM</time></span><span class="calendar-event-meta">Office</span></a>
+        </div>
+        <div class="calendar-column is-today" role="group" aria-label="Thursday 29 October">
+          <a href="#!" class="calendar-event calendar-event-navy is-past" style="--bs-calendar-start: 9; --bs-calendar-end: 11;"><span class="calendar-event-title">Ring drills</span><span class="calendar-event-time"><time datetime="2026-10-29T09:00">9:00 AM</time> – <time datetime="2026-10-29T11:00">11:00 AM</time></span><span class="calendar-event-meta">Performance Center</span></a>
+          <a href="#!" class="calendar-event calendar-event-success is-past" style="--bs-calendar-start: 13; --bs-calendar-end: 14; --bs-calendar-lane: 0; --bs-calendar-lanes: 2;"><span class="calendar-event-title">Promo taping</span><span class="calendar-event-time"><time datetime="2026-10-29T13:00">1:00 PM</time> – <time datetime="2026-10-29T14:00">2:00 PM</time></span><span class="calendar-event-meta">Studio B</span></a>
+          <a href="#!" class="calendar-event calendar-event-success is-past" style="--bs-calendar-start: 13.5; --bs-calendar-end: 14.25; --bs-calendar-lane: 1; --bs-calendar-lanes: 2;"><span class="calendar-event-title">Radio interview</span><span class="calendar-event-time"><time datetime="2026-10-29T13:30">1:30 PM</time> – <time datetime="2026-10-29T14:15">2:15 PM</time></span><span class="calendar-event-meta">WRBK 101.5</span></a>
+          <a href="#!" class="calendar-event calendar-event-danger" style="--bs-calendar-start: 15; --bs-calendar-end: 15.5;"><span class="calendar-event-title">Physio check</span><span class="calendar-event-time"><time datetime="2026-10-29T15:00">3:00 PM</time> – <time datetime="2026-10-29T15:30">3:30 PM</time></span><span class="calendar-event-meta">Clinic</span></a>
+          <a href="#!" class="calendar-event calendar-event-primary calendar-event-solid" style="--bs-calendar-start: 19; --bs-calendar-end: 22;"><span class="calendar-event-title">Thursday Night Throwdown</span><span class="calendar-event-time"><time datetime="2026-10-29T19:00">7:00 PM</time> – <time datetime="2026-10-29T22:00">10:00 PM</time></span><span class="calendar-event-meta">The Armory</span></a>
+          <div class="calendar-now" style="--bs-calendar-start: 14.5;" role="presentation" title="Now, 2:30 PM"></div>
+        </div>
+        <div class="calendar-column" role="group" aria-label="Friday 30 October">
+          <a href="#!" class="calendar-event calendar-event-info" style="--bs-calendar-start: 7; --bs-calendar-end: 9;"><span class="calendar-event-title">Flight to Detroit</span><span class="calendar-event-time"><time datetime="2026-10-30T07:00">7:00 AM</time> – <time datetime="2026-10-30T09:00">9:00 AM</time></span><span class="calendar-event-meta">DTW · Gate B12</span></a>
+          <a href="#!" class="calendar-event calendar-event-secondary" style="--bs-calendar-start: 12; --bs-calendar-end: 13;"><span class="calendar-event-title">Venue walkthrough</span><span class="calendar-event-time"><time datetime="2026-10-30T12:00">12:00 PM</time> – <time datetime="2026-10-30T13:00">1:00 PM</time></span><span class="calendar-event-meta">Little Caesars Arena</span></a>
+          <a href="#!" class="calendar-event calendar-event-success is-cancelled" style="--bs-calendar-start: 17; --bs-calendar-end: 17.75;"><span class="calendar-event-title">Press scrum</span><span class="calendar-event-time"><time datetime="2026-10-30T17:00">5:00 PM</time> – <time datetime="2026-10-30T17:45">5:45 PM</time></span><span class="calendar-event-meta">Media room</span></a>
+        </div>
+        <div class="calendar-column is-weekend" role="group" aria-label="Saturday 31 October">
+          <a href="#!" class="calendar-event calendar-event-navy" style="--bs-calendar-start: 10; --bs-calendar-end: 11;"><span class="calendar-event-title">Light workout</span><span class="calendar-event-time"><time datetime="2026-10-31T10:00">10:00 AM</time> – <time datetime="2026-10-31T11:00">11:00 AM</time></span><span class="calendar-event-meta">Hotel gym</span></a>
+          <a href="#!" class="calendar-event calendar-event-success" style="--bs-calendar-start: 16; --bs-calendar-end: 17;"><span class="calendar-event-title">Meet & greet</span><span class="calendar-event-time"><time datetime="2026-10-31T16:00">4:00 PM</time> – <time datetime="2026-10-31T17:00">5:00 PM</time></span><span class="calendar-event-meta">Concourse</span></a>
+          <a href="#!" class="calendar-event calendar-event-primary calendar-event-solid" style="--bs-calendar-start: 19; --bs-calendar-end: 23;"><span class="calendar-event-title">Halloween Havoc</span><span class="calendar-event-time"><time datetime="2026-10-31T19:00">7:00 PM</time> – <time datetime="2026-10-31T23:00">11:00 PM</time></span><span class="calendar-event-meta">Little Caesars Arena</span></a>
+        </div>
+        <div class="calendar-column is-weekend" role="group" aria-label="Sunday 1 November">
+          <a href="#!" class="calendar-event calendar-event-info" style="--bs-calendar-start: 11; --bs-calendar-end: 13;"><span class="calendar-event-title">Flight home</span><span class="calendar-event-time"><time datetime="2026-11-01T11:00">11:00 AM</time> – <time datetime="2026-11-01T13:00">1:00 PM</time></span><span class="calendar-event-meta">DTW → ORD</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="accessibility">Accessibility</h2>
+<ul>
+  <li>Give the shell <code>role="region"</code> and an <code>aria-label</code>. Label the view switcher group.</li>
+  <li>Date links need a full date as their <code>aria-label</code> ("Thursday 29 October"). Today's date link also needs <code>aria-current="date"</code>.</li>
+  <li>In the month view, the weekday header is <code>aria-hidden</code>, and events are read after the dates. Start each chip with visually hidden text that names its day, so it makes sense out of context. The time-grid columns are labelled groups, so this is not needed there.</li>
+  <li>The time grid scrolls, so give it <code>tabindex="0"</code>, <code>role="region"</code> and a label. Keyboard users can then scroll it.</li>
+  <li>The view switcher, the filters and the date picker are native radios and checkboxes. They are keyboard operable and announce their state.</li>
+  <li>Colour is never the only signal. Tentative events are hatched, cancelled ones are struck through, and the agenda adds badges.</li>
+  <li>The agenda view is a list of headed sections. It is the easiest view to use with a screen reader, so offer it.</li>
+</ul>
+
+<h2 id="custom-properties">Event custom properties</h2>
+<table class="table table-sm align-middle">
+  <thead><tr><th scope="col">Property</th><th scope="col">Set on</th><th scope="col">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>--bs-calendar-col</code></td><td>Month and all-day events, <code>.calendar-more</code></td><td>Starting column, 1–7 (or 1–<code>--bs-calendar-days</code>).</td></tr>
+    <tr><td><code>--bs-calendar-span</code></td><td>Month and all-day events</td><td>Number of days. Default 1.</td></tr>
+    <tr><td><code>--bs-calendar-start</code></td><td>Timed events, <code>.calendar-now</code></td><td>Start hour, decimal (9.25 = 9:15).</td></tr>
+    <tr><td><code>--bs-calendar-end</code></td><td>Timed events</td><td>End hour, decimal. Default start + 1.</td></tr>
+    <tr><td><code>--bs-calendar-lane</code> / <code>--bs-calendar-lanes</code></td><td>Timed events</td><td>Position and count for side-by-side overlaps. Default 0 / 1.</td></tr>
+    <tr><td><code>--bs-calendar-days</code></td><td><code>.calendar-timegrid</code></td><td>Number of day columns. Default 7.</td></tr>
+    <tr><td><code>--bs-calendar-day-start</code> / <code>--bs-calendar-day-end</code></td><td><code>.calendar-timegrid</code></td><td>First and last hour shown. Default 0 / 24.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="css-variables">CSS variables</h2>
+<p>Each part reads its own variables, scoped to its root class. Override them there, the Bootstrap way.</p>
+<x-code lang="scss">
+.calendar-event {
+  --bs-calendar-event-bg: var(--bs-secondary-bg);
+  --bs-calendar-event-color: var(--bs-emphasis-color);
+  --bs-calendar-event-accent: var(--bs-secondary-color);
+  --bs-calendar-event-contrast: var(--bs-body-bg);       // text on .calendar-event-solid
+  --bs-calendar-event-font-size: 0.765625rem;
+  --bs-calendar-event-padding-x: 0.375rem;
+  --bs-calendar-event-padding-y: 0.125rem;
+  --bs-calendar-event-border-width: 3px;
+  --bs-calendar-event-border-radius: var(--bs-border-radius-sm);
+}
+
+.calendar-month {
+  --bs-calendar-month-week-min-height: 7rem;
+  --bs-calendar-month-date-height: 2.125rem;            // space reserved above event rows
+  --bs-calendar-month-event-gap: 2px;
+  --bs-calendar-month-border-color: var(--bs-border-color);
+  --bs-calendar-month-header-bg: var(--bs-tertiary-bg);
+  --bs-calendar-month-outside-bg: color-mix(in srgb, var(--bs-secondary-bg) 70%, transparent);
+  --bs-calendar-month-weekend-bg: color-mix(in srgb, var(--bs-secondary-bg) 35%, transparent);
+  --bs-calendar-month-selected-color: var(--bs-primary);
+  --bs-calendar-today-bg: var(--bs-primary);
+  --bs-calendar-today-color: var(--color-accent-fg);
+}
+
+.calendar-timegrid {
+  --bs-calendar-hour-height: 3rem;
+  --bs-calendar-gutter-width: 4.25rem;
+  --bs-calendar-gutter-width-narrow: 3.25rem;
+  --bs-calendar-col-min: 5.5rem;                         // minimum day width when wide
+  --bs-calendar-col-min-narrow: 7.5rem;                  // … and under 36rem
+  --bs-calendar-timegrid-max-height: 36rem;
+  --bs-calendar-timegrid-line: var(--bs-border-color-translucent);
+  --bs-calendar-now-color: var(--bs-danger);
+}
+
+.calendar-agenda {
+  --bs-calendar-agenda-date-width: 9rem;
+  --bs-calendar-agenda-time-width: 10.5rem;
+  --bs-calendar-agenda-sticky-top: 0;
+}
+
+.calendar-mini {
+  --bs-calendar-mini-cell-size: 2.25rem;
+  --bs-calendar-mini-selected-bg: var(--bs-navy);        // cream-100 in dark mode
+  --bs-calendar-mini-range-bg: var(--bs-primary-bg-subtle);
+  --bs-calendar-mini-dot-color: var(--bs-primary);
+}
+</x-code>
+
+<h2 id="sass">Sass</h2>
+<x-code lang="scss">
+$calendar-views: day, week, month, agenda !default;   // names accepted by data-calendar-view
+$calendar-narrow: 36rem !default;                     // chips → bars, grid scrolls, agenda stacks
+$calendar-wide: 52rem !default;                       // sidebar beside the views
+</x-code>

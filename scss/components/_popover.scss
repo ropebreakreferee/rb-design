@@ -12,6 +12,12 @@
   overflow: visible;
   color: var(--#{$prefix}popover-body-color);
 
+  // Bootstrap's `.popover { display: block }` beats the UA rule that hides
+  // closed popovers, so restate it.
+  &:not(:popover-open) {
+    display: none;
+  }
+
   &:popover-open {
     display: block;
   }

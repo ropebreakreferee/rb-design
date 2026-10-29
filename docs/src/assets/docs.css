@@ -410,3 +410,14 @@
   border: 1px solid var(--bs-border-color);
   border-radius: var(--bs-border-radius-sm);
 }
+
+/* Calendar headings are component parts, not page headings */
+.docs-content
+  :is(
+    .calendar-title,
+    .calendar-agenda-date,
+    .calendar-mini-title,
+    .calendar-popover .popover-header
+  ) {
+  margin-top: 0;
+}

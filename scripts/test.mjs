@@ -68,6 +68,21 @@ check(
   /scroll-snap-type: x mandatory;/.test(css) && /::scroll-button\(left\)/.test(css),
 );
 check("scrollspy via timeline-scope", /timeline-scope: --rb-spy-1/.test(css));
+check(
+  "calendar views switch via radios",
+  /\.calendar:has\(\.calendar-view-check\[value=agenda\]:checked\) \[data-calendar-view\]:not\(\[data-calendar-view~=agenda\]\)/.test(
+    css,
+  ),
+);
+check(
+  "calendar filters per theme color",
+  /\.calendar:has\(\.calendar-filter-check\[value=gold\]:not\(:checked\)\)/.test(css),
+);
+check("calendar views are size containers", /container: calendar-timegrid\/inline-size;/.test(css));
+check(
+  "closed popovers hidden",
+  /\.popover\[popover\]:not\(:popover-open\) \{\s*display: none;/.test(css),
+);
 check("native validation :user-invalid", /\.form-control:user-invalid \{/.test(css));
 check(
   "separate rule for :user-invalid (no selector-list poisoning)",
@@ -134,6 +149,7 @@ const required = [
   "components/breadcrumb",
   "components/buttons",
   "components/button-group",
+  "components/calendar",
   "components/card",
   "components/carousel",
   "components/close-button",

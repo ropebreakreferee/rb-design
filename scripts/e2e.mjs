@@ -48,6 +48,9 @@ for (const [w, url] of [
   [420, "/components/modal.html"],
   [420, "/components/navbar.html"],
   [820, "/utilities/spacing.html"],
+  [1280, "/components/calendar.html"],
+  [820, "/components/calendar.html"],
+  [390, "/components/calendar.html"],
 ]) {
   await page.setViewportSize({ width: w, height: 900 });
   await page.goto(`${site}${url}`);
@@ -233,6 +236,75 @@ await page.goto(`${site}/components/carousel.html`);
 const track = page.locator(".carousel-inner").first();
 const snap = await track.evaluate((el) => getComputedStyle(el).scrollSnapType);
 check("carousel track snaps", /mandatory/.test(snap), snap);
+
+console.log("calendar");
+await page.goto(`${site}/components/calendar.html`);
+const cal = page.locator(".docs-example .calendar").first();
+const shown = (v) => cal.locator(`.calendar-view[data-calendar-view="${v}"]`).isVisible();
+check("month view shown initially", (await shown("month")) && !(await shown("week")));
+for (const v of ["week", "day", "agenda", "month"]) {
+  await cal.locator(`label[for="calendar-demo-view-${v}"]`).click();
+  const others = ["month", "week", "day", "agenda"].filter((o) => o !== v);
+  const hidden = await Promise.all(others.map(shown));
+  check(`view switch shows only ${v}`, (await shown(v)) && !hidden.some(Boolean));
+}
+check(
+  "toolbar title follows the view",
+  (await cal.locator(".calendar-title:visible").allTextContents()).join() === "October 2026",
+);
+const ev = cal.locator(".calendar-month .calendar-event-danger").first();
+check("medical event visible", await ev.isVisible());
+await cal.locator('label[for="calendar-demo-filter-danger"]').click();
+check("unchecking a filter hides its events", !(await ev.isVisible()));
+await cal.locator('label[for="calendar-demo-filter-danger"]').click();
+check("re-checking shows them again", await ev.isVisible());
+const chip = cal.locator(".calendar-month button.calendar-event[popovertarget]").first();
+const chipPop = await chip.getAttribute("popovertarget");
+check("closed event popover is hidden", !(await page.locator(`#${chipPop}`).isVisible()));
+await chip.click();
+check("event chip opens its popover", await isOpen(`#${chipPop}`));
+await page.keyboard.press("Escape");
+const timed = cal
+  .locator(".calendar-view[data-calendar-view=week] .calendar-column > .calendar-event")
+  .first();
+await cal.locator('label[for="calendar-demo-view-week"]').click();
+const geo = await timed.evaluate((el) => {
+  const col = el.parentElement.getBoundingClientRect();
+  const r = el.getBoundingClientRect();
+  const hour = parseFloat(getComputedStyle(el).getPropertyValue("--bs-calendar-hour-height")) * 16;
+  const s = +getComputedStyle(el).getPropertyValue("--bs-calendar-start");
+  const e = +getComputedStyle(el).getPropertyValue("--bs-calendar-end");
+  const ds = +getComputedStyle(el).getPropertyValue("--bs-calendar-day-start");
+  return { top: r.top - col.top, want: (s - ds) * hour, h: r.height, wantH: (e - s) * hour };
+});
+check(
+  "timed event placed by start/end hours",
+  Math.abs(geo.top - geo.want) < 3 && Math.abs(geo.h - geo.wantH) < 4,
+  JSON.stringify(geo),
+);
+await page.setViewportSize({ width: 390, height: 900 });
+await cal.locator('label[for="calendar-demo-view-month"]').click();
+const barH = await cal
+  .locator(".calendar-month .calendar-events > .calendar-event")
+  .first()
+  .evaluate((el) => el.getBoundingClientRect().height);
+check("narrow month turns chips into bars", barH > 0 && barH < 8, `${barH}px`);
+await cal.locator('label[for="calendar-demo-view-week"]').click();
+const grid = cal.locator(".calendar-view[data-calendar-view=week] .calendar-timegrid");
+const sx = await grid.evaluate((el) => [
+  el.scrollWidth > el.clientWidth,
+  getComputedStyle(el).scrollSnapType,
+]);
+check(
+  "narrow week scrolls sideways and snaps",
+  sx[0] && /mandatory/.test(sx[1]),
+  JSON.stringify(sx),
+);
+await page.setViewportSize({ width: 1280, height: 900 });
+
+console.log("popover hygiene");
+await page.goto(`${site}/components/popovers.html`);
+check("closed popovers are display:none", !(await page.locator("#popovers-demo").isVisible()));
 
 check("no page errors", errors.length === 0, errors.join("; "));
 await browser.close();
