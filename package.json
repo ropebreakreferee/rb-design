@@ -16,6 +16,9 @@
     "scss",
     "README.md"
   ],
+  "engines": {
+    "node": "20.x"
+  },
   "scripts": {
     "build": "npm run build:css && npm run build:docs",
     "build:css": "node scripts/build-css.mjs",
