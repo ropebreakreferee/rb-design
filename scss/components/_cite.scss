@@ -384,3 +384,56 @@ $cite-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' vi
     content: " <" attr(href) ">";
   }
 }
+
+// ---------- a value and its marker --------------------------------------------
+//
+//   <span class="cite-value">8:00 PM ET<span class="cite">…</span></span>
+//
+// The marker stays with the value. `.cite` itself does not wrap. This wrapper
+// may wrap, including inside a nowrap parent.
+
+.cite-value {
+  white-space: normal;
+}
+
+// Sources give more than one current value. Show each one, with its own
+// marker, in the order given. The badge names the disagreement.
+//
+//   <span class="cite-conflict">
+//     <span class="badge text-bg-warning">Conflict</span>
+//     <span class="visually-hidden">Sources disagree on the network:</span>
+//     <span class="cite-conflict-value">TBS<span class="cite">…</span></span>
+//     <span class="cite-conflict-sep" aria-hidden="true">/</span>
+//     <span class="cite-conflict-value">TNT<span class="cite">…</span></span>
+//   </span>
+
+.cite-conflict {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.375rem;
+  align-items: baseline;
+  white-space: normal;
+}
+
+.cite-conflict-value {
+  display: inline-flex;
+  flex-wrap: wrap;
+  column-gap: 0.125rem;
+  align-items: baseline;
+  white-space: normal;
+}
+
+// A badge with the citation that supports it. The row wraps; the marker stays
+// on the badge rather than being clipped by a nowrap line.
+//
+//   <span class="cite-badges">
+//     <span><span class="badge text-bg-secondary">Pre-show</span><span class="cite">…</span></span>
+//   </span>
+
+.cite-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  align-items: center;
+  white-space: normal;
+}

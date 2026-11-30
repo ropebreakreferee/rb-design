@@ -102,6 +102,19 @@ check(
   "citation inline fallback without popover",
   /@supports not selector\(:popover-open\)/.test(css),
 );
+check(
+  "cited value, conflict row and cited badges",
+  /\.cite-value \{/.test(css) &&
+    /\.cite-conflict \{/.test(css) &&
+    /\.cite-conflict-value \{/.test(css) &&
+    /\.cite-badges \{/.test(css),
+);
+check(
+  "agenda time and meta wrap when they contain a citation",
+  /\.calendar-agenda-meta:has\(\.cite\),\s*\n\.calendar-agenda-time:has\(\.cite\) \{\s*overflow: visible;\s*white-space: normal;/.test(
+    css,
+  ),
+);
 check("native validation :user-invalid", /\.form-control:user-invalid \{/.test(css));
 check(
   "separate rule for :user-invalid (no selector-list poisoning)",
@@ -185,6 +198,7 @@ const required = [
   "components/calendar",
   "components/card",
   "components/citations",
+  "components/cited-values",
   "components/carousel",
   "components/close-button",
   "components/collapse",

@@ -1047,6 +1047,14 @@ $calendar-focus-ring: 0 0 0 $focus-ring-width var(--#{$prefix}focus-ring-color) 
   white-space: nowrap;
 }
 
+// A citation has to be reachable. A nowrap line with an ellipsis clips the
+// marker, so a time or meta line that contains one wraps instead.
+.calendar-agenda-meta:has(.cite),
+.calendar-agenda-time:has(.cite) {
+  overflow: visible;
+  white-space: normal;
+}
+
 .calendar-agenda-day.is-today .calendar-agenda-dayname {
   color: var(--#{$prefix}primary-text-emphasis);
 }
