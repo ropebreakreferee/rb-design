@@ -11,7 +11,9 @@ order: 23
   The navbar is stock Bootstrap markup with one swap: the toggler is a <code>&lt;label&gt;</code> for a
   visually hidden checkbox, and <code>.navbar:has(.navbar-toggler-check:checked)</code> shows
   <code>.navbar-collapse</code>. Above the <code>.navbar-expand-*</code> breakpoint the checkbox and label are
-  hidden and the menu is always shown, exactly as before.
+  hidden and the menu is always shown, exactly as before. The toggler's accessible name is the text inside
+  the <code>&lt;label&gt;</code>. <code>aria-label</code> is prohibited on a <code>&lt;label&gt;</code>, so the
+  name is a <code>.visually-hidden</code> "Toggle navigation".
 </p>
 <ul>
   <li><strong>Baseline:</strong> checkbox + <code>:has()</code> (Chrome 105, Safari 15.4, Firefox 121). Where <code>:has()</code> is missing the menu stays collapsed on small screens — add <code>.show</code> to <code>.navbar-collapse</code> if you need it open by default there.</li>
@@ -37,8 +39,9 @@ order: 23
     <div class="container-fluid">
       <a class="navbar-brand" href="#!">Navbar</a>
       <input type="checkbox" class="navbar-toggler-check" id="navbar-main">
-      <label class="navbar-toggler" for="navbar-main" aria-label="Toggle navigation">
+      <label class="navbar-toggler" for="navbar-main">
         <span class="navbar-toggler-icon"></span>
+        <span class="visually-hidden">Toggle navigation</span>
       </label>
       <div class="navbar-collapse" id="navbar-main-menu">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
@@ -128,8 +131,9 @@ order: 23
     <div class="container-fluid">
       <a class="navbar-brand" href="#!">Navbar</a>
       <input type="checkbox" class="navbar-toggler-check" id="navbar-nav-1">
-      <label class="navbar-toggler" for="navbar-nav-1" aria-label="Toggle navigation">
+      <label class="navbar-toggler" for="navbar-nav-1">
         <span class="navbar-toggler-icon"></span>
+        <span class="visually-hidden">Toggle navigation</span>
       </label>
       <div class="navbar-collapse" id="navbar-nav-1-menu">
         <ul class="navbar-nav">
@@ -156,8 +160,9 @@ order: 23
     <div class="container-fluid">
       <a class="navbar-brand" href="#!">Navbar</a>
       <input type="checkbox" class="navbar-toggler-check" id="navbar-nav-2">
-      <label class="navbar-toggler" for="navbar-nav-2" aria-label="Toggle navigation">
+      <label class="navbar-toggler" for="navbar-nav-2">
         <span class="navbar-toggler-icon"></span>
+        <span class="visually-hidden">Toggle navigation</span>
       </label>
       <div class="navbar-collapse" id="navbar-nav-2-menu">
         <div class="navbar-nav">
@@ -180,8 +185,9 @@ order: 23
     <div class="container-fluid">
       <a class="navbar-brand" href="#!">Navbar</a>
       <input type="checkbox" class="navbar-toggler-check" id="navbar-nav-3">
-      <label class="navbar-toggler" for="navbar-nav-3" aria-label="Toggle navigation">
+      <label class="navbar-toggler" for="navbar-nav-3">
         <span class="navbar-toggler-icon"></span>
+        <span class="visually-hidden">Toggle navigation</span>
       </label>
       <div class="navbar-collapse" id="navbar-nav-3-menu">
         <ul class="navbar-nav">
@@ -268,8 +274,9 @@ order: 23
     <div class="container-fluid">
       <a class="navbar-brand" href="#!">Navbar w/ text</a>
       <input type="checkbox" class="navbar-toggler-check" id="navbar-text-1">
-      <label class="navbar-toggler" for="navbar-text-1" aria-label="Toggle navigation">
+      <label class="navbar-toggler" for="navbar-text-1">
         <span class="navbar-toggler-icon"></span>
+        <span class="visually-hidden">Toggle navigation</span>
       </label>
       <div class="navbar-collapse" id="navbar-text-1-menu">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
@@ -303,8 +310,9 @@ order: 23
     <div class="container-fluid">
       <a class="navbar-brand" href="#!">Navbar</a>
       <input type="checkbox" class="navbar-toggler-check" id="navbar-color-1">
-      <label class="navbar-toggler" for="navbar-color-1" aria-label="Toggle navigation">
+      <label class="navbar-toggler" for="navbar-color-1">
         <span class="navbar-toggler-icon"></span>
+        <span class="visually-hidden">Toggle navigation</span>
       </label>
       <div class="navbar-collapse" id="navbar-color-1-menu">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
@@ -325,8 +333,9 @@ order: 23
     <div class="container-fluid">
       <a class="navbar-brand" href="#!">Navbar</a>
       <input type="checkbox" class="navbar-toggler-check" id="navbar-color-2">
-      <label class="navbar-toggler" for="navbar-color-2" aria-label="Toggle navigation">
+      <label class="navbar-toggler" for="navbar-color-2">
         <span class="navbar-toggler-icon"></span>
+        <span class="visually-hidden">Toggle navigation</span>
       </label>
       <div class="navbar-collapse" id="navbar-color-2-menu">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
@@ -347,8 +356,9 @@ order: 23
     <div class="container-fluid">
       <a class="navbar-brand" href="#!">Navbar</a>
       <input type="checkbox" class="navbar-toggler-check" id="navbar-color-3">
-      <label class="navbar-toggler" for="navbar-color-3" aria-label="Toggle navigation">
+      <label class="navbar-toggler" for="navbar-color-3">
         <span class="navbar-toggler-icon"></span>
+        <span class="visually-hidden">Toggle navigation</span>
       </label>
       <div class="navbar-collapse" id="navbar-color-3-menu">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
@@ -418,8 +428,9 @@ order: 23
     <div class="container-fluid">
       <a class="navbar-brand" href="#!">Navbar scroll</a>
       <input type="checkbox" class="navbar-toggler-check" id="navbar-scroll">
-      <label class="navbar-toggler" for="navbar-scroll" aria-label="Toggle navigation">
+      <label class="navbar-toggler" for="navbar-scroll">
         <span class="navbar-toggler-icon"></span>
+        <span class="visually-hidden">Toggle navigation</span>
       </label>
       <div class="navbar-collapse" id="navbar-scroll-menu">
         <ul class="navbar-nav me-auto my-2 my-lg-0 navbar-nav-scroll" style="--bs-scroll-height: 100px;">
@@ -469,8 +480,9 @@ order: 23
   <nav class="navbar navbar-expand-lg bg-body-tertiary">
     <div class="container-fluid">
       <input type="checkbox" class="navbar-toggler-check" id="navbar-toggler-1">
-      <label class="navbar-toggler" for="navbar-toggler-1" aria-label="Toggle navigation">
+      <label class="navbar-toggler" for="navbar-toggler-1">
         <span class="navbar-toggler-icon"></span>
+        <span class="visually-hidden">Toggle navigation</span>
       </label>
       <div class="navbar-collapse" id="navbar-toggler-1-menu">
         <a class="navbar-brand" href="#!">Hidden brand</a>
@@ -499,8 +511,9 @@ order: 23
     <div class="container-fluid">
       <a class="navbar-brand" href="#!">Navbar</a>
       <input type="checkbox" class="navbar-toggler-check" id="navbar-toggler-2">
-      <label class="navbar-toggler" for="navbar-toggler-2" aria-label="Toggle navigation">
+      <label class="navbar-toggler" for="navbar-toggler-2">
         <span class="navbar-toggler-icon"></span>
+        <span class="visually-hidden">Toggle navigation</span>
       </label>
       <div class="navbar-collapse" id="navbar-toggler-2-menu">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
@@ -527,8 +540,9 @@ order: 23
   <nav class="navbar navbar-expand-lg bg-body-tertiary">
     <div class="container-fluid">
       <input type="checkbox" class="navbar-toggler-check" id="navbar-toggler-3">
-      <label class="navbar-toggler" for="navbar-toggler-3" aria-label="Toggle navigation">
+      <label class="navbar-toggler" for="navbar-toggler-3">
         <span class="navbar-toggler-icon"></span>
+        <span class="visually-hidden">Toggle navigation</span>
       </label>
       <a class="navbar-brand" href="#!">Navbar</a>
       <div class="navbar-collapse" id="navbar-toggler-3-menu">
@@ -565,8 +579,9 @@ order: 23
     <div class="container-fluid">
       <a class="navbar-brand" href="#!">Navbar</a>
       <input type="checkbox" class="navbar-toggler-check" id="navbar-external">
-      <label class="navbar-toggler" for="navbar-external" aria-label="Toggle navigation">
+      <label class="navbar-toggler" for="navbar-external">
         <span class="navbar-toggler-icon"></span>
+        <span class="visually-hidden">Toggle navigation</span>
       </label>
       <div class="navbar-collapse" id="navbar-external-menu">
         <ul class="navbar-nav">
@@ -664,7 +679,7 @@ order: 23
 
 <h2 id="accessibility">Accessibility</h2>
 <ul>
-  <li>The toggler label carries <code>aria-label="Toggle navigation"</code>. The checkbox state is the expanded state; assistive technology reads it as a checkbox, which is honest about what it is.</li>
+  <li>The toggler is a <code>&lt;label&gt;</code> for the checkbox. Its accessible name is the visually hidden text "Toggle navigation", not an <code>aria-label</code> (<code>aria-label</code> is prohibited on <code>&lt;label&gt;</code>). The checkbox state is the expanded state; assistive technology reads it as a checkbox, which is honest about what it is. An offcanvas toggler is a <code>&lt;button&gt;</code> and keeps <code>aria-label</code>.</li>
   <li>Focus the toggler with the keyboard and press Space to open; the <code>.navbar-toggler-check:focus-visible + .navbar-toggler</code> rule draws the ring.</li>
   <li>Mark the current page with <code>aria-current="page"</code>, not just <code>.active</code>.</li>
   <li>A <code>&lt;details&gt;</code> dropdown does not close when focus leaves it. Fine inside a collapsed menu; for an expanded navbar you may prefer the popover dropdown from the <a href="dropdowns.html">Dropdowns</a> page.</li>
