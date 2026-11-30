@@ -13,6 +13,7 @@ const types = {
   ".png": "image/png",
   ".json": "application/json",
   ".map": "application/json",
+  ".woff2": "font/woff2",
 };
 
 createServer(async (req, res) => {

@@ -17,8 +17,23 @@ const check = (name, ok, detail = "") => {
 console.log("css");
 const css = readFileSync(join(root, "dist/rb-bootstrap.css"), "utf8");
 check(
-  "font import leads the sheet",
-  /^@charset "UTF-8";\n\/\*![\s\S]*?\*\/\n@import url\("https:\/\/fonts\.googleapis\.com/.test(css),
+  "display face is self-hosted at 700 and 800",
+  /@font-face \{\s*font-family: "Big Shoulders Display";\s*font-style: normal;\s*font-weight: 700;\s*font-display: swap;\s*src: url\("fonts\/big-shoulders-display-700\.woff2"\) format\("woff2"\);/.test(
+    css,
+  ) &&
+    /font-weight: 800;\s*font-display: swap;\s*src: url\("fonts\/big-shoulders-display-800\.woff2"\) format\("woff2"\);/.test(
+      css,
+    ),
+);
+check(
+  "no Google Fonts request in the compiled CSS",
+  !/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(css),
+);
+check(
+  "font files and OFL license ship with the package",
+  ["big-shoulders-display-700.woff2", "big-shoulders-display-800.woff2", "OFL.txt"].every((name) =>
+    existsSync(join(root, "fonts", name)),
+  ),
 );
 check(
   "no stray Sass list parentheses in font vars",
@@ -107,6 +122,12 @@ check(
 console.log("docs");
 const site = join(root, "docs/site");
 check("docs built", existsSync(join(site, "index.html")));
+check(
+  "docs copy the self-hosted font files next to the CSS",
+  ["big-shoulders-display-700.woff2", "big-shoulders-display-800.woff2", "OFL.txt"].every((name) =>
+    existsSync(join(site, "assets/fonts", name)),
+  ),
+);
 const calendarDoc = readFileSync(join(site, "components/calendar.html"), "utf8");
 check(
   "calendar documents a link view switcher",

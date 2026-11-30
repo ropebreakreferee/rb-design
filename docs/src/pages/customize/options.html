@@ -80,14 +80,14 @@ order: 5
     <tr><th scope="col">Variable</th><th scope="col">Default</th><th scope="col">Effect</th></tr>
   </thead>
   <tbody>
-    <tr><td><code>$rb-enable-google-fonts</code></td><td><code>true</code></td><td>Emit the Google Fonts <code>@import</code> for Big Shoulders Display. <a href="sass.html#google-fonts">Self-hosting</a></td></tr>
+    <tr><td><code>$rb-font-path</code></td><td><code>fonts</code></td><td>Directory of the self-hosted Big Shoulders Display woff2 files, relative to the compiled CSS. <a href="sass.html#display-font">Display font</a></td></tr>
     <tr><td><code>$rb-tabs-max</code></td><td><code>12</code></td><td>How many tabs a radio tab group can pair with panes by index. <a href="../components/navs-tabs.html">Navs &amp; tabs</a></td></tr>
     <tr><td><code>$rb-scrollspy-max</code></td><td><code>12</code></td><td>How many sections a scrollspy can track. <a href="../components/scrollspy.html">Scrollspy</a></td></tr>
     <tr><td><code>$prefix</code></td><td><code>bs-</code></td><td>Unchanged. The compat tokens (<code>--color-*</code>, <code>--space-*</code> …) are not prefixed; the raw palette is <code>--rb-*</code></td></tr>
   </tbody>
 </table>
 <x-code lang="scss">
-$rb-enable-google-fonts: false;
+$rb-font-path: "fonts";
 $rb-tabs-max: 6;
 
 @import "@ropebreak/bootstrap/scss/rb-bootstrap";

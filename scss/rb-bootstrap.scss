@@ -3,7 +3,7 @@
  * Design tokens from @ropebreak/design. Zero JavaScript.
  */
 
-// Fonts first (a plain CSS @import must lead the file)
+// Display face first. Self-hosted @font-face, no remote @import.
 @import "palette";
 @import "fonts";
 
