@@ -8,7 +8,9 @@
 
 ## Git LFS
 
-This repo is the home for RopeBreak.net design assets, rasters included (`assets/logo/png/`, `assets/social/`). SVG stays normal Git text. PNG, JPEG, GIF, WebP, ICO, MP4, MOV, PSD, and ZIP files are Git LFS. See `.gitattributes`.
+This repo is the home for RopeBreak.net design assets, rasters included (`assets/logo/png/`, `assets/icons/`, `assets/social/`). SVG stays normal Git text. PNG, JPEG, GIF, WebP, ICO, MP4, MOV, PSD, and ZIP files are Git LFS. See `.gitattributes`.
+
+The v3 logo outputs are generated. Rebuild with `python3 scripts/build-logos.py` and verify with `python3 scripts/build-logos.py --check`. That needs Pillow, numpy, and `rsvg-convert`.
 
 Contributors need Git LFS once per machine:
 
