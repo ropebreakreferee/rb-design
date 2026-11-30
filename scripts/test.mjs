@@ -120,6 +120,14 @@ check(
 console.log("docs");
 const site = join(root, "docs/site");
 check("docs built", existsSync(join(site, "index.html")));
+const calendarDoc = readFileSync(join(site, "components/calendar.html"), "utf8");
+check(
+  "calendar documents a link view switcher",
+  calendarDoc.includes("?view=agenda") &&
+    calendarDoc.includes("/events?view=agenda") &&
+    calendarDoc.includes('aria-current="page"') &&
+    calendarDoc.includes('id="link-view-switcher"'),
+);
 const walk = (d) =>
   readdirSync(d).flatMap((n) =>
     statSync(join(d, n)).isDirectory() ? walk(join(d, n)) : [join(d, n)],

@@ -119,7 +119,10 @@ $calendar-focus-ring: 0 0 0 $focus-ring-width var(--#{$prefix}focus-ring-color) 
   }
 }
 
-// View switching: hide what the checked view does not name
+// View switching: hide what the checked view does not name.
+// A URL-backed calendar does not use these radios. It renders one view and
+// links between them (`/events?view=agenda`), with .active and
+// aria-current="page" on the current link. See the calendar docs.
 .calendar-view-check {
   @extend %calendar-sr-input;
 }
