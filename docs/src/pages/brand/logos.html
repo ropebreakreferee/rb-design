@@ -482,7 +482,11 @@ order: 3
         <code>icon-maskable-512</code>
         (each <code>.png</code> and <code>.svg</code>)
       </td>
-      <td>Square mark on navy at Apple touch, PWA, and maskable sizes.</td>
+      <td>
+        Square mark on navy at Apple touch, PWA, and maskable sizes. The manifest example is
+        <code>assets/social/site.webmanifest</code>
+        .
+      </td>
     </tr>
   </tbody>
 </table>
@@ -492,6 +496,30 @@ order: 3
   <a href="copy.html">Copy</a>
   . Swapping that line is part of the review.
 </p>
+
+<h2 id="web-app-manifest">Web app manifest</h2>
+<p>
+  Proposed, pending owner review.
+  <code>assets/social/site.webmanifest</code>
+  sits with the app icons. The name and the short name are
+  <strong>RopeBreak.net</strong>
+  . <code>theme_color</code> and <code>background_color</code> are navy
+  <code>#0a1b3d</code>
+  . The icon list is <code>icon-192.png</code> (192), <code>icon-512.png</code> (512), and
+  <code>icon-maskable-512.png</code> (512, <code>purpose: maskable</code>). Paths in the manifest are relative, so the
+  manifest and the three PNGs stay in the same directory.
+</p>
+<p>
+  A site head points at the favicon, the SVG icon, the Apple touch icon, and the manifest. These are the files in
+  <code>assets/social/</code>
+  , shown here as site-root paths.
+</p>
+<x-code lang="html">
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon-180.png" />
+<link rel="manifest" href="/site.webmanifest" />
+</x-code>
 
 <h2 id="dont-recolor">Don't recolour the marks</h2>
 <p>
