@@ -1,0 +1,182 @@
+<!--
+title: Cited values
+description: A value followed by its citation marker, and disagreeing values shown side by side with a Conflict badge.
+section: Components
+order: 16.6
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  A cited value is the text of one fact, then one <a href="citations.html"><code>.cite</code></a> marker. The
+  marker lists the sources for that value. There is no space between the value and the marker, so the marker
+  stays with the value.
+</p>
+<p>
+  When sources give more than one current value for the same field, show every value. Each value has its own
+  marker. A <span class="badge text-bg-warning">Conflict</span> badge introduces the group. The values sit side
+  by side, separated by a slash that is hidden from assistive technology.
+</p>
+<p>Three layout pieces carry that:</p>
+<ul>
+  <li><code>.cite-value</code> wraps one value and its marker. The pair may wrap. The marker itself does not.</li>
+  <li><code>.cite-conflict</code> lays the badge and the values on one wrapping row.</li>
+  <li><code>.cite-badges</code> lays badges and the markers that support them on a wrapping row.</li>
+</ul>
+<x-callout type="info">
+  The marker is a button. Do not put a cited value inside a link or a button. A calendar row that cites its
+  fields is an article. See <a href="citations.html">Citations</a> for the marker markup. Each popover
+  <code>id</code> must be unique on the page.
+</x-callout>
+
+<h2 id="cited-value">Cited value</h2>
+<p>One source shows the quote mark only. The count is empty.</p>
+<x-example>
+  <p class="mb-0">
+    <span class="cite-value">The Armory<span class="cite"><button type="button" class="cite-marker" popovertarget="cited-venue" aria-label="Sources for venue: 1 source"><span class="cite-count" aria-hidden="true"></span></button><span class="cite-popover" popover id="cited-venue" role="dialog" aria-labelledby="cited-venue-title"><span class="cite-header"><span class="cite-title" id="cited-venue-title">1 source</span><button type="button" class="btn-close" popovertarget="cited-venue" popovertargetaction="hide" aria-label="Close"></button></span><span class="cite-list" role="list"><span class="cite-item" role="listitem"><a class="cite-source" href="#!" rel="nofollow noopener" target="_blank">The Armory — venue facts</a><span class="cite-meta"><span>Observed Oct 29, 2026</span></span></span></span></span></span></span>
+  </p>
+</x-example>
+<x-code lang="html">
+<span class="cite-value">
+  The Armory<span class="cite"><!-- marker: aria-label="Sources for venue: 1 source" --></span>
+</span>
+</x-code>
+<p>
+  <code>.cite-value</code> sets <code>white-space: normal</code>, so the pair can wrap inside a parent that
+  would otherwise keep a single line. Inside an agenda time or meta line the wrapper is optional: those lines
+  wrap on their own when they contain a <code>.cite</code>.
+</p>
+
+<h2 id="conflicting-values">Conflicting values</h2>
+<p>
+  Every current value is shown, in the order given, each with its own sources. The badge text is
+  <strong>Conflict</strong>. A visually hidden sentence names the field.
+</p>
+<x-example>
+  <p class="mb-0">
+    <span class="cite-conflict">
+      <span class="badge text-bg-warning">Conflict</span>
+      <span class="visually-hidden">Sources disagree on the start time:</span>
+      <span class="cite-conflict-value"><time datetime="2026-10-30T00:00:00Z">8:00 PM ET</time><span class="cite"><button type="button" class="cite-marker" popovertarget="cited-time-a" aria-label="Sources for start time: 1 source"><span class="cite-count" aria-hidden="true"></span></button><span class="cite-popover" popover id="cited-time-a" role="dialog" aria-labelledby="cited-time-a-title"><span class="cite-header"><span class="cite-title" id="cited-time-a-title">1 source</span><button type="button" class="btn-close" popovertarget="cited-time-a" popovertargetaction="hide" aria-label="Close"></button></span><span class="cite-list" role="list"><span class="cite-item" role="listitem"><a class="cite-source" href="#!" rel="nofollow noopener" target="_blank">The Armory — schedule</a><span class="cite-meta"><span>Observed Oct 29, 2026</span></span></span></span></span></span></span>
+      <span class="cite-conflict-sep" aria-hidden="true">/</span>
+      <span class="cite-conflict-value"><time datetime="2026-10-30T01:00:00Z">9:00 PM ET</time><span class="cite"><button type="button" class="cite-marker" popovertarget="cited-time-b" aria-label="Sources for start time: 1 source"><span class="cite-count" aria-hidden="true"></span></button><span class="cite-popover" popover id="cited-time-b" role="dialog" aria-labelledby="cited-time-b-title"><span class="cite-header"><span class="cite-title" id="cited-time-b-title">1 source</span><button type="button" class="btn-close" popovertarget="cited-time-b" popovertargetaction="hide" aria-label="Close"></button></span><span class="cite-list" role="list"><span class="cite-item" role="listitem"><a class="cite-source" href="#!" rel="nofollow noopener" target="_blank">WRBK listings</a><span class="cite-meta"><span>Observed Oct 28, 2026</span></span></span></span></span></span></span>
+    </span>
+  </p>
+</x-example>
+<x-code lang="html">
+<span class="cite-conflict">
+  <span class="badge text-bg-warning">Conflict</span>
+  <span class="visually-hidden">Sources disagree on the start time:</span>
+  <span class="cite-conflict-value">
+    <time datetime="2026-10-30T00:00:00Z">8:00 PM ET</time>
+    <span class="cite"><!-- sources for this value --></span>
+  </span>
+  <span class="cite-conflict-sep" aria-hidden="true">/</span>
+  <span class="cite-conflict-value">
+    <time datetime="2026-10-30T01:00:00Z">9:00 PM ET</time>
+    <span class="cite"><!-- sources for this value --></span>
+  </span>
+</span>
+</x-code>
+<p>
+  The row is an inline flex line with a 0.25rem row gap and a 0.375rem column gap. It wraps. Each
+  <code>.cite-conflict-value</code> keeps its text and its marker together.
+</p>
+
+<h2 id="badges">Badges with citations</h2>
+<p>
+  A status badge can take a marker of its own. <code>.cite-badges</code> keeps the badge and the marker on
+  the same row and wraps when the row runs out of room.
+</p>
+<x-example>
+  <span class="cite-badges">
+    <span><span class="badge text-bg-secondary">Pre-show</span><span class="cite"><button type="button" class="cite-marker" popovertarget="cited-preshow" aria-label="Sources for pre-show: 1 source"><span class="cite-count" aria-hidden="true"></span></button><span class="cite-popover" popover id="cited-preshow" role="dialog" aria-labelledby="cited-preshow-title"><span class="cite-header"><span class="cite-title" id="cited-preshow-title">1 source</span><button type="button" class="btn-close" popovertarget="cited-preshow" popovertargetaction="hide" aria-label="Close"></button></span><span class="cite-list" role="list"><span class="cite-item" role="listitem"><a class="cite-source" href="#!" rel="nofollow noopener" target="_blank">The Armory — schedule</a><span class="cite-meta"><span>Observed Oct 29, 2026</span></span></span></span></span></span></span>
+    <span><span class="badge text-bg-danger">Cancelled</span><span class="cite"><button type="button" class="cite-marker" popovertarget="cited-cancelled" aria-label="Sources for cancelled: 2 sources"><span class="cite-count" aria-hidden="true">2</span></button><span class="cite-popover" popover id="cited-cancelled" role="dialog" aria-labelledby="cited-cancelled-title"><span class="cite-header"><span class="cite-title" id="cited-cancelled-title">2 sources</span><button type="button" class="btn-close" popovertarget="cited-cancelled" popovertargetaction="hide" aria-label="Close"></button></span><span class="cite-list" role="list"><span class="cite-item" role="listitem"><a class="cite-source" href="#!" rel="nofollow noopener" target="_blank">The Armory — schedule</a><span class="cite-meta"><span>Observed Oct 29, 2026</span></span></span><span class="cite-item" role="listitem"><a class="cite-source" href="#!" rel="nofollow noopener" target="_blank">WRBK listings</a><span class="cite-meta"><span>Observed Oct 28, 2026</span></span></span></span></span></span></span>
+  </span>
+</x-example>
+<x-code lang="html">
+<span class="cite-badges">
+  <span>
+    <span class="badge text-bg-secondary">Pre-show</span>
+    <span class="cite"><!-- sources for pre-show --></span>
+  </span>
+  <span>
+    <span class="badge text-bg-danger">Cancelled</span>
+    <span class="cite"><!-- sources for cancelled --></span>
+  </span>
+</span>
+</x-code>
+
+<h2 id="agenda">In an agenda</h2>
+<p>
+  <code>.calendar-agenda-time</code> and <code>.calendar-agenda-meta</code> are one line with an ellipsis. When
+  either contains a <code>.cite</code>, that line wraps instead, so the marker is not cut off. The title line
+  already wraps. The badge column is <code>.cite-badges</code>.
+</p>
+<x-example>
+  <div class="calendar-agenda">
+    <section class="calendar-agenda-day" aria-labelledby="cited-day">
+      <h3 class="calendar-agenda-date" id="cited-day"><span class="calendar-date">29</span><span class="calendar-agenda-dayname">Thursday<small>October 2026</small></span></h3>
+      <ul class="calendar-agenda-list">
+        <li>
+          <article class="calendar-agenda-item calendar-event-primary" aria-labelledby="cited-show-title">
+            <span class="calendar-agenda-time">
+              <span><time datetime="2026-10-30T00:00:00Z">8:00 PM ET</time><span class="cite"><button type="button" class="cite-marker" popovertarget="cited-ag-time" aria-label="Sources for start time: 2 sources"><span class="cite-count" aria-hidden="true">2</span></button><span class="cite-popover" popover id="cited-ag-time" role="dialog" aria-labelledby="cited-ag-time-title"><span class="cite-header"><span class="cite-title" id="cited-ag-time-title">2 sources</span><button type="button" class="btn-close" popovertarget="cited-ag-time" popovertargetaction="hide" aria-label="Close"></button></span><span class="cite-list" role="list"><span class="cite-item" role="listitem"><a class="cite-source" href="#!" rel="nofollow noopener" target="_blank">The Armory — schedule</a><span class="cite-meta"><span>Observed Oct 29, 2026</span></span></span><span class="cite-item" role="listitem"><a class="cite-source" href="#!" rel="nofollow noopener" target="_blank">WRBK listings</a><span class="cite-meta"><span>Observed Oct 28, 2026</span></span></span></span></span></span></span>
+            </span>
+            <span class="calendar-agenda-body">
+              <span class="calendar-agenda-title" id="cited-show-title">Thursday Night Throwdown<span class="cite"><button type="button" class="cite-marker" popovertarget="cited-ag-title" aria-label="Sources for title: 1 source"><span class="cite-count" aria-hidden="true"></span></button><span class="cite-popover" popover id="cited-ag-title" role="dialog" aria-labelledby="cited-ag-title-title"><span class="cite-header"><span class="cite-title" id="cited-ag-title-title">1 source</span><button type="button" class="btn-close" popovertarget="cited-ag-title" popovertargetaction="hide" aria-label="Close"></button></span><span class="cite-list" role="list"><span class="cite-item" role="listitem"><a class="cite-source" href="#!" rel="nofollow noopener" target="_blank">The Armory — schedule</a><span class="cite-meta"><span>Observed Oct 29, 2026</span></span></span></span></span></span></span>
+              <span class="calendar-agenda-meta">
+                <span><span class="visually-hidden">Network: </span>TBS<span class="cite"><button type="button" class="cite-marker" popovertarget="cited-ag-net" aria-label="Sources for network: 1 source"><span class="cite-count" aria-hidden="true"></span></button><span class="cite-popover" popover id="cited-ag-net" role="dialog" aria-labelledby="cited-ag-net-title"><span class="cite-header"><span class="cite-title" id="cited-ag-net-title">1 source</span><button type="button" class="btn-close" popovertarget="cited-ag-net" popovertargetaction="hide" aria-label="Close"></button></span><span class="cite-list" role="list"><span class="cite-item" role="listitem"><a class="cite-source" href="#!" rel="nofollow noopener" target="_blank">The Armory — schedule</a><span class="cite-meta"><span>Observed Oct 29, 2026</span></span></span></span></span></span></span>
+                <span aria-hidden="true">·</span>
+                <span><span class="visually-hidden">Length: </span>120 min<span class="cite"><button type="button" class="cite-marker" popovertarget="cited-ag-len" aria-label="Sources for length: 1 source"><span class="cite-count" aria-hidden="true"></span></button><span class="cite-popover" popover id="cited-ag-len" role="dialog" aria-labelledby="cited-ag-len-title"><span class="cite-header"><span class="cite-title" id="cited-ag-len-title">1 source</span><button type="button" class="btn-close" popovertarget="cited-ag-len" popovertargetaction="hide" aria-label="Close"></button></span><span class="cite-list" role="list"><span class="cite-item" role="listitem"><a class="cite-source" href="#!" rel="nofollow noopener" target="_blank">The Armory — schedule</a><span class="cite-meta"><span>Observed Oct 29, 2026</span></span></span></span></span></span></span>
+              </span>
+            </span>
+            <span class="cite-badges">
+              <span><span class="badge text-bg-secondary">Pre-show</span><span class="cite"><button type="button" class="cite-marker" popovertarget="cited-ag-pre" aria-label="Sources for pre-show: 1 source"><span class="cite-count" aria-hidden="true"></span></button><span class="cite-popover" popover id="cited-ag-pre" role="dialog" aria-labelledby="cited-ag-pre-title"><span class="cite-header"><span class="cite-title" id="cited-ag-pre-title">1 source</span><button type="button" class="btn-close" popovertarget="cited-ag-pre" popovertargetaction="hide" aria-label="Close"></button></span><span class="cite-list" role="list"><span class="cite-item" role="listitem"><a class="cite-source" href="#!" rel="nofollow noopener" target="_blank">The Armory — schedule</a><span class="cite-meta"><span>Observed Oct 29, 2026</span></span></span></span></span></span></span>
+            </span>
+          </article>
+        </li>
+        <li>
+          <article class="calendar-agenda-item calendar-event-primary is-cancelled" aria-labelledby="cited-conflict-title">
+            <span class="calendar-agenda-time">
+              <span class="cite-conflict">
+                <span class="badge text-bg-warning">Conflict</span>
+                <span class="visually-hidden">Sources disagree on the start time:</span>
+                <span class="cite-conflict-value"><time datetime="2026-10-30T00:00:00Z">8:00 PM ET</time><span class="cite"><button type="button" class="cite-marker" popovertarget="cited-ag-c1" aria-label="Sources for start time: 1 source"><span class="cite-count" aria-hidden="true"></span></button><span class="cite-popover" popover id="cited-ag-c1" role="dialog" aria-labelledby="cited-ag-c1-title"><span class="cite-header"><span class="cite-title" id="cited-ag-c1-title">1 source</span><button type="button" class="btn-close" popovertarget="cited-ag-c1" popovertargetaction="hide" aria-label="Close"></button></span><span class="cite-list" role="list"><span class="cite-item" role="listitem"><a class="cite-source" href="#!" rel="nofollow noopener" target="_blank">The Armory — schedule</a><span class="cite-meta"><span>Observed Oct 29, 2026</span></span></span></span></span></span></span>
+                <span class="cite-conflict-sep" aria-hidden="true">/</span>
+                <span class="cite-conflict-value"><time datetime="2026-10-30T01:00:00Z">9:00 PM ET</time><span class="cite"><button type="button" class="cite-marker" popovertarget="cited-ag-c2" aria-label="Sources for start time: 1 source"><span class="cite-count" aria-hidden="true"></span></button><span class="cite-popover" popover id="cited-ag-c2" role="dialog" aria-labelledby="cited-ag-c2-title"><span class="cite-header"><span class="cite-title" id="cited-ag-c2-title">1 source</span><button type="button" class="btn-close" popovertarget="cited-ag-c2" popovertargetaction="hide" aria-label="Close"></button></span><span class="cite-list" role="list"><span class="cite-item" role="listitem"><a class="cite-source" href="#!" rel="nofollow noopener" target="_blank">WRBK listings</a><span class="cite-meta"><span>Observed Oct 28, 2026</span></span></span></span></span></span></span>
+              </span>
+            </span>
+            <span class="calendar-agenda-body">
+              <span class="calendar-agenda-title" id="cited-conflict-title">Saturday Night Card<span class="cite"><button type="button" class="cite-marker" popovertarget="cited-ag-c-title" aria-label="Sources for title: 1 source"><span class="cite-count" aria-hidden="true"></span></button><span class="cite-popover" popover id="cited-ag-c-title" role="dialog" aria-labelledby="cited-ag-c-title-title"><span class="cite-header"><span class="cite-title" id="cited-ag-c-title-title">1 source</span><button type="button" class="btn-close" popovertarget="cited-ag-c-title" popovertargetaction="hide" aria-label="Close"></button></span><span class="cite-list" role="list"><span class="cite-item" role="listitem"><a class="cite-source" href="#!" rel="nofollow noopener" target="_blank">The Armory — schedule</a><span class="cite-meta"><span>Observed Oct 29, 2026</span></span></span></span></span></span></span>
+              <span class="calendar-agenda-meta">
+                <span class="cite-conflict">
+                  <span class="badge text-bg-warning">Conflict</span>
+                  <span class="visually-hidden">Sources disagree on the network:</span>
+                  <span class="cite-conflict-value">TBS<span class="cite"><button type="button" class="cite-marker" popovertarget="cited-ag-c-tbs" aria-label="Sources for network: 1 source"><span class="cite-count" aria-hidden="true"></span></button><span class="cite-popover" popover id="cited-ag-c-tbs" role="dialog" aria-labelledby="cited-ag-c-tbs-title"><span class="cite-header"><span class="cite-title" id="cited-ag-c-tbs-title">1 source</span><button type="button" class="btn-close" popovertarget="cited-ag-c-tbs" popovertargetaction="hide" aria-label="Close"></button></span><span class="cite-list" role="list"><span class="cite-item" role="listitem"><a class="cite-source" href="#!" rel="nofollow noopener" target="_blank">The Armory — schedule</a><span class="cite-meta"><span>Observed Oct 29, 2026</span></span></span></span></span></span></span>
+                  <span class="cite-conflict-sep" aria-hidden="true">/</span>
+                  <span class="cite-conflict-value">TNT<span class="cite"><button type="button" class="cite-marker" popovertarget="cited-ag-c-tnt" aria-label="Sources for network: 1 source"><span class="cite-count" aria-hidden="true"></span></button><span class="cite-popover" popover id="cited-ag-c-tnt" role="dialog" aria-labelledby="cited-ag-c-tnt-title"><span class="cite-header"><span class="cite-title" id="cited-ag-c-tnt-title">1 source</span><button type="button" class="btn-close" popovertarget="cited-ag-c-tnt" popovertargetaction="hide" aria-label="Close"></button></span><span class="cite-list" role="list"><span class="cite-item" role="listitem"><a class="cite-source" href="#!" rel="nofollow noopener" target="_blank">WRBK listings</a><span class="cite-meta"><span>Observed Oct 28, 2026</span></span></span></span></span></span></span>
+                </span>
+              </span>
+            </span>
+            <span class="cite-badges">
+              <span><span class="badge text-bg-danger">Cancelled</span><span class="cite"><button type="button" class="cite-marker" popovertarget="cited-ag-cancel" aria-label="Sources for cancelled: 1 source"><span class="cite-count" aria-hidden="true"></span></button><span class="cite-popover" popover id="cited-ag-cancel" role="dialog" aria-labelledby="cited-ag-cancel-title"><span class="cite-header"><span class="cite-title" id="cited-ag-cancel-title">1 source</span><button type="button" class="btn-close" popovertarget="cited-ag-cancel" popovertargetaction="hide" aria-label="Close"></button></span><span class="cite-list" role="list"><span class="cite-item" role="listitem"><a class="cite-source" href="#!" rel="nofollow noopener" target="_blank">The Armory — schedule</a><span class="cite-meta"><span>Observed Oct 29, 2026</span></span></span></span></span></span></span>
+            </span>
+          </article>
+        </li>
+      </ul>
+    </section>
+  </div>
+</x-example>
+<p class="small text-body-secondary mb-0">
+  The marker after each value lists its sources. Conflict marks a field the sources disagree on. Every value
+  is shown.
+</p>
+
+<h2 id="accessibility">Accessibility</h2>
+<ul>
+  <li>Name each marker for the field it supports: <code>aria-label="Sources for start time: 1 source"</code>. The visible count stays <code>aria-hidden</code>.</li>
+  <li>The Conflict badge is the visible label. Add a visually hidden sentence that names the field, such as "Sources disagree on the start time:".</li>
+  <li>The slash between values is <code>aria-hidden="true"</code>. Each value is still read, with its own marker.</li>
+  <li>The agenda time and meta lines wrap when they contain a marker, so the control is not clipped.</li>
+</ul>
