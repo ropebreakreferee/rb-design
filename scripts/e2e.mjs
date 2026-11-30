@@ -3,9 +3,13 @@
 // Every check proves a no-JS component works by clicking it, with the page's
 // own JavaScript disabled, so nothing can cheat.
 import { chromium } from "playwright-core";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+
+const require = createRequire(import.meta.url);
+const axeSource = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const site = `file://${root}/docs/site`;
@@ -284,11 +288,25 @@ check(
 );
 await page.setViewportSize({ width: 390, height: 900 });
 await cal.locator('label[for="calendar-demo-view-month"]').click();
-const barH = await cal
-  .locator(".calendar-month .calendar-events > .calendar-event")
-  .first()
-  .evaluate((el) => el.getBoundingClientRect().height);
-check("narrow month turns chips into bars", barH > 0 && barH < 8, `${barH}px`);
+const targets = await cal
+  .locator(".calendar-month .calendar-events > :is(.calendar-event, .calendar-more)")
+  .evaluateAll((els) =>
+    els.map((el) => {
+      const r = el.getBoundingClientRect();
+      return { w: Math.round(r.width * 100) / 100, h: Math.round(r.height * 100) / 100 };
+    }),
+  );
+const undersized = targets.filter((t) => t.w < 24 || t.h < 24);
+check(
+  "narrow month chips are at least 24×24",
+  targets.length > 0 && undersized.length === 0,
+  JSON.stringify(undersized.slice(0, 4)),
+);
+check(
+  "narrow month chips are 44px tall",
+  targets.length > 0 && targets.every((t) => t.h >= 44 - 0.5),
+  JSON.stringify(targets.slice(0, 3)),
+);
 await cal.locator('label[for="calendar-demo-view-week"]').click();
 const grid = cal.locator(".calendar-view[data-calendar-view=week] .calendar-timegrid");
 const sx = await grid.evaluate((el) => [
@@ -347,6 +365,112 @@ check(
 );
 check("print hides the marker", !(await citeBtn.isVisible()));
 await page.emulateMedia({ media: "screen" });
+
+console.log("conflict marker");
+const markerOnLastLine = async (width) => {
+  await page.setViewportSize({ width, height: 900 });
+  await page.goto(`${site}/components/cited-values.html`);
+  return page.evaluate(() => {
+    const value = document.querySelector("#cited-wrap-a");
+    const cite = value.querySelector(".cite");
+    const marker = value.querySelector(".cite-marker");
+    const range = document.createRange();
+    range.setStart(value, 0);
+    range.setEndBefore(cite);
+    const rects = [...range.getClientRects()].filter((r) => r.width > 1 && r.height > 1);
+    const last = rects[rects.length - 1];
+    const m = marker.getBoundingClientRect();
+    const overlap = Math.min(last.bottom, m.bottom) - Math.max(last.top, m.top);
+    return {
+      lines: rects.length,
+      overlap,
+      markerTop: m.top,
+      lastBottom: last.bottom,
+      markerLeft: m.left,
+      lastLeft: last.left,
+    };
+  });
+};
+for (const width of [1280, 390]) {
+  const line = await markerOnLastLine(width);
+  check(`conflict title wraps at ${width}px`, line.lines >= 2, JSON.stringify(line));
+  check(
+    `marker stays on the last line at ${width}px`,
+    line.overlap > 4 && line.markerTop < line.lastBottom - 1,
+    JSON.stringify(line),
+  );
+}
+await page.setViewportSize({ width: 1280, height: 900 });
+
+console.log("chip contrast");
+{
+  const axeContext = await browser.newContext({
+    javaScriptEnabled: true,
+    viewport: { width: 1280, height: 900 },
+  });
+  const axePage = await axeContext.newPage();
+  const runAxe = async (include) => {
+    return axePage.evaluate(async (inc) => {
+      const result = await window.axe.run(
+        { include: [inc] },
+        { runOnly: { type: "rule", values: ["color-contrast"] } },
+      );
+      const nodes = (list) =>
+        list.flatMap((v) =>
+          v.nodes.map((n) => `${v.id}: ${n.target.join(" ")} — ${n.failureSummary || ""}`.trim()),
+        );
+      return { violations: nodes(result.violations), incomplete: nodes(result.incomplete) };
+    }, include);
+  };
+  await axePage.goto(`${site}/components/calendar.html`);
+  await axePage.addScriptTag({ content: axeSource });
+  for (const theme of ["light", "dark"]) {
+    await axePage.evaluate((t) => document.documentElement.setAttribute("data-bs-theme", t), theme);
+    const meta = await runAxe("#chip-meta");
+    check(
+      `axe contrast on every chip meta (${theme})`,
+      meta.violations.length === 0 && meta.incomplete.length === 0,
+      [...meta.violations, ...meta.incomplete].slice(0, 6).join(" | "),
+    );
+  }
+  await axePage.evaluate(() => document.documentElement.setAttribute("data-bs-theme", "light"));
+  await axePage.locator('label[for="calendar-demo-view-week"]').click();
+  const week = await runAxe(
+    ".calendar-view[data-calendar-view=week] .calendar-event:not(.is-past):not(.is-cancelled) .calendar-event-meta",
+  );
+  check(
+    "axe contrast on week-grid meta",
+    week.violations.length === 0 && week.incomplete.length === 0,
+    [...week.violations, ...week.incomplete].slice(0, 6).join(" | "),
+  );
+  await axePage.locator('label[for="calendar-demo-view-day"]').click();
+  const day = await runAxe(
+    ".calendar-view[data-calendar-view=day] .calendar-event:not(.is-past):not(.is-cancelled) .calendar-event-meta",
+  );
+  check(
+    "axe contrast on day-grid meta",
+    day.violations.length === 0 && day.incomplete.length === 0,
+    [...day.violations, ...day.incomplete].slice(0, 6).join(" | "),
+  );
+  await axePage.setViewportSize({ width: 390, height: 900 });
+  await axePage.locator('label[for="calendar-demo-view-month"]').click();
+  const taps = await axePage.evaluate(async () => {
+    const result = await window.axe.run(
+      { include: [[".docs-example .calendar .calendar-month"]] },
+      {
+        runOnly: { type: "rule", values: ["target-size"] },
+        rules: { "target-size": { enabled: true } },
+      },
+    );
+    return result.violations.flatMap((v) => v.nodes.map((n) => n.target.join(" ")));
+  });
+  check(
+    "axe target-size on the month grid at 390",
+    taps.length === 0,
+    taps.slice(0, 8).join(" | "),
+  );
+  await axeContext.close();
+}
 
 console.log("popover hygiene");
 await page.goto(`${site}/components/popovers.html`);

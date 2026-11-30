@@ -16,3 +16,4 @@ docs/src/assets/generated/** linguist-generated=true
 assets/manifest.json linguist-generated=true
 # Pull-request review screenshots. *.png above already covers these; kept so both rules stay.
 review/demo/*.png filter=lfs diff=lfs merge=lfs -text
+review/issue-12/*.png filter=lfs diff=lfs merge=lfs -text

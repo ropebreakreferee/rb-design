@@ -14,7 +14,7 @@ order: 15.5
 <ul>
   <li><strong>Views</strong> are radio inputs. A checked <code>.calendar-view-check[value="week"]</code> hides every element whose <code>data-calendar-view</code> does not list <code>week</code>. This uses <code>:has()</code>, so view switching works anywhere tabs work. When the view belongs in the URL, use the <a href="#link-view-switcher">link switcher</a> instead and render one view on the server.</li>
   <li><strong>Event placement</strong> uses inline custom properties. Month and all-day events take a column and a span. Timed events take a start and end hour. CSS grid and <code>calc()</code> do the rest.</li>
-  <li><strong>Responsive behaviour</strong> uses container queries, not media queries. Each view adapts to the width of its own box, so it behaves the same in a sidebar or a full page. Month chips turn into colour bars, the week grid scrolls and snaps one day at a time, and the agenda stacks.</li>
+  <li><strong>Responsive behaviour</strong> uses container queries, not media queries. Each view adapts to the width of its own box, so it behaves the same in a sidebar or a full page. A narrow month turns chips into a dot row with a 44px target, the week grid scrolls and snaps one day at a time, and the agenda stacks.</li>
   <li><strong>Event details</strong> are native popovers. Any chip can be a <code>&lt;button popovertarget&gt;</code>, and one popover can serve the same event in every view.</li>
   <li><strong>Filters</strong> are checkboxes. Unchecking <code>.calendar-filter-check[value="danger"]</code> hides every <code>.calendar-event-danger</code> in the calendar.</li>
 </ul>
@@ -1215,7 +1215,9 @@ order: 15.5
 <p>
   A timed event is a <code>.calendar-event</code> inside a <code>.calendar-column</code>.
   <code>--bs-calendar-start</code> and <code>--bs-calendar-end</code> take decimal hours: 13.5 is 1:30 PM.
-  Events can show a title, a <code>.calendar-event-time</code> and a <code>.calendar-event-meta</code> line. Each event is
+  Events can show a title, a <code>.calendar-event-time</code> and a <code>.calendar-event-meta</code> line. The meta
+  line uses the chip's text colour at full strength (<code>--bs-calendar-event-meta-color</code>), the same palette
+  colour the title uses, so it clears 4.5:1 on every filled chip. It does not use opacity. Each event is
   a size container, so short events drop the meta line and very short ones drop the time too.
 </p>
 <x-code lang="html">
@@ -1446,6 +1448,45 @@ order: 15.5
   <a class="calendar-event calendar-event-danger calendar-event-solid" href="#!"><span class="calendar-event-title">Injury report due</span></a>
   <a class="calendar-event calendar-event-success calendar-event-dot" href="#!"><span class="calendar-event-time">1p</span><span class="calendar-event-title">Promo taping</span></a>
   <a class="calendar-event calendar-event-info calendar-event-dot" href="#!"><span class="calendar-event-time">7a</span><span class="calendar-event-title">Flight to Detroit</span></a>
+</x-example>
+
+<h3 id="event-meta">Meta line</h3>
+<p>
+  <code>.calendar-event-meta</code> is the place or the note under the title. Its colour is
+  <code>--bs-calendar-event-meta-color</code>, which follows the chip text colour: the theme's emphasis colour
+  on a subtle fill, and the <code>color-contrast()</code> colour (navy-900 or cream-50) on a solid fill. Both
+  come from the brand palette and clear 4.5:1. The meta line does not fade with opacity.
+</p>
+<x-example>
+  <div id="chip-meta" class="d-grid gap-1 bg-body p-2 rounded">
+    <a class="calendar-event calendar-event-primary" href="#!"><span class="calendar-event-time">7p</span><span class="calendar-event-title">Show</span><span class="calendar-event-meta">The Armory</span></a>
+    <a class="calendar-event calendar-event-primary calendar-event-solid" href="#!"><span class="calendar-event-time">7p</span><span class="calendar-event-title">Show</span><span class="calendar-event-meta">The Armory</span></a>
+    <a class="calendar-event calendar-event-secondary" href="#!"><span class="calendar-event-time">11a</span><span class="calendar-event-title">Admin</span><span class="calendar-event-meta">Office</span></a>
+    <a class="calendar-event calendar-event-secondary calendar-event-solid" href="#!"><span class="calendar-event-time">11a</span><span class="calendar-event-title">Admin</span><span class="calendar-event-meta">Office</span></a>
+    <a class="calendar-event calendar-event-success" href="#!"><span class="calendar-event-time">1p</span><span class="calendar-event-title">Media</span><span class="calendar-event-meta">Studio B</span></a>
+    <a class="calendar-event calendar-event-success calendar-event-solid" href="#!"><span class="calendar-event-time">1p</span><span class="calendar-event-title">Media</span><span class="calendar-event-meta">Studio B</span></a>
+    <a class="calendar-event calendar-event-info" href="#!"><span class="calendar-event-time">7a</span><span class="calendar-event-title">Travel</span><span class="calendar-event-meta">Gate B12</span></a>
+    <a class="calendar-event calendar-event-info calendar-event-solid" href="#!"><span class="calendar-event-time">7a</span><span class="calendar-event-title">Travel</span><span class="calendar-event-meta">Gate B12</span></a>
+    <a class="calendar-event calendar-event-warning" href="#!"><span class="calendar-event-time">2p</span><span class="calendar-event-title">Warning</span><span class="calendar-event-meta">Hold</span></a>
+    <a class="calendar-event calendar-event-warning calendar-event-solid" href="#!"><span class="calendar-event-time">2p</span><span class="calendar-event-title">Warning</span><span class="calendar-event-meta">Hold</span></a>
+    <a class="calendar-event calendar-event-danger" href="#!"><span class="calendar-event-time">3p</span><span class="calendar-event-title">Medical</span><span class="calendar-event-meta">Clinic</span></a>
+    <a class="calendar-event calendar-event-danger calendar-event-solid" href="#!"><span class="calendar-event-time">3p</span><span class="calendar-event-title">Medical</span><span class="calendar-event-meta">Clinic</span></a>
+    <a class="calendar-event calendar-event-light" href="#!"><span class="calendar-event-time">4p</span><span class="calendar-event-title">Light</span><span class="calendar-event-meta">Note</span></a>
+    <a class="calendar-event calendar-event-light calendar-event-solid" href="#!"><span class="calendar-event-time">4p</span><span class="calendar-event-title">Light</span><span class="calendar-event-meta">Note</span></a>
+    <a class="calendar-event calendar-event-dark" href="#!"><span class="calendar-event-time">5p</span><span class="calendar-event-title">Dark</span><span class="calendar-event-meta">Note</span></a>
+    <a class="calendar-event calendar-event-dark calendar-event-solid" href="#!"><span class="calendar-event-time">5p</span><span class="calendar-event-title">Dark</span><span class="calendar-event-meta">Note</span></a>
+    <a class="calendar-event calendar-event-gold" href="#!"><span class="calendar-event-time">6p</span><span class="calendar-event-title">Gold</span><span class="calendar-event-meta">Belt</span></a>
+    <a class="calendar-event calendar-event-gold calendar-event-solid" href="#!"><span class="calendar-event-time">6p</span><span class="calendar-event-title">Gold</span><span class="calendar-event-meta">Belt</span></a>
+    <a class="calendar-event calendar-event-navy" href="#!"><span class="calendar-event-time">9a</span><span class="calendar-event-title">Training</span><span class="calendar-event-meta">Gym</span></a>
+    <a class="calendar-event calendar-event-navy calendar-event-solid" href="#!"><span class="calendar-event-time">9a</span><span class="calendar-event-title">Training</span><span class="calendar-event-meta">Gym</span></a>
+    <a class="calendar-event calendar-event-cream" href="#!"><span class="calendar-event-time">8a</span><span class="calendar-event-title">Cream</span><span class="calendar-event-meta">Note</span></a>
+    <a class="calendar-event calendar-event-cream calendar-event-solid" href="#!"><span class="calendar-event-time">8a</span><span class="calendar-event-title">Cream</span><span class="calendar-event-meta">Note</span></a>
+    <a class="calendar-event" href="#!"><span class="calendar-event-time">6p</span><span class="calendar-event-title">Default</span><span class="calendar-event-meta">Note</span></a>
+    <a class="calendar-event calendar-event-solid" href="#!"><span class="calendar-event-time">6p</span><span class="calendar-event-title">Default solid</span><span class="calendar-event-meta">Note</span></a>
+    <a class="calendar-event calendar-event-primary calendar-event-dot" href="#!"><span class="calendar-event-time">7p</span><span class="calendar-event-title">Dot</span><span class="calendar-event-meta">The Armory</span></a>
+    <a class="calendar-event calendar-event-success calendar-event-dot" href="#!"><span class="calendar-event-time">1p</span><span class="calendar-event-title">Dot</span><span class="calendar-event-meta">Studio B</span></a>
+    <a class="calendar-event calendar-event-danger calendar-event-dot" href="#!"><span class="calendar-event-time">3p</span><span class="calendar-event-title">Dot</span><span class="calendar-event-meta">Clinic</span></a>
+  </div>
 </x-example>
 
 <h3 id="event-states">States</h3>
@@ -1735,7 +1776,7 @@ order: 15.5
   <thead><tr><th scope="col">Component</th><th scope="col">Under 36rem</th><th scope="col">52rem and over</th></tr></thead>
   <tbody>
     <tr><td><code>.calendar</code></td><td>Title gets its own row; toolbar buttons shrink.</td><td>Sidebar moves beside the views.</td></tr>
-    <tr><td><code>.calendar-month</code></td><td>Chips become colour bars (text kept for screen readers); "+2 more" becomes "+2"; dates centre.</td><td>—</td></tr>
+    <tr><td><code>.calendar-month</code></td><td>Chips become a dot row. Each chip is 44px tall (at least 24×24 CSS pixels) so it can be tapped. Multi-day events stay bars of that height. "+2 more" becomes "+2" at the same height. Dates centre. The existing link or button is the target — no extra markup.</td><td>—</td></tr>
     <tr><td><code>.calendar-timegrid</code></td><td>Columns stay at least 7.5rem wide. The grid scrolls sideways, snaps one day at a time, and keeps the time gutter pinned.</td><td>—</td></tr>
     <tr><td><code>.calendar-agenda</code></td><td>Date heading becomes a full-width sticky bar; time moves above the title.</td><td>—</td></tr>
   </tbody>
@@ -1954,6 +1995,8 @@ order: 15.5
   <li>The time grid scrolls, so give it <code>tabindex="0"</code>, <code>role="region"</code> and a label. Keyboard users can then scroll it.</li>
   <li>The radio view switcher, the filters and the date picker are native radios and checkboxes. They are keyboard operable and announce their state. The <a href="#link-view-switcher">link view switcher</a> is a navigation list of links. The current view has <code>aria-current="page"</code>.</li>
   <li>Colour is never the only signal. Tentative events are hatched, cancelled ones are struck through, and the agenda adds badges.</li>
+  <li>On a narrow month, every chip and the "+N more" control is at least 44px tall, and the day column is wider than 24px, so the target clears 24×24 CSS pixels. The event name stays available to assistive technology.</li>
+  <li><code>.calendar-event-meta</code> is the chip text colour with no opacity, including on <code>.calendar-event-solid</code> and every theme colour.</li>
   <li>The agenda view is a list of headed sections. It is the easiest view to use with a screen reader, so offer it.</li>
 </ul>
 
@@ -1979,6 +2022,7 @@ order: 15.5
   --bs-calendar-event-color: var(--bs-emphasis-color);
   --bs-calendar-event-accent: var(--bs-secondary-color);
   --bs-calendar-event-contrast: var(--bs-body-bg);       // text on .calendar-event-solid
+  --bs-calendar-event-meta-color: var(--bs-calendar-event-color); // opaque; 4.5:1 on the fill
   --bs-calendar-event-font-size: 0.765625rem;
   --bs-calendar-event-padding-x: 0.375rem;
   --bs-calendar-event-padding-y: 0.125rem;
@@ -2027,6 +2071,6 @@ order: 15.5
 <h2 id="sass">Sass</h2>
 <x-code lang="scss">
 $calendar-views: day, week, month, agenda !default;   // names accepted by data-calendar-view
-$calendar-narrow: 36rem !default;                     // chips → bars, grid scrolls, agenda stacks
+$calendar-narrow: 36rem !default;                     // chips → dot row, grid scrolls, agenda stacks
 $calendar-wide: 52rem !default;                       // sidebar beside the views
 </x-code>

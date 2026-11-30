@@ -110,6 +110,23 @@ check(
     /\.cite-badges \{/.test(css),
 );
 check(
+  "conflict value keeps the marker in the inline flow",
+  /\.cite-conflict-value \{\s*display: inline;/.test(css) &&
+    !/\.cite-conflict-value \{[^}]*flex-wrap:/.test(css) &&
+    !/\.cite-conflict-value \{[^}]*inline-flex/.test(css),
+);
+check(
+  "event meta colour is opaque",
+  /\.calendar-event-meta \{[^}]*color: var\(--bs-calendar-event-meta-color\)/.test(css) &&
+    !/\.calendar-event-meta \{[^}]*opacity:/.test(css),
+);
+check(
+  "narrow month chips are 44px targets",
+  /@container calendar-month \(width < 36rem\) \{[\s\S]*?\.calendar-events > \.calendar-event \{\s*height: 2\.75rem;\s*min-height: 2\.75rem;/.test(
+    css,
+  ),
+);
+check(
   "agenda time and meta wrap when they contain a citation",
   /\.calendar-agenda-meta:has\(\.cite\),\s*\n\.calendar-agenda-time:has\(\.cite\) \{\s*overflow: visible;\s*white-space: normal;/.test(
     css,

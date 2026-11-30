@@ -10,7 +10,7 @@
 // - Checkboxes (`.calendar-filter-check[value="<theme color>"]`) hide every
 //   `.calendar-event-<color>` in the calendar when unchecked.
 // - Every view is a size container, so it adapts to the width it is given,
-//   not the viewport: month chips collapse to bars, the time grid scrolls
+//   not the viewport: a narrow month uses a dot row, the time grid scrolls
 //   and snaps per day, the agenda stacks.
 
 $calendar-views: day, week, month, agenda !default;
@@ -141,6 +141,9 @@ $calendar-focus-ring: 0 0 0 $focus-ring-width var(--#{$prefix}focus-ring-color) 
   --#{$prefix}calendar-event-color: var(--#{$prefix}emphasis-color);
   --#{$prefix}calendar-event-accent: var(--#{$prefix}secondary-color);
   --#{$prefix}calendar-event-contrast: var(--#{$prefix}body-bg);
+  // Meta uses the chip text colour, which is already a palette token picked
+  // for 4.5:1. Opacity would blend it into the fill and miss AA.
+  --#{$prefix}calendar-event-meta-color: var(--#{$prefix}calendar-event-color);
   --#{$prefix}calendar-event-font-size: #{$font-size-sm * 0.875};
   --#{$prefix}calendar-event-padding-x: #{$spacer * 0.375};
   --#{$prefix}calendar-event-padding-y: #{$spacer * 0.125};
@@ -206,8 +209,8 @@ $calendar-focus-ring: 0 0 0 $focus-ring-width var(--#{$prefix}focus-ring-color) 
   min-width: 0;
   overflow: hidden;
   font-weight: $font-weight-normal;
+  color: var(--#{$prefix}calendar-event-meta-color);
   text-overflow: ellipsis;
-  opacity: 0.85;
 }
 
 // Colour variants. The filter checkbox for a colour picks up the same
@@ -512,7 +515,10 @@ $calendar-focus-ring: 0 0 0 $focus-ring-width var(--#{$prefix}focus-ring-color) 
   background-color: var(--#{$prefix}calendar-today-bg, var(--#{$prefix}primary));
 }
 
-// Narrow month: chips become colour bars, dates centre
+// Narrow month: a dot row. Each chip is a 44px-tall target (WCAG 2.5.8 wants
+// 24×24; 44 is the preferred size). The column supplies the width. Multi-day
+// events stay bars of that height. No extra markup: the existing link or
+// button is the target, and its name stays in the accessibility tree.
 @container calendar-month (width < #{$calendar-narrow}) {
   .calendar-weekday {
     padding-inline: 0;
@@ -544,17 +550,33 @@ $calendar-focus-ring: 0 0 0 $focus-ring-width var(--#{$prefix}focus-ring-color) 
     }
 
     > .calendar-event {
-      height: 0.3125rem;
+      height: 2.75rem; // 44px
+      min-height: 2.75rem;
       padding: 0;
       font-size: 0; // text stays in the accessibility tree
-      background-color: var(--#{$prefix}calendar-event-accent);
-      background-image: none;
+      background-color: transparent;
+      background-image: radial-gradient(
+        circle at center,
+        var(--#{$prefix}calendar-event-accent) 0.375rem,
+        transparent 0.4rem
+      );
       border: 0;
-      border-radius: var(--#{$prefix}border-radius-pill);
+      border-radius: 0;
 
       &::before {
         display: none;
       }
+    }
+
+    > .calendar-event:is(.is-continued-before, .is-continued-after),
+    > .calendar-event[style*="--#{$prefix}calendar-span"] {
+      background-image: linear-gradient(
+        var(--#{$prefix}calendar-event-accent),
+        var(--#{$prefix}calendar-event-accent)
+      );
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 100% 0.5rem;
     }
 
     > .calendar-event.is-continued-before {
@@ -568,9 +590,13 @@ $calendar-focus-ring: 0 0 0 $focus-ring-width var(--#{$prefix}focus-ring-color) 
     }
 
     > .calendar-more {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.75rem;
       padding: 0;
-      font-size: 0.625rem;
-      line-height: 1.2;
+      font-size: 0.75rem;
+      line-height: 1;
       text-align: center;
     }
   }

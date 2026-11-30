@@ -79,9 +79,21 @@ order: 16.6
 </span>
 </x-code>
 <p>
-  The row is an inline flex line with a 0.25rem row gap and a 0.375rem column gap. It wraps. Each
-  <code>.cite-conflict-value</code> keeps its text and its marker together.
+  The row is an inline flex line with a 0.25rem row gap and a 0.375rem column gap. It wraps.
+  <code>.cite-conflict-value</code> is inline text, so when a long value wraps its marker stays on the
+  last line of that value. It is not a separate flex item.
 </p>
+<x-example>
+  <p class="mb-0" id="cited-wrap" style="max-width: 18rem;">
+    <span class="cite-conflict">
+      <span class="badge text-bg-warning">Conflict</span>
+      <span class="visually-hidden">Sources disagree on the title:</span>
+      <span class="cite-conflict-value" id="cited-wrap-a">Saturday Night Main Event: The Armory Invitational<span class="cite"><button type="button" class="cite-marker" popovertarget="cited-wrap-a-pop" aria-label="Sources for title: 1 source"><span class="cite-count" aria-hidden="true"></span></button><span class="cite-popover" popover id="cited-wrap-a-pop" role="dialog" aria-labelledby="cited-wrap-a-pop-title"><span class="cite-header"><span class="cite-title" id="cited-wrap-a-pop-title">1 source</span><button type="button" class="btn-close" popovertarget="cited-wrap-a-pop" popovertargetaction="hide" aria-label="Close"></button></span><span class="cite-list" role="list"><span class="cite-item" role="listitem"><a class="cite-source" href="#!" rel="nofollow noopener" target="_blank">The Armory — schedule</a><span class="cite-meta"><span>Observed Oct 29, 2026</span></span></span></span></span></span></span>
+      <span class="cite-conflict-sep" aria-hidden="true">/</span>
+      <span class="cite-conflict-value" id="cited-wrap-b">Friday Night RopeBreak.net Championship Showcase<span class="cite"><button type="button" class="cite-marker" popovertarget="cited-wrap-b-pop" aria-label="Sources for title: 1 source"><span class="cite-count" aria-hidden="true"></span></button><span class="cite-popover" popover id="cited-wrap-b-pop" role="dialog" aria-labelledby="cited-wrap-b-pop-title"><span class="cite-header"><span class="cite-title" id="cited-wrap-b-pop-title">1 source</span><button type="button" class="btn-close" popovertarget="cited-wrap-b-pop" popovertargetaction="hide" aria-label="Close"></button></span><span class="cite-list" role="list"><span class="cite-item" role="listitem"><a class="cite-source" href="#!" rel="nofollow noopener" target="_blank">WRBK listings</a><span class="cite-meta"><span>Observed Oct 28, 2026</span></span></span></span></span></span></span>
+    </span>
+  </p>
+</x-example>
 
 <h2 id="badges">Badges with citations</h2>
 <p>
@@ -148,7 +160,7 @@ order: 16.6
               </span>
             </span>
             <span class="calendar-agenda-body">
-              <span class="calendar-agenda-title" id="cited-conflict-title">Saturday Night Card<span class="cite"><button type="button" class="cite-marker" popovertarget="cited-ag-c-title" aria-label="Sources for title: 1 source"><span class="cite-count" aria-hidden="true"></span></button><span class="cite-popover" popover id="cited-ag-c-title" role="dialog" aria-labelledby="cited-ag-c-title-title"><span class="cite-header"><span class="cite-title" id="cited-ag-c-title-title">1 source</span><button type="button" class="btn-close" popovertarget="cited-ag-c-title" popovertargetaction="hide" aria-label="Close"></button></span><span class="cite-list" role="list"><span class="cite-item" role="listitem"><a class="cite-source" href="#!" rel="nofollow noopener" target="_blank">The Armory — schedule</a><span class="cite-meta"><span>Observed Oct 29, 2026</span></span></span></span></span></span></span>
+              <span class="calendar-agenda-title" id="cited-conflict-title"><span class="cite-conflict"><span class="badge text-bg-warning">Conflict</span><span class="visually-hidden">Sources disagree on the title:</span><span class="cite-conflict-value">Saturday Night Main Event: The Armory Invitational<span class="cite"><button type="button" class="cite-marker" popovertarget="cited-ag-title-a" aria-label="Sources for title: 1 source"><span class="cite-count" aria-hidden="true"></span></button><span class="cite-popover" popover id="cited-ag-title-a" role="dialog" aria-labelledby="cited-ag-title-a-title"><span class="cite-header"><span class="cite-title" id="cited-ag-title-a-title">1 source</span><button type="button" class="btn-close" popovertarget="cited-ag-title-a" popovertargetaction="hide" aria-label="Close"></button></span><span class="cite-list" role="list"><span class="cite-item" role="listitem"><a class="cite-source" href="#!" rel="nofollow noopener" target="_blank">The Armory — schedule</a><span class="cite-meta"><span>Observed Oct 29, 2026</span></span></span></span></span></span></span><span class="cite-conflict-sep" aria-hidden="true">/</span><span class="cite-conflict-value">Friday Night RopeBreak.net Championship Showcase<span class="cite"><button type="button" class="cite-marker" popovertarget="cited-ag-title-b" aria-label="Sources for title: 1 source"><span class="cite-count" aria-hidden="true"></span></button><span class="cite-popover" popover id="cited-ag-title-b" role="dialog" aria-labelledby="cited-ag-title-b-title"><span class="cite-header"><span class="cite-title" id="cited-ag-title-b-title">1 source</span><button type="button" class="btn-close" popovertarget="cited-ag-title-b" popovertargetaction="hide" aria-label="Close"></button></span><span class="cite-list" role="list"><span class="cite-item" role="listitem"><a class="cite-source" href="#!" rel="nofollow noopener" target="_blank">The Armory — schedule</a><span class="cite-meta"><span>Observed Oct 29, 2026</span></span></span></span></span></span></span></span></span>
               <span class="calendar-agenda-meta">
                 <span class="cite-conflict">
                   <span class="badge text-bg-warning">Conflict</span>
@@ -179,4 +191,5 @@ order: 16.6
   <li>The Conflict badge is the visible label. Add a visually hidden sentence that names the field, such as "Sources disagree on the start time:".</li>
   <li>The slash between values is <code>aria-hidden="true"</code>. Each value is still read, with its own marker.</li>
   <li>The agenda time and meta lines wrap when they contain a marker, so the control is not clipped.</li>
+  <li>A conflicting value and its marker are one inline run. When the value wraps, the marker stays on the last line.</li>
 </ul>
