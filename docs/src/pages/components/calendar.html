@@ -12,7 +12,7 @@ order: 15.5
   out and handles the interaction. Nothing calculates dates in the browser.
 </p>
 <ul>
-  <li><strong>Views</strong> are radio inputs. A checked <code>.calendar-view-check[value="week"]</code> hides every element whose <code>data-calendar-view</code> does not list <code>week</code>. This uses <code>:has()</code>, so view switching works anywhere tabs work.</li>
+  <li><strong>Views</strong> are radio inputs. A checked <code>.calendar-view-check[value="week"]</code> hides every element whose <code>data-calendar-view</code> does not list <code>week</code>. This uses <code>:has()</code>, so view switching works anywhere tabs work. When the view belongs in the URL, use the <a href="#link-view-switcher">link switcher</a> instead and render one view on the server.</li>
   <li><strong>Event placement</strong> uses inline custom properties. Month and all-day events take a column and a span. Timed events take a start and end hour. CSS grid and <code>calc()</code> do the rest.</li>
   <li><strong>Responsive behaviour</strong> uses container queries, not media queries. Each view adapts to the width of its own box, so it behaves the same in a sidebar or a full page. Month chips turn into colour bars, the week grid scrolls and snaps one day at a time, and the agenda stacks.</li>
   <li><strong>Event details</strong> are native popovers. Any chip can be a <code>&lt;button popovertarget&gt;</code>, and one popover can serve the same event in every view.</li>
@@ -909,6 +909,38 @@ order: 15.5
   shows an element in both time-grid views. Elements without the attribute are always shown. The built-in
   views are <code>day</code>, <code>week</code>, <code>month</code> and <code>agenda</code>. Add more names to
   <code>$calendar-views</code>.
+</p>
+
+<h2 id="link-view-switcher">Link view switcher</h2>
+<p>
+  When the view is part of the URL, the switcher is links. The server renders the one view that URL names.
+  A month link is <code>/events?view=month</code>. An agenda link is <code>/events?view=agenda</code>.
+  Do not also add <code>.calendar-view-check</code> radios. Those hide every view the checked radio does not
+  name, and this page has only the view it was asked for.
+</p>
+<p>
+  The group is a <code>&lt;nav class="btn-group"&gt;</code>. The current view has <code>.active</code> and
+  <code>aria-current="page"</code>. The other links do not.
+</p>
+<x-example>
+  <nav class="btn-group" aria-label="Calendar view">
+    <a class="btn btn-outline-primary" href="#!">Month</a>
+    <a class="btn btn-outline-primary" href="#!">Week</a>
+    <a class="btn btn-outline-primary" href="#!">Day</a>
+    <a class="btn btn-outline-primary active" href="#!" aria-current="page">Agenda</a>
+  </nav>
+</x-example>
+<x-code lang="html">
+<nav class="btn-group" aria-label="Calendar view">
+  <a class="btn btn-outline-primary" href="/events?view=month">Month</a>
+  <a class="btn btn-outline-primary" href="/events?view=week">Week</a>
+  <a class="btn btn-outline-primary" href="/events?view=day">Day</a>
+  <a class="btn btn-outline-primary active" href="/events?view=agenda" aria-current="page">Agenda</a>
+</nav>
+</x-code>
+<p>
+  Clicking the links in the example does nothing. The markup above is the same control with the calendar's
+  own path. Previous, Today and Next stay plain links either way.
 </p>
 
 <h2 id="month-view">Month view</h2>
@@ -1915,7 +1947,7 @@ order: 15.5
   <li>Date links need a full date as their <code>aria-label</code> ("Thursday 29 October"). Today's date link also needs <code>aria-current="date"</code>.</li>
   <li>In the month view, the weekday header is <code>aria-hidden</code>, and events are read after the dates. Start each chip with visually hidden text that names its day, so it makes sense out of context. The time-grid columns are labelled groups, so this is not needed there.</li>
   <li>The time grid scrolls, so give it <code>tabindex="0"</code>, <code>role="region"</code> and a label. Keyboard users can then scroll it.</li>
-  <li>The view switcher, the filters and the date picker are native radios and checkboxes. They are keyboard operable and announce their state.</li>
+  <li>The radio view switcher, the filters and the date picker are native radios and checkboxes. They are keyboard operable and announce their state. The <a href="#link-view-switcher">link view switcher</a> is a navigation list of links. The current view has <code>aria-current="page"</code>.</li>
   <li>Colour is never the only signal. Tentative events are hatched, cancelled ones are struck through, and the agenda adds badges.</li>
   <li>The agenda view is a list of headed sections. It is the easiest view to use with a screen reader, so offer it.</li>
 </ul>
