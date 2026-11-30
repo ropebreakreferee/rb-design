@@ -12,7 +12,7 @@ order: 2
   the <a href="../utilities/text.html">textual utility classes</a>.
 </p>
 <ul>
-  <li>Two families. The <strong>body</strong> is the native system sans stack (<code>--bs-font-sans-serif</code>). The <strong>display</strong> face is Big Shoulders Display, 700 and 800 (<code>--bs-font-display</code>), imported from Google Fonts unless <code>$rb-enable-google-fonts</code> is off.</li>
+  <li>Two families. The <strong>body</strong> is the native system sans stack (<code>--bs-font-sans-serif</code>). The <strong>display</strong> face is Big Shoulders Display, 700 and 800 (<code>--bs-font-display</code>), self-hosted in the package as woff2 with <code>font-display: swap</code>. See <a href="../customize/sass.html#display-font">Sass</a>.</li>
   <li>Body type is 1rem / 1.5. <code>$font-size-sm</code> is .875rem, <code>$font-size-lg</code> 1.125rem.</li>
   <li><code>$font-weight-bolder</code> is 800, so <code>&lt;strong&gt;</code> is heavier than in stock Bootstrap.</li>
   <li>Links are navy-700 with an underline, turning gold-700 on hover. In dark mode they are gold-300, gold-500 on hover. See <a href="../utilities/link.html">Link utilities</a> and <a href="../helpers/colored-links.html">colored links</a>.</li>

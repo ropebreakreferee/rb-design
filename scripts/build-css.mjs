@@ -1,6 +1,6 @@
 // Compile scss/rb-bootstrap.scss → dist/rb-bootstrap.css (+ .min.css, maps)
 import * as sass from "sass";
-import { mkdirSync, writeFileSync, watch } from "node:fs";
+import { cpSync, mkdirSync, writeFileSync, watch } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -31,6 +31,7 @@ function build() {
     const kb = (Buffer.byteLength(result.css) / 1024).toFixed(1);
     console.log(`dist/${name}  ${kb} kB`);
   }
+  cpSync(resolve(root, "fonts"), resolve(outDir, "fonts"), { recursive: true });
 }
 
 build();

@@ -32,7 +32,11 @@ order: 1
 <x-code lang="bash">
 npm install @ropebreak/bootstrap
 </x-code>
-<p>Then link the compiled CSS. Both files include the Big Shoulders Display web font import.</p>
+<p>
+  Then link the compiled CSS. Both files declare Big Shoulders Display at 700 and 800 with
+  <code>font-display: swap</code>. The woff2 files sit in <code>fonts/</code> next to the CSS
+  (<code>dist/fonts/</code> when you use the built sheet). See <a href="../customize/sass.html#display-font">the display font</a>.
+</p>
 <x-code lang="html">
 <link rel="stylesheet" href="node_modules/@ropebreak/bootstrap/dist/rb-bootstrap.min.css" />
 </x-code>
@@ -49,7 +53,6 @@ npm install @ropebreak/bootstrap
 <x-code lang="scss">
 // your-theme.scss
 $rb-gold-500: #e0b83c; // tweak the ramp
-$rb-enable-google-fonts: false; // self-host the display font
 
 @import "@ropebreak/bootstrap/scss/rb-bootstrap";
 </x-code>

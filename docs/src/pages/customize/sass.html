@@ -58,7 +58,7 @@ $rb-shadow-md-dark: 0 6px 16px rgba(0, 0, 0, 0.6);
     <tr><td>Type</td><td><code>$rb-font-sans</code> <code>$rb-font-display</code> <code>$rb-font-mono</code></td></tr>
     <tr><td>Motion</td><td><code>$rb-duration-fast</code> <code>-base</code> <code>-slow</code>, <code>$rb-ease-standard</code> <code>-emphasized</code></td></tr>
     <tr><td>Shadow</td><td><code>$rb-shadow-sm</code> <code>-md</code> <code>-sm-dark</code> <code>-md-dark</code></td></tr>
-    <tr><td>Options</td><td><code>$rb-enable-google-fonts</code>, <code>$rb-tabs-max</code> (12), <code>$rb-scrollspy-max</code> (12)</td></tr>
+    <tr><td>Options</td><td><code>$rb-font-path</code> (<code>fonts</code>), <code>$rb-tabs-max</code> (12), <code>$rb-scrollspy-max</code> (12)</td></tr>
   </tbody>
 </table>
 <p>
@@ -68,29 +68,33 @@ $rb-shadow-md-dark: 0 6px 16px rgba(0, 0, 0, 0.6);
   means importing parts (below).
 </p>
 
-<h2 id="google-fonts">Google Fonts</h2>
+<h2 id="display-font">Display font</h2>
 <p>
-  <code>scss/_fonts.scss</code> emits a Google Fonts <code>@import</code> for Big Shoulders Display (700 and 800).
-  To self-host, switch it off and declare your own <code>@font-face</code>.
+  Big Shoulders Display is self-hosted. <code>scss/_fonts.scss</code> emits two <code>@font-face</code> rules,
+  weights 700 and 800, with <code>font-display: swap</code>. The compiled CSS does not request another server.
+  The files are <code>fonts/big-shoulders-display-700.woff2</code> and
+  <code>fonts/big-shoulders-display-800.woff2</code>. The build copies them to <code>dist/fonts/</code>, and the
+  CSS points at <code>fonts/</code> relative to itself. The face is under the SIL Open Font License
+  (<code>fonts/OFL.txt</code>). Keep that file with the woff2 files.
+</p>
+<p>
+  Only h1–h3, the display classes and <code>.text-marquee</code> use the face, and not under 20px. Body text is
+  the system stack and loads nothing.
+</p>
+<p>
+  If your build writes the CSS somewhere other than <code>dist/</code>, set <code>$rb-font-path</code> before
+  the import so the urls still find the files. Copy the woff2 files and <code>OFL.txt</code> to that directory.
 </p>
 <x-code lang="scss">
-$rb-enable-google-fonts: false;
-
-@font-face {
-  font-family: "Big Shoulders Display";
-  font-weight: 700 800;
-  font-display: swap;
-  src: url("/fonts/big-shoulders-display.woff2") format("woff2");
-}
+$rb-font-path: "../fonts"; // relative to the CSS file you emit
 
 @import "@ropebreak/bootstrap/scss/rb-bootstrap";
 </x-code>
-<p>Only h1–h3, the display classes and <code>.text-marquee</code> use the face. Body text is the system stack and loads nothing.</p>
 
 <h2 id="import-order">Import order</h2>
 <p>This is <code>scss/rb-bootstrap.scss</code>. The order is the point: theme variables load before Bootstrap's so its <code>!default</code> values yield; theme maps load between Bootstrap's variables and its maps; theme mixins after Bootstrap's so they win.</p>
 <x-code lang="scss">
-// Fonts first (a plain CSS @import must lead the file)
+// Display face first. Self-hosted @font-face, no remote @import.
 @import "palette";
 @import "fonts";
 

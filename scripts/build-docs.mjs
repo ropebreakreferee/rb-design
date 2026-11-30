@@ -330,6 +330,7 @@ const cssSrc = join(root, "dist/rb-bootstrap.css");
 if (!existsSync(cssSrc)) throw new Error("dist/rb-bootstrap.css missing — run build:css first");
 cpSync(cssSrc, join(outDir, "assets/rb-bootstrap.css"));
 cpSync(join(root, "dist/rb-bootstrap.min.css"), join(outDir, "assets/rb-bootstrap.min.css"));
+cpSync(join(root, "fonts"), join(outDir, "assets/fonts"), { recursive: true });
 
 for (const page of pages) {
   exampleCounter = 0;
