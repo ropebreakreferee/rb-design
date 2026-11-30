@@ -25,16 +25,11 @@ Not committed, pushed, or posted anywhere. Source: the four SVGs published at de
   apron crowding the bottom. Rope weight (5 u) and rope gaps (11 u) are unchanged.
 - Banner: `.NET` goes from 22 u at weight 800 to 30 u at weight 900 and 0.16em. The cap is 24 u instead of 17.6
   (+36%), and it's centred. The apron is 34 u instead of 32, at y=131. ROPEBREAK is the same size, now ink-centred.
-- Compact crops: same artwork and same scale. Only the viewBox moved, to `0 4 200 160` and `0 4 540 130`, so the
-  art is optically centred. Integer offsets keep pixel snapping.
-- New rb-mark-small.svg (plus a navy -tile version) for 32 px and under. It's drawn on a 32-unit grid where every
-  edge lands on an even unit, so it snaps to whole pixels at 16 and 32 px (and 48 px). RB is enlarged to fill the
-  tile and tracked out 0.0375em so the R and B stay apart at 16 px. The three ropes are 2 u with 2 u gaps. There's
-  no apron, because nothing can make `.NET` readable at that size.
+- Small marks keep a plain gold apron. See Update 2. An earlier 16 px and 32 px PNG, and the compact crops that
+  ended on the ropes, are not in this set.
 - Contrast is unchanged and checked: navy on the apron is 5.9:1.
 
-Recommended size ladder: rb-mark-small up to 32 px, rb-mark-compact from 33 to 64 px, rb-mark from 96 px up. For the
-banner, use compact below 250 px wide and the full banner at 250 px and up.
+The size ladder is the one in Update 2. Every mark in the set keeps the gold apron.
 
 ## Social set (navy, the mark's own gold ramp is the only ramp on each asset)
 Copy comes only from the live site and the X bio: the hero line, the three pillar titles, and "coming soon". There are
@@ -48,7 +43,6 @@ no events, dates, wrestlers, promotions, or stats. Body type is Inter, outlined,
   - rb-mark-sm.svg: the apron is 65 u tall (v2: 30 u), .NET cap is 38 u at weight 900 and +0.14em, ropes are 4 u.
     .NET reads from about 32-40 px up.
   - ropebreak-banner-sm.svg: the version for banners 250 px wide or less.
-  - Options A and B are kept in logo/optical/ for comparison.
 - Size ladder (square mark):
   - small16 at 16 px
   - small (plain apron) at 24-32 px, for favicons
