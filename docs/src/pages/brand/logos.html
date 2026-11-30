@@ -1,6 +1,6 @@
 <!--
 title: Logos
-description: The four RopeBreak.net marks, the sizes they work at, how to crop them responsively, and the one rule about colour.
+description: The four RopeBreak.net marks, the sizes they work at, how to crop them responsively, and the one rule about colour. Proposed v2 marks and social rasters are pending owner review.
 section: Brand
 order: 3
 -->
@@ -72,6 +72,100 @@ order: 3
     <p class="small stat mt-2 mb-0">ropebreak-banner-compact.svg</p>
   </div>
 </div>
+
+<h2 id="proposed-v2">Proposed v2</h2>
+<x-callout type="warning">
+  Proposed v2, pending owner review. The original SVGs on this page are unchanged. These files sit alongside them.
+</x-callout>
+<p>
+  The wordmark is outlined to paths, so the shape does not depend on Big Shoulders Display. The marks are optically
+  centred. <strong>.NET</strong> is larger and heavier, and the apron is taller. Colours are unchanged.
+</p>
+<p>
+  The square mark always keeps its gold apron. An apron with <strong>.NET</strong> is best. Where
+  <strong>.NET</strong> cannot be read, use the plain apron. Never drop the apron.
+</p>
+<table class="table align-middle">
+  <thead>
+    <tr>
+      <th scope="col">File</th>
+      <th scope="col">ViewBox</th>
+      <th scope="col">Proposed use</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>rb-mark-small16.svg</code></td>
+      <td class="stat">16 × 16</td>
+      <td>16 px. Plain gold apron.</td>
+    </tr>
+    <tr>
+      <td><code>rb-mark-small.svg</code></td>
+      <td class="stat">32 × 32</td>
+      <td>24–32 px favicons. Plain apron.</td>
+    </tr>
+    <tr>
+      <td><code>rb-mark-sm.svg</code></td>
+      <td class="stat">200 × 200</td>
+      <td>40–96 px avatars. Large .NET apron.</td>
+    </tr>
+    <tr>
+      <td><code>rb-mark-v2.svg</code></td>
+      <td class="stat">200 × 200</td>
+      <td>128 px and up. Apron with .NET.</td>
+    </tr>
+    <tr>
+      <td><code>ropebreak-banner-sm.svg</code></td>
+      <td class="stat">540 × 180</td>
+      <td>Banners 250 px wide and under.</td>
+    </tr>
+    <tr>
+      <td><code>ropebreak-banner-v2.svg</code></td>
+      <td class="stat">540 × 180</td>
+      <td>Banners wider than 250 px.</td>
+    </tr>
+    <tr>
+      <td><code>rb-mark-compact-v2.svg</code></td>
+      <td class="stat">200 × 160</td>
+      <td>Cropped companion of the square mark. The ladder above keeps the apron.</td>
+    </tr>
+    <tr>
+      <td><code>ropebreak-banner-compact-v2.svg</code></td>
+      <td class="stat">540 × 130</td>
+      <td>Cropped companion of the banner. Wider and narrower banners on the ladder keep the apron.</td>
+    </tr>
+  </tbody>
+</table>
+<x-example title="Proposed size ladder">
+  <div class="d-flex flex-wrap align-items-end gap-4 mb-4">
+    <div class="text-center">
+      <img src="../assets/rb-mark-small16.svg" alt="RopeBreak.net" width="16" height="16" />
+      <p class="stat small mb-0">16</p>
+    </div>
+    <div class="text-center">
+      <img src="../assets/rb-mark-small.svg" alt="RopeBreak.net" width="32" height="32" />
+      <p class="stat small mb-0">32</p>
+    </div>
+    <div class="text-center">
+      <img src="../assets/rb-mark-sm.svg" alt="RopeBreak.net" width="64" height="64" />
+      <p class="stat small mb-0">64 sm</p>
+    </div>
+    <div class="text-center">
+      <img src="../assets/rb-mark-v2.svg" alt="RopeBreak.net" width="128" height="128" />
+      <p class="stat small mb-0">128 v2</p>
+    </div>
+  </div>
+  <div class="d-flex flex-column align-items-start gap-3">
+    <div>
+      <img src="../assets/ropebreak-banner-sm.svg" alt="RopeBreak.net" class="img-fluid" width="250" height="83" />
+      <p class="stat small mb-0">250 banner-sm</p>
+    </div>
+    <div>
+      <img src="../assets/ropebreak-banner-v2.svg" alt="RopeBreak.net" class="img-fluid" width="400" height="133" />
+      <p class="stat small mb-0">400 banner-v2</p>
+    </div>
+  </div>
+</x-example>
 
 <h2 id="usage">Usage</h2>
 <table class="table align-middle">
@@ -240,63 +334,163 @@ order: 3
 
 <h2 id="raster-exports">Raster exports</h2>
 <p>
-  The design package also ships pre-rendered PNGs (with the font embedded) for surfaces that cannot consume SVG. They
-  are not bundled with this theme; pull them from
-  <code>@ropebreak/design</code>
-  .
+  This repo is the home for the rasters. Pre-rendered logo PNGs live in
+  <code>assets/logo/png/</code>
+  . Social cards, favicons, and app icons live in
+  <code>assets/social/</code>
+  , with SVG sources and overlays beside the rasters. PNG, JPEG, and ICO files are Git LFS. SVG stays normal text.
+  Rationale is in
+  <code>assets/NOTES.md</code>
+  . Proposed, pending owner review. The docs site lists the paths; it does not copy the binaries into the built site.
 </p>
 <table class="table align-middle">
   <thead>
     <tr>
       <th scope="col">Need</th>
       <th scope="col">File</th>
-      <th scope="col">Variant</th>
+      <th scope="col">Pixels</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>Favicons, OS icons</td>
-      <td><code>png/rb-mark-{16,32,48,64}.png</code></td>
-      <td>Compact</td>
+      <td>16 px mark</td>
+      <td><code>assets/logo/png/rb-mark-small-16.png</code></td>
+      <td class="stat">16 × 16</td>
     </tr>
     <tr>
-      <td>Apple touch icon</td>
-      <td><code>png/rb-mark-180.png</code></td>
-      <td>Full</td>
+      <td>32 px mark</td>
+      <td><code>assets/logo/png/rb-mark-small-32.png</code></td>
+      <td class="stat">32 × 32</td>
     </tr>
     <tr>
-      <td>PWA / app icons</td>
-      <td><code>png/rb-mark-{192,512}.png</code></td>
-      <td>Full</td>
+      <td>Compact crops</td>
+      <td><code>assets/logo/png/rb-mark-compact-48.png</code>, <code>rb-mark-compact-64.png</code></td>
+      <td class="stat">48 × 39, 64 × 52</td>
     </tr>
     <tr>
-      <td>Square social card</td>
-      <td><code>png/rb-mark-1024.png</code></td>
-      <td>Full</td>
+      <td>Apple touch, PWA, large square</td>
+      <td><code>assets/logo/png/rb-mark-180.png</code>, <code>rb-mark-192.png</code>, <code>rb-mark-512.png</code>, <code>rb-mark-1024.png</code></td>
+      <td class="stat">180, 192, 512, 1024</td>
     </tr>
     <tr>
-      <td>Wide social card, OpenGraph</td>
-      <td><code>png/ropebreak-banner-1200.png</code></td>
-      <td>Full</td>
+      <td>Wide banner</td>
+      <td><code>assets/logo/png/ropebreak-banner-1200.png</code></td>
+      <td class="stat">1200 × 400</td>
     </tr>
     <tr>
-      <td>Narrow header, email signature</td>
-      <td><code>png/ropebreak-banner-{280,400}.png</code></td>
-      <td>Compact</td>
+      <td>Narrow banner crops</td>
+      <td><code>assets/logo/png/ropebreak-banner-compact-280.png</code>, <code>ropebreak-banner-compact-400.png</code></td>
+      <td class="stat">280 × 68, 400 × 97</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="social">Social assets</h2>
+<x-callout type="warning">
+  Proposed, pending owner review. Picks below are the ones to use if the set is accepted. The other files stay in the
+  folder for comparison.
+</x-callout>
+<table class="table align-middle">
+  <thead>
+    <tr>
+      <th scope="col">Use</th>
+      <th scope="col">File</th>
+      <th scope="col">Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>X header, 1500 × 500</td>
+      <td>
+        <code>assets/social/x-header-arena-v2-1500x500.png</code>
+        and
+        <code>.jpg</code>
+      </td>
+      <td>Pick. Arena header, banner-sm on the jumbotron.</td>
     </tr>
     <tr>
-      <td>Platform composites (profile, header, post, story)</td>
-      <td><code>png/social/*.png</code></td>
-      <td>Mark centred on navy, platform dimensions</td>
+      <td>X header, earlier flat card</td>
+      <td><code>assets/social/x-header-1500x500.svg</code> and <code>.png</code></td>
+      <td>Kept for comparison. Navy field, banner v2, and the older calendar line.</td>
+    </tr>
+    <tr>
+      <td>X profile, 400 × 400</td>
+      <td><code>assets/social/x-profile-400.png</code> and <code>.svg</code></td>
+      <td>Pick. Option A: <code>rb-mark-sm</code> on navy, large .NET apron.</td>
+    </tr>
+    <tr>
+      <td>X profile, alternate</td>
+      <td><code>assets/social/x-profile-400-apron.png</code> and <code>.svg</code></td>
+      <td>Alternate. Same size, <code>rb-mark-v2</code> apron.</td>
+    </tr>
+    <tr>
+      <td>Open Graph card, 1200 × 630</td>
+      <td>
+        <code>assets/social/og-card-1200x630.svg</code>
+        and
+        <code>.png</code>
+        ;
+        <code>og-card-arena-1200x630.png</code>
+        ,
+        <code>.jpg</code>
+        , and
+        <code>og-card-arena-1200x630-overlay.svg</code>
+      </td>
+      <td>Flat card plus the arena composite and its type overlay.</td>
+    </tr>
+    <tr>
+      <td>Coming-soon post, 1080 × 1080</td>
+      <td>
+        <code>assets/social/post-coming-soon-1080.svg</code>
+        and
+        <code>.png</code>
+        ;
+        <code>post-coming-soon-arena-1080.png</code>
+        ,
+        <code>.jpg</code>
+        , and
+        <code>post-coming-soon-arena-1080-overlay.svg</code>
+      </td>
+      <td>Flat card plus the arena composite and its type overlay.</td>
+    </tr>
+    <tr>
+      <td>Favicons</td>
+      <td>
+        <code>assets/social/favicon.ico</code>
+        (16, 32, and 48),
+        <code>favicon-16.png</code>
+        ,
+        <code>favicon-16.svg</code>
+        ,
+        <code>favicon-32.png</code>
+        ,
+        <code>favicon.svg</code>
+      </td>
+      <td>16 px is the plain-apron pixel mark. 32 px is the plain apron. The .ico 48 px layer uses the .NET apron.</td>
+    </tr>
+    <tr>
+      <td>App icons</td>
+      <td>
+        <code>assets/social/apple-touch-icon-180.png</code>
+        and
+        <code>.svg</code>
+        ,
+        <code>icon-192</code>
+        ,
+        <code>icon-512</code>
+        ,
+        <code>icon-maskable-512</code>
+        (each <code>.png</code> and <code>.svg</code>)
+      </td>
+      <td>Square mark on navy at Apple touch, PWA, and maskable sizes.</td>
     </tr>
   </tbody>
 </table>
 <p>
-  The
-  <code>png/social/</code>
-  set covers Twitter/X (profile 400, header 1500 × 500, post 1200 × 675, card 1200 × 628), Instagram (profile 320,
-  square 1080), TikTok (200), Reddit (profile 256, banner 1920 × 384), a 1080 × 1920 story and a generic 1200 × 630
-  og-image.
+  The flat header, Open Graph card, and coming-soon SVG still carry the earlier line, "A pro wrestling broadcast calendar
+  where every fact cites its sources." The approved bio is on
+  <a href="copy.html">Copy</a>
+  . Swapping that line is part of the review.
 </p>
 
 <h2 id="dont-recolor">Don't recolour the marks</h2>
