@@ -9,10 +9,4 @@
 *.mov filter=lfs diff=lfs merge=lfs -text
 *.psd filter=lfs diff=lfs merge=lfs -text
 *.zip filter=lfs diff=lfs merge=lfs -text
-# Already in Git as a normal blob. Leave it there; do not rewrite history.
-docs/src/assets/favicon.png !filter !diff !merge -text
-# Generated SVG variants and the build manifest are text. GitHub can collapse them.
-docs/src/assets/generated/** linguist-generated=true
 assets/manifest.json linguist-generated=true
-# Pull-request review screenshots. *.png above already covers these; kept so both rules stay.
-review/demo/*.png filter=lfs diff=lfs merge=lfs -text
