@@ -22,6 +22,7 @@ import {
   cpSync,
   statSync,
   existsSync,
+  rmSync,
 } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -325,6 +326,8 @@ function layout(page, content) {
 
 // ---------- write ------------------------------------------------------------
 
+// Start clean so files deleted from docs/src do not linger in the build.
+rmSync(outDir, { recursive: true, force: true });
 mkdirSync(join(outDir, "assets"), { recursive: true });
 cpSync(join(srcDir, "assets"), join(outDir, "assets"), { recursive: true });
 const cssSrc = join(root, "dist/rb-bootstrap.css");
