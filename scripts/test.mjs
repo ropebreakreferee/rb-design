@@ -110,6 +110,22 @@ check(
     /\.cite-badges \{/.test(css),
 );
 check(
+  "calendar chip title keeps a minimum share; meta has no opacity",
+  /\.calendar-event-title \{\s*flex: 1 1 0;\s*min-width: var\(--bs-calendar-event-title-min\);/.test(
+    css,
+  ) && !/\.calendar-event-meta \{[^}]*opacity/.test(css),
+);
+check(
+  "narrow month chips are 24px targets",
+  /\.calendar-events > \.calendar-event \{[^}]*height: var\(--bs-calendar-month-narrow-target, 1\.5rem\)/.test(
+    css,
+  ),
+);
+check(
+  "conflict value is not a flex row",
+  /\.cite-conflict-value \{(?![^}]*inline-flex)[^}]*\}/.test(css),
+);
+check(
   "agenda time and meta wrap when they contain a citation",
   /\.calendar-agenda-meta:has\(\.cite\),\s*\n\.calendar-agenda-time:has\(\.cite\) \{\s*overflow: visible;\s*white-space: normal;/.test(
     css,

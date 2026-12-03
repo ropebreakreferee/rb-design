@@ -284,11 +284,15 @@ check(
 );
 await page.setViewportSize({ width: 390, height: 900 });
 await cal.locator('label[for="calendar-demo-view-month"]').click();
-const barH = await cal
+const bar = await cal
   .locator(".calendar-month .calendar-events > .calendar-event")
   .first()
-  .evaluate((el) => el.getBoundingClientRect().height);
-check("narrow month turns chips into bars", barH > 0 && barH < 8, `${barH}px`);
+  .evaluate((el) => ({
+    target: el.getBoundingClientRect().height,
+    bar: parseFloat(getComputedStyle(el, "::after").height),
+  }));
+check("narrow month turns chips into bars", bar.bar > 0 && bar.bar < 8, JSON.stringify(bar));
+check("narrow month chip is a 24px target (WCAG 2.5.8)", bar.target >= 24, JSON.stringify(bar));
 await cal.locator('label[for="calendar-demo-view-week"]').click();
 const grid = cal.locator(".calendar-view[data-calendar-view=week] .calendar-timegrid");
 const sx = await grid.evaluate((el) => [

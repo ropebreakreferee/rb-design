@@ -415,11 +415,11 @@ $cite-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' vi
   white-space: normal;
 }
 
+// Plain inline text: the value wraps like a sentence and the marker (`.cite`
+// is nowrap) stays on the value's last line. Write the marker straight after
+// the value, with no whitespace between, so there is no break before it.
 .cite-conflict-value {
-  display: inline-flex;
-  flex-wrap: wrap;
-  column-gap: 0.125rem;
-  align-items: baseline;
+  min-width: 0;
   white-space: normal;
 }
 

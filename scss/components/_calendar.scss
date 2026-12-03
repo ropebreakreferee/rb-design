@@ -147,6 +147,7 @@ $calendar-focus-ring: 0 0 0 $focus-ring-width var(--#{$prefix}focus-ring-color) 
   --#{$prefix}calendar-event-border-width: 3px;
   --#{$prefix}calendar-event-border-radius: var(--#{$prefix}border-radius-sm);
   --#{$prefix}calendar-event-hover-mix: 18%;
+  --#{$prefix}calendar-event-title-min: 40%; // share of a one-line chip the title always keeps
 
   display: flex;
   gap: 0.25em;
@@ -190,24 +191,32 @@ $calendar-focus-ring: 0 0 0 $focus-ring-width var(--#{$prefix}focus-ring-color) 
   }
 }
 
+// One-line chips: the title always keeps at least
+// `--#{$prefix}calendar-event-title-min` of the chip. A time wider than the rest
+// shrinks and ends in an ellipsis instead of pushing the title to 0 px.
 .calendar-event-time {
-  flex-shrink: 0;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
   font-weight: $font-weight-bold;
   font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
 }
 
 .calendar-event-title {
-  min-width: 0;
+  flex: 1 1 0;
+  min-width: var(--#{$prefix}calendar-event-title-min);
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
+// Meta is set apart by weight, not opacity: it keeps the chip's own text
+// colour, so it meets the same contrast as the title on every variant.
 .calendar-event-meta {
   min-width: 0;
   overflow: hidden;
   font-weight: $font-weight-normal;
   text-overflow: ellipsis;
-  opacity: 0.85;
 }
 
 // Colour variants. The filter checkbox for a colour picks up the same
@@ -536,33 +545,50 @@ $calendar-focus-ring: 0 0 0 $focus-ring-width var(--#{$prefix}focus-ring-color) 
   }
 
   .calendar-events {
-    row-gap: 2px;
+    row-gap: 0;
     padding-top: 1.875rem;
 
     > * {
       margin-inline: 2px;
     }
 
+    // The bar is drawn 5px tall, but the chip itself is a 24px-tall target
+    // (WCAG 2.5.8) with the bar centred in it.
     > .calendar-event {
-      height: 0.3125rem;
+      position: relative;
+      height: var(--#{$prefix}calendar-month-narrow-target, 1.5rem);
       padding: 0;
       font-size: 0; // text stays in the accessibility tree
-      background-color: var(--#{$prefix}calendar-event-accent);
-      background-image: none;
+      background: none;
       border: 0;
-      border-radius: var(--#{$prefix}border-radius-pill);
+      border-radius: var(--#{$prefix}border-radius-sm);
 
       &::before {
         display: none;
       }
+
+      &::after {
+        position: absolute;
+        top: 50%;
+        inset-inline: 0;
+        height: 0.3125rem;
+        content: "";
+        background-color: var(--#{$prefix}calendar-event-accent);
+        border-radius: var(--#{$prefix}border-radius-pill);
+        translate: 0 -50%;
+      }
+
+      &:is(a, button, label):hover {
+        background-color: var(--#{$prefix}secondary-bg);
+      }
     }
 
-    > .calendar-event.is-continued-before {
+    > .calendar-event.is-continued-before::after {
       border-start-start-radius: 0;
       border-end-start-radius: 0;
     }
 
-    > .calendar-event.is-continued-after {
+    > .calendar-event.is-continued-after::after {
       border-start-end-radius: 0;
       border-end-end-radius: 0;
     }
@@ -820,6 +846,8 @@ $calendar-focus-ring: 0 0 0 $focus-ring-width var(--#{$prefix}focus-ring-color) 
   }
 
   .calendar-event-title {
+    flex: none;
+    min-width: 0;
     white-space: nowrap;
   }
 

@@ -1420,6 +1420,12 @@ order: 15.5
   <code>.calendar-event-{color}</code> class for any theme colour, including <code>gold</code>,
   <code>navy</code> and <code>cream</code>.
 </p>
+<p>
+  On a one-line chip the title always keeps at least 40% of the width
+  (<code>--bs-calendar-event-title-min</code>). A long time, such as one rewritten to the viewer's time zone,
+  shrinks to an ellipsis rather than hiding the title. <code>.calendar-event-meta</code> uses the chip's own text
+  colour, so it has the same contrast as the title.
+</p>
 
 <h3 id="event-colors">Colours</h3>
 <x-example class="d-grid gap-1" title="Subtle (default)">
@@ -1735,7 +1741,7 @@ order: 15.5
   <thead><tr><th scope="col">Component</th><th scope="col">Under 36rem</th><th scope="col">52rem and over</th></tr></thead>
   <tbody>
     <tr><td><code>.calendar</code></td><td>Title gets its own row; toolbar buttons shrink.</td><td>Sidebar moves beside the views.</td></tr>
-    <tr><td><code>.calendar-month</code></td><td>Chips become colour bars (text kept for screen readers); "+2 more" becomes "+2"; dates centre.</td><td>—</td></tr>
+    <tr><td><code>.calendar-month</code></td><td>Chips become colour bars (text kept for screen readers), each centred in a 24px-tall target; "+2 more" becomes "+2"; dates centre.</td><td>—</td></tr>
     <tr><td><code>.calendar-timegrid</code></td><td>Columns stay at least 7.5rem wide. The grid scrolls sideways, snaps one day at a time, and keeps the time gutter pinned.</td><td>—</td></tr>
     <tr><td><code>.calendar-agenda</code></td><td>Date heading becomes a full-width sticky bar; time moves above the title.</td><td>—</td></tr>
   </tbody>
@@ -1984,6 +1990,7 @@ order: 15.5
   --bs-calendar-event-padding-y: 0.125rem;
   --bs-calendar-event-border-width: 3px;
   --bs-calendar-event-border-radius: var(--bs-border-radius-sm);
+  --bs-calendar-event-title-min: 40%;                    // title's minimum share of a one-line chip
 }
 
 .calendar-month {

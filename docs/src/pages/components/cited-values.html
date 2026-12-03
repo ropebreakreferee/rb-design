@@ -67,20 +67,15 @@ order: 16.6
 <span class="cite-conflict">
   <span class="badge text-bg-warning">Conflict</span>
   <span class="visually-hidden">Sources disagree on the start time:</span>
-  <span class="cite-conflict-value">
-    <time datetime="2026-10-30T00:00:00Z">8:00 PM ET</time>
-    <span class="cite"><!-- sources for this value --></span>
-  </span>
+  <span class="cite-conflict-value"><time datetime="2026-10-30T00:00:00Z">8:00 PM ET</time><span class="cite"><!-- sources for this value --></span></span>
   <span class="cite-conflict-sep" aria-hidden="true">/</span>
-  <span class="cite-conflict-value">
-    <time datetime="2026-10-30T01:00:00Z">9:00 PM ET</time>
-    <span class="cite"><!-- sources for this value --></span>
-  </span>
+  <span class="cite-conflict-value"><time datetime="2026-10-30T01:00:00Z">9:00 PM ET</time><span class="cite"><!-- sources for this value --></span></span>
 </span>
 </x-code>
 <p>
   The row is an inline flex line with a 0.25rem row gap and a 0.375rem column gap. It wraps. Each
-  <code>.cite-conflict-value</code> keeps its text and its marker together.
+  <code>.cite-conflict-value</code> wraps like ordinary text, and its marker stays on the last line of the value
+  it cites. Put the <code>.cite</code> straight after the value, with no whitespace between them.
 </p>
 
 <h2 id="badges">Badges with citations</h2>
