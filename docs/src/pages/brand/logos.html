@@ -26,7 +26,7 @@ order: 3
     <strong>Square mark</strong>
     —
     <em>RB</em>
-    over the ring. Avatars, favicons, app icons, nav bars, any square chrome. ViewBox 480 × 480, with size-tuned
+    over the ring. Avatars, favicons, app icons, any square chrome. ViewBox 480 × 480, with size-tuned
     32 px and 16 px masters.
   </li>
   <li>
@@ -127,11 +127,15 @@ order: 3
 <p>
   Mono masters use
   <code>fill="currentColor"</code>
-  . The ropes and the apron stay separate shapes, and
+  . The ropes and the apron stay separate shapes. In
+  <code>rb-square-mono.svg</code>
+  and
+  <code>rb-banner-mono.svg</code>
+  ,
   <strong>.NET</strong>
   is knocked out of the apron with
   <code>evenodd</code>
-  , so a static file works. Generated silhouettes are
+  , so a static file works. The 16 and 32 px mono masters have a plain apron, like their colour versions. Generated silhouettes are
   <code>black</code>
   ,
   <code>black-on-white</code>
@@ -496,11 +500,11 @@ order: 3
   <code>rb-banner-mono.svg</code>
   , and the 16 and 32 px mono files) are static. Everything is
   <code>currentColor</code>
-  , and
+  . In the full-size masters
   <strong>.NET</strong>
   is knocked out of the apron with
   <code>evenodd</code>
-  . On a light background use the black silhouette. On dark chrome the colour mark sits on
+  ; the 16 and 32 px masters have a plain apron. On a light background use the black silhouette. On dark chrome the colour mark sits on
   <code>.bg-navy</code>
   .
 </p>
