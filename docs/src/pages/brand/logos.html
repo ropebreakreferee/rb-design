@@ -33,7 +33,7 @@ order: 3
     <strong>Banner mark</strong>
     —
     <em>ROPEBREAK</em>
-    over the ring. Page headers, og-images, marketing, 280 px wide and up. ViewBox 1400 × 480.
+    over the ring. Page headers, nav bars, og-images, marketing. ViewBox 1400 × 480.
   </li>
 </ul>
 <div class="bg-navy text-cream p-4 mb-4" data-bs-theme="dark">
@@ -88,7 +88,7 @@ order: 3
     <tr>
       <td><code>rb-banner.svg</code>, <code>rb-banner-mono.svg</code></td>
       <td class="stat">1400 × 480</td>
-      <td>Banners 280 px wide and up. Apron with .NET. Not stretched.</td>
+      <td>Banners at any size. Apron with .NET. Not stretched.</td>
     </tr>
     <tr>
       <td><code>rb-square-32.svg</code>, <code>rb-square-32-mono.svg</code></td>
@@ -224,12 +224,6 @@ order: 3
     <code>rb-square-16</code>
     : 16 px only.
   </li>
-  <li>
-    <code>rb-banner</code>
-    : 280 px wide, where
-    <code>u</code>
-    is 2 px. Below 280, use the square.
-  </li>
   <li>Silhouettes use the same minimums.</li>
 </ul>
 <p>
@@ -357,9 +351,9 @@ order: 3
   <code>rb-square-32</code>
   for 24–32 px,
   <code>rb-square-16</code>
-  at 16 px, and
+  at 16 px.
   <code>rb-banner</code>
-  from 280 px wide. The colour marks are for dark chrome. On a light background use the black silhouettes in
+  has one master for every size. The colour marks are for dark chrome. On a light background use the black silhouettes in
   <code>docs/src/assets/generated/</code>
   .
 </p>
@@ -446,11 +440,8 @@ order: 3
 
 <h2 id="responsive-swap">Responsive swap</h2>
 <p>
-  Below
-  <strong>280 px</strong>
-  wide the banner's
-  <strong>.NET</strong>
-  stops reading. Swap to the square mark instead of cropping the apron. Two ways to do it without a script.
+  To show the square mark instead of the banner on narrow screens, swap the file rather than cropping the apron. Two
+  ways to do it without a script.
 </p>
 <x-example title="&lt;picture&gt; — the browser picks the source">
   <div class="bg-navy p-3 d-inline-block" data-bs-theme="dark">
