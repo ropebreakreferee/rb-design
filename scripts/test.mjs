@@ -127,8 +127,23 @@ check(
     !/\nh4,[^{]*\{\s*font-family: var\(--bs-font-display\)/.test(css),
 );
 check(
-  "expanded sheet under 450 kB",
-  Buffer.byteLength(css) < 450 * 1024,
+  "ad slot rules and sizes",
+  /\.ad-slot \{/.test(css) &&
+    /\.ad-slot-frame \{/.test(css) &&
+    /\.ad-slot-banner \{\s*--bs-ad-slot-w: 320px;\s*--bs-ad-slot-h: 50px;/.test(css) &&
+    /\.ad-slot-rect \{\s*--bs-ad-slot-w: 300px;\s*--bs-ad-slot-h: 250px;/.test(css) &&
+    /--bs-ad-slot-w: 728px;/.test(css) &&
+    !/--bs-ad-slot-w: 970px;/.test(css),
+);
+check(
+  "ad slot hidden without scripting and in print, placeholders excepted",
+  /@media \(scripting: none\), print \{\s*\.ad-slot:not\(\.ad-slot-placeholder\) \{\s*display: none;/.test(
+    css,
+  ),
+);
+check(
+  "expanded sheet under 451 kB",
+  Buffer.byteLength(css) < 451 * 1024,
   `${(Buffer.byteLength(css) / 1024).toFixed(0)} kB`,
 );
 

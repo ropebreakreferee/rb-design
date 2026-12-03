@@ -348,6 +348,88 @@ check(
 check("print hides the marker", !(await citeBtn.isVisible()));
 await page.emulateMedia({ media: "screen" });
 
+console.log("ad slot");
+// This context runs with JavaScript enabled, so `scripting: none` does not apply.
+const jsCtx = await browser.newContext({ viewport: { width: 375, height: 900 } });
+const adPage = await jsCtx.newPage();
+await adPage.goto(`${site}/components/ad-slot.html`);
+const adSize = async (sel) => {
+  const b = await adPage.locator(`${sel} .ad-slot-frame`).first().boundingBox();
+  return `${Math.round(b.width)}x${Math.round(b.height)}`;
+};
+check(
+  "ad slot label text",
+  (await adPage.locator("#ad-slot-demo .ad-slot-label").innerText()).trim() === "Advertisement",
+);
+check(
+  "ad slot label is visible text above the frame",
+  await adPage.evaluate(() => {
+    const l = document.querySelector("#ad-slot-demo .ad-slot-label");
+    const f = document.querySelector("#ad-slot-demo .ad-slot-frame");
+    return l.offsetHeight > 0 && l.getBoundingClientRect().bottom <= f.getBoundingClientRect().top;
+  }),
+);
+for (const [cls, size] of [
+  ["banner", "320x50"],
+  ["rect", "300x250"],
+  ["large", "320x100"],
+]) {
+  check(
+    `ad slot ${cls} frame is ${size} at 375px`,
+    (await adSize(`.ad-slot-${cls}.ad-slot-placeholder`)) === size,
+    await adSize(`.ad-slot-${cls}.ad-slot-placeholder`),
+  );
+}
+await adPage.setViewportSize({ width: 1280, height: 900 });
+for (const [cls, size] of [
+  ["banner", "728x90"],
+  ["large", "728x90"],
+]) {
+  check(
+    `ad slot ${cls} frame is ${size} at 1280px`,
+    (await adSize(`.ad-slot-${cls}.ad-slot-placeholder`)) === size,
+    await adSize(`.ad-slot-${cls}.ad-slot-placeholder`),
+  );
+}
+check(
+  "empty and filled frames are the same size",
+  (await adPage.evaluate(() => {
+    const f = document.querySelector("#ad-slot-demo .ad-slot-frame");
+    const a = f.getBoundingClientRect();
+    const child = document.createElement("div");
+    child.style.cssText = "width:100%;height:100%";
+    f.append(child);
+    const b = f.getBoundingClientRect();
+    return a.width === b.width && a.height === b.height;
+  })) === true,
+);
+await adPage.setViewportSize({ width: 320, height: 900 });
+check(
+  "ad slot causes no horizontal overflow at 320px",
+  (await adPage.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  )) <= 0,
+);
+await adPage.setViewportSize({ width: 1280, height: 900 });
+check("ad slot is visible with JavaScript on", await adPage.locator("#ad-slot-demo").isVisible());
+await adPage.emulateMedia({ media: "print" });
+check("ad slot is hidden in print", !(await adPage.locator("#ad-slot-demo").isVisible()));
+check(
+  "placeholder slot stays visible in print",
+  await adPage.locator(".ad-slot-placeholder").first().isVisible(),
+);
+await adPage.emulateMedia({ media: "screen" });
+await jsCtx.close();
+await page.goto(`${site}/components/ad-slot.html`);
+check(
+  "ad slot is hidden with JavaScript disabled",
+  !(await page.locator("#ad-slot-demo").isVisible()),
+);
+check(
+  "placeholder slot stays visible with JavaScript disabled",
+  await page.locator(".ad-slot-placeholder").first().isVisible(),
+);
+
 console.log("popover hygiene");
 await page.goto(`${site}/components/popovers.html`);
 check("closed popovers are display:none", !(await page.locator("#popovers-demo").isVisible()));

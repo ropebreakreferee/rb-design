@@ -1,0 +1,91 @@
+// Ad slot — the reserved box an advertisement loads into later. No ad code here.
+//
+//   <aside class="ad-slot ad-slot-banner" aria-label="Advertisement">
+//     <span class="ad-slot-label">Advertisement</span>
+//     <div class="ad-slot-frame"><!-- the ad loads here --></div>
+//   </aside>
+//
+// - The frame has the creative's exact size before anything loads, so the
+//   slot is the same size empty or filled: no layout shift.
+// - Sizes: `-banner` 320×50 (728×90 from md), `-rect` 300×250,
+//   `-large` 320×100 (728×90 from md).
+// - The frame never shrinks: an ad does not scale. Give the slot a container at
+//   least as wide as its frame; on a phone that means edge to edge, outside
+//   any padded container.
+// - True neutral greys on purpose: the slot must not look like site content.
+// - Hidden without scripting and in print. `.ad-slot-placeholder` is for
+//   mockups: it stays visible and fills the frame with grey stripes.
+
+$ad-slot-color: #666 !default;
+$ad-slot-color-dark: #b3b3b3 !default;
+
+.ad-slot {
+  --#{$prefix}ad-slot-color: #{$ad-slot-color};
+  --#{$prefix}ad-slot-margin-y: #{$spacer};
+
+  width: fit-content;
+  max-width: 100%;
+  margin: var(--#{$prefix}ad-slot-margin-y) auto;
+}
+
+@include color-mode(dark) {
+  .ad-slot {
+    --#{$prefix}ad-slot-color: #{$ad-slot-color-dark};
+  }
+}
+
+.ad-slot-label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--#{$prefix}ad-slot-color);
+  text-align: center;
+}
+
+.ad-slot-frame {
+  width: var(--#{$prefix}ad-slot-w);
+  height: var(--#{$prefix}ad-slot-h);
+  overflow: hidden;
+  border: 1px solid var(--#{$prefix}ad-slot-color);
+}
+
+.ad-slot-banner {
+  --#{$prefix}ad-slot-w: 320px;
+  --#{$prefix}ad-slot-h: 50px;
+}
+
+.ad-slot-rect {
+  --#{$prefix}ad-slot-w: 300px;
+  --#{$prefix}ad-slot-h: 250px;
+}
+
+.ad-slot-large {
+  --#{$prefix}ad-slot-w: 320px;
+  --#{$prefix}ad-slot-h: 100px;
+}
+
+@include media-breakpoint-up(md) {
+  .ad-slot-banner,
+  .ad-slot-large {
+    --#{$prefix}ad-slot-w: 728px;
+    --#{$prefix}ad-slot-h: 90px;
+  }
+}
+
+.ad-slot-placeholder .ad-slot-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--#{$prefix}ad-slot-color);
+  background: repeating-linear-gradient(
+    45deg,
+    color-mix(in srgb, var(--#{$prefix}ad-slot-color) 25%, transparent) 0 8px,
+    transparent 8px 16px
+  );
+}
+
+@media (scripting: none), print {
+  .ad-slot:not(.ad-slot-placeholder) {
+    display: none;
+  }
+}

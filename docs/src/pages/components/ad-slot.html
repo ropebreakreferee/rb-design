@@ -1,0 +1,114 @@
+<!--
+title: Ad slot
+description: The reserved, labeled box an advertisement loads into, at a fixed size so the page never shifts.
+section: Components
+order: 16.7
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  An ad slot is the reserved box an advertisement will load into later. The theme ships the box only. It has no
+  ad code, makes no network request and uses no script.
+</p>
+<x-code lang="html">
+<aside class="ad-slot ad-slot-banner" aria-label="Advertisement">
+  <span class="ad-slot-label">Advertisement</span>
+  <div class="ad-slot-frame"><!-- the ad loads here --></div>
+</aside>
+</x-code>
+
+<h2 id="rules">Rules</h2>
+<ul>
+  <li>
+    The frame has the exact size of the creative before anything loads. The slot is the same size empty or
+    filled, so nothing moves.
+  </li>
+  <li>
+    The label <strong>Advertisement</strong> is real, visible text above the frame. Its wording does not change.
+  </li>
+  <li>
+    The slot uses neutral greys, a thin border and no shadow, so it does not look like site content.
+  </li>
+  <li>The slot is hidden without JavaScript and in print. A visitor sees no ad and no empty box.</li>
+  <li>
+    Never place a slot above what the visitor came for. Never place one inside a table, a chart or a card of
+    matches, or between a value and its sources.
+  </li>
+</ul>
+<p>
+  Placement is the template's job. The slot is centered in its container and takes its vertical margin from
+  <code>--bs-ad-slot-margin-y</code>.
+</p>
+
+<h2 id="sizes">Sizes</h2>
+<p>The frame size comes from one modifier on <code>.ad-slot</code>.</p>
+<ul>
+  <li><code>.ad-slot-banner</code>: 320×50. From the <code>md</code> breakpoint up, 728×90.</li>
+  <li><code>.ad-slot-rect</code>: 300×250 at every width.</li>
+  <li>
+    <code>.ad-slot-large</code>: 320×100. From <code>md</code>, 728×90.
+  </li>
+</ul>
+<p>
+  The frame never shrinks, because an ad does not scale. Give the slot a container at least as wide as its frame. On a
+  phone the 320-wide sizes run edge to edge, so place them outside any padded container.
+</p>
+
+<h2 id="placeholder">Placeholder</h2>
+<p>
+  For mockups, add <code>.ad-slot-placeholder</code>. It fills the frame with grey stripes and centers any text
+  in it. Write the size as text. A placeholder stays visible without JavaScript and in print, so a mockup can
+  be read as a static page.
+</p>
+
+<h3 id="banner">Banner</h3>
+<x-example>
+  <aside class="ad-slot ad-slot-banner ad-slot-placeholder" aria-label="Advertisement">
+    <span class="ad-slot-label">Advertisement</span>
+    <div class="ad-slot-frame">320 × 50 (728 × 90 from md)</div>
+  </aside>
+</x-example>
+<x-code lang="html">
+<aside class="ad-slot ad-slot-banner ad-slot-placeholder" aria-label="Advertisement">
+  <span class="ad-slot-label">Advertisement</span>
+  <div class="ad-slot-frame">320 × 50</div>
+</aside>
+</x-code>
+
+<h3 id="rect">Rectangle</h3>
+<x-example>
+  <aside class="ad-slot ad-slot-rect ad-slot-placeholder" aria-label="Advertisement">
+    <span class="ad-slot-label">Advertisement</span>
+    <div class="ad-slot-frame">300 × 250</div>
+  </aside>
+</x-example>
+
+<h3 id="large">Large</h3>
+<x-example>
+  <aside class="ad-slot ad-slot-large ad-slot-placeholder" aria-label="Advertisement">
+    <span class="ad-slot-label">Advertisement</span>
+    <div class="ad-slot-frame">320 × 100 (728 × 90 from md)</div>
+  </aside>
+</x-example>
+
+<h2 id="empty">Empty slot</h2>
+<p>
+  Without <code>.ad-slot-placeholder</code> the slot is the real thing: an empty labeled box that the ad fills.
+  It is hidden when scripting is off and in print, so you will not see it in a printed copy of this page.
+</p>
+<x-example>
+  <aside class="ad-slot ad-slot-banner" id="ad-slot-demo" aria-label="Advertisement">
+    <span class="ad-slot-label">Advertisement</span>
+    <div class="ad-slot-frame"></div>
+  </aside>
+  <aside class="ad-slot ad-slot-rect" id="ad-slot-demo-filled" aria-label="Advertisement">
+    <span class="ad-slot-label">Advertisement</span>
+    <div class="ad-slot-frame"><div class="h-100 w-100"></div></div>
+  </aside>
+</x-example>
+
+<x-callout type="info">
+  The server leaves the slot out for members, operators, test agents and regions without ads. In those cases
+  the markup is not on the page at all.
+</x-callout>
