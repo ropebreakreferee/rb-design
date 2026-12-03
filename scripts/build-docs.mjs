@@ -266,7 +266,8 @@ function layout(page, content) {
 <meta name="color-scheme" content="light dark">
 <title>${escapeHtml(page.title)} · rb-bootstrap</title>
 <meta name="description" content="${escapeHtml(page.description)}">
-<link rel="icon" href="${prefix}assets/favicon.png">
+<link rel="icon" href="${prefix}assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${prefix}assets/icons/favicon-32.png" sizes="32x32">
 <link rel="stylesheet" href="${prefix}assets/rb-bootstrap.css">
 <link rel="stylesheet" href="${prefix}assets/docs.css">
 </head>
@@ -331,6 +332,9 @@ if (!existsSync(cssSrc)) throw new Error("dist/rb-bootstrap.css missing — run 
 cpSync(cssSrc, join(outDir, "assets/rb-bootstrap.css"));
 cpSync(join(root, "dist/rb-bootstrap.min.css"), join(outDir, "assets/rb-bootstrap.min.css"));
 cpSync(join(root, "fonts"), join(outDir, "assets/fonts"), { recursive: true });
+for (const icon of ["favicon.svg", "favicon-32.png"]) {
+  cpSync(join(root, "assets/icons", icon), join(outDir, "assets/icons", icon));
+}
 
 for (const page of pages) {
   exampleCounter = 0;
