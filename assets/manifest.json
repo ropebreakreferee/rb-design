@@ -5,7 +5,7 @@
   "docs/src/assets/rb-banner.svg": "293d961135a19fc8",
   "docs/src/assets/rb-square-16.svg": "d9b34537eecbdf66",
   "docs/src/assets/rb-square-16-mono.svg": "fd6f13e74def9936",
-  "docs/src/assets/rb-square-32-mono.svg": "687f594320a9ece0",
+  "docs/src/assets/rb-square-32-mono.svg": "fb75f5ad718b1782",
   "docs/src/assets/rb-banner-mono.svg": "e2e21b2aef056f70",
   "docs/src/assets/rb-square.svg": "5f60b448ebdf29e3",
   "docs/src/assets/rb-square-mono.svg": "56976e7eb3e2a606",
@@ -304,11 +304,11 @@
   },
   "docs/src/assets/generated/rb-square-32-black-on-white.svg": {
    "from": "rb-square-32-mono.svg",
-   "sha": "67f9569f36bd9b47"
+   "sha": "1aea52ceacaf4a2d"
   },
   "docs/src/assets/generated/rb-square-32-black.svg": {
    "from": "rb-square-32-mono.svg",
-   "sha": "a04aff60030f16fd"
+   "sha": "6ec2b6e7ff6a5c58"
   },
   "docs/src/assets/generated/rb-square-32-dark.svg": {
    "from": "rb-square-32.svg",
@@ -316,11 +316,11 @@
   },
   "docs/src/assets/generated/rb-square-32-white-on-black.svg": {
    "from": "rb-square-32-mono.svg",
-   "sha": "b56c2bfc33122473"
+   "sha": "bec8b42959c916aa"
   },
   "docs/src/assets/generated/rb-square-32-white.svg": {
    "from": "rb-square-32-mono.svg",
-   "sha": "47f3159e47eef0e9"
+   "sha": "ee7c27e14e4a8ed7"
   },
   "docs/src/assets/generated/rb-square-black-on-white.svg": {
    "from": "rb-square-mono.svg",
