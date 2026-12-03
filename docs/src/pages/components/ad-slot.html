@@ -13,7 +13,7 @@ order: 10.5
 </p>
 <ul>
   <li><strong>Reserved:</strong> the frame has the exact size of its creative before the ad loads. The box is the same size empty or full, so the page never jumps.</li>
-  <li><strong>Labeled:</strong> every slot shows the word "Advertisement" as real text. The slot uses neutral colours and the system font, so it looks unlike site content. It has no gold, no display font and no brand motif.</li>
+  <li><strong>Labeled:</strong> every slot shows the word "Advertisement" as real text. The slot uses true greys and the system font, so it looks unlike site content. The theme's own greys are tinted cream and navy, and the slot does not use them. It has no gold, no display font and no brand motif.</li>
   <li><strong>JavaScript only:</strong> ads load with script. Without JavaScript the slot is <code>display: none</code>. The page shows no ad and no empty box.</li>
   <li><strong>Omitted by the server:</strong> the server leaves the slot out of the page for members, operators, test agents and regions where ads are not served. Do not hide it with CSS for those cases.</li>
   <li><strong>Print:</strong> the slot is hidden.</li>
@@ -99,9 +99,9 @@ order: 10.5
 <x-code lang="scss">
 .ad-slot {
   --bs-ad-slot-margin-y: 2rem;                              // space above and below
-  --bs-ad-slot-label-color: var(--bs-secondary-color);
-  --bs-ad-slot-frame-bg: var(--bs-tertiary-bg);
-  --bs-ad-slot-border-color: var(--bs-border-color);
+  --bs-ad-slot-label-color: #555;
+  --bs-ad-slot-frame-bg: #ececec;
+  --bs-ad-slot-border-color: #8c8c8c;
   --bs-ad-slot-width: 320px;                                // set by the size modifier
   --bs-ad-slot-height: 50px;
 }
