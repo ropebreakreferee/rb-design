@@ -242,14 +242,6 @@ def build_campaign(o, M):
         o.other(f"assets/social/campaign/{name}.jpg", lambda p, im=rgb: im.save(p, quality=92, subsampling=0), srcs)
 
 # ---------------------------------------------------------------- manifest / check
-# Pre-existing theme marks. They are not v3 masters, and --check must not treat them as stale.
-LEGACY_MARKS = {
-    "docs/src/assets/rb-mark.svg",
-    "docs/src/assets/rb-mark-compact.svg",
-    "docs/src/assets/ropebreak-banner.svg",
-    "docs/src/assets/ropebreak-banner-compact.svg",
-}
-
 def masters_hash():
     hs = {}
     for dp, _, fs in os.walk(SRC):
@@ -258,7 +250,6 @@ def masters_hash():
             if f.endswith(".svg"):
                 p = os.path.join(dp, f)
                 rel = os.path.relpath(p, ROOT)
-                if rel in LEGACY_MARKS: continue
                 hs[rel] = sha(open(p, "rb").read())
     for p in ("assets/source/arena-1500x500.jpg", "scripts/build-logos.py"):
         hs[p] = sha(open(os.path.join(ROOT, p), "rb").read())

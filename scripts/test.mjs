@@ -176,6 +176,17 @@ for (const f of htmlFiles) {
     emptyExamples.push(relative(site, f));
 }
 check("no <script> tags anywhere", scripts.length === 0, scripts.slice(0, 5).join(", "));
+const legacyMarks = htmlFiles.filter((f) =>
+  /(rb-mark(-compact)?|ropebreak-banner(-compact)?)\.svg|favicon\.png/.test(
+    readFileSync(f, "utf8"),
+  ),
+);
+check(
+  "docs use only the v3 marks (originals retired)",
+  legacyMarks.length === 0,
+  legacyMarks.map((f) => relative(site, f)).join(", "),
+);
+check("docs favicon is the generated v3 icon", existsSync(join(site, "assets/favicon.svg")));
 check("no broken internal links or anchors", broken.length === 0, broken.slice(0, 8).join("; "));
 check("no empty examples", emptyExamples.length === 0, emptyExamples.join(", "));
 
