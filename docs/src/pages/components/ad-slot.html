@@ -1,0 +1,113 @@
+<!--
+title: Ad slot
+description: The reserved, labeled box an ad loads into. It holds its size before the ad arrives and is hidden without JavaScript.
+section: Components
+order: 10.5
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  An <code>.ad-slot</code> is the box an ad will load into. It does not load anything itself. Ad code is a
+  separate piece of work. This component only reserves the space and labels it.
+</p>
+<ul>
+  <li><strong>Reserved:</strong> the frame has the exact size of its creative before the ad loads. The box is the same size empty or full, so the page never jumps.</li>
+  <li><strong>Labeled:</strong> every slot shows the word "Advertisement" as real text. The slot uses neutral colours and the system font, so it looks unlike site content. It has no gold, no display font and no brand motif.</li>
+  <li><strong>JavaScript only:</strong> ads load with script. Without JavaScript the slot is <code>display: none</code>. The page shows no ad and no empty box.</li>
+  <li><strong>Omitted by the server:</strong> the server leaves the slot out of the page for members, operators, test agents and regions where ads are not served. Do not hide it with CSS for those cases.</li>
+  <li><strong>Print:</strong> the slot is hidden.</li>
+</ul>
+<x-callout type="info">
+  The slot is never wider than its container. On a 320px screen it never causes horizontal scroll. The
+  frame clips anything larger than its size.
+</x-callout>
+<p>
+  The examples below are visible because your browser has JavaScript on. With it off, they are hidden.
+</p>
+
+<h2 id="sizes">Sizes</h2>
+<p>Each size modifier reserves one creative size. The frame is centred in the slot.</p>
+<h3 id="banner">Banner</h3>
+<p>320 × 50 below the <code>md</code> breakpoint. 728 × 90 from <code>md</code> up.</p>
+<x-example class="px-0" title="Banner, empty">
+  <aside class="ad-slot ad-slot-banner" aria-label="Advertisement"><span class="ad-slot-label">Advertisement</span><div class="ad-slot-frame"></div></aside>
+</x-example>
+<x-example class="px-0" title="Banner, with a placeholder">
+  <aside class="ad-slot ad-slot-banner" aria-label="Advertisement"><span class="ad-slot-label">Advertisement</span><div class="ad-slot-frame"><div class="ad-slot-placeholder">320 × 50</div></div></aside>
+</x-example>
+
+<h3 id="rect">Rectangle</h3>
+<p>300 × 250 at every width.</p>
+<x-example class="px-0" title="Rectangle, empty">
+  <aside class="ad-slot ad-slot-rect" aria-label="Advertisement"><span class="ad-slot-label">Advertisement</span><div class="ad-slot-frame"></div></aside>
+</x-example>
+<x-example class="px-0" title="Rectangle, with a placeholder">
+  <aside class="ad-slot ad-slot-rect" aria-label="Advertisement"><span class="ad-slot-label">Advertisement</span><div class="ad-slot-frame"><div class="ad-slot-placeholder">300 × 250</div></div></aside>
+</x-example>
+
+<h3 id="large">Large</h3>
+<p>320 × 100 below <code>md</code>. 728 × 90 from <code>md</code> to <code>lg</code>. 970 × 250 from <code>lg</code> up.</p>
+<x-example class="px-0" title="Large, empty">
+  <aside class="ad-slot ad-slot-large" aria-label="Advertisement"><span class="ad-slot-label">Advertisement</span><div class="ad-slot-frame"></div></aside>
+</x-example>
+<x-example class="px-0" title="Large, with a placeholder">
+  <aside class="ad-slot ad-slot-large" aria-label="Advertisement"><span class="ad-slot-label">Advertisement</span><div class="ad-slot-frame"><div class="ad-slot-placeholder">320 × 100</div></div></aside>
+</x-example>
+
+<h2 id="in-context">In context</h2>
+<p>The slot has space above and below, so it stays apart from the text around it.</p>
+<x-example title="Between two paragraphs">
+  <h3 class="h5">Section heading</h3>
+  <p>Body text. Body text. Body text. Body text. Body text. Body text.</p>
+  <aside class="ad-slot ad-slot-banner" aria-label="Advertisement"><span class="ad-slot-label">Advertisement</span><div class="ad-slot-frame"><div class="ad-slot-placeholder">320 × 50</div></div></aside>
+  <p>Body text. Body text. Body text. Body text. Body text. Body text.</p>
+</x-example>
+
+<h2 id="markup">Markup</h2>
+<x-code lang="html">
+<aside class="ad-slot ad-slot-banner" aria-label="Advertisement">
+  <span class="ad-slot-label">Advertisement</span>
+  <div class="ad-slot-frame"><!-- creative --></div>
+</aside>
+</x-code>
+<p>
+  Use one of <code>.ad-slot-banner</code>, <code>.ad-slot-rect</code> or <code>.ad-slot-large</code>.
+  The label must stay in the markup as text. Do not replace it with CSS <code>content</code>.
+</p>
+
+<h3 id="placeholder">Placeholder</h3>
+<p>
+  <code>.ad-slot-placeholder</code> fills the frame with a neutral box. Put the size in it as text. It is
+  for mockups only. Do not ship it in production pages.
+</p>
+<x-code lang="html">
+<div class="ad-slot-frame"><div class="ad-slot-placeholder">320 × 50</div></div>
+</x-code>
+
+<h2 id="accessibility">Accessibility</h2>
+<ul>
+  <li>The slot is an <code>&lt;aside&gt;</code> with <code>aria-label="Advertisement"</code>. The visible label says the same thing, so a reader always knows it is an ad.</li>
+  <li>The label text meets WCAG AA contrast (4.5:1) in light and dark.</li>
+  <li>The slot's own chrome has nothing interactive: no links, no buttons, no focus stops. The creative inside is the only thing that can be.</li>
+  <li>Nothing is fixed-position. The slot scrolls with the page and never covers content.</li>
+  <li>The space is reserved, so content does not shift when the ad loads.</li>
+  <li>Without JavaScript, nothing renders: no ad, no empty box and no stray label.</li>
+</ul>
+
+<h2 id="css-variables">CSS variables</h2>
+<x-code lang="scss">
+.ad-slot {
+  --bs-ad-slot-margin-y: 2rem;                              // space above and below
+  --bs-ad-slot-label-color: var(--bs-secondary-color);
+  --bs-ad-slot-frame-bg: var(--bs-tertiary-bg);
+  --bs-ad-slot-border-color: var(--bs-border-color);
+  --bs-ad-slot-width: 320px;                                // set by the size modifier
+  --bs-ad-slot-height: 50px;
+}
+</x-code>
+
+<h2 id="sass">Sass</h2>
+<x-code lang="scss">
+$ad-slot-label-size: 0.75rem !default;   // the "Advertisement" label
+</x-code>

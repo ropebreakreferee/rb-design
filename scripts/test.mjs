@@ -115,6 +115,15 @@ check(
     css,
   ),
 );
+check(
+  "ad slot is hidden without scripting and in print",
+  /@media \(scripting: none\) \{\s*\.ad-slot \{\s*display: none;/.test(css) &&
+    /@media print \{\s*\.ad-slot \{\s*display: none;/.test(css),
+);
+check(
+  "ad slot sizes reserve their creative",
+  /\.ad-slot-rect \{[^}]*--bs-ad-slot-width: 300px;[^}]*--bs-ad-slot-height: 250px;/.test(css),
+);
 check("native validation :user-invalid", /\.form-control:user-invalid \{/.test(css));
 check(
   "separate rule for :user-invalid (no selector-list poisoning)",
@@ -127,8 +136,8 @@ check(
     !/\nh4,[^{]*\{\s*font-family: var\(--bs-font-display\)/.test(css),
 );
 check(
-  "expanded sheet under 450 kB",
-  Buffer.byteLength(css) < 450 * 1024,
+  "expanded sheet under 452 kB",
+  Buffer.byteLength(css) < 452 * 1024,
   `${(Buffer.byteLength(css) / 1024).toFixed(0)} kB`,
 );
 
@@ -190,6 +199,7 @@ const required = [
   "forms/overview",
   "forms/validation",
   "components/accordion",
+  "components/ad-slot",
   "components/alerts",
   "components/badge",
   "components/breadcrumb",

@@ -1,0 +1,110 @@
+// Ad slot — the reserved, labeled box an ad loads into.
+//
+//   <aside class="ad-slot ad-slot-banner" aria-label="Advertisement">
+//     <span class="ad-slot-label">Advertisement</span>
+//     <div class="ad-slot-frame"><!-- creative --></div>
+//   </aside>
+//
+// - Reserved: the frame has the creative's exact size before anything loads,
+//   so the page never jumps. Empty or full, the box is the same size.
+// - Labeled: the label is real text. The slot uses neutral body tokens and the
+//   system sans only: no gold, no navy accents, no display font, no motif.
+// - JavaScript only: ads load with script. Without it the slot is hidden, so
+//   there is no ad and no empty box. The server omits the slot for members,
+//   operators, test agents and regions without ads.
+// - Nothing interactive in the slot's own chrome, and nothing fixed-position.
+
+$ad-slot-label-size: 0.75rem !default;
+
+.ad-slot {
+  --#{$prefix}ad-slot-margin-y: #{$spacer * 2};
+  --#{$prefix}ad-slot-label-color: var(--#{$prefix}secondary-color);
+  --#{$prefix}ad-slot-frame-bg: var(--#{$prefix}tertiary-bg);
+  --#{$prefix}ad-slot-border-color: var(--#{$prefix}border-color);
+  --#{$prefix}ad-slot-width: 320px;
+  --#{$prefix}ad-slot-height: 50px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.25rem;
+  margin: var(--#{$prefix}ad-slot-margin-y) auto;
+  font: #{$font-size-sm}/ 1.2 var(--#{$prefix}font-sans-serif);
+  border: var(--#{$prefix}border-width) dashed var(--#{$prefix}ad-slot-border-color);
+}
+
+.ad-slot-label {
+  font-size: $ad-slot-label-size;
+  color: var(--#{$prefix}ad-slot-label-color);
+}
+
+.ad-slot-frame {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--#{$prefix}ad-slot-width);
+  max-width: 100%;
+  height: var(--#{$prefix}ad-slot-height);
+  overflow: hidden;
+  background-color: var(--#{$prefix}ad-slot-frame-bg);
+}
+
+// ---------- sizes ---------------------------------------------------------------
+
+.ad-slot-banner {
+  @include media-breakpoint-up(md) {
+    --#{$prefix}ad-slot-width: 728px;
+    --#{$prefix}ad-slot-height: 90px;
+  }
+}
+
+.ad-slot-rect {
+  --#{$prefix}ad-slot-width: 300px;
+  --#{$prefix}ad-slot-height: 250px;
+}
+
+.ad-slot-large {
+  --#{$prefix}ad-slot-width: 320px;
+  --#{$prefix}ad-slot-height: 100px;
+
+  @include media-breakpoint-up(md) {
+    --#{$prefix}ad-slot-width: 728px;
+    --#{$prefix}ad-slot-height: 90px;
+  }
+
+  @include media-breakpoint-up(lg) {
+    --#{$prefix}ad-slot-width: 970px;
+    --#{$prefix}ad-slot-height: 250px;
+  }
+}
+
+// ---------- placeholder (for mockups only) ---------------------------------------
+//
+//   <div class="ad-slot-frame"><div class="ad-slot-placeholder">320 × 50</div></div>
+
+.ad-slot-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--#{$prefix}body-color);
+  background-color: var(--#{$prefix}secondary-bg);
+}
+
+// ---------- no JavaScript, print -------------------------------------------------
+
+@media (scripting: none) {
+  .ad-slot {
+    display: none;
+  }
+}
+
+@media print {
+  .ad-slot {
+    display: none;
+  }
+}

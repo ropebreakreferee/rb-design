@@ -348,6 +348,66 @@ check(
 check("print hides the marker", !(await citeBtn.isVisible()));
 await page.emulateMedia({ media: "screen" });
 
+console.log("ad slot");
+// The shared context has JavaScript off, which is the case under test for the
+// last checks. The visible checks need a context with it on.
+const adCtx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+const adPage = await adCtx.newPage();
+const adUrl = `${site}/components/ad-slot.html`;
+const adBox = (sel) =>
+  adPage
+    .locator(sel)
+    .first()
+    .evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return { w: Math.round(r.width), h: Math.round(r.height) };
+    });
+const banners = ".docs-example .ad-slot-banner";
+await adPage.goto(adUrl);
+const adLabel = adPage.locator(`${banners} .ad-slot-label`).first();
+check("label is visible", await adLabel.isVisible());
+check("label reads Advertisement", (await adLabel.innerText()).trim() === "Advertisement");
+const emptyBox = await adPage.locator(banners).nth(0).boundingBox();
+const filledBox = await adPage.locator(banners).nth(1).boundingBox();
+check(
+  "empty and filled banner slots have the same size",
+  emptyBox.height === filledBox.height && emptyBox.width === filledBox.width,
+  `${JSON.stringify(emptyBox)} vs ${JSON.stringify(filledBox)}`,
+);
+const rectFrame = await adBox(".docs-example .ad-slot-rect .ad-slot-frame");
+check(
+  "rect frame is 300x250",
+  rectFrame.w === 300 && rectFrame.h === 250,
+  JSON.stringify(rectFrame),
+);
+check(
+  "banner frame is 728x90 at 1280px",
+  JSON.stringify(await adBox(`${banners} .ad-slot-frame`)) === '{"w":728,"h":90}',
+);
+await adPage.setViewportSize({ width: 375, height: 900 });
+const phoneFrame = await adBox(`${banners} .ad-slot-frame`);
+check(
+  "banner frame is 320x50 at 375px",
+  phoneFrame.w === 320 && phoneFrame.h === 50,
+  JSON.stringify(phoneFrame),
+);
+await adPage.setViewportSize({ width: 320, height: 900 });
+const adOverflow = await adPage.evaluate(
+  () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+);
+check("no horizontal overflow at 320px with ad slots", adOverflow <= 0, `${adOverflow}px`);
+await adPage.emulateMedia({ media: "print" });
+check("print hides the slot", !(await adLabel.isVisible()));
+await adCtx.close();
+await page.goto(adUrl);
+check(
+  "slot is display:none with JavaScript off",
+  (await page
+    .locator(`${banners}`)
+    .first()
+    .evaluate((el) => getComputedStyle(el).display)) === "none",
+);
+
 console.log("popover hygiene");
 await page.goto(`${site}/components/popovers.html`);
 check("closed popovers are display:none", !(await page.locator("#popovers-demo").isVisible()));
