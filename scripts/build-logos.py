@@ -245,9 +245,7 @@ def build_campaign(o, M):
 # Pre-existing theme marks. They are not v3 masters, and --check must not treat them as stale.
 LEGACY_MARKS = {
     "docs/src/assets/rb-mark.svg",
-    "docs/src/assets/rb-mark-compact.svg",
     "docs/src/assets/ropebreak-banner.svg",
-    "docs/src/assets/ropebreak-banner-compact.svg",
 }
 
 def masters_hash():
