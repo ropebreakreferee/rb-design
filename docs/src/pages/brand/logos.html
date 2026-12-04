@@ -26,29 +26,29 @@ order: 3
     <strong>Square mark</strong>
     —
     <em>RB</em>
-    over the ring. Avatars, favicons, app icons, any square chrome. ViewBox 200 × 200.
+    over the ring. Avatars, favicons, app icons, nav bars, any square chrome. ViewBox 480 × 480.
   </li>
   <li>
     <strong>Banner mark</strong>
     —
     <em>ROPEBREAK</em>
-    over the ring. Page headers, og-images, marketing. ViewBox 540 × 180.
+    over the ring. Page headers, og-images, marketing, 280 px wide and up. ViewBox 1400 × 480.
   </li>
 </ul>
 <div class="row g-4 align-items-end mb-4">
   <div class="col-6 col-md-4 text-center">
-    <img src="../assets/rb-mark.svg" alt="RB square mark with .NET apron" class="img-fluid" width="160" height="160" />
-    <p class="small stat mt-2 mb-0">rb-mark.svg</p>
+    <img src="../assets/rb-square.svg" alt="RB square mark with .NET apron" class="img-fluid" width="160" height="160" />
+    <p class="small stat mt-2 mb-0">rb-square.svg</p>
   </div>
   <div class="col-md-8 text-center">
     <img
-      src="../assets/ropebreak-banner.svg"
+      src="../assets/rb-banner.svg"
       alt="ROPEBREAK banner mark with .NET apron"
       class="img-fluid"
       width="420"
-      height="140"
+      height="144"
     />
-    <p class="small stat mt-2 mb-0">ropebreak-banner.svg</p>
+    <p class="small stat mt-2 mb-0">rb-banner.svg</p>
   </div>
 </div>
 
@@ -354,133 +354,132 @@ order: 3
 
 <h2 id="usage">Usage</h2>
 <p>
-  These two files are the original marks. New work uses
-  <a href="#approved-v3">v3</a>
-  . Do not crop the apron off a new mark.
+  Pick the file by size and by the ground it sits on. Colour marks go on dark grounds such as
+  <code>.bg-navy</code>
+  ; on a light ground use the black silhouette. Silhouettes are under
+  <code>docs/src/assets/generated/</code>
+  . Do not crop the apron off a mark.
 </p>
 <table class="table align-middle">
   <thead>
     <tr>
-      <th scope="col">File</th>
-      <th scope="col">ViewBox</th>
-      <th scope="col">Use</th>
+      <th scope="col">Size</th>
+      <th scope="col">Dark ground</th>
+      <th scope="col">Light ground</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>rb-mark.svg</code></td>
-      <td class="stat">200 × 200</td>
-      <td>Square, full apron. Avatars and app icons ≥ 96 px.</td>
+      <td>Square, 48 px and up</td>
+      <td><code>rb-square.svg</code></td>
+      <td><code>generated/rb-square-black.svg</code></td>
     </tr>
     <tr>
-      <td><code>ropebreak-banner.svg</code></td>
-      <td class="stat">540 × 180</td>
-      <td>Wide, full apron. Page headers and heroes ≥ 250 px wide.</td>
+      <td>Square, 24–32 px</td>
+      <td><code>rb-square-32.svg</code></td>
+      <td><code>generated/rb-square-32-black.svg</code></td>
+    </tr>
+    <tr>
+      <td>Square, 16 px</td>
+      <td><code>rb-square-16.svg</code></td>
+      <td><code>generated/rb-square-16-black.svg</code></td>
+    </tr>
+    <tr>
+      <td>Banner, 280 px wide and up</td>
+      <td><code>rb-banner.svg</code></td>
+      <td><code>generated/rb-banner-black.svg</code></td>
     </tr>
   </tbody>
 </table>
 <p>
-  Both are colour marks using the heritage palette directly: navy
-  <code>#0a1b3d</code>
-  , the gold ramp
-  <code>#e6c769 → #d4af37 → #b8941f</code>
-  , red ropes
-  <code>#b3261e</code>
-  . The wordmark is set in Big Shoulders Display 800, which the theme stylesheet already loads. Renderers without the
-  font fall back to system sans with a slight shape change.
+  Under 280 px wide there is no banner. Use the square mark and set the name beside it in text, as in the
+  <a href="../components/navbar.html">navbar</a>
+  examples.
 </p>
 
 <h2 id="at-size">At size, on light and dark</h2>
 <p>
-  The marks carry their own colour, so they sit on either mode without changes. The apron's
-  <strong>.NET</strong>
-  is the first thing to go as the mark shrinks. Watch where it stops reading.
+  Each size uses its own master: the 480 master from 48 px up, the 32 px master at 24–32 px, and the hand-hinted 16 px
+  master at 16. The colour marks sit on dark grounds; light grounds take the black silhouette. The banner stops at 280
+  px wide.
 </p>
-<x-example title="Square marks — light">
+<x-example title="Square marks — light, black silhouette">
   <div class="bg-body text-body p-4 d-flex flex-wrap align-items-end gap-5" data-bs-theme="light">
     <div class="text-center">
-      <img src="../assets/rb-mark.svg" alt="" width="128" height="128" />
+      <img src="../assets/generated/rb-square-black.svg" alt="" width="128" height="128" />
       <p class="stat small mb-0">128</p>
     </div>
     <div class="text-center">
-      <img src="../assets/rb-mark.svg" alt="" width="96" height="96" />
+      <img src="../assets/generated/rb-square-black.svg" alt="" width="96" height="96" />
       <p class="stat small mb-0">96</p>
     </div>
     <div class="text-center">
-      <img src="../assets/rb-mark.svg" alt="" width="64" height="64" />
-      <p class="stat small mb-0">64</p>
+      <img src="../assets/generated/rb-square-black.svg" alt="" width="48" height="48" />
+      <p class="stat small mb-0">48</p>
     </div>
     <div class="text-center">
-      <img src="../assets/rb-mark.svg" alt="" width="32" height="32" />
+      <img src="../assets/generated/rb-square-32-black.svg" alt="" width="32" height="32" />
       <p class="stat small mb-0">32</p>
     </div>
     <div class="text-center">
-      <img src="../assets/rb-mark.svg" alt="" width="16" height="16" />
+      <img src="../assets/generated/rb-square-32-black.svg" alt="" width="24" height="24" />
+      <p class="stat small mb-0">24</p>
+    </div>
+    <div class="text-center">
+      <img src="../assets/generated/rb-square-16-black.svg" alt="" width="16" height="16" />
       <p class="stat small mb-0">16</p>
     </div>
   </div>
 </x-example>
-<x-example title="Square marks — dark">
-  <div class="bg-body text-body p-4 d-flex flex-wrap align-items-end gap-5" data-bs-theme="dark">
+<x-example title="Square marks — dark, colour">
+  <div class="bg-navy text-body p-4 d-flex flex-wrap align-items-end gap-5" data-bs-theme="dark">
     <div class="text-center">
-      <img src="../assets/rb-mark.svg" alt="" width="128" height="128" />
+      <img src="../assets/rb-square.svg" alt="" width="128" height="128" />
       <p class="stat small mb-0">128</p>
     </div>
     <div class="text-center">
-      <img src="../assets/rb-mark.svg" alt="" width="96" height="96" />
+      <img src="../assets/rb-square.svg" alt="" width="96" height="96" />
       <p class="stat small mb-0">96</p>
     </div>
     <div class="text-center">
-      <img src="../assets/rb-mark.svg" alt="" width="64" height="64" />
-      <p class="stat small mb-0">64</p>
+      <img src="../assets/rb-square.svg" alt="" width="48" height="48" />
+      <p class="stat small mb-0">48</p>
     </div>
     <div class="text-center">
-      <img src="../assets/rb-mark.svg" alt="" width="32" height="32" />
+      <img src="../assets/rb-square-32.svg" alt="" width="32" height="32" />
       <p class="stat small mb-0">32</p>
     </div>
     <div class="text-center">
-      <img src="../assets/rb-mark.svg" alt="" width="16" height="16" />
+      <img src="../assets/rb-square-32.svg" alt="" width="24" height="24" />
+      <p class="stat small mb-0">24</p>
+    </div>
+    <div class="text-center">
+      <img src="../assets/rb-square-16.svg" alt="" width="16" height="16" />
       <p class="stat small mb-0">16</p>
     </div>
   </div>
 </x-example>
-<x-example title="Banner marks — light">
+<x-example title="Banner marks — light, black silhouette">
   <div class="bg-body text-body p-4 d-flex flex-column align-items-start gap-4" data-bs-theme="light">
     <div>
-      <img src="../assets/ropebreak-banner.svg" alt="" width="400" height="133" />
-      <p class="stat small mb-0">400 full</p>
+      <img src="../assets/generated/rb-banner-black.svg" alt="" width="420" height="144" />
+      <p class="stat small mb-0">420</p>
     </div>
     <div>
-      <img src="../assets/ropebreak-banner.svg" alt="" width="250" height="83" />
-      <p class="stat small mb-0">250 full</p>
-    </div>
-    <div>
-      <img src="../assets/ropebreak-banner.svg" alt="" width="200" height="67" />
-      <p class="stat small mb-0">200 full</p>
-    </div>
-    <div>
-      <img src="../assets/ropebreak-banner.svg" alt="" width="120" height="40" />
-      <p class="stat small mb-0">120 full</p>
+      <img src="../assets/generated/rb-banner-black.svg" alt="" width="280" height="96" />
+      <p class="stat small mb-0">280</p>
     </div>
   </div>
 </x-example>
 <x-example title="Banner marks — dark, on .bg-navy">
   <div class="bg-navy text-body p-4 d-flex flex-column align-items-start gap-4" data-bs-theme="dark">
     <div>
-      <img src="../assets/ropebreak-banner.svg" alt="" width="400" height="133" />
-      <p class="stat small mb-0">400 full</p>
+      <img src="../assets/rb-banner.svg" alt="" width="420" height="144" />
+      <p class="stat small mb-0">420</p>
     </div>
     <div>
-      <img src="../assets/ropebreak-banner.svg" alt="" width="250" height="83" />
-      <p class="stat small mb-0">250 full</p>
-    </div>
-    <div>
-      <img src="../assets/ropebreak-banner.svg" alt="" width="200" height="67" />
-      <p class="stat small mb-0">200 full</p>
-    </div>
-    <div>
-      <img src="../assets/ropebreak-banner.svg" alt="" width="120" height="40" />
-      <p class="stat small mb-0">120 full</p>
+      <img src="../assets/rb-banner.svg" alt="" width="280" height="96" />
+      <p class="stat small mb-0">280</p>
     </div>
   </div>
 </x-example>
