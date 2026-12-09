@@ -116,7 +116,7 @@ def build_logos(o):
         for k in ("white", "black", "white-on-black", "black-on-white"):
             o.png(f"assets/logo/png/rb-square-{k}-{px}.png", raster(variant(M[m], k), px, px), f"{m}.svg")
     bw, bh = viewbox(M["rb-banner"])
-    for px in (280, 420, 700, 1200, 1400):   # 140u wide: 280/420/700/1400 put u on whole px (2/3/5/10); 1200 kept for continuity
+    for px in (280, 420, 700, 1200, 1400):   # file names kept for continuity; the master is 125u wide, so these are not whole-u sizes
         o.png(f"assets/logo/png/rb-banner-{px}.png", raster(M["rb-banner"], px), "rb-banner.svg")
     for px in (700, 1400):
         for k in ("white", "black", "white-on-black", "black-on-white"):

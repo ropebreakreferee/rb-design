@@ -91,8 +91,8 @@ order: 3
     </tr>
     <tr>
       <td><code>rb-banner.svg</code>, <code>rb-banner-mono.svg</code></td>
-      <td class="stat">1400 × 480</td>
-      <td>Banners 280 px wide and up. Apron with .NET. Not stretched.</td>
+      <td class="stat">1250 × 480</td>
+      <td>Banners 250 px wide and up. Apron with .NET. Not stretched.</td>
     </tr>
     <tr>
       <td><code>rb-square-32.svg</code>, <code>rb-square-32-mono.svg</code></td>
@@ -121,7 +121,7 @@ order: 3
       <p class="stat small mb-0">96</p>
     </div>
   </div>
-  <img src="../assets/rb-banner.svg" alt="RopeBreak.net" class="img-fluid" width="420" height="144" />
+  <img src="../assets/rb-banner.svg" alt="RopeBreak.net" class="img-fluid" width="375" height="144" />
 </x-example>
 <x-example title="Light background — black silhouette, not navy lettering">
   <div class="bg-body p-4 d-inline-block" data-bs-theme="light">
@@ -151,9 +151,9 @@ order: 3
 <h2 id="proportions">Proportions</h2>
 <p>
   <code>u</code>
-  is the rope thickness: 10 viewBox units. Every rope, gap, apron, and pad is a whole multiple of
+  is 10 viewBox units. Padding, lettering and the gap under the lettering are whole multiples of
   <code>u</code>
-  . The vertical rhythm is the same in both marks. Only the width changes.
+  . The ring below, ropes, gaps and apron, is the original ring scaled up by 1.18. The vertical rhythm is the same in both marks. Only the width changes.
 </p>
 <table class="table align-middle">
   <thead>
@@ -171,38 +171,43 @@ order: 3
     </tr>
     <tr>
       <td>Lettering cap height</td>
-      <td class="stat">26u</td>
-      <td class="stat">26u</td>
+      <td class="stat">23u</td>
+      <td class="stat">23u</td>
     </tr>
     <tr>
-      <td>Gap, lettering to rope, rope to rope, rope to apron</td>
+      <td>Gap, lettering to rope</td>
       <td class="stat">1u</td>
       <td class="stat">1u</td>
+    </tr>
+    <tr>
+      <td>Gap, rope to rope and rope to apron</td>
+      <td class="stat">1.18u</td>
+      <td class="stat">1.18u</td>
     </tr>
     <tr>
       <td>Three ropes</td>
-      <td class="stat">1u each</td>
-      <td class="stat">1u each</td>
+      <td class="stat">1.18u each</td>
+      <td class="stat">1.18u each</td>
     </tr>
     <tr>
       <td>Apron height</td>
-      <td class="stat">11u</td>
-      <td class="stat">11u</td>
+      <td class="stat">12.94u</td>
+      <td class="stat">12.94u</td>
     </tr>
     <tr>
       <td>Total</td>
       <td class="stat">48u × 48u</td>
-      <td class="stat">140u × 48u</td>
+      <td class="stat">125u × 48u</td>
     </tr>
     <tr>
       <td>Overhang per side</td>
-      <td class="stat">2.68%</td>
-      <td class="stat">2.67%</td>
+      <td class="stat">2.7%</td>
+      <td class="stat">2.7%</td>
     </tr>
     <tr>
       <td>.NET cap</td>
-      <td class="stat">7.5u</td>
-      <td class="stat">7.5u</td>
+      <td class="stat">8.8u</td>
+      <td class="stat">8.8u</td>
     </tr>
   </tbody>
 </table>
@@ -230,31 +235,29 @@ order: 3
   </li>
   <li>
     <code>rb-banner</code>
-    : 280 px wide, where
+    : 250 px wide, where
     <code>u</code>
-    is 2 px. Below 280, use the square.
+    is 2 px. Below 250, use the square.
   </li>
   <li>Silhouettes use the same minimums.</li>
 </ul>
 <p>
   Prefer sizes where
   <code>u</code>
-  lands on a whole pixel: square 48, 96, 144, 192, 480; banner 280, 420, 560, 700, 1400. The PNG ladder also keeps
-  <code>rb-banner-1200</code>
-  .
+  lands on a whole pixel: square 48, 96, 144, 192, 480; banner 250, 375, 500, 625, 1250. The PNG ladder keeps its old file names, 280 to 1400, so existing links still work.
 </p>
 <x-code lang="css">
 :root {
-  --rb-u: 0.625rem; /* rope thickness. A square is 48u, a banner is 140u by 48u. */
+  --rb-u: 0.625rem; /* 10 viewBox units. A square is 48u, a banner is 125u by 48u. */
 }
 .rb-mark--square { width: calc(48 * var(--rb-u)); height: calc(48 * var(--rb-u)); }
-.rb-mark--banner { width: calc(140 * var(--rb-u)); height: calc(48 * var(--rb-u)); }
+.rb-mark--banner { width: calc(125 * var(--rb-u)); height: calc(48 * var(--rb-u)); }
 .rb-mark { margin: calc(4 * var(--rb-u)); } /* clear space */
 </x-code>
 <p>
   Set
   <code>--rb-u: 2px</code>
-  for a 96 px square or a 280 px banner with whole-pixel ropes.
+  for a 96 px square or a 250 px banner.
 </p>
 
 <h2 id="social">Social and icons</h2>
