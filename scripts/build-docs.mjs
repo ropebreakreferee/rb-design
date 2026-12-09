@@ -266,7 +266,7 @@ function layout(page, content) {
 <meta name="color-scheme" content="light dark">
 <title>${escapeHtml(page.title)} · rb-design</title>
 <meta name="description" content="${escapeHtml(page.description)}">
-<link rel="icon" href="${prefix}assets/favicon.png">
+<link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${prefix}assets/rb-design.css">
 <link rel="stylesheet" href="${prefix}assets/docs.css">
 </head>
@@ -274,7 +274,7 @@ function layout(page, content) {
 <a class="visually-hidden-focusable" href="#docs-main">Skip to main content</a>
 <nav class="navbar navbar-expand-lg docs-navbar" data-bs-theme="dark" aria-label="Site">
   <div class="container-fluid">
-    <a class="navbar-brand" href="${prefix}index.html"><img src="${prefix}assets/ropebreak-banner-compact.svg" alt="RopeBreak.net" height="36"> <span class="docs-brand-text">rb-design</span></a>
+    <a class="navbar-brand" href="${prefix}index.html"><img src="${prefix}assets/rb-banner.svg" alt="RopeBreak.net" height="36"> <span class="docs-brand-text">rb-design</span></a>
     <div class="d-flex align-items-center gap-3 ms-auto order-lg-last">
       <fieldset class="color-mode-toggle btn-group btn-group-sm" aria-label="Color mode">
         <legend class="visually-hidden">Color mode</legend>
@@ -331,6 +331,7 @@ if (!existsSync(cssSrc)) throw new Error("dist/rb-design.css missing — run bui
 cpSync(cssSrc, join(outDir, "assets/rb-design.css"));
 cpSync(join(root, "dist/rb-design.min.css"), join(outDir, "assets/rb-design.min.css"));
 cpSync(join(root, "fonts"), join(outDir, "assets/fonts"), { recursive: true });
+cpSync(join(root, "assets/icons/favicon.svg"), join(outDir, "assets/favicon.svg"));
 
 for (const page of pages) {
   exampleCounter = 0;
