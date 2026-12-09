@@ -246,7 +246,6 @@ def build_campaign(o, M):
 LEGACY_MARKS = {
     "docs/src/assets/rb-mark.svg",
     "docs/src/assets/rb-mark-compact.svg",
-    "docs/src/assets/ropebreak-banner.svg",
     "docs/src/assets/ropebreak-banner-compact.svg",
 }
 
