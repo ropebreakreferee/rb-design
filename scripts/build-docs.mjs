@@ -264,17 +264,17 @@ function layout(page, content) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>${escapeHtml(page.title)} · rb-bootstrap</title>
+<title>${escapeHtml(page.title)} · rb-design</title>
 <meta name="description" content="${escapeHtml(page.description)}">
 <link rel="icon" href="${prefix}assets/favicon.png">
-<link rel="stylesheet" href="${prefix}assets/rb-bootstrap.css">
+<link rel="stylesheet" href="${prefix}assets/rb-design.css">
 <link rel="stylesheet" href="${prefix}assets/docs.css">
 </head>
 <body class="docs-body">
 <a class="visually-hidden-focusable" href="#docs-main">Skip to main content</a>
 <nav class="navbar navbar-expand-lg docs-navbar" data-bs-theme="dark" aria-label="Site">
   <div class="container-fluid">
-    <a class="navbar-brand" href="${prefix}index.html"><img src="${prefix}assets/ropebreak-banner-compact.svg" alt="RopeBreak.net" height="36"> <span class="docs-brand-text">rb-bootstrap</span></a>
+    <a class="navbar-brand" href="${prefix}index.html"><img src="${prefix}assets/ropebreak-banner-compact.svg" alt="RopeBreak.net" height="36"> <span class="docs-brand-text">rb-design</span></a>
     <div class="d-flex align-items-center gap-3 ms-auto order-lg-last">
       <fieldset class="color-mode-toggle btn-group btn-group-sm" aria-label="Color mode">
         <legend class="visually-hidden">Color mode</legend>
@@ -313,7 +313,7 @@ function layout(page, content) {
     ${content}
     </div>
     <footer class="docs-footer">
-      <p>Built with rb-bootstrap v${pkg.version} on Bootstrap ${bsVersion}. Zero JavaScript on this page — every interactive demo is native HTML and CSS.</p>
+      <p>Built with rb-design v${pkg.version} on Bootstrap ${bsVersion}. Zero JavaScript on this page — every interactive demo is native HTML and CSS.</p>
     </footer>
   </main>
 </div>
@@ -326,10 +326,10 @@ function layout(page, content) {
 
 mkdirSync(join(outDir, "assets"), { recursive: true });
 cpSync(join(srcDir, "assets"), join(outDir, "assets"), { recursive: true });
-const cssSrc = join(root, "dist/rb-bootstrap.css");
-if (!existsSync(cssSrc)) throw new Error("dist/rb-bootstrap.css missing — run build:css first");
-cpSync(cssSrc, join(outDir, "assets/rb-bootstrap.css"));
-cpSync(join(root, "dist/rb-bootstrap.min.css"), join(outDir, "assets/rb-bootstrap.min.css"));
+const cssSrc = join(root, "dist/rb-design.css");
+if (!existsSync(cssSrc)) throw new Error("dist/rb-design.css missing — run build:css first");
+cpSync(cssSrc, join(outDir, "assets/rb-design.css"));
+cpSync(join(root, "dist/rb-design.min.css"), join(outDir, "assets/rb-design.min.css"));
 cpSync(join(root, "fonts"), join(outDir, "assets/fonts"), { recursive: true });
 
 for (const page of pages) {

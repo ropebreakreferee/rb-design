@@ -15,7 +15,7 @@ const check = (name, ok, detail = "") => {
 };
 
 console.log("css");
-const css = readFileSync(join(root, "dist/rb-bootstrap.css"), "utf8");
+const css = readFileSync(join(root, "dist/rb-design.css"), "utf8");
 check(
   "display face is self-hosted at 700 and 800",
   /@font-face \{\s*font-family: "Big Shoulders Display";\s*font-style: normal;\s*font-weight: 700;\s*font-display: swap;\s*src: url\("fonts\/big-shoulders-display-700\.woff2"\) format\("woff2"\);/.test(

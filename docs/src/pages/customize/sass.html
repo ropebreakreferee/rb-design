@@ -13,7 +13,7 @@ order: 4
 </p>
 <x-code lang="scss">
 // your-theme.scss
-@import "@ropebreak/bootstrap/scss/rb-bootstrap";
+@import "@ropebreak/design/scss/rb-design";
 </x-code>
 <p>
   The theme uses <code>@import</code>, same as Bootstrap 5.3. Dart Sass prints deprecation warnings for that;
@@ -43,7 +43,7 @@ $rb-ease-standard: cubic-bezier(0.25, 0, 0, 1);
 $rb-shadow-md: 0 6px 16px rgba(10, 27, 61, 0.2);
 $rb-shadow-md-dark: 0 6px 16px rgba(0, 0, 0, 0.6);
 
-@import "@ropebreak/bootstrap/scss/rb-bootstrap";
+@import "@ropebreak/design/scss/rb-design";
 </x-code>
 <p>The variables available:</p>
 <table class="table table-sm">
@@ -88,11 +88,11 @@ $rb-shadow-md-dark: 0 6px 16px rgba(0, 0, 0, 0.6);
 <x-code lang="scss">
 $rb-font-path: "../fonts"; // relative to the CSS file you emit
 
-@import "@ropebreak/bootstrap/scss/rb-bootstrap";
+@import "@ropebreak/design/scss/rb-design";
 </x-code>
 
 <h2 id="import-order">Import order</h2>
-<p>This is <code>scss/rb-bootstrap.scss</code>. The order is the point: theme variables load before Bootstrap's so its <code>!default</code> values yield; theme maps load between Bootstrap's variables and its maps; theme mixins after Bootstrap's so they win.</p>
+<p>This is <code>scss/rb-design.scss</code>. The order is the point: theme variables load before Bootstrap's so its <code>!default</code> values yield; theme maps load between Bootstrap's variables and its maps; theme mixins after Bootstrap's so they win.</p>
 <x-code lang="scss">
 // Display face first. Self-hosted @font-face, no remote @import.
 @import "palette";
@@ -148,39 +148,39 @@ $rb-font-path: "../fonts"; // relative to the CSS file you emit
 <h2 id="import-parts">Import parts</h2>
 <p>Copy the order above and drop what you do not need. Keep section 1 intact; everything after it is optional. A trimmed build with only buttons, forms, cards and the modal:</p>
 <x-code lang="scss">
-@import "@ropebreak/bootstrap/scss/palette";
-@import "@ropebreak/bootstrap/scss/fonts";
+@import "@ropebreak/design/scss/palette";
+@import "@ropebreak/design/scss/fonts";
 
 @import "bootstrap/scss/functions";
-@import "@ropebreak/bootstrap/scss/variables";
-@import "@ropebreak/bootstrap/scss/variables-dark";
+@import "@ropebreak/design/scss/variables";
+@import "@ropebreak/design/scss/variables-dark";
 @import "bootstrap/scss/variables";
 @import "bootstrap/scss/variables-dark";
-@import "@ropebreak/bootstrap/scss/maps";
+@import "@ropebreak/design/scss/maps";
 @import "bootstrap/scss/maps";
 @import "bootstrap/scss/mixins";
-@import "@ropebreak/bootstrap/scss/mixins";
+@import "@ropebreak/design/scss/mixins";
 @import "bootstrap/scss/utilities";
-@import "@ropebreak/bootstrap/scss/utilities";
+@import "@ropebreak/design/scss/utilities";
 
 @import "bootstrap/scss/root";
-@import "@ropebreak/bootstrap/scss/tokens";
+@import "@ropebreak/design/scss/tokens";
 @import "bootstrap/scss/reboot";
 @import "bootstrap/scss/type";
 @import "bootstrap/scss/containers";
 @import "bootstrap/scss/grid";
 @import "bootstrap/scss/forms";
 @import "bootstrap/scss/buttons";
-@import "@ropebreak/bootstrap/scss/components/transitions";
+@import "@ropebreak/design/scss/components/transitions";
 @import "bootstrap/scss/card";
 @import "bootstrap/scss/close";
 @import "bootstrap/scss/modal";
 @import "bootstrap/scss/helpers";
 
-@import "@ropebreak/bootstrap/scss/components/forms";
-@import "@ropebreak/bootstrap/scss/components/modal";
+@import "@ropebreak/design/scss/components/forms";
+@import "@ropebreak/design/scss/components/modal";
 
-@import "@ropebreak/bootstrap/scss/brand";
+@import "@ropebreak/design/scss/brand";
 @import "bootstrap/scss/utilities/api";
 </x-code>
 <p>
@@ -190,7 +190,7 @@ $rb-font-path: "../fonts"; // relative to the CSS file you emit
 </p>
 <p>
   This is also where you set a Bootstrap variable the theme has already set: place it between
-  <code>@ropebreak/bootstrap/scss/variables</code> and <code>bootstrap/scss/variables</code>.
+  <code>@ropebreak/design/scss/variables</code> and <code>bootstrap/scss/variables</code>.
 </p>
 
 <h2 id="build-script">Build script</h2>

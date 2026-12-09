@@ -1,14 +1,14 @@
 {
-  "name": "@ropebreak/bootstrap",
+  "name": "@ropebreak/design",
   "version": "0.1.0",
   "private": true,
-  "description": "RopeBreak Bootstrap 5.3 SCSS theme \u2014 design-token driven, zero JavaScript",
+  "description": "RopeBreak design system: a Bootstrap 5.3 SCSS theme \u2014 design-token driven, zero JavaScript",
   "type": "module",
   "license": "MIT",
   "exports": {
-    ".": "./dist/rb-bootstrap.css",
-    "./css": "./dist/rb-bootstrap.css",
-    "./css/min": "./dist/rb-bootstrap.min.css",
+    ".": "./dist/rb-design.css",
+    "./css": "./dist/rb-design.css",
+    "./css/min": "./dist/rb-design.min.css",
     "./scss/*": "./scss/*"
   },
   "files": [
