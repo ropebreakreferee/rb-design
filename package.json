@@ -34,7 +34,7 @@
     "e2e": "node scripts/e2e.mjs"
   },
   "devDependencies": {
-    "bootstrap": "5.3.8",
+    "bootstrap": "5.3.9",
     "playwright-core": "^1.64.0",
     "prettier": "3.9.10",
     "sass": "1.105.1",
