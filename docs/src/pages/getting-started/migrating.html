@@ -1,6 +1,6 @@
 <!--
 title: Migrating
-description: A cheat sheet from stock Bootstrap 5.3 markup to rb-bootstrap markup, one plugin at a time.
+description: A cheat sheet from stock Bootstrap 5.3 markup to rb-design markup, one plugin at a time.
 section: Getting started
 order: 4
 -->
@@ -9,7 +9,7 @@ order: 4
 <h2 id="the-short-version">The short version</h2>
 <ol>
   <li>Delete the script tag. There is no <code>bootstrap.bundle.min.js</code> and nothing to initialise.</li>
-  <li>Swap the stylesheet for <code>rb-bootstrap.css</code>.</li>
+  <li>Swap the stylesheet for <code>rb-design.css</code>.</li>
   <li>Re-count your spacing utilities. The scale is now 0–8 on a 4 px base.</li>
   <li>Replace each <code>data-bs-toggle</code> pattern below with its native equivalent.</li>
 </ol>
@@ -20,7 +20,7 @@ order: 4
 
 <!-- After -->
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="rb-bootstrap.min.css">
+<link rel="stylesheet" href="rb-design.min.css">
 </x-code>
 <p>
   Static markup keeps working: <code>.collapse.show</code>, <code>.tab-pane.active</code>,
@@ -31,12 +31,12 @@ order: 4
 
 <h2 id="spacing-scale">Spacing scale</h2>
 <p>
-  Stock Bootstrap has six steps (0–5) with 1 rem at step 3. rb-bootstrap has nine (0–8) with 1 rem at step 4.
+  Stock Bootstrap has six steps (0–5) with 1 rem at step 3. rb-design has nine (0–8) with 1 rem at step 4.
   Every <code>m-*</code>, <code>p-*</code>, <code>gap-*</code> and <code>g-*</code> class shifts.
 </p>
 <table class="table table-sm">
   <thead>
-    <tr><th scope="col">Value</th><th scope="col">Stock Bootstrap</th><th scope="col">rb-bootstrap</th></tr>
+    <tr><th scope="col">Value</th><th scope="col">Stock Bootstrap</th><th scope="col">rb-design</th></tr>
   </thead>
   <tbody>
     <tr><td>0</td><td><code>*-0</code></td><td><code>*-0</code></td></tr>

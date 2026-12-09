@@ -14,8 +14,8 @@ order: 1
   variants where asked for.
 </p>
 <p>
-  rb-bootstrap loads Bootstrap's map, then <code>scss/_utilities.scss</code> merges five entries into it,
-  then the API runs <em>last</em> in <code>scss/rb-bootstrap.scss</code> so utilities win over components.
+  rb-design loads Bootstrap's map, then <code>scss/_utilities.scss</code> merges five entries into it,
+  then the API runs <em>last</em> in <code>scss/rb-design.scss</code> so utilities win over components.
   That is also where you plug in your own.
 </p>
 <x-code lang="scss">
@@ -70,7 +70,7 @@ $utilities: (
 <p>
   <code>scss/_utilities.scss</code> is one <code>map-merge</code>. Two entries extend Bootstrap's own
   (<code>font-family</code>, <code>font-weight</code>) by merging into the existing values; three are new.
-  Every class below is in <code>dist/rb-bootstrap.css</code>.
+  Every class below is in <code>dist/rb-design.css</code>.
 </p>
 
 <h3>Display font — <code>.font-display</code></h3>
@@ -185,9 +185,9 @@ $utilities: (
   want to add values.
 </p>
 <x-code lang="scss">
-@import "@ropebreak/bootstrap/scss/palette";
-// … functions, variables, maps, mixins, utilities as in scss/rb-bootstrap.scss …
-@import "@ropebreak/bootstrap/scss/utilities";
+@import "@ropebreak/design/scss/palette";
+// … functions, variables, maps, mixins, utilities as in scss/rb-design.scss …
+@import "@ropebreak/design/scss/utilities";
 
 $utilities: map-merge(
   $utilities,

@@ -1,11 +1,11 @@
-// Compile scss/rb-bootstrap.scss → dist/rb-bootstrap.css (+ .min.css, maps)
+// Compile scss/rb-design.scss → dist/rb-design.css (+ .min.css, maps)
 import * as sass from "sass";
 import { cpSync, mkdirSync, writeFileSync, watch } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const entry = resolve(root, "scss/rb-bootstrap.scss");
+const entry = resolve(root, "scss/rb-design.scss");
 const outDir = resolve(root, "dist");
 
 const silence = ["import", "global-builtin", "color-functions", "if-function"];
@@ -13,8 +13,8 @@ const silence = ["import", "global-builtin", "color-functions", "if-function"];
 function build() {
   mkdirSync(outDir, { recursive: true });
   for (const [name, style] of [
-    ["rb-bootstrap.css", "expanded"],
-    ["rb-bootstrap.min.css", "compressed"],
+    ["rb-design.css", "expanded"],
+    ["rb-design.min.css", "compressed"],
   ]) {
     const result = sass.compile(entry, {
       style,

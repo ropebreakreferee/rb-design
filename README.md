@@ -1,4 +1,4 @@
-# rb-bootstrap
+# rb-design
 
 ## Bootstrap SCSS theme for RopeBreakDotNet
 

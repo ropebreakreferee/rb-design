@@ -1,6 +1,6 @@
 <!--
 title: Introduction
-description: What rb-bootstrap is, what it changes, and how to install it.
+description: What rb-design is, what it changes, and how to install it.
 section: Getting started
 order: 1
 -->
@@ -8,7 +8,7 @@ order: 1
 
 <h2 id="what-it-is">What it is</h2>
 <p>
-  rb-bootstrap is a Sass theme for <strong>Bootstrap 5.3</strong> (the current long-term line; Bootstrap 6
+  rb-design is a Sass theme for <strong>Bootstrap 5.3</strong> (the current long-term line; Bootstrap 6
   is still alpha). It does three things:
 </p>
 <ol>
@@ -30,7 +30,7 @@ order: 1
 
 <h2 id="install">Install</h2>
 <x-code lang="bash">
-npm install @ropebreak/bootstrap
+npm install @ropebreak/design
 </x-code>
 <p>
   Then link the compiled CSS. Both files declare Big Shoulders Display at 700 and 800 with
@@ -38,7 +38,7 @@ npm install @ropebreak/bootstrap
   (<code>dist/fonts/</code> when you use the built sheet). See <a href="../customize/sass.html#display-font">the display font</a>.
 </p>
 <x-code lang="html">
-<link rel="stylesheet" href="node_modules/@ropebreak/bootstrap/dist/rb-bootstrap.min.css" />
+<link rel="stylesheet" href="node_modules/@ropebreak/design/dist/rb-design.min.css" />
 </x-code>
 <p>
   Add <code>&lt;meta name="color-scheme" content="light dark"&gt;</code> so form controls and scrollbars follow
@@ -54,14 +54,14 @@ npm install @ropebreak/bootstrap
 // your-theme.scss
 $rb-gold-500: #e0b83c; // tweak the ramp
 
-@import "@ropebreak/bootstrap/scss/rb-bootstrap";
+@import "@ropebreak/design/scss/rb-design";
 </x-code>
-<p>Or pick parts, exactly as with stock Bootstrap. The import order is documented in <code>scss/rb-bootstrap.scss</code>.</p>
+<p>Or pick parts, exactly as with stock Bootstrap. The import order is documented in <code>scss/rb-design.scss</code>.</p>
 
 <h2 id="whats-different">What is different from stock Bootstrap</h2>
 <table class="table">
   <thead>
-    <tr><th scope="col">Area</th><th scope="col">Stock Bootstrap</th><th scope="col">rb-bootstrap</th></tr>
+    <tr><th scope="col">Area</th><th scope="col">Stock Bootstrap</th><th scope="col">rb-design</th></tr>
   </thead>
   <tbody>
     <tr><td>Spacing scale</td><td><code>0–5</code> (1 rem at step 3)</td><td><code>0–8</code>, 4 px base (1 rem at step 4). <a href="../utilities/spacing.html">Spacing</a></td></tr>
@@ -88,10 +88,10 @@ $rb-gold-500: #e0b83c; // tweak the ramp
 
 <h2 id="package-layout">Package layout</h2>
 <x-code lang="bash">
-rb-bootstrap/
-  dist/rb-bootstrap.css        compiled, expanded
-  dist/rb-bootstrap.min.css    compiled, minified
-  scss/rb-bootstrap.scss       entry — import order
+rb-design/
+  dist/rb-design.css           compiled, expanded
+  dist/rb-design.min.css       compiled, minified
+  scss/rb-design.scss          entry — import order
   scss/_palette.scss           $rb-* raw palette + type + motion tokens
   scss/_variables.scss         Bootstrap overrides (light)
   scss/_variables-dark.scss    Bootstrap overrides (dark)

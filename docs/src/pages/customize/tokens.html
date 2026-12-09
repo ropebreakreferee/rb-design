@@ -14,7 +14,7 @@ order: 1
   <li><strong>Semantic compat</strong> — <code>--color-*</code>, <code>--font-*</code>, <code>--space-*</code>, <code>--radius-*</code>, <code>--shadow-*</code>, <code>--duration-*</code>, <code>--ease-*</code>, <code>--z-*</code>. Emitted by <code>scss/_tokens.scss</code> as aliases of the Bootstrap variables, so the two layers can never disagree.</li>
 </ol>
 <x-code lang="css">
-/* compiled: dist/rb-bootstrap.css */
+/* compiled: dist/rb-design.css */
 :root, [data-bs-theme="light"] {
   --rb-gold-700: #b8941f;            /* 1. raw */
   --bs-primary: #b8941f;             /* 2. Bootstrap */
@@ -245,6 +245,6 @@ $rb-gold-500: #e0b83c;
 $rb-duration-base: 160ms;
 $rb-shadow-md: 0 6px 16px rgba(10, 27, 61, 0.2);
 
-@import "@ropebreak/bootstrap/scss/rb-bootstrap";
+@import "@ropebreak/design/scss/rb-design";
 </x-code>
 <p>Changing a palette variable updates every layer: the Bootstrap variable derived from it, the <code>--bs-*</code> property, and the <code>--color-*</code> alias. See <a href="sass.html">Sass</a>.</p>
