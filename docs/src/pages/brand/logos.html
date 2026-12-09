@@ -92,7 +92,7 @@ order: 3
     <tr>
       <td><code>rb-banner.svg</code>, <code>rb-banner-mono.svg</code></td>
       <td class="stat">1400 × 480</td>
-      <td>Banners 280 px wide and up. Apron with .NET. Not stretched.</td>
+      <td>40 px tall and up. Apron with .NET. Not stretched.</td>
     </tr>
     <tr>
       <td><code>rb-square-32.svg</code>, <code>rb-square-32-mono.svg</code></td>
@@ -171,11 +171,11 @@ order: 3
     </tr>
     <tr>
       <td>Lettering cap height</td>
-      <td class="stat">26u</td>
-      <td class="stat">26u</td>
+      <td class="stat">19u</td>
+      <td class="stat">19u</td>
     </tr>
     <tr>
-      <td>Gap, lettering to rope, rope to rope, rope to apron</td>
+      <td>Gap, lettering to top rope</td>
       <td class="stat">1u</td>
       <td class="stat">1u</td>
     </tr>
@@ -185,9 +185,19 @@ order: 3
       <td class="stat">1u each</td>
     </tr>
     <tr>
+      <td>Gap, rope to rope and bottom rope to apron</td>
+      <td class="stat">3u</td>
+      <td class="stat">3u</td>
+    </tr>
+    <tr>
+      <td>Ropes, top rope to apron</td>
+      <td class="stat">12u</td>
+      <td class="stat">12u</td>
+    </tr>
+    <tr>
       <td>Apron height</td>
-      <td class="stat">11u</td>
-      <td class="stat">11u</td>
+      <td class="stat">12u</td>
+      <td class="stat">12u</td>
     </tr>
     <tr>
       <td>Total</td>
@@ -195,17 +205,32 @@ order: 3
       <td class="stat">140u × 48u</td>
     </tr>
     <tr>
-      <td>Overhang per side</td>
-      <td class="stat">2.68%</td>
-      <td class="stat">2.67%</td>
+      <td>Lettering width, share of the rope width</td>
+      <td class="stat">77%</td>
+      <td class="stat">77%</td>
     </tr>
     <tr>
-      <td>.NET cap</td>
-      <td class="stat">7.5u</td>
-      <td class="stat">7.5u</td>
+      <td>.NET cap height, 86% of the apron</td>
+      <td class="stat">10.3u</td>
+      <td class="stat">10.3u</td>
     </tr>
   </tbody>
 </table>
+<p>
+  The ropes take up as much height as the apron, as on a real ring: thin ropes, wide even gaps, and the bottom rope one
+  gap above the apron. RB and ROPEBREAK share every vertical measure, and both span 77% of their ropes.
+</p>
+<p>Readability targets:</p>
+<ul>
+  <li>
+    Contrast: navy .NET on the gold apron is 5.9:1, and the darkest gold of the lettering on navy is 5.9:1. Both pass
+    WCAG AA for text, 4.5:1.
+  </li>
+  <li>
+    Size: every word in the mark keeps a capital height of at least 8.5 px, the capital height of 12 px text. .NET is
+    the smallest word, so it sets the minimum sizes below.
+  </li>
+</ul>
 <p>
   Clear space is at least
   <strong>4u</strong>
@@ -218,7 +243,7 @@ order: 3
     <code>rb-square</code>
     with .NET: 48 px, where
     <code>u</code>
-    is 1 px.
+    is 1 px and .NET is 10.3 px tall.
   </li>
   <li>
     <code>rb-square-32</code>
@@ -230,9 +255,7 @@ order: 3
   </li>
   <li>
     <code>rb-banner</code>
-    : 280 px wide, where
-    <code>u</code>
-    is 2 px. Below 280, use the square.
+    : 40 px tall, 117 px wide, where .NET is 8.6 px tall. Below 40 px tall, use the square.
   </li>
   <li>Silhouettes use the same minimums.</li>
 </ul>
@@ -481,7 +504,7 @@ order: 3
   <a href="#approved-v3">Approved v3</a>
   ). The docs navbar at the top of this page uses
   <code>rb-banner.svg</code>
-  at 36 px tall.
+  at 40 px tall, its minimum.
 </p>
 
 <h2 id="dont-recolor">Don't recolour the marks</h2>

@@ -274,7 +274,7 @@ function layout(page, content) {
 <a class="visually-hidden-focusable" href="#docs-main">Skip to main content</a>
 <nav class="navbar navbar-expand-lg docs-navbar" data-bs-theme="dark" aria-label="Site">
   <div class="container-fluid">
-    <a class="navbar-brand" href="${prefix}index.html"><img src="${prefix}assets/rb-banner.svg" alt="RopeBreak.net" height="36"> <span class="docs-brand-text">rb-design</span></a>
+    <a class="navbar-brand" href="${prefix}index.html"><img src="${prefix}assets/rb-banner.svg" alt="RopeBreak.net" height="40"> <span class="docs-brand-text">rb-design</span></a>
     <div class="d-flex align-items-center gap-3 ms-auto order-lg-last">
       <fieldset class="color-mode-toggle btn-group btn-group-sm" aria-label="Color mode">
         <legend class="visually-hidden">Color mode</legend>
